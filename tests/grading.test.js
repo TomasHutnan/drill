@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { grade, isMistake, percent, questionStats } from '../js/grading.js';
+import { grade, isMistake, percent, questionStats, shares, sumValues } from '../js/grading.js';
 
 const single = { type: 'single', correct: [1] };
 const multi = { type: 'multi', correct: [0, 2] };
@@ -59,4 +59,43 @@ test('statistics track the latest result of each question', () => {
   assert.equal(isMistake(stats.get('a')), false);
   assert.equal(isMistake(stats.get('b')), true);
   assert.equal(isMistake(stats.get('never seen')), false);
+});
+
+const options = (n, correct) => ({ options: Array.from({ length: n }, (_, i) => `o${i}`), correct });
+const exam = (type, n, correct) => ({ type, ...options(n, correct) });
+const noFloor = { mode: 'question', points: 1, penalty: 0, floor: false };
+
+test('shares split a total into half-point steps that add up', () => {
+  assert.deepEqual(shares(3.5, 1), [3.5]);
+  assert.deepEqual(shares(3.5, 2), [2, 1.5]);
+  assert.deepEqual(shares(3.5, 3), [1.5, 1, 1]);
+  assert.deepEqual(shares(3.5, 4), [1, 1, 1, 0.5]);
+  for (let n = 1; n <= 8; n++) assert.equal(shares(3.5, n).reduce((a, b) => a + b), 3.5);
+});
+
+test('sum of options values follow the exam rules', () => {
+  // 4 options, 2 correct: +2/+1.5 for correct, -2/-1.5 for wrong.
+  assert.deepEqual(sumValues(exam('sum', 4, [1, 3])), [-2, 2, -1.5, 1.5]);
+  // 1 correct of 4: +3.5, and -1.5/-1/-1.
+  assert.deepEqual(sumValues(exam('sum', 4, [0])), [3.5, -1.5, -1, -1]);
+});
+
+test('sum of options grading', () => {
+  const q = exam('sum', 4, [1, 3]);
+  assert.deepEqual(grade(q, [1, 3], noFloor), { status: 'correct', earned: 3.5, max: 3.5 });
+  assert.deepEqual(grade(q, [1], noFloor), { status: 'partial', earned: 2, max: 3.5 });
+  assert.deepEqual(grade(q, [1, 0], noFloor), { status: 'wrong', earned: 0, max: 3.5 });
+  assert.deepEqual(grade(q, [0, 2], noFloor), { status: 'wrong', earned: -3.5, max: 3.5 });
+  assert.deepEqual(grade(q, [0, 2], { ...noFloor, floor: true }), { status: 'wrong', earned: 0, max: 3.5 });
+  assert.deepEqual(grade(q, [0, 1, 2, 3], noFloor), { status: 'wrong', earned: 0, max: 3.5 });
+  assert.deepEqual(grade(q, [], noFloor), { status: 'skipped', earned: 0, max: 3.5 });
+});
+
+test('exact fit is all or nothing and never negative', () => {
+  const q = exam('exact', 5, [0, 4]);
+  const settings = { mode: 'answer', points: 2, penalty: 1, floor: false };
+  assert.deepEqual(grade(q, [4, 0], settings), { status: 'correct', earned: 3.5, max: 3.5 });
+  assert.deepEqual(grade(q, [0], settings), { status: 'wrong', earned: 0, max: 3.5 });
+  assert.deepEqual(grade(q, [0, 4, 1], settings), { status: 'wrong', earned: 0, max: 3.5 });
+  assert.deepEqual(grade(q, null, settings), { status: 'skipped', earned: 0, max: 3.5 });
 });

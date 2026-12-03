@@ -6,9 +6,10 @@ import { createSession, mistakes } from '../session.js';
 import { getSet } from '../sets.js';
 import { attemptsOf } from '../store.js';
 import { exportPanel } from './exportPanel.js';
+import { sourceNote } from './sourceNote.js';
 import { startQuiz } from './quiz.js';
 
-function reviewItem(q, item) {
+function reviewItem(q, item, set) {
   return h(
     'li',
     { class: cls('review', item.status) },
@@ -22,6 +23,7 @@ function reviewItem(q, item) {
       h('p', null, `${t('col.answer')}: ${answerText(q, item.answer) || t('status.skipped')}`),
     item.status !== 'correct' && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
     q.explanation && h('p', { class: 'muted text' }, q.explanation),
+    sourceNote(q, set),
   );
 }
 
@@ -68,7 +70,7 @@ export function resultsView(setId, attemptId) {
     h(
       'ol',
       { class: 'review-list' },
-      known.map((item) => reviewItem(set.byId.get(item.id), item)),
+      known.map((item) => reviewItem(set.byId.get(item.id), item, set)),
     ),
   );
 }

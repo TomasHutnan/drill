@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseSet } from '../js/parser.js';
+import { readIndex } from '../js/sets.js';
 
 const read = (file) => readFileSync(new URL(`../sets/${file}`, import.meta.url), 'utf8');
 const ABSOLUTE = /\b(always|never|only|all|every|must)\b/i;
@@ -34,7 +35,7 @@ function absolutesInWrongOptions(questions) {
 }
 
 test('every built-in set parses', () => {
-  for (const file of JSON.parse(read('index.json'))) {
+  for (const file of readIndex(JSON.parse(read('index.json'))).files) {
     assert.deepEqual(parseSet(read(file)).errors, [], file);
   }
 });

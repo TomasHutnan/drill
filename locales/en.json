@@ -97,7 +97,19 @@
   "err.emptyQuestion": "the question has no text",
   "err.tooFewOptions": "a question needs at least two answers",
   "err.single": "a [single] question needs exactly one answer marked with *",
-  "err.multi": "a [multi] question needs at least one answer marked with *",
+  "err.multi": "a [multi], [exact] or [sum] question needs at least one answer marked with *",
   "err.order": "an [order] question must not use *; list items in the correct order",
-  "err.storage": "The file could not be read or saved."
+  "err.storage": "The file could not be read or saved.",
+  "home.notice": "Course sets are unofficial study notes written by a student. They are not affiliated with the courses or their teachers.",
+  "home.other": "Other sets",
+  "course.notice": "Unofficial study notes based on the {semester} course materials. Not affiliated with the course or its teachers.",
+  "type.exact": "Exact fit: choose all correct answers (all or nothing)",
+  "type.sum": "Sum of options: each correct choice adds points, each wrong one subtracts",
+  "setup.examHint": "Exact fit and sum of options questions are scored like the exam, 3.5 points each, whatever the grading settings below say. Only the \"{floor}\" option applies to them.",
+  "source.label": "Source",
+  "source.slide": "slide {n}",
+  "source.slides": "slides {n}",
+  "source.page": "p. {n}",
+  "source.pages": "pp. {n}",
+  "source.bookOnly": "book only"
 }

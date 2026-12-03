@@ -1,7 +1,7 @@
 import { h } from '../dom.js';
 import { isMistake, questionStats } from '../grading.js';
 import { t } from '../i18n.js';
-import { allSets, getSet, importSet, loadFailed } from '../sets.js';
+import { allCourses, allSets, getSet, importSet, loadFailed } from '../sets.js';
 import { attemptsOf, load } from '../store.js';
 
 const EXAMPLE = `title: My question set
@@ -101,15 +101,35 @@ function importPanel() {
   );
 }
 
+export const courseNotice = (course) => h('p', { class: 'notice' }, t('course.notice', { semester: course.semester }));
+
+function courseSection(course, sets) {
+  return h(
+    'section',
+    { class: 'stack' },
+    h('h2', null, course.title),
+    courseNotice(course),
+    h('div', { class: 'grid' }, sets.map(setCard)),
+  );
+}
+
 export function homeView() {
   const sets = allSets();
+  const courses = allCourses()
+    .map((course) => [course, sets.filter((set) => set.course?.id === course.id)])
+    .filter(([, list]) => list.length);
+  const other = sets.filter((set) => !set.course);
   return h(
     'div',
     { class: 'stack' },
     continueBanner(),
     h('h1', null, t('home.title')),
     loadFailed() && h('p', { class: 'errors' }, t('home.loadError')),
-    sets.length ? h('div', { class: 'grid' }, sets.map(setCard)) : h('p', { class: 'muted' }, t('home.empty')),
+    courses.length > 0 && h('p', { class: 'muted' }, t('home.notice')),
+    courses.map(([course, list]) => courseSection(course, list)),
+    other.length > 0 && courses.length > 0 && h('h2', null, t('home.other')),
+    other.length > 0 && h('div', { class: 'grid' }, other.map(setCard)),
+    !sets.length && h('p', { class: 'muted' }, t('home.empty')),
     importPanel(),
   );
 }

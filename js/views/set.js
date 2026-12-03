@@ -5,6 +5,7 @@ import { DEFAULTS, createSession, mistakes } from '../session.js';
 import { deleteImported, getSet } from '../sets.js';
 import { attemptsOf, clearAttempts, load, save } from '../store.js';
 import { exportPanel } from './exportPanel.js';
+import { courseNotice } from './home.js';
 import { startQuiz } from './quiz.js';
 
 const number = (name, value, props) => h('input', { type: 'number', name, value, min: 0, ...props });
@@ -115,6 +116,8 @@ function history(set, attempts) {
   );
 }
 
+const hasExamTypes = (set) => set.questions.some((q) => q.type === 'exact' || q.type === 'sum');
+
 export function setView(id) {
   const set = getSet(id);
   if (!set) {
@@ -127,7 +130,9 @@ export function setView(id) {
     { class: 'stack' },
     h('a', { class: 'muted', href: '#/' }, `← ${t('nav.back')}`),
     h('h1', null, set.title),
+    set.course && courseNotice(set.course),
     h('p', { class: 'muted' }, t('set.questions', { n: set.questions.length })),
+    hasExamTypes(set) && h('p', { class: 'muted' }, t('setup.examHint', { floor: t('setup.floor') })),
     optionsForm(set, attempts),
     history(set, attempts),
     set.imported &&

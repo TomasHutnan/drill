@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { parseSet } from '../js/parser.js';
+import { readIndex } from '../js/sets.js';
 
 const codes = (text) => parseSet(text).errors.map(({ line, code }) => [line, code]);
 
@@ -93,8 +94,36 @@ test('reports errors with line numbers', () => {
   assert.deepEqual(codes('[single]\n- a\n* b'), [[1, 'err.emptyQuestion']]);
 });
 
+test('exam types need a correct answer and accept several', () => {
+  const set = parseSet('[exact] Q\n* a\n- b\n* c\n\n[sum] R\n- a\n* b');
+  assert.deepEqual(set.errors, []);
+  assert.deepEqual(set.questions.map((q) => [q.type, q.correct]), [['exact', [0, 2]], ['sum', [1]]]);
+  assert.deepEqual(codes('[exact] Q\n- a\n- b'), [[1, 'err.multi']]);
+  assert.deepEqual(codes('[sum] Q\n- a\n- b'), [[1, 'err.multi']]);
+});
+
+test('reads source lines anywhere in a question', () => {
+  const set = parseSet('[single] Q\n@ L04 s12\n- a\n* b\n> why\n@ B1 p7-9\n@ T');
+  assert.deepEqual(set.errors, []);
+  assert.deepEqual(set.questions[0].sources, [
+    { doc: 'L04', loc: 's12' },
+    { doc: 'B1', loc: 'p7-9' },
+    { doc: 'T', loc: '' },
+  ]);
+  assert.equal(set.questions[0].explanation, 'why');
+  assert.deepEqual(codes('@ L04 s12\n[single] Q\n- a\n* b'), [[1, 'err.outside']]);
+});
+
+test('sources do not change the question id', () => {
+  const plain = parseSet('[single] Q\n- a\n* b').questions[0];
+  const cited = parseSet('[single] Q\n@ L04 s12\n- a\n* b').questions[0];
+  const recited = parseSet('[single] Q\n@ L05 s3\n- a\n* b').questions[0];
+  assert.equal(cited.id, plain.id);
+  assert.equal(recited.id, plain.id);
+});
+
 test('all built-in sets are valid', () => {
-  const files = JSON.parse(readFileSync('sets/index.json', 'utf8'));
+  const { files } = readIndex(JSON.parse(readFileSync('sets/index.json', 'utf8')));
   for (const file of files) {
     assert.deepEqual(parseSet(readFileSync(`sets/${file}`, 'utf8')).errors, [], file);
   }

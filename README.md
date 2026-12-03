@@ -1,6 +1,8 @@
 # Drill
 
-A static test drill website in plain HTML, CSS and JavaScript. There is no build step and no runtime dependency, and all progress stays in the browser's `localStorage`.
+A static test drill website in plain HTML, CSS and JavaScript.
+
+> **Unofficial.** The course question sets (currently PB007 Software Engineering at FI MUNI, based on the Podzim 2026 / Autumn 2026 materials) are a student's own study notes. They are not affiliated with the courses or their teachers, and they contain no real exam questions. There is no build step and no runtime dependency, and all progress stays in the browser's `localStorage`.
 
 ## Running
 
@@ -21,8 +23,37 @@ The site is served by GitHub Pages from the root of `main` at https://drill.hutn
 
 ## Adding a question set
 
-1. Add a text file to `sets/`.
-2. Add its filename to `sets/index.json`.
+1. Add a text file to `sets/`, or to `sets/<course>/` for a course.
+2. List it in `sets/index.json`: under `sets`, or under its course in `courses`.
+
+```json
+{
+  "sets": ["geography.txt"],
+  "courses": [
+    { "id": "pb007", "title": "PB007 Software Engineering", "semester": "Podzim 2026 (Autumn 2026)", "sets": ["pb007/exam.txt"] }
+  ]
+}
+```
+
+Each course is shown as its own group with an "unofficial study notes" notice naming the semester. A plain list of filenames still works for an index without courses.
+
+### Sources
+
+A course has `sets/<course>/sources.json`, which maps source ids to public titles:
+
+```json
+{ "L04": { "title": "Lecture 4 – Analysis and design", "kind": "lecture" },
+  "B1": { "title": "Sommerville, Software Engineering, 10th ed., ch. 1 – Introduction", "kind": "book" } }
+```
+
+Questions cite them with `@` lines (see below). The source is shown under the explanation, and a question whose sources are all `"kind": "book"` is marked "book only".
+
+```sh
+node scripts/check-sources.js pb007          # every question has a known source
+node scripts/check-sources.js pb007 --list   # also print where each cited slide is in the corpus
+```
+
+The check covers the sets inside `sets/<course>/`. If the private, gitignored `corpus/<course>/` exists, it also checks that each cited slide or page exists there. Without the corpus that part is skipped.
 
 ## Question format
 
@@ -49,12 +80,32 @@ penalty: 0.5
 - Mouse
 - Dog
 - Elephant
+
+[exact] Which of these are prime numbers?
+@ L01 s12
+* 2
+* 3
+- 4
+- 6
+> 4 = 2 × 2 and 6 = 2 × 3.
+
+[sum] Which of these are mammals?
+@ L02 s3-5, s9
+@ B1 p7
+* Whale
+- Shark
+* Bat
+- Penguin
 ```
 
 - `[single]` needs exactly one answer marked `*`; `[multi]` needs at least one.
 - `[order]` lists its items with `-` in the correct order. They are always shuffled when shown.
+- `[exact]` (exact fit) and `[sum]` (sum of options) are scored like the PB007 exam, 3.5 points per question, whatever the set's `mode`, `points` and `penalty`:
+  - `[exact]`: 3.5 points only for exactly the correct set of options, otherwise 0.
+  - `[sum]`: +3.5 is split among the correct options and −3.5 among the wrong ones, in 0.5-point steps that keep the totals (4 options with 2 correct: ±2 and ±1.5). Uneven shares go to the options listed first in the file. Each ticked option adds its share; unticked options score 0, so a question can go below zero unless `floor` is on.
+- `@ <id> <location>` lines cite a source and may appear anywhere in a question. Locations are `s12` (slide), `s12-14`, `p7` (page) or `p7-9`, separated by commas; anything else is shown as written.
 - Question text may continue on the following lines, up to the first answer.
-- Editing a question makes it a new question, so its previous statistics no longer apply to it.
+- Editing a question's text, answers or type makes it a new question, so its previous statistics no longer apply to it. Changing its explanation or `@` sources does not.
 
 ### Settings
 
@@ -83,6 +134,8 @@ With `mode: answer`, an incomplete question counts as partly correct when at lea
 | Path | Purpose |
 | --- | --- |
 | `js/parser.js` | Question format parser |
+| `js/sources.js` | Source citations and their display text |
+| `scripts/check-sources.js` | Checks that course questions cite known sources |
 | `js/grading.js` | Scoring and per-question statistics |
 | `js/session.js` | Quiz session creation and completion |
 | `js/export.js` | Statistics tables and file formats |

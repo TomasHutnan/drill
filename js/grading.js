@@ -9,7 +9,42 @@ function matches(q, answer) {
   return answer.filter((option) => q.correct.includes(option)).length;
 }
 
+// Exam-style questions ([exact], [sum]) are always worth this much, whatever the set's settings.
+export const EXAM_POINTS = 3.5;
+const STEP = 0.5;
+
+// Splits `total` into `count` shares in STEP units that add up to `total` exactly.
+// Uneven shares go to the first options: the exam does not say which option gets the larger share.
+export function shares(total, count) {
+  const units = Math.round(total / STEP);
+  const base = Math.floor(units / count);
+  return Array.from({ length: count }, (_, i) => (base + (i < units % count ? 1 : 0)) * STEP);
+}
+
+// Points for ticking each option of a [sum] question, indexed like q.options.
+export function sumValues(q) {
+  const wrong = q.options.map((_, i) => i).filter((i) => !q.correct.includes(i));
+  const plus = shares(EXAM_POINTS, q.correct.length);
+  const minus = shares(EXAM_POINTS, wrong.length || 1);
+  const values = [];
+  q.correct.forEach((option, i) => (values[option] = plus[i]));
+  wrong.forEach((option, i) => (values[option] = -minus[i]));
+  return values;
+}
+
+function gradeExam(q, answer, floor) {
+  const max = EXAM_POINTS;
+  if (!answer?.length) return { status: 'skipped', earned: 0, max };
+  const correct = answer.length === q.correct.length && answer.every((option) => q.correct.includes(option));
+  if (q.type === 'exact') return { status: correct ? 'correct' : 'wrong', earned: correct ? max : 0, max };
+  const values = sumValues(q);
+  const raw = answer.reduce((sum, option) => sum + values[option], 0);
+  const status = correct ? 'correct' : raw > 0 ? 'partial' : 'wrong';
+  return { status, earned: floor ? Math.max(0, raw) : raw, max };
+}
+
 export function grade(q, answer, { mode, points, penalty, floor }) {
+  if (q.type === 'exact' || q.type === 'sum') return gradeExam(q, answer, floor);
   const perAnswer = mode === 'answer' && q.type !== 'single';
   const max = points * (perAnswer ? q.correct.length : 1);
   if (!answer?.length) return { status: 'skipped', earned: 0, max };

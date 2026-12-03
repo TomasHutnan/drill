@@ -5,6 +5,7 @@ import { t } from '../i18n.js';
 import { finishSession } from '../session.js';
 import { getSet } from '../sets.js';
 import { addAttempt, load, remove, save } from '../store.js';
+import { sourceNote } from './sourceNote.js';
 
 let justStarted = false;
 
@@ -78,7 +79,7 @@ export function quizView() {
 
   function pick(option, selected) {
     const item = current();
-    if (question().type === 'multi') {
+    if (question().type !== 'single') {
       const answer = (item.answer ?? []).filter((other) => other !== option);
       item.answer = selected ? [...answer, option] : answer;
     } else {
@@ -145,7 +146,7 @@ export function quizView() {
           'label',
           { class: cls('option', item.checked && right && 'correct', item.checked && chosen && !right && 'wrong') },
           h('input', {
-            type: q.type === 'multi' ? 'checkbox' : 'radio',
+            type: q.type === 'single' ? 'radio' : 'checkbox',
             name: 'answer',
             checked: chosen,
             disabled: item.checked,
@@ -210,6 +211,7 @@ export function quizView() {
       h('strong', null, `${t(`status.${status}`)} (${round(earned)} / ${round(max)})`),
       status !== 'correct' && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
       q.explanation && h('p', { class: 'text' }, q.explanation),
+      sourceNote(q, set),
     );
   }
 

@@ -3,13 +3,14 @@ import { hash, parseSet } from './parser.js';
 import { clearAttempts, load, save } from './store.js';
 
 const sets = new Map();
+let courses = [];
 let failed = false;
 
-function register(id, text, fallbackTitle, imported) {
+function register(id, text, fallbackTitle, imported, course = null) {
   const parsed = parseSet(text);
   if (!parsed.errors.length) {
     const byId = new Map(parsed.questions.map((q) => [q.id, q]));
-    sets.set(id, { ...parsed, id, title: parsed.title || fallbackTitle, imported, byId });
+    sets.set(id, { ...parsed, id, title: parsed.title || fallbackTitle, imported, course, byId });
   }
   return parsed.errors;
 }
@@ -20,12 +21,30 @@ async function fetchText(path) {
   return response.text();
 }
 
+// sets/index.json is either a list of files or { sets: [...], courses: [{ id, title, semester, sets }] }.
+// A course may have sets/<id>/sources.json mapping source ids to { title, kind }.
+export function readIndex(index) {
+  if (Array.isArray(index)) return { files: index, courses: [] };
+  const list = (index.courses ?? []).map((course) => ({ ...course, sets: course.sets ?? [] }));
+  return { files: [...(index.sets ?? []), ...list.flatMap((course) => course.sets)], courses: list };
+}
+
+async function fetchSources(course) {
+  const response = await fetch(`sets/${course.id}/sources.json`);
+  return response.ok ? response.json() : {};
+}
+
 export async function loadSets() {
   try {
-    const files = JSON.parse(await fetchText('sets/index.json'));
-    const texts = await Promise.all(files.map((file) => fetchText(`sets/${file}`)));
-    files.forEach((file, i) => {
-      const errors = register(file, texts[i], file.replace(/\.txt$/, ''), false);
+    const index = readIndex(JSON.parse(await fetchText('sets/index.json')));
+    const [texts, sources] = await Promise.all([
+      Promise.all(index.files.map((file) => fetchText(`sets/${file}`))),
+      Promise.all(index.courses.map(fetchSources)),
+    ]);
+    courses = index.courses.map((course, i) => ({ ...course, sources: sources[i] }));
+    index.files.forEach((file, i) => {
+      const course = courses.find((c) => c.sets.includes(file)) ?? null;
+      const errors = register(file, texts[i], file.replace(/\.txt$/, ''), false, course);
       if (errors.length) throw new Error(`${file}: ${JSON.stringify(errors)}`);
     });
   } catch (error) {
@@ -37,6 +56,7 @@ export async function loadSets() {
 
 export const loadFailed = () => failed;
 export const allSets = () => [...sets.values()];
+export const allCourses = () => courses;
 export const getSet = (id) => sets.get(id);
 
 // Returns parse errors; on success the set is available under the returned id.

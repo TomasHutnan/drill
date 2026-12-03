@@ -1,8 +1,9 @@
 // Parses the plain-text question format documented in README.md.
 
-const HEADER = /^\[(single|multi|order)\]\s*(.*)$/i;
+const HEADER = /^\[(single|multi|order|exact|sum)\]\s*(.*)$/i;
 const OPTION = /^([-*])\s+(.+)$/;
 const EXPLANATION = /^>\s*(.*)$/;
+const SOURCE = /^@\s+(\S+)(?:\s+(.+))?$/;
 const METADATA = /^(\w+):\s*(.+)$/;
 
 // Settings a set file may preset in its metadata: a value type or the allowed values.
@@ -40,7 +41,7 @@ function validate(q) {
   if (!q.text) return 'err.emptyQuestion';
   if (q.options.length < 2) return 'err.tooFewOptions';
   if (q.type === 'single' && q.correct.length !== 1) return 'err.single';
-  if (q.type === 'multi' && !q.correct.length) return 'err.multi';
+  if (['multi', 'exact', 'sum'].includes(q.type) && !q.correct.length) return 'err.multi';
   if (q.type === 'order' && q.correct.length) return 'err.order';
 }
 
@@ -56,7 +57,7 @@ export function parseSet(text) {
 
     const header = line.match(HEADER);
     if (header) {
-      q = { type: header[1].toLowerCase(), text: header[2], options: [], correct: [], explanation: '', line: no };
+      q = { type: header[1].toLowerCase(), text: header[2], options: [], correct: [], explanation: '', sources: [], line: no };
       set.questions.push(q);
       return;
     }
@@ -71,6 +72,13 @@ export function parseSet(text) {
         if (value === undefined) fail(no, 'err.metadata');
         else set.options[metadata[1]] = value;
       }
+      return;
+    }
+
+    // Sources are not part of the question id, so adding or fixing one keeps its statistics.
+    const source = line.match(SOURCE);
+    if (source) {
+      q.sources.push({ doc: source[1], loc: source[2] ?? '' });
       return;
     }
 

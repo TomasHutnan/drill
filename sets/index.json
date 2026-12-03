@@ -1,1 +1,17 @@
-["geography.txt", "web-basics.txt", "pb007.txt", "pb007-comprehensive.txt"]
+{
+  "sets": [
+    "geography.txt",
+    "web-basics.txt"
+  ],
+  "courses": [
+    {
+      "id": "pb007",
+      "title": "PB007 Software Engineering",
+      "semester": "Podzim 2026 (Autumn 2026)",
+      "sets": [
+        "pb007.txt",
+        "pb007-comprehensive.txt"
+      ]
+    }
+  ]
+}

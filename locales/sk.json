@@ -97,7 +97,19 @@
   "err.emptyQuestion": "otázka nemá text",
   "err.tooFewOptions": "otázka potrebuje aspoň dve odpovede",
   "err.single": "otázka [single] potrebuje práve jednu odpoveď označenú *",
-  "err.multi": "otázka [multi] potrebuje aspoň jednu odpoveď označenú *",
+  "err.multi": "otázka [multi], [exact] alebo [sum] potrebuje aspoň jednu odpoveď označenú *",
   "err.order": "otázka [order] nesmie používať *; položky uveďte v správnom poradí",
-  "err.storage": "Súbor sa nepodarilo prečítať ani uložiť."
+  "err.storage": "Súbor sa nepodarilo prečítať ani uložiť.",
+  "home.notice": "Sady k predmetom sú neoficiálne študijné poznámky študenta. Nie sú spojené s predmetmi ani ich vyučujúcimi.",
+  "home.other": "Ďalšie sady",
+  "course.notice": "Neoficiálne študijné poznámky podľa materiálov predmetu zo semestra {semester}. Nie sú spojené s predmetom ani jeho vyučujúcimi.",
+  "type.exact": "Presná zhoda: vyberte všetky správne odpovede (všetko, alebo nič)",
+  "type.sum": "Súčet možností: každá správna voľba pridáva body, každá nesprávna uberá",
+  "setup.examHint": "Otázky typu presná zhoda a súčet možností sa hodnotia ako na skúške, 3,5 bodu za otázku, bez ohľadu na nastavenie hodnotenia nižšie. Platí pre ne len voľba „{floor}“.",
+  "source.label": "Zdroj",
+  "source.slide": "snímka {n}",
+  "source.slides": "snímky {n}",
+  "source.page": "s. {n}",
+  "source.pages": "s. {n}",
+  "source.bookOnly": "len kniha"
 }

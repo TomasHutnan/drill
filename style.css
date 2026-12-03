@@ -210,3 +210,13 @@ label.option:has(:disabled) { cursor: default; }
 .review.correct { border-left-color: var(--good); }
 .review.wrong { border-left-color: var(--bad); }
 .review.skipped { border-left-color: var(--muted); }
+
+.notice {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  font-size: 0.9rem;
+}
+.source { font-size: 0.85rem; }

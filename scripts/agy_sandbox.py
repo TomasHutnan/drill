@@ -14,6 +14,9 @@ So agy runs under bubblewrap: the whole filesystem is mounted read-only except
 agy's state (~/.gemini, ~/.cache/antigravity, ~/.cache/agy-bridge), a private
 /tmp, and the one --write folder, if any. On top of that, agy settings deny the
 shell, MCP tools and writes into its own state folder.
+
+There is no directory listing inside the sandbox: prompts must name every file
+Gemini should read by its absolute path.
 """
 import json
 import os

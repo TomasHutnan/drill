@@ -1,0 +1,138 @@
+{
+  "L01": {
+    "title": "Lecture 1 – Introduction",
+    "kind": "lecture"
+  },
+  "L02": {
+    "title": "Lecture 2 – Requirements engineering",
+    "kind": "lecture"
+  },
+  "L03": {
+    "title": "Lecture 3 – Agile and software process models",
+    "kind": "lecture"
+  },
+  "L04": {
+    "title": "Lecture 4 – Analysis and design",
+    "kind": "lecture"
+  },
+  "L05": {
+    "title": "Lecture 5 – Data modelling and management",
+    "kind": "lecture"
+  },
+  "L06": {
+    "title": "Lecture 6 – High-level design",
+    "kind": "lecture"
+  },
+  "L07": {
+    "title": "Lecture 7 – Low-level design and implementation",
+    "kind": "lecture"
+  },
+  "L08": {
+    "title": "Lecture 8 – Architectural design",
+    "kind": "lecture"
+  },
+  "L09": {
+    "title": "Lecture 9 – Testing, verification and validation",
+    "kind": "lecture"
+  },
+  "L10": {
+    "title": "Lecture 10 – Operation, maintenance and evolution",
+    "kind": "lecture"
+  },
+  "L11": {
+    "title": "Lecture 11 – Software management",
+    "kind": "lecture"
+  },
+  "D01": {
+    "title": "Modelling demo 1 – Use case diagram",
+    "kind": "demo"
+  },
+  "D02": {
+    "title": "Modelling demo 2 – Activity diagram",
+    "kind": "demo"
+  },
+  "D04": {
+    "title": "Modelling demo 4 – Class and object diagrams",
+    "kind": "demo"
+  },
+  "D05": {
+    "title": "Modelling demo 5 – Entity-relationship diagram",
+    "kind": "demo"
+  },
+  "D06": {
+    "title": "Modelling demo 6 – Design class diagram",
+    "kind": "demo"
+  },
+  "D07": {
+    "title": "Modelling demo 7 – Interaction diagrams",
+    "kind": "demo"
+  },
+  "D08": {
+    "title": "Modelling demo 8 – Package, component and deployment diagrams",
+    "kind": "demo"
+  },
+  "D10": {
+    "title": "Modelling demo 10 – State diagram",
+    "kind": "demo"
+  },
+  "B1": {
+    "title": "Sommerville, Software Engineering, 10th ed., ch. 1 – Introduction",
+    "kind": "book"
+  },
+  "B2": {
+    "title": "Sommerville, Software Engineering, 10th ed., ch. 2 – Software processes",
+    "kind": "book"
+  },
+  "B3": {
+    "title": "Sommerville, Software Engineering, 10th ed., ch. 3 – Agile software development",
+    "kind": "book"
+  },
+  "B4": {
+    "title": "Sommerville, Software Engineering, 10th ed., ch. 4 – Requirements engineering",
+    "kind": "book"
+  },
+  "B6": {
+    "title": "Sommerville, Software Engineering, 10th ed., ch. 6 – Architectural design",
+    "kind": "book"
+  },
+  "B7": {
+    "title": "Sommerville, Software Engineering, 10th ed., ch. 7 – Design and implementation",
+    "kind": "book"
+  },
+  "B8": {
+    "title": "Sommerville, Software Engineering, 10th ed., ch. 8 – Software testing",
+    "kind": "book"
+  },
+  "B9": {
+    "title": "Sommerville, Software Engineering, 10th ed., ch. 9 – Software evolution",
+    "kind": "book"
+  },
+  "B22": {
+    "title": "Sommerville, Software Engineering, 10th ed., ch. 22 – Project management",
+    "kind": "book"
+  },
+  "T": {
+    "title": "Official sample exam test",
+    "kind": "official"
+  },
+  "U-library": {
+    "title": "Official sample UML assignment (library)",
+    "kind": "official"
+  },
+  "U-dynasties": {
+    "title": "Official sample UML assignment (dynasties)",
+    "kind": "official"
+  },
+  "U-fleets": {
+    "title": "Official sample UML assignment (fleets)",
+    "kind": "official"
+  },
+  "U-consignment": {
+    "title": "Official sample UML assignment (consignment)",
+    "kind": "official"
+  },
+  "K": {
+    "title": "Catalogue of mistakes in UML diagrams",
+    "kind": "official"
+  }
+}
