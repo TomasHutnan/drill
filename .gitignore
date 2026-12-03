@@ -1,3 +1,6 @@
 references/
 corpus/
 CLAUDE.local.md
+__pycache__/
+.worktrees/
+.review-*

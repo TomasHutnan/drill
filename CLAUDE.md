@@ -17,6 +17,6 @@ Read `README.md` for the question format, settings and layout. If `CLAUDE.local.
 
 - Work on a branch. Commit freely; **never push without the owner's review**.
 - **Merging into `main` needs a passing review by Gemini Hydrogen.** Write the prompt to a file (`.review-<name>.prompt`, deleted afterwards) and run `python scripts/agy-readonly.py gemini-4-hydrogen-high <prompt-file> <out-file>`. The prompt asks for `severity file:line — issue` lines and a final `VERDICT: PASS|FAIL`. Fix blocker and major findings and re-run until PASS. Check every finding before acting on it: Gemini is often wrong.
-- Run Gemini only through `scripts/agy-readonly.py` (a read-only allow-list), never with `--dangerously-skip-permissions`. Tell it not to open `references/`: those are symlinks outside the repo, and a denied read makes the whole run return nothing.
+- Run Gemini only through `scripts/agy-readonly.py` or `scripts/agy-write.py <model> <prompt> <out> --write <dir>`, never with `--dangerously-skip-permissions` and never with plain `agy`. Both run agy under bubblewrap with the filesystem read-only (`agy-write.py` makes only `--write` writable) and deny the shell and MCP: agy's own allow-list does not confine it (see `scripts/agy_sandbox.py`). Reads through the `references/` symlinks work. Run `git status` after every run.
 - Tests: `mise run test` (`node --test`). Dev server: `mise run dev` (http://localhost:3000).
 - Agents commit unsigned (owner, 2026-12-03): the repo-local config sets `commit.gpgsign=false`. Never wait for a GPG prompt.
