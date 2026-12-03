@@ -87,4 +87,5 @@ test('a question repeated in a second file is kept once', () => {
     { file: '2', parsed: parseSet(text) },
   ]);
   assert.deepEqual(set.questions.map((q) => q.part), ['1']);
+  assert.deepEqual(set.parts.map((p) => p.count), [1, 0]);
 });

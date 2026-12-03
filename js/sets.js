@@ -33,7 +33,7 @@ export function combineParts(id, title, parts) {
       file,
       title: parsed.title || file,
       tags: parsed.tags,
-      count: parsed.questions.length,
+      count: questions.filter((q) => q.part === file).length,
     })),
     questions,
   };
