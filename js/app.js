@@ -39,7 +39,13 @@ function render() {
     location.hash = '#/';
     return;
   }
-  const params = location.hash.match(route[0]).slice(1).map(decodeURIComponent);
+  let params;
+  try {
+    params = location.hash.match(route[0]).slice(1).map(decodeURIComponent);
+  } catch {
+    location.hash = '#/'; // malformed %-escape
+    return;
+  }
   main.replaceChildren(route[1](...params) ?? '');
 }
 

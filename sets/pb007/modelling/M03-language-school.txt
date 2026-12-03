@@ -87,7 +87,7 @@ Certificate "0..*" -- "1" Language : certifies >
 
 Design decisions. Student and Teacher are not subclasses of Person, because the same person can be both (overlapping specialisations are not allowed). Roles are expressed by associations: `teaches` and `enrols in`. Enrolment is an association class because a person may be enrolled in a given run at most once and the enrolment has its own attributes (date, grade); one link, one Enrolment object. Certificate is a reified association between Person and Language, because the same person can have several certificates for one language (an association class would allow only one). Lesson is a composition of CourseRun. GroupRun and PrivateRun are disjoint and complete specialisations of the abstract class CourseRun, the room association is attached to the subclasses, because it differs (1 against 0..1). The rule "a private run has exactly one enrolment" cannot be expressed by the multiplicities of an association class; a note or constraint on PrivateRun is welcome, but not required.
 
-Acceptable alternatives: a single association from Room to CourseRun with multiplicity 0..1 on the Room end plus a note that group runs always have a room; Enrolment as a normal class between Person and CourseRun (a reified association, with 1 on both outer ends) when a note states uniqueness; the operations placed in CourseRun (enrol) and Enrolment (enterGrade).
+Acceptable alternatives: Enrolment as a normal class between Person and CourseRun (a reified association, with 1 on both outer ends) when a note states uniqueness; the operations placed in CourseRun (enrol) and Enrolment (enterGrade).
 
 Common mistakes: Student and Teacher as subclasses of Person (multiple roles are not disjoint), Certificate drawn as an association class (it forbids two certificates for the same language), the enrolment date and the grade stored as attributes of Person or CourseRun, the subclasses repeating startDate and endDate, an arrow in the wrong direction on the generalisation, and an enum class for `level`.
 
@@ -99,7 +99,7 @@ Common mistakes: Student and Teacher as subclasses of Person (multiple roles are
 - (generalisation) Student and Teacher are not modelled as subclasses of Person (the roles overlap). @ K s30
 - (generalisation) The diagram has no multiple inheritance. @ K s29-30
 - (association-class) Enrolment is an association class (or a reified class with a stated uniqueness constraint) between Person and CourseRun, with enrolmentDate and finalGrade. @ D04 s30-31
-- (association-class) The association class is attached to the association with a dashed line, and the association itself has multiplicity 0..* on both ends. @ D04 s30
+- (association-class) If Enrolment is an association class, it is attached to the association with a dashed line, and the association itself has multiplicity 0..* on both ends. @ D04 s30
 - (association-class) Certificate is modelled as a normal class between Person and Language (reified association), with 1 on the Person and Language ends and 0..* on the Certificate end. @ D04 s31
 - (multiplicity) A CourseRun has exactly one teacher (1 on the Person end) and a Person teaches 0..* runs. @ task
 - (multiplicity) Lesson is a composition (or aggregation) of CourseRun, with 1 on the whole end and 1..* on the Lesson end. @ task

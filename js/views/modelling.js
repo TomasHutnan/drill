@@ -1,12 +1,12 @@
 import { check, download, h } from '../dom.js';
 import { formatDate, t } from '../i18n.js';
-import { plantumlUrl, reviewPrompt, weakSpots } from '../modelling.js';
+import { cleanProgress, plantumlUrl, reviewPrompt, selfCheck, weakSpots } from '../modelling.js';
 import { getTask, tasksOf, allCourses } from '../sets.js';
 import { sourceText } from '../sources.js';
 import { load, save } from '../store.js';
 import { courseNotice } from './home.js';
 
-const progressOf = () => load('modelling', {});
+const progressOf = () => cleanProgress(load('modelling', {}));
 const saveProgress = (id, patch) => {
   const all = progressOf();
   save('modelling', { ...all, [id]: { ...all[id], ...patch } });
@@ -74,7 +74,12 @@ function diagram(source) {
     class: 'button', type: 'button',
     onClick: async () => {
       renderButton.disabled = true;
-      figure.replaceChildren(h('img', { src: await plantumlUrl(source), alt: t('model.diagramAlt') }));
+      try {
+        figure.replaceChildren(h('img', { src: await plantumlUrl(source), alt: t('model.diagramAlt') }));
+      } catch (error) {
+        console.error(error);
+        renderButton.disabled = false;
+      }
     },
   }, t('model.render'));
   return h('div', { class: 'stack' }, h('pre', null, source), h('div', { class: 'row' }, copyButton, renderButton), figure);
@@ -121,7 +126,7 @@ function checklist(task, saved) {
     return h(
       'li', null,
       h('label', { class: 'check' },
-        h('input', { type: 'checkbox', checked: saved?.passed?.includes(i) }),
+        h('input', { type: 'checkbox', checked: saved?.passed.includes(item.text) }),
         h('span', null, h('span', { class: 'badge' }, item.category), ' ', inline(item.text),
           item.source && h('small', { class: 'muted' }, ` (${sourceText(item.source, catalogue, t)})`))),
     );
@@ -130,8 +135,8 @@ function checklist(task, saved) {
   const saveButton = h('button', {
     class: 'button primary', type: 'button',
     onClick: () => {
-      const passed = boxes.flatMap((li, i) => (li.querySelector('input').checked ? [i] : []));
-      const entry = { date: new Date().toISOString(), passed, total: task.checklist.length };
+      const passed = task.checklist.filter((_, i) => boxes[i].querySelector('input').checked).map((item) => item.text);
+      const entry = selfCheck(task, passed);
       const history = [...(progressOf()[task.id]?.history ?? []), entry].slice(-50);
       saveProgress(task.id, { history });
       result.textContent = t('model.saved', { score: scoreText(entry) });

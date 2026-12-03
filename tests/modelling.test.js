@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { inflateRawSync } from 'node:zlib';
-import { encode64, parseTask, plantumlUrl, reviewPrompt, weakSpots } from '../js/modelling.js';
+import { cleanProgress, encode64, parseTask, plantumlUrl, reviewPrompt, selfCheck, weakSpots } from '../js/modelling.js';
 
 const TASK = `title: Gym: class diagram
 diagram: class
@@ -51,6 +51,10 @@ test('parses a modelling task', () => {
   ]);
 });
 
+test('section names are not looked up on the prototype', () => {
+  assert.deepEqual(parseTask('title: X\n## constructor\n').errors.slice(0, 1), ['unknown section: constructor']);
+});
+
 test('reports missing parts and bad checklist lines', () => {
   const task = parseTask('title: X\n\n## Task\n\nDo it.\n\n## Checklist\n\n- no category\n## Extra\n');
   assert.deepEqual(task.errors, [
@@ -91,10 +95,22 @@ test('PlantUML links deflate and encode the source', async () => {
 });
 
 test('weak spots rank categories by share of missed checks', () => {
-  const task = { id: 't', checklist: [{ category: 'multiplicity' }, { category: 'classes' }, { category: 'multiplicity' }] };
-  const progress = { t: { history: [{ passed: [1], total: 3 }, { passed: [0, 1], total: 3 }] } };
+  const item = (category, text) => ({ category, text });
+  const task = { id: 't', checklist: [item('multiplicity', 'a'), item('classes', 'b'), item('multiplicity', 'c')] };
+  const progress = { t: { history: [selfCheck(task, ['b']), selfCheck(task, ['a', 'b'])] } };
   assert.deepEqual(weakSpots([task], progress), [['multiplicity', 3, 4]]);
   assert.deepEqual(weakSpots([task], {}), []);
+  // An item added after the checks does not count as missed in them.
+  const edited = { ...task, checklist: [...task.checklist, item('classes', 'new')] };
+  assert.deepEqual(weakSpots([edited], progress), [['multiplicity', 3, 4]]);
+});
+
+test('saved progress is cleaned before use', () => {
+  assert.deepEqual(cleanProgress(null), {});
+  assert.deepEqual(cleanProgress({ a: 5, b: { history: 'x', solution: 3 }, c: { history: [null, { date: 'd', passed: [1, 'x'] }] } }), {
+    b: { solution: '', history: [] },
+    c: { solution: '', history: [{ date: 'd', items: [], passed: ['x'], total: 0 }] },
+  });
 });
 
 test('every listed modelling task parses and has a solution and checklist', async () => {

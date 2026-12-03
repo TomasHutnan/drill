@@ -129,7 +129,7 @@ export function homeView() {
   const sets = allSets();
   const courses = allCourses()
     .map((course) => [course, sets.filter((set) => set.course?.id === course.id)])
-    .filter(([, list]) => list.length);
+    .filter(([course, list]) => list.length || tasksOf(course.id).length);
   const other = sets.filter((set) => !set.course);
   return h(
     'div',

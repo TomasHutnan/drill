@@ -13,7 +13,8 @@ export function parseTask(text) {
   for (const line of text.split(/\r?\n/)) {
     const heading = line.match(/^##\s+(.+?)\s*$/);
     if (heading) {
-      current = SECTIONS[heading[1].toLowerCase()];
+      const name = heading[1].toLowerCase();
+      current = Object.hasOwn(SECTIONS, name) ? SECTIONS[name] : undefined;
       if (!current) task.errors.push(`unknown section: ${heading[1]}`);
       current ??= 'ignored';
       parts[current] = [];
@@ -103,17 +104,42 @@ export async function plantumlUrl(source, format = 'svg') {
   return `https://www.plantuml.com/plantuml/${format}/${encode64(bytes)}`;
 }
 
+// A self-check stores the checklist item texts it covered and those that passed, so editing
+// a checklist later does not move old results onto other items.
+export const selfCheck = (task, passedTexts, date = new Date().toISOString()) => ({
+  date,
+  items: task.checklist.map((item) => item.text),
+  passed: passedTexts,
+  total: task.checklist.length,
+});
+
+// Saved progress may come from an older version or a hand-edited backup: keep only what is well formed.
+export function cleanProgress(progress) {
+  const texts = (list) => (Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []);
+  const clean = {};
+  for (const [id, entry] of Object.entries(progress && typeof progress === 'object' ? progress : {})) {
+    if (!entry || typeof entry !== 'object') continue;
+    const history = (Array.isArray(entry.history) ? entry.history : [])
+      .filter((c) => c && typeof c === 'object' && typeof c.date === 'string')
+      .map((c) => ({ date: c.date, items: texts(c.items), passed: texts(c.passed), total: Number(c.total) || 0 }));
+    clean[id] = { solution: typeof entry.solution === 'string' ? entry.solution : '', history };
+  }
+  return clean;
+}
+
 // Categories missed most often across saved self-checks: [[category, misses, checks]], worst first.
+// Only items that existed when a check was saved count for it.
 export function weakSpots(tasks, progress) {
   const counts = new Map();
   for (const task of tasks) {
     for (const check of progress[task.id]?.history ?? []) {
-      task.checklist.forEach((item, i) => {
+      for (const item of task.checklist) {
+        if (!check.items.includes(item.text)) continue;
         const entry = counts.get(item.category) ?? [0, 0];
         entry[1] += 1;
-        if (!check.passed.includes(i)) entry[0] += 1;
+        if (!check.passed.includes(item.text)) entry[0] += 1;
         counts.set(item.category, entry);
-      });
+      }
     }
   }
   return [...counts]

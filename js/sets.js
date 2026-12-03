@@ -72,7 +72,6 @@ export async function loadSets() {
       Promise.all(index.courses.map(fetchSources)),
     ]);
     courses = index.courses.map((course, i) => ({ ...course, sources: sources[i] }));
-    await loadTasks(courses);
     const parsed = new Map(index.files.map((file, i) => [file, parseSet(texts[i])]));
     for (const [file, { errors }] of parsed) if (errors.length) throw new Error(`${file}: ${JSON.stringify(errors)}`);
     const grouped = new Set(courses.flatMap((c) => c.sets.filter((entry) => typeof entry !== 'string').flatMap((g) => g.files)));
@@ -86,6 +85,7 @@ export async function loadSets() {
         add({ ...combineParts(group.id, group.title, parts), imported: false, course });
       }
     }
+    await loadTasks(courses);
   } catch (error) {
     failed = true;
     console.error(error);
@@ -96,10 +96,12 @@ export async function loadSets() {
 // A course's `modelling` list names its modelling tasks (sets/<course>/modelling/*.txt).
 async function loadTasks(list) {
   const files = list.flatMap((course) => (course.modelling ?? []).map((file) => [course, file]));
-  const texts = await Promise.all(files.map(([, file]) => fetchText(`sets/${file}`)));
+  // A broken task is skipped (and logged) rather than taking the question sets down with it.
+  const texts = await Promise.all(files.map(([, file]) => fetchText(`sets/${file}`).catch((error) => error)));
   files.forEach(([course, file], i) => {
+    if (texts[i] instanceof Error) return console.error(texts[i]);
     const task = parseTask(texts[i]);
-    if (task.errors.length) throw new Error(`${file}: ${task.errors.join('; ')}`);
+    if (task.errors.length) return console.error(`${file}: ${task.errors.join('; ')}`);
     tasks.set(file, { ...task, id: file, course });
   });
 }
