@@ -1,7 +1,7 @@
 import { check, field, h, select } from '../dom.js';
 import { percent } from '../grading.js';
 import { formatDate, t } from '../i18n.js';
-import { DEFAULTS, createSession, inParts, mistakes } from '../session.js';
+import { DEFAULTS, createSession, mistakes } from '../session.js';
 import { deleteImported, getSet } from '../sets.js';
 import { attemptsOf, clearAttempts, load, save } from '../store.js';
 import { exportPanel } from './exportPanel.js';
@@ -66,17 +66,19 @@ function optionsForm(set, attempts) {
     'form',
     {
       class: 'card stack',
-      onChange: (event) => event.currentTarget.querySelector('[name=part]')?.setCustomValidity(''),
+      onChange: (event) => event.currentTarget.querySelector('[name=pool]').setCustomValidity(''),
       onSubmit: (event) => {
         event.preventDefault();
         const options = readOptions(event.target);
-        if (options.parts && !inParts(set, options.parts).length) {
-          event.target.querySelector('[name=part]').setCustomValidity(t('setup.noParts'));
+        const session = createSession(set, options, attempts);
+        if (!session.items.length) {
+          // No questions in the chosen topics (or no mistakes among them).
+          event.target.querySelector('[name=pool]').setCustomValidity(t('setup.noParts'));
           event.target.reportValidity();
           return;
         }
         save('options', { ...load('options', {}), [set.id]: options });
-        startQuiz(createSession(set, options, attempts));
+        startQuiz(session);
       },
     },
     h('h2', null, t('setup.title')),

@@ -53,7 +53,7 @@ export function resultsView(setId, attemptId) {
   }
 
   const count = (status) => attempt.items.filter((item) => item.status === status).length;
-  const hasMistakes = mistakes(set, attempts).length > 0;
+  const hasMistakes = mistakes(set, attempts, attempt.cfg.parts).length > 0;
   const known = attempt.items.filter((item) => set.byId.has(item.id));
   const retryMistakes = () => {
     const cfg = { ...attempt.cfg, pool: 'wrong', count: 0 };

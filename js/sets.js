@@ -19,9 +19,11 @@ function register(id, text, fallbackTitle, imported, course = null) {
 // Joins several parsed files into one set. Each file is a part the user can switch on or off;
 // its questions carry `part` (the file) and the file's `tags`. Settings: the first file to set one wins.
 export function combineParts(id, title, parts) {
-  const questions = parts.flatMap(({ file, parsed }) =>
-    parsed.questions.map((q) => ({ ...q, part: file, tags: parsed.tags })),
-  );
+  // A question repeated in another file keeps its first place (ids must be unique within a set).
+  const seen = new Set();
+  const questions = parts
+    .flatMap(({ file, parsed }) => parsed.questions.map((q) => ({ ...q, part: file, tags: parsed.tags })))
+    .filter((q) => !seen.has(q.id) && seen.add(q.id));
   questions.forEach((q, i) => (q.number = i + 1));
   return {
     id,

@@ -46,7 +46,7 @@
   "setup.floor": "Otázka nemůže mít záporný počet bodů",
   "setup.parts": "Témata",
   "setup.other": "Ostatní",
-  "setup.noParts": "Vyberte alespoň jedno téma.",
+  "setup.noParts": "Žádné otázky neodpovídají: vyberte více témat, nebo všechny otázky místo chyb.",
   "setup.modeHint": "Za otázku: všechno, nebo nic. Za odpověď: každý správný výběr nebo pozice přináší body a každý chybný stojí penalizaci. Přeskočené otázky mají nula bodů.",
   "setup.start": "Spustit",
   "quiz.progress": "Otázka {n} z {total}",

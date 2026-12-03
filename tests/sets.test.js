@@ -79,3 +79,12 @@ test('a course set can be made of several tagged files', () => {
   const session = createSession(set, { ...DEFAULTS, parts: ['c/x/1.txt'] }, []);
   assert.deepEqual(session.items.map((item) => item.id), [set.questions[0].id]);
 });
+
+test('a question repeated in a second file is kept once', () => {
+  const text = '[single] A?\n* a\n- b\n';
+  const set = combineParts('x', 'X', [
+    { file: '1', parsed: parseSet(text) },
+    { file: '2', parsed: parseSet(text) },
+  ]);
+  assert.deepEqual(set.questions.map((q) => q.part), ['1']);
+});

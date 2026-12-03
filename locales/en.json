@@ -46,7 +46,7 @@
   "setup.floor": "A question can't score below zero",
   "setup.parts": "Topics",
   "setup.other": "Other",
-  "setup.noParts": "Choose at least one topic.",
+  "setup.noParts": "No questions match: choose more topics, or all questions instead of mistakes.",
   "setup.modeHint": "Per question: all or nothing. Per answer: each correct selection or position earns points and each wrong one costs the penalty. Skipped questions score zero.",
   "setup.start": "Start",
   "quiz.progress": "Question {n} of {total}",
