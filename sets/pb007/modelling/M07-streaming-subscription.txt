@@ -1,0 +1,82 @@
+title: Streaming subscription: state diagram
+diagram: state
+minutes: 35
+@ D10 s2-11
+@ K s38-43
+
+## Task
+
+A video streaming service keeps a **Subscription** object for each customer. Draw the **state diagram of one Subscription** from creation until it ends. Use only the attributes and operations listed below in events, guards and actions.
+
+Attributes: `monthlyFee`, `creditBalance`, `paymentMethodRegistered` (Boolean), `failedAttempts` (starts at 0), `pausesUsed` (starts at 0).
+
+Operations: `pause()`, `resume()`, `cancel()`, `chargeSucceeded()`, `chargeFailed()` (the last two are called by the payment gateway after a charge was requested), `sendWelcomeMail()`, `sendReminder()`, `requestCharge()`, `suspendAccess()`, `restoreAccess()`, `applyCredit()`, `closeAccount()`.
+
+Behaviour.
+
+- A new subscription starts in a free **trial**; when the trial begins, the welcome mail is sent. The trial lasts 14 days. When it elapses, the subscription is charged for the first time if a payment method is registered; if none is registered, the subscription ends and the account is closed.
+- Charging means that `requestCharge()` is called when the subscription enters the **renewing** state. If `chargeSucceeded()` arrives, the subscription becomes **active** again and `failedAttempts` is reset to 0. If `chargeFailed()` arrives, `failedAttempts` is increased by one. If it is then still below 3, the subscription becomes **past due**, otherwise it ends and the account is closed.
+- An active subscription is renewed (charged again) one month after it became active.
+- While **past due**, a reminder is sent each time the state is entered. After 5 days a new charge is attempted. If the customer tops up credit so that `creditBalance` reaches `monthlyFee`, the credit is applied (`applyCredit()`), `failedAttempts` is reset, and the subscription becomes active at once.
+- An active customer may pause the subscription, but only if `pausesUsed` is below 2; pausing increases `pausesUsed`. While **paused**, access is suspended (when the pause starts). The subscription becomes active again after `resume()` or automatically after 3 months; in both cases access is restored.
+- `cancel()` is accepted in the trial, active, past due and paused states; it ends the subscription and closes the account. During renewing, `cancel()` is not accepted.
+- Whenever the subscription ends, `closeAccount()` is performed.
+
+## Model solution
+
+```plantuml
+@startuml
+state choiceTrial <<choice>>
+state choiceFail <<choice>>
+
+[*] --> Trial
+Trial : entry / sendWelcomeMail()
+Trial --> choiceTrial : after(14 days)
+choiceTrial --> Renewing : [paymentMethodRegistered]
+choiceTrial --> [*] : [!paymentMethodRegistered] / closeAccount()
+Trial --> [*] : cancel() / closeAccount()
+
+Renewing : entry / requestCharge()
+Renewing --> Active : chargeSucceeded() / failedAttempts = 0
+Renewing --> choiceFail : chargeFailed() / failedAttempts = failedAttempts + 1
+choiceFail --> PastDue : [failedAttempts < 3]
+choiceFail --> [*] : [failedAttempts >= 3] / closeAccount()
+
+Active --> Renewing : after(1 month)
+Active --> Paused : pause() [pausesUsed < 2] / pausesUsed = pausesUsed + 1
+Active --> [*] : cancel() / closeAccount()
+
+PastDue : entry / sendReminder()
+PastDue --> Renewing : after(5 days)
+PastDue --> Active : creditBalance >= monthlyFee / applyCredit(), failedAttempts = 0
+PastDue --> [*] : cancel() / closeAccount()
+
+Paused : entry / suspendAccess()
+Paused --> Active : resume(), after(3 months) / restoreAccess()
+Paused --> [*] : cancel() / closeAccount()
+@enduml
+```
+
+Design decisions. The first branch after the trial and the "too many failures" branch are choice pseudo-states with mutually exclusive guards. "Credit reaches the fee" is a change event (an expression without brackets, true only after it changes from false to true); the guards in square brackets are used only with call and time events. All time events use `after(...)`, because they measure a duration, not a calendar date. No constructor or creation call is written on the initial transition. The final state is reached only by transitions that also call `closeAccount()`.
+
+Acceptable alternatives: one transition from Paused for each of `resume()` and `after(3 months)`; the choice for the failed charge replaced by two guarded transitions from Renewing (with the action on both); `[paymentMethodRegistered]` and `[not paymentMethodRegistered]` spelled differently.
+
+Common mistakes: writing `when(3 months)` instead of `after(3 months)`; guards in square brackets on the credit-balance transition (a change event is not a guard); `cancel` without parentheses; a transition from the initial state labelled `create()` or `new Subscription()`; two transitions from one state with the same event and an overlapping or missing guard; a missing exit for the case `failedAttempts >= 3`; a `cancel()` transition from Renewing (the task forbids it); using attributes that were not given (such as `trialDaysLeft`); an unlabelled transition from Trial to Renewing (the event is the 14 days).
+
+## Checklist
+
+- (initial-final) There is one initial state leading directly to Trial, with no label such as a constructor call on that transition. @ K s40
+- (initial-final) The diagram has a final state, and every transition into it carries closeAccount() as an action. @ D10 s3
+- (states) The states Trial, Renewing, Active, PastDue and Paused exist, with no extra state that merely passes on without event, guard or action. @ K s42
+- (events) Time events use after(...) with a duration, such as after(14 days), after(1 month), after(5 days) and after(3 months). @ K s39
+- (events) Call events have parentheses (pause(), cancel(), chargeSucceeded() and so on) and use only the listed operations. @ K s38-39
+- (events) The change from PastDue to Active is a change event `creditBalance >= monthlyFee` without square brackets. @ K s41-42
+- (guards) The pause transition from Active carries the guard [pausesUsed < 2] and the action pausesUsed = pausesUsed + 1. @ D10 s5
+- (transitions) After the trial a choice pseudo-state (or two transitions) distinguishes [paymentMethodRegistered] from its negation, and the guards are mutually exclusive. @ D10 s6
+- (transitions) After chargeFailed() the failedAttempts counter is increased, and a choice sends the object to PastDue if failedAttempts < 3 and to the final state otherwise. @ K s43
+- (transitions) No state has two outgoing transitions with the same event and overlapping guards, and no transition without an event leaves a state that also has event transitions. @ K s40
+- (actions) Trial has the entry action sendWelcomeMail(), Renewing has entry requestCharge(), PastDue has entry sendReminder() and Paused has entry suspendAccess(). @ D10 s4
+- (actions) restoreAccess() is performed on the transition from Paused to Active, for both resume() and the time event. @ task
+- (actions) chargeSucceeded() resets failedAttempts to 0 and PastDue to Active also calls applyCredit(). @ task
+- (transitions) cancel() leads to the final state from Trial, Active, PastDue and Paused, and not from Renewing. @ task
+- (requirements) Active is left to Renewing one month after it was entered (a time event), and PastDue retries the charge after 5 days. @ task

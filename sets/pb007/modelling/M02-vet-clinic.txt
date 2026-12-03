@@ -1,0 +1,104 @@
+title: Veterinary clinic: class diagram
+diagram: class
+minutes: 35
+@ D04 s14-31
+@ K s25-37
+
+## Task
+
+A veterinary clinic wants a system for appointments and billing. Draw an **analysis class diagram** that covers the following.
+
+- The clinic has a name and an address. It employs at least one veterinarian; every veterinarian works for exactly one clinic. A veterinarian has a name and a specialisation.
+- Experienced veterinarians mentor trainees. A veterinarian has at most one mentor, and a mentor may look after any number of veterinarians.
+- Animal owners are registered at the clinic. An owner has a name and a phone number and is registered at exactly one clinic. An owner is registered only together with at least one animal, and an animal always has at least one owner (animals can be co-owned).
+- An animal has a name, a species and a birth date.
+- An appointment is booked for exactly one animal with exactly one veterinarian. It has a date and time and a reason. An animal or a veterinarian can have any number of appointments. Booking an appointment is done at the clinic level.
+- During an appointment the veterinarian carries out any number of treatments (a description and a price). A treatment exists only as part of its appointment and disappears with it. A treatment may prescribe one medication together with a dose; a medication (name, unit) can be prescribed in any number of treatments. The system must be able to add a treatment to an appointment.
+- After an appointment the clinic may issue one invoice for it (an appointment has at most one invoice, an invoice always belongs to exactly one appointment). An invoice has a number and an issue date and is made up of one or more invoice items. Every item is created for exactly one treatment, a treatment is billed in at most one item, and an item cannot exist without its invoice. Each invoice is payable by exactly one owner, an owner may have any number of invoices. The system must be able to issue an invoice for an appointment (an operation of the appointment), to mark an invoice as paid and to compute its total price.
+
+Do not model the total price as an attribute. Do not use data types or parameters.
+
+## Model solution
+
+```plantuml
+@startuml
+class Clinic {
+  name
+  address
+  bookAppointment()
+}
+class Veterinarian {
+  name
+  specialisation
+}
+class Owner {
+  name
+  phoneNumber
+}
+class Animal {
+  name
+  species
+  birthDate
+}
+class Appointment {
+  dateTime
+  reason
+  addTreatment()
+  issueInvoice()
+}
+class Treatment {
+  description
+  price
+  dose
+}
+class Medication {
+  name
+  unit
+}
+class Invoice {
+  number
+  issueDate
+  paid
+  markPaid()
+  calculateTotal()
+}
+class InvoiceItem
+
+Clinic "1" -- "1..*" Veterinarian : employs >
+Clinic "1" -- "0..*" Owner : registers >
+Veterinarian "0..1\nmentor" -- "0..*\ntrainee" Veterinarian
+Owner "1..*" -- "1..*" Animal : owns >
+Animal "1" -- "0..*" Appointment : is examined in >
+Veterinarian "1" -- "0..*" Appointment : conducts >
+Appointment "1" *-- "0..*" Treatment : consists of >
+Treatment "0..*" -- "0..1" Medication : prescribes >
+Appointment "1" -- "0..1" Invoice : is billed by >
+Invoice "1" *-- "1..*" InvoiceItem : consists of >
+Treatment "1" -- "0..1" InvoiceItem : is billed in >
+Owner "1" -- "0..*" Invoice : pays >
+@enduml
+```
+
+Design decisions. Booking is an operation of Clinic (the manager of appointments); `addTreatment()` and `issueInvoice()` belong to Appointment, `markPaid()` and `calculateTotal()` to Invoice. Both Treatment and InvoiceItem are compositions of their wholes. InvoiceItem has no attributes of its own, because its price is that of the billed treatment; if you want an attribute such as `quantity`, the class is still correct. The mentoring association is reflexive and a hierarchy (0..1 mentor above, 0..* trainees below). The dose belongs to Treatment, not to Medication, because it differs per prescription.
+
+Acceptable alternatives: a different verb in any association label; navigability arrows in one or both directions (not required at analysis level); other operation names; additional attributes such as `quantity` in InvoiceItem.
+
+Common mistakes: multiplicities turned around (for example `0..1` on the Appointment end of the Appointment-Invoice association), `*` on the whole end of a composition, the mentor association drawn as a generalisation (mentor and trainee are roles of the same class, not subclasses), `totalPrice` as an attribute, operations placed in Owner or Veterinarian, an extra `Person` superclass for Owner and Veterinarian (not asked for), and a missing role name or label on the reflexive association.
+
+## Checklist
+
+- (classes) The diagram contains Clinic, Veterinarian, Owner, Animal, Appointment, Treatment, Medication, Invoice and InvoiceItem, each one used in an association. @ K s33
+- (naming) Class names are UpperCamelCase nouns, attributes and operations are lowerCamelCase. @ K s25
+- (associations) Veterinarian has a reflexive association with role names mentor and trainee (or a label with reading direction). @ D04 s26
+- (multiplicity) On the reflexive association, the mentor end is 0..1 and the trainee end is 0..*. @ D04 s27
+- (multiplicity) The Owner-Animal association has 1..* on both ends. @ task
+- (multiplicity) Clinic employs 1..* Veterinarians, each Veterinarian belongs to exactly one Clinic (1 on the Clinic end). @ task
+- (multiplicity) An Appointment has exactly one Animal and exactly one Veterinarian (1 on both of those ends, 0..* on the Appointment end). @ K s27
+- (aggregation) Treatment is a composition (or at least an aggregation) of Appointment, and InvoiceItem of Invoice, with multiplicity 1 on the whole end. @ task
+- (multiplicity) The Appointment-Invoice association is 1 on the Appointment end and 0..1 on the Invoice end. @ task
+- (multiplicity) A Treatment is linked to at most one InvoiceItem (0..1) and an InvoiceItem to exactly one Treatment (1). @ task
+- (multiplicity) A Treatment is linked to 0..1 Medication and a Medication to 0..* Treatments. @ task
+- (attributes) Invoice has no attribute for the total price, and there are no data types on any attribute. @ K s26-28
+- (attributes) The dose is an attribute of Treatment, not of Medication, and no class contains attributes that follow from an association (such as `owner` in Animal). @ task
+- (operations) bookAppointment is in Clinic, addTreatment and issueInvoice in Appointment, markPaid and calculateTotal in Invoice, and no operation sits in Owner or Veterinarian. @ K s27
+- (generalisation) No generalisation is used for the mentor relation and no Person superclass or multiple inheritance appears. @ K s29-30

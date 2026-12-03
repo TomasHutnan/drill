@@ -1,0 +1,172 @@
+title: Cinema ticket purchase: sequence diagram
+diagram: sequence
+minutes: 45
+@ D07 s3-10
+@ K s60-73
+
+## Task
+
+A small cinema sells tickets online. A customer picks a screening and one or more seats, may enter a voucher code, and pays by card. All requests go to the `BoxOffice`, so the first message of the scenario goes to it. The class diagram below is given. Draw ONE sequence diagram of the scenario below, using only the given classes and operations, with the arguments shown there.
+
+Scenario, started by a customer (the actor is the person using the website; the actor is not a class of the diagram). The customer calls `buyTickets` with the screening id `screeningId`, a list of seat codes `seatCodes`, a voucher code `voucherCode` (it has no value when the customer has no voucher) and a card token `cardToken`:
+
+1. The box office finds the screening and creates a new `Purchase` for it.
+2. The box office reads the ticket price from the screening once.
+3. For every seat code in the list the box office asks the screening for the seat with that code and asks the seat whether it is free. If the seat is not free, the box office stops going through the seat codes, nothing in steps 4 to 6 happens, and `buyTickets` returns the text `"seat unavailable"` (releasing the seats already reserved is not modelled). Otherwise the box office reserves the seat, creates a `Ticket` for the seat with the price, and adds the ticket to the purchase.
+4. When a voucher code was given, the box office finds the voucher and asks it whether it is valid. Only a valid voucher is used: the box office reads its amount, applies it to the purchase as a discount and marks the voucher as used.
+5. The box office asks the purchase for its total and asks the `PaymentGateway` to charge the card token with the total.
+6. If the payment succeeded, the box office asks the `Mailer` to send a receipt for the purchase and `buyTickets` returns `"confirmed"`. Otherwise it returns `"payment declined"` (the reserved seats stay reserved, which is not modelled).
+
+Drawing rules for this task:
+
+- Show the return of every operation that has a return value; returns of operations without a return value may be omitted.
+- Do not call an operation inside a message argument or inside a fragment condition: store the result in a name first and use that name.
+- Storing a new object in a collection attribute of its owner is not drawn as a message, but an operation that does it (such as `addTicket`) is called when the diagram has it.
+- Calls made inside operations other than `buyTickets` are not modelled.
+
+## Given
+
+```plantuml
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+class BoxOffice {
+  +buyTickets(screeningId : Integer, seatCodes : String [1..*], voucherCode : String, cardToken : String) : String
+  +findScreening(screeningId : Integer) : Screening
+  +findVoucher(code : String) : Voucher
+}
+class Screening {
+  -id : Integer
+  -startsAt : DateTime
+  -basePrice : Real
+  +findSeat(code : String) : Seat
+  +getPrice() : Real
+}
+class Seat {
+  -code : String
+  -row : Integer
+  -reserved : Boolean
+  +isFree() : Boolean
+  +reserve()
+}
+class Ticket {
+  -price : Real
+  +Ticket(seat : Seat, price : Real)
+}
+class Purchase {
+  -id : Integer
+  -discount : Real
+  +Purchase(screening : Screening)
+  +addTicket(ticket : Ticket)
+  +applyDiscount(amount : Real)
+  +getTotal() : Real
+}
+class Voucher {
+  -code : String
+  -amount : Real
+  -used : Boolean
+  +isValid() : Boolean
+  +getAmount() : Real
+  +markUsed()
+}
+class PaymentGateway {
+  +charge(cardToken : String, amount : Real) : Boolean
+}
+class Mailer {
+  +sendReceipt(purchase : Purchase)
+}
+BoxOffice "1" --> "0..*\nscreenings" Screening
+BoxOffice "1" --> "0..*\nvouchers" Voucher
+BoxOffice "1" --> "0..*\npurchases" Purchase
+BoxOffice "1" --> "1\ngateway" PaymentGateway
+BoxOffice "1" --> "1\nmailer" Mailer
+Screening "1" --> "1..*\nseats" Seat
+Purchase "0..*" --> "1\nscreening" Screening
+Purchase "1" --> "1..*\ntickets" Ticket
+Ticket "0..1" --> "1\nseat" Seat
+@enduml
+```
+
+## Model solution
+
+```plantuml
+@startuml
+hide footbox
+actor "<u>customer : Customer</u>" as customer
+participant "<u>box : BoxOffice</u>" as box
+participant "<u>screening : Screening</u>" as screening
+participant "<u>seat : Seat</u>" as seat
+participant "<u>voucher : Voucher</u>" as voucher
+participant "<u>gateway : PaymentGateway</u>" as gateway
+participant "<u>mailer : Mailer</u>" as mailer
+
+customer -> box : buyTickets(screeningId, seatCodes, voucherCode, cardToken)
+box -> box : findScreening(screeningId)
+box -->> box : screening
+create participant "<u>purchase : Purchase</u>" as purchase
+box -->> purchase ** : Purchase(screening)
+box -> screening : getPrice()
+screening -->> box : price
+loop [for each seatCode in seatCodes]
+  box -> screening : findSeat(seatCode)
+  screening -->> box : seat
+  box -> seat : isFree()
+  seat -->> box : free
+  break [!free]
+    box -->> customer : "seat unavailable"
+  end
+  box -> seat : reserve()
+  create participant "<u>ticket : Ticket</u>" as ticket
+  box -->> ticket ** : Ticket(seat, price)
+  box -> purchase : addTicket(ticket)
+end
+opt [every seat was free]
+  opt [voucherCode != null]
+    box -> box : findVoucher(voucherCode)
+    box -->> box : voucher
+    box -> voucher : isValid()
+    voucher -->> box : valid
+    opt [valid]
+      box -> voucher : getAmount()
+      voucher -->> box : amount
+      box -> purchase : applyDiscount(amount)
+      box -> voucher : markUsed()
+    end
+  end
+  box -> purchase : getTotal()
+  purchase -->> box : total
+  box -> gateway : charge(cardToken, total)
+  gateway -->> box : paid
+  alt [paid]
+    box -> mailer : sendReceipt(purchase)
+    box -->> customer : "confirmed"
+  else [payment failed]
+    box -->> customer : "payment declined"
+  end
+end
+@enduml
+```
+
+Design decisions: `BoxOffice` is the managing class and drives the whole purchase; the other classes are called one level deep. The screening is found with a self-call, then the new `Purchase` is created with its constructor (`Purchase(screening)` links the purchase to the screening). The price is read once before the loop, so it is a name that the loop can pass to the `Ticket` constructor. The loop runs over the seat codes; inside it the seat is looked up with `findSeat` on the screening (the seat is not created). The `break` fragment holds the early return `"seat unavailable"`. In UML a break only ends the loop around it, so the diagram would otherwise go on to the voucher and the payment; therefore the rest of the scenario (steps 4 to 6) is wrapped in an `opt [every seat was free]`, which is skipped after a break. The break is drawn inside the loop here because PlantUML nests fragments; the notation of the lecture draws it as a separate frame overlapping the loop, which is also accepted. The voucher part is an `opt` containing a second `opt` for the valid voucher; the `findVoucher` self-call and `isValid` must come before the inner condition, because a condition cannot call an operation.
+
+Acceptable alternatives: the guard of the rest may be an `alt` with the operands `[a seat was unavailable]` (return text) and `[else]` (steps 4 to 6) instead of the break holding the return, if the break only leaves the loop; `[voucherCode given]` is as good as `[voucherCode != null]`. The loop condition may be written `[for each code in seatCodes]`. The early return of the `break` may be drawn as a return arrow from the box office to the customer inside the break fragment.
+
+Common mistakes: creating the seats or the screening with a creation message; putting `reserve` before the free check; using `findSeat` on the box office (it belongs to `Screening`); calling `isValid()` or `getPrice()` in a condition or in an argument (for example `Ticket(seat, screening.getPrice())`); an `alt` with a single operand for the voucher; leaving out the `break` and drawing the return only after the loop; a `loop` without a condition; calling `markUsed` outside the valid-voucher fragment; sending `sendReceipt` from the purchase or from the gateway; one `ticket` lifeline created outside the loop and reused for all seats; the return of `charge` missing, so the `alt` condition is not defined.
+
+## Checklist
+
+- (participants) The actor has a name with a colon (`customer : Customer`), and all lifelines are written as `name : Type`. @ K s60
+- (participants) Lifelines exist for `BoxOffice`, `Screening`, `Seat`, `Purchase`, `Ticket`, `Voucher`, `PaymentGateway` and `Mailer` and for no class outside the given diagram. @ K s65
+- (messages) The first message goes from the actor to `BoxOffice` and is `buyTickets` with all four arguments. @ task
+- (consistency) Every message is an operation of the receiver's class with matching arguments, for example `findSeat` goes to `Screening` and `findVoucher` is a self-call on the box office. @ K s64
+- (messages) The screening, the seat and the voucher are found (by `findScreening`, `findSeat`, `findVoucher`) before a message is sent to them, and their returns are named. @ K s63
+- (creation) `Purchase` and `Ticket` are created with creation messages calling the constructors with the given arguments, and the new lifelines start at the level of the creation message. @ K s65
+- (creation) The `Ticket` creation is inside the loop and the ticket is passed to `addTicket` of the purchase afterwards. @ K s73
+- (fragments) The seat loop has a loop condition in its head and holds the seat lookup, the free check, `reserve`, the ticket creation and `addTicket`. @ K s69
+- (fragments) The early exit is a `break` fragment with a condition (such as `[!free]`) and the return text `"seat unavailable"`, and the voucher, payment and receipt steps are guarded so that they do not happen after the break (for example by an `opt` around them), because a break only ends the loop. @ D07 s8
+- (fragments) The voucher part is an `opt` with the condition in its head, and the use of a valid voucher (`getAmount`, `applyDiscount`, `markUsed`) is guarded by a second condition. @ K s66
+- (fragments) The payment result is an `alt` with a condition on both operands, and `sendReceipt` is only in the success operand. @ K s69
+- (fragments) No condition or argument contains an operation call; results are stored under a name first, for example `free`, `valid`, `paid`, `price`. @ K s71
+- (arguments) `Ticket(seat, price)`, `applyDiscount(amount)`, `charge(cardToken, total)` and `sendReceipt(purchase)` show the arguments from the class diagram. @ K s62
+- (returns) Returns are dashed arrows for every operation with a return value, and `buyTickets` returns one of the three texts in the right place, with `"seat unavailable"` being the only thing that happens after a free-check failure. @ K s61
+- (requirements) The price is read once from the screening and the total is read from the purchase before the payment is charged. @ task

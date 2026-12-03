@@ -1,0 +1,110 @@
+title: Language school: class diagram
+diagram: class
+minutes: 40
+@ D04 s14-39
+@ K s25-37
+
+## Task
+
+A language school wants an information system for courses, teachers and students. Draw an **analysis class diagram** for the following.
+
+- The school teaches languages (each has a name). A course (name, level such as A2 or B1) teaches exactly one language; a language has any number of courses.
+- A course is offered in runs. A run has a start date, an end date and exactly one teacher. A run belongs to exactly one course; a course can have any number of runs.
+- There are two kinds of runs and every run is exactly one of them.
+  - A group run has a maximum number of students and takes place in exactly one room.
+  - A private run is for a single student, has an agreed price per lesson and takes place either in one room or online (then it has no room).
+- A room has a name and a capacity. A room can host any number of runs.
+- A run consists of lessons (date and time, topic). A lesson belongs to one run only and is removed together with it; a run has at least one lesson.
+- The school keeps one record per person (name, e-mail), because a person can be a student, a teacher, or both at once (teachers often take courses in other languages). Do not create separate Student and Teacher records.
+- A person enrols in runs as a student and a person may take any number of runs. A person can be enrolled in the same run at most once. For each enrolment the school stores the enrolment date and the final grade (empty until the run is finished). Group runs have any number of enrolments, private runs exactly one.
+- The school records which enrolled people attended each lesson (any number of people per lesson, any number of lessons per person).
+- Teachers hold certificates for languages. A person may hold several certificates for the same language (for example B2 in 2019 and C1 in 2022). A certificate has a name and a year of issue.
+- The system must be able to enrol a person in a run and to enter the final grade.
+
+Do not use data types or attribute lists derived from associations.
+
+## Model solution
+
+```plantuml
+@startuml
+class Person {
+  name
+  email
+}
+class Language {
+  name
+}
+class Certificate {
+  name
+  yearOfIssue
+}
+class Course {
+  name
+  level
+}
+abstract class CourseRun {
+  startDate
+  endDate
+}
+class GroupRun {
+  maxStudents
+}
+class PrivateRun {
+  pricePerLesson
+}
+class Room {
+  name
+  capacity
+}
+class Lesson {
+  dateTime
+  topic
+}
+class Enrolment {
+  enrolmentDate
+  finalGrade
+  enrol()
+  enterGrade()
+}
+
+Course "0..*" -- "1" Language : teaches >
+Course "1" -- "0..*" CourseRun : is offered as >
+Person "1" -- "0..*" CourseRun : teaches >
+CourseRun "1" *-- "1..*" Lesson : consists of >
+Lesson "0..*" -- "0..*" Person : attended by >
+Room "1" -- "0..*" GroupRun : hosts >
+Room "0..1" -- "0..*" PrivateRun : hosts >
+CourseRun <|-- GroupRun
+CourseRun <|-- PrivateRun
+
+Person "0..*" -- "0..*" CourseRun : enrols in >
+(Person, CourseRun) .. Enrolment
+
+Person "1" -- "0..*" Certificate : holds >
+Certificate "0..*" -- "1" Language : certifies >
+@enduml
+```
+
+Design decisions. Student and Teacher are not subclasses of Person, because the same person can be both (overlapping specialisations are not allowed). Roles are expressed by associations: `teaches` and `enrols in`. Enrolment is an association class because a person may be enrolled in a given run at most once and the enrolment has its own attributes (date, grade); one link, one Enrolment object. Certificate is a reified association between Person and Language, because the same person can have several certificates for one language (an association class would allow only one). Lesson is a composition of CourseRun. GroupRun and PrivateRun are disjoint and complete specialisations of the abstract class CourseRun, the room association is attached to the subclasses, because it differs (1 against 0..1). The rule "a private run has exactly one enrolment" cannot be expressed by the multiplicities of an association class; a note or constraint on PrivateRun is welcome, but not required.
+
+Acceptable alternatives: a single association from Room to CourseRun with multiplicity 0..1 on the Room end plus a note that group runs always have a room; Enrolment as a normal class between Person and CourseRun (a reified association, with 1 on both outer ends) when a note states uniqueness; the operations placed in CourseRun (enrol) and Enrolment (enterGrade).
+
+Common mistakes: Student and Teacher as subclasses of Person (multiple roles are not disjoint), Certificate drawn as an association class (it forbids two certificates for the same language), the enrolment date and the grade stored as attributes of Person or CourseRun, the subclasses repeating startDate and endDate, an arrow in the wrong direction on the generalisation, and an enum class for `level`.
+
+## Checklist
+
+- (classes) The diagram has Person, Language, Certificate, Course, CourseRun, GroupRun, PrivateRun, Room, Lesson and Enrolment, and no class for the school or the system. @ K s29
+- (generalisation) GroupRun and PrivateRun specialise CourseRun, with the arrowhead (hollow triangle) on the CourseRun end. @ K s32
+- (generalisation) startDate and endDate appear only in CourseRun and are not repeated in the subclasses. @ K s32-33
+- (generalisation) Student and Teacher are not modelled as subclasses of Person (the roles overlap). @ K s30
+- (generalisation) The diagram has no multiple inheritance. @ K s29-30
+- (association-class) Enrolment is an association class (or a reified class with a stated uniqueness constraint) between Person and CourseRun, with enrolmentDate and finalGrade. @ D04 s30-31
+- (association-class) The association class is attached to the association with a dashed line, and the association itself has multiplicity 0..* on both ends. @ D04 s30
+- (association-class) Certificate is modelled as a normal class between Person and Language (reified association), with 1 on the Person and Language ends and 0..* on the Certificate end. @ D04 s31
+- (multiplicity) A CourseRun has exactly one teacher (1 on the Person end) and a Person teaches 0..* runs. @ task
+- (multiplicity) Lesson is a composition (or aggregation) of CourseRun, with 1 on the whole end and 1..* on the Lesson end. @ task
+- (multiplicity) A GroupRun is linked to exactly one Room (1) and a PrivateRun to 0..1 Rooms; a Room hosts 0..* runs. @ task
+- (multiplicity) Lesson and Person are linked by an association with 0..* on both ends for attendance. @ task
+- (associations) Every association has a label with reading direction or role names, and a multiplicity on both ends. @ K s35-36
+- (attributes) No attribute data types, no enum for level, and no attributes such as `teacher` or `course` that follow from associations. @ K s26-28
+- (operations) enrol and enterGrade are placed in Enrolment (or CourseRun), not in Person. @ K s27

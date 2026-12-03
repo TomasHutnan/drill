@@ -1,7 +1,7 @@
 // Thin wrapper around localStorage; all progress lives here.
 const PREFIX = 'drill.';
 const MAX_ATTEMPTS = 100; // per set, to stay within the storage quota
-const BACKUP_KEYS = ['attempts', 'imported', 'options'];
+const BACKUP_KEYS = ['attempts', 'imported', 'options', 'modelling'];
 
 export function load(key, fallback = null) {
   try {
@@ -38,9 +38,13 @@ const isRecord = (value) => typeof value === 'object' && value !== null && !Arra
 
 function isValidBackup(backup) {
   if (backup?.app !== 'drill' || !isRecord(backup.data)) return false;
-  const { attempts = {}, imported = [], options = {} } = backup.data;
+  const { attempts = {}, imported = [], options = {}, modelling = {} } = backup.data;
   return (
-    isRecord(attempts) && Object.values(attempts).every(Array.isArray) && Array.isArray(imported) && isRecord(options)
+    isRecord(attempts) &&
+    Object.values(attempts).every(Array.isArray) &&
+    Array.isArray(imported) &&
+    isRecord(options) &&
+    isRecord(modelling)
   );
 }
 

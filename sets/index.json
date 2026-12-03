@@ -34,6 +34,16 @@
             "pb007/exam/D10.txt"
           ]
         }
+      ],
+      "modelling": [
+        "pb007/modelling/M01-community-garden.txt",
+        "pb007/modelling/M02-vet-clinic.txt",
+        "pb007/modelling/M03-language-school.txt",
+        "pb007/modelling/M04-cafe-order.txt",
+        "pb007/modelling/M05-gym-booking.txt",
+        "pb007/modelling/M06-cinema-tickets.txt",
+        "pb007/modelling/M07-streaming-subscription.txt",
+        "pb007/modelling/M08-washing-machine.txt"
       ]
     }
   ]

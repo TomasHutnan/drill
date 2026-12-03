@@ -63,6 +63,51 @@ node scripts/check-sources.js pb007 --list   # also print where each cited slide
 
 The check covers the sets inside `sets/<course>/`. If the private, gitignored `corpus/<course>/` exists, it also checks that each cited slide or page exists there. Without the corpus that part is skipped.
 
+## Modelling tasks
+
+A course can list modelling tasks in `sets/index.json` (`"modelling": ["pb007/modelling/M01-gym.txt"]`). The course gets a "Modelling practice" card. Each task asks for one diagram; the student solves it on paper or in PlantUML, then:
+
+- reveals the model solution and ticks a checklist (self-checks are saved, and the most-missed checklist categories are shown as weak spots), or
+- copies a review prompt for an LLM: the task, the given diagram, their own solution (or a note to attach a photo), optionally the model solution, the checklist and grading instructions.
+
+Diagrams are shown as PlantUML text; "Render" sends the text to plantuml.com and shows the image.
+
+````text
+title: Gym: class diagram
+diagram: class
+minutes: 40
+@ D04 s10-31
+
+## Task
+
+Requirements, in paragraphs and `- ` or `1. ` lists, with inline `code` and **bold**.
+
+## Given
+
+```plantuml
+@startuml
+...
+@enduml
+```
+
+## Model solution
+
+```plantuml
+@startuml
+...
+@enduml
+```
+
+Notes: decisions, acceptable alternatives, common mistakes.
+
+## Checklist
+
+- (multiplicity) Every association end has a multiplicity. @ D04 s24
+- (requirements) A member books 0..* classes. @ task
+````
+
+`## Given` is optional. Each checklist item has a category in parentheses (used for weak spots) and a source (`@ task` when it only follows from the requirements). `check-sources.js` checks the task and checklist sources too.
+
 ## Question format
 
 ```text
@@ -148,6 +193,7 @@ With `mode: answer`, an incomplete question counts as partly correct when at lea
 | Path | Purpose |
 | --- | --- |
 | `js/parser.js` | Question format parser |
+| `js/modelling.js` | Modelling tasks: parser, LLM review prompt, PlantUML links, weak spots |
 | `js/sources.js` | Source citations and their display text |
 | `scripts/check-sources.js` | Checks that course questions cite known sources |
 | `js/grading.js` | Scoring and per-question statistics |

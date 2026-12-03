@@ -1,0 +1,95 @@
+title: Community garden: class diagram
+diagram: class
+minutes: 30
+@ D04 s14-31
+@ K s25-37
+
+## Task
+
+A town runs several community gardens where residents rent small vegetable plots. Draw an **analysis class diagram** for a system that supports the following.
+
+- The town manages any number of gardens. A garden has a name and an address. Every garden has exactly one gardener who acts as its coordinator. A gardener coordinates at most one garden.
+- A garden consists of plots. A plot has a number, an area in square metres and a flag saying whether water is available. A plot cannot exist without its garden and is deleted together with it.
+- A gardener has a name, an e-mail address and a phone number. A gardener may rent at most three plots at a time. A plot is rented by at most one gardener at a time. Renting and releasing a plot are operations the system must offer.
+- Each gardener pays an annual membership fee. The system records every payment (year, amount, date of payment). A payment belongs to exactly one gardener; a gardener may have no payment yet.
+- A plot currently grows any number of crops. A crop has a name and a sowing date and belongs to exactly one plot.
+- A garden owns shared tools (each with a name and a condition). A tool belongs to exactly one garden. A gardener may borrow several tools; a tool is lent to at most one gardener at a time. The system must support lending a tool and returning it.
+- A garden organises work days (date and theme). Any number of gardeners can sign up for a work day, and a gardener can sign up for any number of work days. A work day belongs to exactly one garden.
+
+Do not model data types, the system itself or the town as a class. Put operations only where they belong; do not add operations that merely read or set attributes.
+
+## Model solution
+
+```plantuml
+@startuml
+class Garden {
+  name
+  address
+}
+class Plot {
+  number
+  areaInSquareMetres
+  hasWater
+  rent()
+  release()
+}
+class Gardener {
+  name
+  email
+  phone
+}
+class Fee {
+  year
+  amount
+  paidOn
+}
+class Crop {
+  name
+  sowingDate
+}
+class SharedTool {
+  name
+  condition
+  lend()
+  giveBack()
+}
+class WorkDay {
+  date
+  theme
+}
+
+Garden "1" *-- "0..*" Plot : consists of >
+Garden "1" -- "0..*" SharedTool : owns >
+Garden "1" -- "0..*" WorkDay : organises >
+Garden "0..1" -- "1\ncoordinator" Gardener
+Gardener "0..1" -- "0..3" Plot : rents >
+Gardener "1" -- "0..*" Fee : pays >
+Plot "1" -- "0..*" Crop : grows >
+Gardener "0..1" -- "0..*" SharedTool : borrows >
+Gardener "0..*" -- "0..*" WorkDay : signs up for >
+@enduml
+```
+
+Design decisions. The relation between Garden and Plot is a composition because a plot is deleted together with its garden (the diamond sits on the garden end, whose multiplicity is 1, never `*`). Gardener is not given attributes such as `rentedPlots` or `borrowedTools`, because they follow from the associations. The coordinator association carries a role name on the Gardener end instead of a verb phrase: `Garden "0..1" -- "1\ncoordinator" Gardener` reads as "a garden has exactly one coordinator, a gardener coordinates at most one garden". Fee is a separate class, because a gardener accumulates many payments over the years (a list of payments would be a complex attribute). Operations sit in Plot and SharedTool, the classes whose state changes; no `Gardener.rentPlot()`.
+
+Acceptable alternatives: plain association or aggregation instead of composition for Plot and Garden (justify it by the deletion rule, composition is the best fit); a verb phrase with a reading direction (for example `is coordinated by >`) instead of the role name; navigability arrows or none (not required at analysis level); the operation names may differ. Association labels may use different verbs.
+
+Common mistakes: swapped multiplicities (`Gardener` end `0..3` and `Plot` end `0..1` is the wrong way round), a `*` on the whole side of the composition, putting `rentPlot()` into Gardener, adding derived attributes such as `numberOfPlots`, adding a `System` or `Town` class, attribute types and operation parameters (implementation details at analysis level), a class (e.g. Crop) left without any association.
+
+## Checklist
+
+- (classes) The diagram contains classes Garden, Plot, Gardener, Fee (payment), Crop, SharedTool and WorkDay, and no class for the system or the town. @ K s29
+- (naming) Class names are nouns in UpperCamelCase, attribute and operation names are in lowerCamelCase. @ K s25
+- (attributes) Attributes are listed without data types and no class lists an attribute that merely follows from an association (such as rentedPlots or borrowedTools). @ K s27-28
+- (attributes) No attribute is derivable from other attributes (such as numberOfPlots or daysSinceSowing). @ K s26
+- (associations) Each association has a label with a reading direction (or a role name), and no class is left without an association. @ K s33-35
+- (multiplicity) The Gardener end of the rents association is 0..1 and the Plot end is 0..3. @ K s27
+- (multiplicity) A garden has exactly one coordinator (1 on the Gardener end) and a gardener coordinates at most one garden (0..1 on the Garden end). @ task
+- (multiplicity) Every association end carries a multiplicity; the diagram does not rely on a default. @ D04 s24
+- (aggregation) Plot is attached to Garden by a composition or aggregation, and the multiplicity on the Garden (whole) end is 1. @ task
+- (multiplicity) The borrows association has 0..1 on the Gardener end and 0..* on the SharedTool end. @ task
+- (multiplicity) A gardener has 0..* payments, each payment belongs to exactly one gardener (1 on the Gardener end). @ task
+- (multiplicity) Gardener and WorkDay are linked by a many-to-many association (0..* on both ends) and each WorkDay belongs to exactly one Garden. @ task
+- (operations) Renting and releasing a plot are operations of Plot, lending and returning a tool operations of SharedTool, not of Gardener. @ K s27
+- (operations) Operations have no parameters or return types, and there are no operations that only read or set an attribute. @ task
+- (requirements) A plot is deleted with its garden: the Garden-Plot link is modelled as a part-whole relation. @ task

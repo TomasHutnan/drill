@@ -1,8 +1,10 @@
 // Registry of question sets: built-in ones from sets/ plus imported ones.
+import { parseTask } from './modelling.js';
 import { hash, parseSet } from './parser.js';
 import { clearAttempts, load, save } from './store.js';
 
 const sets = new Map();
+const tasks = new Map();
 let courses = [];
 let failed = false;
 
@@ -70,6 +72,7 @@ export async function loadSets() {
       Promise.all(index.courses.map(fetchSources)),
     ]);
     courses = index.courses.map((course, i) => ({ ...course, sources: sources[i] }));
+    await loadTasks(courses);
     const parsed = new Map(index.files.map((file, i) => [file, parseSet(texts[i])]));
     for (const [file, { errors }] of parsed) if (errors.length) throw new Error(`${file}: ${JSON.stringify(errors)}`);
     const grouped = new Set(courses.flatMap((c) => c.sets.filter((entry) => typeof entry !== 'string').flatMap((g) => g.files)));
@@ -90,7 +93,20 @@ export async function loadSets() {
   for (const { id, text, title } of load('imported', [])) register(id, text, title, true);
 }
 
+// A course's `modelling` list names its modelling tasks (sets/<course>/modelling/*.txt).
+async function loadTasks(list) {
+  const files = list.flatMap((course) => (course.modelling ?? []).map((file) => [course, file]));
+  const texts = await Promise.all(files.map(([, file]) => fetchText(`sets/${file}`)));
+  files.forEach(([course, file], i) => {
+    const task = parseTask(texts[i]);
+    if (task.errors.length) throw new Error(`${file}: ${task.errors.join('; ')}`);
+    tasks.set(file, { ...task, id: file, course });
+  });
+}
+
 export const loadFailed = () => failed;
+export const tasksOf = (courseId) => [...tasks.values()].filter((task) => task.course.id === courseId);
+export const getTask = (id) => tasks.get(id);
 export const allSets = () => [...sets.values()];
 export const allCourses = () => courses;
 export const getSet = (id) => sets.get(id);

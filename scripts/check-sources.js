@@ -12,6 +12,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseTask } from '../js/modelling.js';
 import { parseSet } from '../js/parser.js';
 import { readIndex } from '../js/sets.js';
 
@@ -58,6 +59,38 @@ export function checkCourse(course, { list = false, log = console.log } = {}) {
     log(`ERROR ${where}: ${message}`);
   };
 
+  const checkSource = (where, { doc, loc }) => {
+    if (!Object.hasOwn(catalogue, doc)) {
+      error(where, `unknown source id ${doc}`);
+      return;
+    }
+    if (!corpus) return;
+    const target = corpus.get(doc);
+    if (!target) {
+      error(where, `${doc} has no corpus file`);
+      return;
+    }
+    const parts = loc.split(/\s*,\s*/).filter(Boolean);
+    if (!parts.length && list) log(`${where}  ${doc} -> ${target.file}`);
+    for (const part of parts) {
+      const match = part.match(LOCATION);
+      if (!match) {
+        error(where, `${doc}: cannot read location "${part}" (use s12, s12-14, p7 or p7-9, separated by commas)`);
+        continue;
+      }
+      const unit = match[1] === 's' ? 'Slide' : 'Page';
+      const first = Number(match[2]);
+      const last = Number(match[3] ?? match[2]);
+      if (last < first) error(where, `${doc} ${part}: range is reversed`);
+      for (const n of new Set([first, last])) {
+        if (!target.headings.has(`${unit} ${n}`)) error(where, `${doc} ${part}: no "## ${unit} ${n}" in ${target.file}`);
+      }
+      if (list && target.headings.has(`${unit} ${first}`)) {
+        log(`${where}  ${doc} ${part} -> ${target.file}:${target.headings.get(`${unit} ${first}`)}`);
+      }
+    }
+  };
+
   const files = entry.files.filter((file) => file.startsWith(`${course}/`));
   const legacy = entry.files.filter((file) => !file.startsWith(`${course}/`));
   if (legacy.length) log(`skipped (not in sets/${course}/): ${legacy.join(', ')}`);
@@ -70,41 +103,26 @@ export function checkCourse(course, { list = false, log = console.log } = {}) {
       const where = `sets/${file}:${q.line}`;
       if (!q.sources.length) error(where, 'no source');
       if (q.sources.length && q.sources.every(({ doc }) => Object.hasOwn(catalogue, doc) && catalogue[doc].kind === 'book')) bookOnly += 1;
-      for (const { doc, loc } of q.sources) {
-        if (!Object.hasOwn(catalogue, doc)) {
-          error(where, `unknown source id ${doc}`);
-          continue;
-        }
-        if (!corpus) continue;
-        const target = corpus.get(doc);
-        if (!target) {
-          error(where, `${doc} has no corpus file`);
-          continue;
-        }
-        const parts = loc.split(/\s*,\s*/).filter(Boolean);
-        if (!parts.length && list) log(`${where}  ${doc} -> ${target.file}`);
-        for (const part of parts) {
-          const match = part.match(LOCATION);
-          if (!match) {
-            error(where, `${doc}: cannot read location "${part}" (use s12, s12-14, p7 or p7-9, separated by commas)`);
-            continue;
-          }
-          const unit = match[1] === 's' ? 'Slide' : 'Page';
-          const first = Number(match[2]);
-          const last = Number(match[3] ?? match[2]);
-          if (last < first) error(where, `${doc} ${part}: range is reversed`);
-          for (const n of new Set([first, last])) {
-            if (!target.headings.has(`${unit} ${n}`)) error(where, `${doc} ${part}: no "## ${unit} ${n}" in ${target.file}`);
-          }
-          if (list && target.headings.has(`${unit} ${first}`)) {
-            log(`${where}  ${doc} ${part} -> ${target.file}:${target.headings.get(`${unit} ${first}`)}`);
-          }
-        }
-      }
+      for (const source of q.sources) checkSource(where, source);
     }
   }
+
+  // Modelling tasks: header sources and checklist sources.
+  let checks = 0;
+  for (const file of entry.modelling ?? []) {
+    const task = parseTask(readFileSync(join(ROOT, 'sets', file), 'utf8'));
+    for (const message of task.errors) error(`sets/${file}`, message);
+    if (!task.sources.length) error(`sets/${file}`, 'no source');
+    for (const source of task.sources) checkSource(`sets/${file}`, source);
+    task.checklist.forEach((item, i) => {
+      checks += 1;
+      if (item.source) checkSource(`sets/${file} checklist ${i + 1}`, item.source);
+    });
+  }
+
   log(
-    `${course}: ${files.length} files, ${questions} questions, ${bookOnly} book-only, ${errors} errors` +
+    `${course}: ${files.length} files, ${questions} questions, ${bookOnly} book-only, ` +
+      `${entry.modelling?.length ?? 0} modelling tasks (${checks} checklist items), ${errors} errors` +
       (corpus ? '' : ' (corpus not found: slide and page checks skipped)'),
   );
   return errors;

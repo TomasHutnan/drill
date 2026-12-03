@@ -1,7 +1,7 @@
 import { h } from '../dom.js';
 import { isMistake, questionStats } from '../grading.js';
 import { t } from '../i18n.js';
-import { allCourses, allSets, getSet, importSet, loadFailed } from '../sets.js';
+import { allCourses, allSets, getSet, importSet, loadFailed, tasksOf } from '../sets.js';
 import { attemptsOf, load } from '../store.js';
 
 const EXAMPLE = `title: My question set
@@ -109,7 +109,19 @@ function courseSection(course, sets) {
     { class: 'stack' },
     h('h2', null, course.title),
     courseNotice(course),
-    h('div', { class: 'grid' }, sets.map(setCard)),
+    h('div', { class: 'grid' }, sets.map(setCard), modellingCard(course)),
+  );
+}
+
+function modellingCard(course) {
+  const tasks = tasksOf(course.id);
+  if (!tasks.length) return null;
+  const done = tasks.filter((task) => load('modelling', {})[task.id]?.history?.length).length;
+  return h(
+    'a',
+    { class: 'card set-card', href: `#/modelling/${encodeURIComponent(course.id)}` },
+    h('h2', null, t('model.card')),
+    h('p', { class: 'muted' }, t('model.cardInfo', { n: tasks.length, done })),
   );
 }
 

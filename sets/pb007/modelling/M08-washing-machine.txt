@@ -1,0 +1,92 @@
+title: Washing machine: state diagram
+diagram: state
+minutes: 40
+@ D10 s2-14
+@ K s38-43
+
+## Task
+
+Draw the **state diagram of a WashingMachine** object. Use only the attributes and operations listed below in events, guards and actions.
+
+Attributes: `doorClosed` (Boolean), `waterLevel` (0 to 100, in percent), `temperature`, `targetTemperature`, `rinseCount` and `rinsesRequired` (numbers).
+
+Operations: `start()`, `pause()`, `resume()`, `abort()`, `openDoor()`, `closeDoor()`, `lockDoor()`, `unlockDoor()`, `fill()`, `heat()`, `drain()`, `spin()`, `stopAll()`, `beep()`.
+
+Behaviour.
+
+- The machine is **idle** when switched on. In idle, the door can be opened and closed at any time; these two calls change `doorClosed` and do not leave the state. The wash starts with `start()`, only if the door is closed; starting sets `rinseCount` to 0.
+- A running wash is one composite state **running** with the following steps. On entering running, the door is locked.
+  - **Filling** (starting with `fill()`) lasts until `waterLevel` reaches 100.
+  - If `targetTemperature` is above 20, the machine then **heats** (starting with `heat()`) until `temperature` has reached `targetTemperature`. Otherwise it skips heating.
+  - **Washing** lasts 40 minutes.
+  - **Rinsing** starts with `drain()` and lasts 5 minutes. After each rinse `rinseCount` is increased by one. While `rinseCount` is below `rinsesRequired`, another rinse follows; otherwise the machine continues.
+  - **Spinning** (`spin()` while it lasts) lasts 10 minutes.
+- At any step of the wash, `pause()` moves the machine to **paused** (`stopAll()` is called on entry). `resume()` continues in the step that was interrupted. The door stays locked during a pause.
+- At any step of the wash and also while paused, `abort()` ends the wash.
+- A wash ends either after spinning or after `abort()`. The machine then enters **finished**, where the door is unlocked and a beep sounds (both on entry). When the door is opened (`openDoor()`), the machine returns to idle and records that the door is open.
+- The machine is never destroyed.
+
+## Model solution
+
+```plantuml
+@startuml
+[*] --> Idle
+Idle : openDoor() / doorClosed = false
+Idle : closeDoor() / doorClosed = true
+Idle --> Running : start() [doorClosed] / rinseCount = 0
+
+state Running {
+  state choiceHeat <<choice>>
+  state choiceRinse <<choice>>
+  state Filling : entry / fill()
+  state Heating : entry / heat()
+  state Rinsing : entry / drain()
+  state Spinning : do / spin()
+
+  [*] --> Filling
+  Filling --> choiceHeat : waterLevel >= 100
+  choiceHeat --> Heating : [targetTemperature > 20]
+  choiceHeat --> Washing : [targetTemperature <= 20]
+  Heating --> Washing : temperature >= targetTemperature
+  Washing --> Rinsing : after(40 minutes)
+  Rinsing --> choiceRinse : after(5 minutes) / rinseCount = rinseCount + 1
+  choiceRinse --> Rinsing : [rinseCount < rinsesRequired]
+  choiceRinse --> Spinning : [rinseCount >= rinsesRequired]
+}
+Running : entry / lockDoor()
+
+Running --> Paused : pause()
+Running --> Finished : abort()
+Paused : entry / stopAll()
+Paused --> Running[H] : resume()
+Paused --> Finished : abort()
+Spinning --> Finished : after(10 minutes)
+
+Finished : entry / unlockDoor(), beep()
+Finished --> Idle : openDoor() / doorClosed = false
+@enduml
+```
+
+Design decisions. Running is a simple composite state (one region), so `pause()` and `abort()` are drawn once on the boundary and every nested state inherits them. The history pseudo-state lets `resume()` return to the interrupted step. The two decisions (heat or not, another rinse or not) are choice pseudo-states with mutually exclusive guards. `waterLevel >= 100` and `temperature >= targetTemperature` are change events, so they have no square brackets. The completion after Spinning leaves the composite state through a transition from Spinning to Finished, so no empty transition leaves Running. There is no final state, because the machine is never destroyed.
+
+Acceptable alternatives: the choice after Filling replaced by two guarded transitions; the two door calls in Idle written as internal transitions (as here) in any notation that makes clear they do not leave or re-enter Idle; rinsing split into two states for rinse and drain; different operation placement in entry actions as long as every operation from the task is called at the described moment.
+
+Common mistakes: an unlabelled transition from Filling to Heating; `when(5 minutes)` instead of `after(5 minutes)`; `[waterLevel >= 100]` as a guard on an unlabelled transition instead of a change event; two or more transitions for `abort()` from each substate instead of one from Running; `resume()` leading to Running without history (the wash would restart at Filling); attributes or operations that are not in the list (`washTime`, `isLocked`); a final state although the machine is never destroyed; `lockDoor()` as an entry action of Filling (it would be repeated on every rinse); a constructor call on the initial transition.
+
+## Checklist
+
+- (initial-final) A single initial state leads to Idle without any label, and there is no final state. @ K s42
+- (initial-final) Inside Running, an initial pseudo-state points to Filling. @ D10 s3
+- (composite) Running is a composite state containing Filling, Heating, Washing, Rinsing and Spinning. @ D10 s12
+- (composite) pause() and abort() are drawn on the boundary of Running (not on each substate) and abort() also leaves Paused. @ D10 s14
+- (composite) resume() leads back into Running through a history pseudo-state. @ task
+- (composite) Running has the entry action lockDoor() and Finished has the entry action unlockDoor() together with beep(); the door is not unlocked when pausing. @ D10 s4
+- (transitions) After Filling a choice pseudo-state (or two guarded transitions) sends the machine to Heating if targetTemperature > 20 and to Washing otherwise. @ D10 s6
+- (guards) The guards of every choice are mutually exclusive and complete ([targetTemperature > 20] against [targetTemperature <= 20], [rinseCount < rinsesRequired] against [rinseCount >= rinsesRequired]). @ K s40
+- (events) Filling and Heating end with change events (waterLevel >= 100, temperature >= targetTemperature) written without square brackets. @ K s41-42
+- (events) Washing, Rinsing and Spinning end with time events after(40 minutes), after(5 minutes) and after(10 minutes). @ K s39
+- (actions) After each rinse the action rinseCount = rinseCount + 1 is executed before the choice evaluates the guard. @ task
+- (transitions) start() has the guard [doorClosed] and the action rinseCount = 0; openDoor() and closeDoor() in Idle are internal transitions that only set doorClosed. @ D10 s4
+- (events) All call events and actions have parentheses and use only the listed operations and attributes. @ K s38-39
+- (states) The diagram has no state for other objects (such as the door) and no unnecessary states without actions or events. @ K s42
+- (transitions) The finished state is entered both from Spinning (after 10 minutes) and from abort(); openDoor() then leads from Finished to Idle with doorClosed = false. @ task

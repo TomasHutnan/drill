@@ -1,0 +1,142 @@
+title: Cafe table orders: sequence diagram
+diagram: sequence
+minutes: 30
+@ D07 s3-10
+@ K s60-73
+
+## Task
+
+A cafe lets guests build their order on a terminal at the table. The terminal forwards every request of the guest to the `OrderCatalog`, so the first message of each request goes to the catalog. The class diagram below is given. Draw ONE sequence diagram of the scenario below, using only the given classes and operations, with the arguments shown there.
+
+Scenario, started by the guest (the actor is the person at the table; the actor is not a class of the diagram):
+
+1. The guest adds `qty` pieces of the dish `itemName` to the open order `orderId` by calling `addItem`. The catalog finds the order among its orders and asks the menu for the dish. It then asks the dish whether it is available. If the dish is available, the order adds a new line: the order creates a new `OrderLine` for the dish and the quantity, and `addItem` returns `true`. Otherwise nothing is added and `addItem` returns `false`.
+2. The guest closes the order by calling `closeOrder` with `orderId` and the loyalty card number `cardNo`. The catalog finds the order and then looks up the loyalty card (`findCard` returns no card when the number is unknown). Only when a card was found, the catalog reads the discount percentage of the card and applies it to the order. The catalog then asks the order for its total. The order computes the total by asking every one of its lines for its subtotal. Calls made inside `getSubtotal` are not modelled. The total is returned to the guest.
+
+Drawing rules for this task:
+
+- Show the return of every operation that has a return value; returns of operations without a return value may be omitted.
+- Do not call an operation inside a message argument or inside a fragment condition: store the result in a name first and use that name.
+- Storing a new object in a collection attribute of its owner is not drawn as a message.
+- Both parts of the scenario go into the same diagram, one after the other.
+
+## Given
+
+```plantuml
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+class OrderCatalog {
+  +addItem(orderId : Integer, itemName : String, qty : Integer) : Boolean
+  +closeOrder(orderId : Integer, cardNo : String) : Real
+  +findOrder(orderId : Integer) : Order
+  +findCard(cardNo : String) : LoyaltyCard
+}
+class Menu {
+  +findItem(name : String) : MenuItem
+}
+class MenuItem {
+  -name : String
+  -price : Real
+  -available : Boolean
+  +isAvailable() : Boolean
+  +getPrice() : Real
+}
+class Order {
+  -id : Integer
+  -tableNo : Integer
+  -discountPercent : Integer
+  +addLine(item : MenuItem, qty : Integer)
+  +applyDiscount(percent : Integer)
+  +computeTotal() : Real
+}
+class OrderLine {
+  -qty : Integer
+  +OrderLine(item : MenuItem, qty : Integer)
+  +getSubtotal() : Real
+}
+class LoyaltyCard {
+  -cardNo : String
+  -discountPercent : Integer
+  +getDiscountPercent() : Integer
+}
+OrderCatalog "1" --> "1\nmenu" Menu
+OrderCatalog "1" --> "0..*\norders" Order
+OrderCatalog "1" --> "0..*\ncards" LoyaltyCard
+Menu "1" --> "0..*\nitems" MenuItem
+Order "1" --> "0..*\nlines" OrderLine
+OrderLine "0..*" --> "1\nitem" MenuItem
+@enduml
+```
+
+## Model solution
+
+```plantuml
+@startuml
+hide footbox
+actor "<u>guest : Guest</u>" as guest
+participant "<u>catalog : OrderCatalog</u>" as catalog
+participant "<u>menu : Menu</u>" as menu
+participant "<u>order : Order</u>" as order
+participant "<u>item : MenuItem</u>" as item
+participant "<u>card : LoyaltyCard</u>" as card
+participant "<u>line : OrderLine</u>" as line
+
+guest -> catalog : addItem(orderId, itemName, qty)
+catalog -> catalog : findOrder(orderId)
+catalog -->> catalog : order
+catalog -> menu : findItem(itemName)
+menu -->> catalog : item
+catalog -> item : isAvailable()
+item -->> catalog : available
+alt [available]
+  catalog -> order : addLine(item, qty)
+  create participant "<u>newLine : OrderLine</u>" as newLine
+  order -->> newLine ** : OrderLine(item, qty)
+  catalog -->> guest : true
+else [else]
+  catalog -->> guest : false
+end
+
+guest -> catalog : closeOrder(orderId, cardNo)
+catalog -> catalog : findOrder(orderId)
+catalog -->> catalog : order
+catalog -> catalog : findCard(cardNo)
+catalog -->> catalog : card
+opt [card != null]
+  catalog -> card : getDiscountPercent()
+  card -->> catalog : percent
+  catalog -> order : applyDiscount(percent)
+end
+catalog -> order : computeTotal()
+loop [for each line in lines]
+  order -> line : getSubtotal()
+  line -->> order : subtotal
+end
+order -->> catalog : total
+catalog -->> guest : total
+@enduml
+```
+
+Design decisions: the guest talks only to `OrderCatalog` (the managing class), which finds the objects and delegates the work to them. `findOrder` and `findCard` belong to the catalog itself, so they are self-calls; `findItem` belongs to `Menu`. The item and the order are found first and then used as lifelines (they are not created). Only the new line is created, and the creation message calls the constructor `OrderLine(item, qty)`. It is sent by the order, because `addLine` is an operation of `Order`; the new lifeline starts at the level of the creation message.
+
+Acceptable alternatives: the lifeline `line` in the loop stands for each existing line of the order and the lifeline `newLine` is the line created in part 1, so two lifelines of type `OrderLine` are fine (one lifeline for both is also accepted if the diagram stays readable). The `else` operand may be written `[not available]`. The condition `[card != null]` may be written `[card found]`. Returns of `addLine` and `applyDiscount` may be drawn or omitted. The diagram may be split with a second frame for `closeOrder` if the two parts are clearly labelled.
+
+Common mistakes: calling `isAvailable()` from the guest or from the menu; sending `addLine` from the catalog directly to `OrderLine` (it has no such operation); using the operation `findCard()` in the condition of the `opt`; drawing the loop around `computeTotal` instead of inside it; using `«create»` for the order or for the item that already exist; writing `addLine(item)` without the quantity; an `alt` with no condition on one operand; dashed arrows for calls or solid arrows for returns.
+
+## Checklist
+
+- (participants) The actor has a name and a colon, for example `guest : Guest`, and every lifeline is written as `name : Type`. @ K s60
+- (participants) There are lifelines for `OrderCatalog`, `Menu`, `Order`, `MenuItem`, `LoyaltyCard` and `OrderLine`, and no lifeline for a class outside the given diagram (no "System" lifeline). @ K s65
+- (messages) The first message of each part goes from the guest to the lifeline of `OrderCatalog` and is `addItem` or `closeOrder` respectively. @ task
+- (consistency) Every message is an operation of the class of the receiving lifeline, for example `findItem` goes to `Menu` and `findCard` is a self-call on the catalog. @ K s64
+- (arguments) Every message shows its arguments, for example `addLine(item, qty)` and `OrderLine(item, qty)`. @ K s62
+- (messages) Calls are synchronous (filled arrowheads) and the returns of value-returning operations are dashed arrows. @ K s61
+- (returns) The returns of `findOrder`, `findItem`, `isAvailable`, `getDiscountPercent`, `computeTotal` and `getSubtotal` are shown as dashed arrows, and each result that is needed later (the order, the item, the availability, the percentage) is used by name; the `subtotal` returned by `getSubtotal` is only shown, because no given operation takes it. @ K s61
+- (messages) The order and the item are found (by `findOrder` and `findItem`) before a message is sent to them. @ K s63
+- (fragments) The availability check is an `alt` fragment with a condition on every operand, and the first operand holds `addLine` and the creation of the line. @ K s69
+- (creation) The new `OrderLine` is created with a creation message that calls the constructor, the lifeline starts at the level of that message, and no other lifeline is created. @ K s65
+- (fragments) The discount is in an `opt` fragment whose condition is written in the fragment head, not before a message. @ K s66-67
+- (fragments) The loop over lines has a loop condition in its head, contains only `getSubtotal` and its return, and is placed inside `computeTotal`. @ K s69
+- (fragments) No operation is called in a fragment condition and no operation is called inside an argument. @ K s70-71
+- (requirements) The discount is read and applied only when a card was found, and `addItem` returns `true` or `false` depending on availability. @ task

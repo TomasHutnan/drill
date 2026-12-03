@@ -1,0 +1,146 @@
+title: Gym class booking: sequence diagram
+diagram: sequence
+minutes: 40
+@ D07 s3-10
+@ K s60-73
+
+## Task
+
+A gym sells credits. A member spends one credit to book a place in a group class (a `ClassSession`). When the class is full, the member joins its waiting list instead and pays nothing. The members use a mobile app that forwards each request to the `BookingDesk`, so the first message of the scenario goes to the desk. The class diagram below is given. Draw ONE sequence diagram of the scenario below, using only the given classes and operations, with the arguments shown there.
+
+Scenario, started by a client (the actor is the person holding the phone; do not confuse it with the `Member` object, and the actor is not a class of the diagram). The client calls `bookClass` with a member number `memberNo` and a session id `sessionId`:
+
+1. The desk finds the member and the class session by their keys.
+2. The desk asks the member whether the member has any credit left. If not, nothing else happens and the call returns the text `"refused"`.
+3. Otherwise the desk asks the session whether it has a free place.
+4. If there is a free place, the desk creates a `Booking` for the member and the session, and the session stores it. The desk then takes one credit from the member. If the member wants e-mail notifications, the desk reads the member's e-mail address and asks the `Notifier` to send the text `"Booking confirmed"` to it. The call returns `"booked"`.
+5. If the class is full, the desk creates a `WaitingEntry` for the member and the session, and the session stores it on its waiting list. No credit is taken, nobody is notified, and the call returns `"waitlisted"`.
+
+Drawing rules for this task:
+
+- Show the return of every operation that has a return value; returns of operations without a return value may be omitted.
+- Do not call an operation inside a message argument or inside a fragment condition: store the result in a name first and use that name.
+- Storing a new object in a collection attribute of its owner is not drawn as a message, but an operation that does it (such as `addBooking`) is called when the diagram has it.
+- Calls made inside operations other than `bookClass` are not modelled.
+
+## Given
+
+```plantuml
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+class BookingDesk {
+  +bookClass(memberNo : String, sessionId : Integer) : String
+  +findMember(memberNo : String) : Member
+  +findSession(sessionId : Integer) : ClassSession
+}
+class Member {
+  -memberNo : String
+  -name : String
+  -email : String
+  -credits : Integer
+  -emailOptIn : Boolean
+  +hasCredits() : Boolean
+  +useCredit()
+  +wantsEmail() : Boolean
+  +getEmail() : String
+}
+class ClassSession {
+  -id : Integer
+  -title : String
+  -startsAt : DateTime
+  -capacity : Integer
+  +hasFreeSpot() : Boolean
+  +addBooking(booking : Booking)
+  +addToWaitingList(entry : WaitingEntry)
+  +getTitle() : String
+}
+class Booking {
+  -bookedAt : DateTime
+  +Booking(member : Member, session : ClassSession)
+}
+class WaitingEntry {
+  -joinedAt : DateTime
+  +WaitingEntry(member : Member, session : ClassSession)
+}
+class Notifier {
+  +sendMessage(email : String, text : String)
+}
+BookingDesk "1" --> "0..*\nmembers" Member
+BookingDesk "1" --> "0..*\nsessions" ClassSession
+BookingDesk "1" --> "1\nnotifier" Notifier
+ClassSession "1\nsession" <--> "0..*\nbookings" Booking
+ClassSession "1" --> "0..*\nwaitingList" WaitingEntry
+Booking "0..*" --> "1\nmember" Member
+WaitingEntry "0..*" --> "1\nmember" Member
+@enduml
+```
+
+## Model solution
+
+```plantuml
+@startuml
+hide footbox
+actor "<u>client : Client</u>" as client
+participant "<u>desk : BookingDesk</u>" as desk
+participant "<u>member : Member</u>" as member
+participant "<u>session : ClassSession</u>" as session
+participant "<u>notifier : Notifier</u>" as notifier
+
+client -> desk : bookClass(memberNo, sessionId)
+desk -> desk : findMember(memberNo)
+desk -->> desk : member
+desk -> desk : findSession(sessionId)
+desk -->> desk : session
+desk -> member : hasCredits()
+member -->> desk : enoughCredit
+alt [enoughCredit]
+  desk -> session : hasFreeSpot()
+  session -->> desk : spotFree
+  alt [spotFree]
+    create participant "<u>booking : Booking</u>" as booking
+    desk -->> booking ** : Booking(member, session)
+    desk -> session : addBooking(booking)
+    desk -> member : useCredit()
+    desk -> member : wantsEmail()
+    member -->> desk : wantsMail
+    opt [wantsMail]
+      desk -> member : getEmail()
+      member -->> desk : email
+      desk -> notifier : sendMessage(email, "Booking confirmed")
+    end
+    desk -->> client : "booked"
+  else [no free place]
+    create participant "<u>entry : WaitingEntry</u>" as entry
+    desk -->> entry ** : WaitingEntry(member, session)
+    desk -> session : addToWaitingList(entry)
+    desk -->> client : "waitlisted"
+  end
+else [no credit]
+  desk -->> client : "refused"
+end
+@enduml
+```
+
+Design decisions: `BookingDesk` is the managing class, so it does the finding (self-calls) and orchestrates the rest; the member and the session are then ordinary lifelines because they exist before the scenario. The two alternatives are nested: the credit check is the outer `alt`, the free-place check is the inner `alt`. The e-mail is an `opt` inside the "booked" operand, because there is only one branch (a plain `alt` with one operand would be a mistake). `Booking` and `WaitingEntry` are created with their constructors by the desk, and then handed to the session with `addBooking` and `addToWaitingList`, which is how the new object gets linked to the session (the member link is set by the constructor arguments).
+
+Acceptable alternatives: the returns of `bookClass` may be drawn at the end of each branch (as here) or on the frame's last message of the branch, but each branch must return its own text. `useCredit` may come before `addBooking`. A single flat `alt` with three operands is not possible without calling `hasFreeSpot` for members who have no credit, which the scenario does not do, so the nested form is the intended one. The text constants may be written with or without quotes, and the `else` operand may carry any clear condition such as `[no credit]`.
+
+Common mistakes: sending `useCredit` in the waiting-list branch; an `opt` with an `else` part; calling `getEmail()` inside the arguments of `sendMessage`; calling `hasCredits()` in the condition of the `alt` instead of storing the result first; creating the member or the session with a creation message; forgetting the constructor arguments; sending `addBooking` from the member instead of from the desk; sending a message to `Notifier` without the e-mail address; adding `getTitle` to the diagram (it is not needed).
+
+## Checklist
+
+- (participants) The actor is named and has a colon (`client : Client`), and it is not drawn as the `Member` lifeline. @ K s60
+- (participants) Lifelines exist for `BookingDesk`, `Member`, `ClassSession` and `Notifier`, and every lifeline is written as `name : Type`. @ K s60
+- (messages) The first message goes from the actor to `BookingDesk` and is `bookClass(memberNo, sessionId)`. @ task
+- (messages) The member and the session are found by `findMember` and `findSession` on the desk (self-calls) before any message is sent to them. @ K s63
+- (consistency) Every message is an operation of the receiver's class with the arguments from the class diagram, for example `sendMessage(email, text)` goes to `Notifier`. @ K s65
+- (arguments) Messages carry the arguments, for example `addBooking(booking)` and `Booking(member, session)`, and no message is called inside another message's argument. @ K s70
+- (fragments) The credit check is an `alt` with conditions on both operands, and the free-place check is a second `alt` nested in its first operand. @ K s69
+- (fragments) The e-mail part is an `opt` with the condition in its head and contains `getEmail` and `sendMessage` only. @ K s66
+- (fragments) The conditions of the fragments use names holding earlier results, not calls of operations. @ K s71
+- (creation) `Booking` and `WaitingEntry` are created with creation messages that call the constructors, each lifeline starts at the level of its creation message, and each is created in the right branch. @ K s64-65
+- (creation) The member and the session lifelines are not created and have no creation message. @ K s62
+- (returns) Returns are dashed arrows with a name (or the text) for `hasCredits`, `hasFreeSpot`, `wantsEmail`, `getEmail` and for `bookClass` in every branch. @ K s61
+- (requirements) A credit is taken only in the "booked" branch, the notifier is called only when the member wants e-mails, and the waiting-list branch has no credit and no notification. @ task
+- (requirements) The three return texts `"refused"`, `"booked"` and `"waitlisted"` are in the right branches. @ task
