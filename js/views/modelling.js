@@ -186,7 +186,9 @@ export function taskView(id) {
     onClick: () => {
       solution.hidden = !solution.hidden;
       reveal.textContent = solution.hidden ? t('model.show') : t('model.hide');
+      reveal.setAttribute('aria-expanded', String(!solution.hidden));
     },
+    'aria-expanded': 'false',
   }, t('model.show'));
   return h(
     'div', { class: 'stack' },
