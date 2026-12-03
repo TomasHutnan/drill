@@ -1,0 +1,49 @@
+title: Modelling demo 7 – Interaction diagrams
+tags: UML
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) modelling demo slides. Not affiliated with the course or
+# its teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[sum] Which statements about messages in a sequence diagram are correct?
+@ D07 s5
+- A message return is a solid line with a filled arrowhead pointing back to the sender.
+  > Wrong, a return is a dashed line with an open arrowhead.
+* A lost message is drawn as an arrow ending in a filled circle, since it fails to reach its destination.
+  > Right, arrow into a filled circle means lost.
+- A found message is one that was sent but never reached its destination.
+  > Wrong, that is a lost message; a found message comes from outside the scope of the interaction.
+* A synchronous call is drawn as a solid line with a filled arrowhead, and the sender waits until the receiver finishes.
+  > Right, that is the semantics of a synchronous message.
+- An asynchronous send is drawn as a dashed line, and the sender waits for the receiver.
+  > Wrong, it is a solid line with an open arrowhead and the sender does not wait.
+
+[exact] In a sequence diagram, the body of an activity must run once, and then repeat as long as a Boolean condition holds. Which loop expression expresses this (like a repeat-while loop in code)?
+@ D07 s8-9
+- loop *
+  > Wrong, this is an infinite loop.
+- loop [ booleanExpression ]
+  > Wrong, this is a while loop: the condition is checked first, so the body may run zero times.
+* loop 1, * [ booleanExpression ]
+  > Right, min = 1 forces one run, then it repeats while the condition is true.
+- loop n
+  > Wrong, this repeats a fixed number n of times, with no condition.
+- loop [ for each object in collection ]
+  > Wrong, this runs the body once per object in a collection.
+
+[sum] Which statements about interaction diagrams and combined fragments are correct?
+@ D07 s2, s7-8, s11-12
+* Communication diagrams emphasize the structural relationships between objects and are semantically weaker than sequence diagrams.
+  > Right, they make the links explicit but express less than sequence diagrams.
+- A loop fragment without min, max and condition executes its body exactly once.
+  > Wrong, a loop without those is an infinite loop.
+* An opt fragment has a single operand that executes if its condition is true.
+  > Right, opt corresponds to IF .. THEN.
+- In an alt fragment, the [else] operand executes in addition to the operand whose condition is true.
+  > Wrong, else executes only when none of the other conditions is true.
+* In a communication diagram, parallel message sends are shown with the parallel iteration specifier *//.
+  > Right, * is iteration and *// is its parallel form.

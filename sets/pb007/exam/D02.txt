@@ -1,0 +1,49 @@
+title: Modelling demo 2 – Activity diagram
+tags: UML
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) modelling demo slides. Not affiliated with the course or
+# its teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] After a fork, the flows "Market product" and "Manufacture product" run concurrently. The action "Sell product" must start only once both have finished. Which node should join the two flows?
+@ D02 s9, s10
+- Decision node
+  > Wrong, a decision selects one output edge by guards; it does not synchronise flows.
+- Merge node
+  > Wrong, a merge lets through any one of its input edges, so "Sell product" could start after only one flow.
+- Flow final node
+  > Wrong, it ends a single flow without any synchronisation.
+* Join node
+  > Right, a join offers a token only when tokens are on all incoming edges.
+- Initial node
+  > Wrong, it only marks where the activity starts.
+
+[sum] Which statements about decision and merge nodes are true?
+@ D02 s8, s10
+* A merge node has two or more incoming edges and exactly one outgoing edge.
+  > Right, it lets through any one of the alternative incoming flows.
+* The keyword else marks the path taken when none of the guards is true.
+  > Right, it is the fallback edge of the decision.
+- A merge node waits until tokens have arrived on all its incoming edges.
+  > Wrong, that is the behaviour of a join, not of a merge.
+- A decision node has several incoming edges and one outgoing edge.
+  > Wrong, that is the shape of a merge; a decision has one input and two or more outputs.
+* The guard conditions on the outgoing edges of a decision node must be mutually exclusive.
+  > Right, exactly one edge may be taken for a given token.
+
+[exact] Which statements about activity diagram nodes are true?
+@ D02 s9, s10, s11
+* An activity final node terminates the whole activity.
+  > Right, all flows of the activity end.
+- A fork node has two or more incoming edges and exactly one outgoing edge.
+  > Wrong, that describes a join; a fork has one incoming edge and replicates the token on several outputs.
+- An accept event action without an input edge is enabled only after the previous action has finished.
+  > Wrong, with no input edge it starts together with its activity and is always enabled.
+* A flow final node terminates only its own flow; the other flows are unaffected.
+  > Right, this is the difference from the activity final node.
+- A send signal action waits until the receiver confirms that the signal arrived.
+  > Wrong, signals are sent asynchronously and the sender does not wait for confirmation.

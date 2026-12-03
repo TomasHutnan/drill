@@ -1,0 +1,49 @@
+title: Modelling demo 1 – Use case diagram
+tags: UML
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) modelling demo slides. Not affiliated with the course or
+# its teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[sum] Which statements about «include» and «extend» between use cases are true?
+@ D01 s25, s27
+* A base use case is already complete without its extensions.
+  > Right, extensions only insert optional behaviour at extension points.
+- In an «include» relationship the arrow runs from the included use case to the base use case.
+  > Wrong, it runs from the base use case to the included one (ChangeEmployeeDetails to FindEmployeeDetails).
+* In an «extend» relationship the arrow runs from the extension use case to the base use case.
+  > Right, e.g. IssueFine extends ReturnBook, so the arrow starts at IssueFine.
+- The base use case of an «extend» relationship has to know which use cases extend it.
+  > Wrong, the base provides extension points but does not know about the extensions.
+* A base use case is not complete without the use case it «include»s.
+  > Right, the included behaviour is factored out but still belongs to the base's flow.
+
+[exact] In a library system, the use case ReturnBook is complete by itself. Only when the returned book is overdue should the system also issue a fine, and ReturnBook should not depend on that. Which modelling fits best?
+@ D01 s27, s28
+* IssueFine «extend» ReturnBook, with an extension point such as overdueBook in ReturnBook.
+  > Right, optional behaviour inserted into a complete base use case at a named extension point.
+- ReturnBook is a generalisation of IssueFine.
+  > Wrong, generalisation means a child is a more specific form of its parent, which a fine is not.
+- IssueFine «include» ReturnBook.
+  > Wrong, besides being the wrong relationship, the arrow would run from the fine to the return.
+- ReturnBook «extend» IssueFine.
+  > Wrong, this reverses the roles: it would make IssueFine the base use case.
+- ReturnBook «include» IssueFine.
+  > Wrong, include is for behaviour the base needs to be complete, and the fine is optional.
+
+[sum] Which of the following statements about use case modelling are true?
+@ D01 s8, s9, s13, s19, s23
+- A use case diagram shows which actor is the primary one for each use case.
+  > Wrong, only the textual specification tells primary from secondary actors.
+* A child actor inherits the use case associations of its ancestor actor.
+  > Right, descendant actors inherit the roles and relationships to use cases of the ancestor.
+* A non-human thing, such as the passage of time, can be an actor.
+  > Right, the slides show Time as an actor for behaviour that happens at a fixed time.
+- After an alternative flow has handled an error, it rejoins the main flow.
+  > Wrong, alternative flows never return to the main flow.
+* Use cases are named with verbs or verb phrases.
+  > Right, they describe something that happens, e.g. PaySalesTax.

@@ -1,0 +1,97 @@
+title: Lecture 5 – Data modelling and management
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] An application stores product records as JSON. Products have very different sets of fields, and the team needs to filter by the value of several fields and to change one field in place without rewriting the whole record. Which database type fits best?
+@ L05 s16, s18
+- Column-family database
+  > Wrong, aimed at enormous, structured, volatile data (IoT, analytics), not at per-field filtering of free-form records.
+* Document database
+  > Right, documents may differ in structure, can be filtered by field values and modified in place.
+- Key-value database
+  > Wrong, it offers only get/put/delete by key and is not optimised for querying by value.
+- Relational database
+  > Wrong, every row must have the same columns and the schema is fixed before data is added.
+- Graph database
+  > Wrong, meant for data whose main value is the relations between nodes.
+
+[sum] Which statements about relational databases are correct?
+@ L05 s12, s14
+* Each row is identified by a unique key.
+  > Right, each row has a unique identifier.
+- Rows in one table may freely have different sets of columns.
+  > Wrong, that is a property of column-family and document stores.
+- Data is accessed only through get, put and delete commands on keys.
+  > Wrong, that describes key-value stores; relational databases use SQL.
+- Data is stored as nodes and edges.
+  > Wrong, that is the graph database model.
+* Every row of a table has the same set of columns.
+  > Right, this is what distinguishes it from the column-family type, where rows may differ.
+* The schema has to be defined before any data can be added.
+  > Right, relationships between tables and field types must be defined up front.
+
+[exact] Which option matches every system with the non-relational database type the lecture lists for it?
+@ L05 s16, s17, s18, s19
+- Shopping cart of an e-shop: key-value. Sensor data from the Internet of Things: document. User profiles: column-family. Fraud detection: graph.
+- Shopping cart of an e-shop: graph. Sensor data from the Internet of Things: document. User profiles: column-family. Fraud detection: key-value.
+- Shopping cart of an e-shop: document. Sensor data from the Internet of Things: key-value. User profiles: graph. Fraud detection: column-family.
+- Shopping cart of an e-shop: column-family. Sensor data from the Internet of Things: graph. User profiles: key-value. Fraud detection: document.
+* Shopping cart of an e-shop: key-value. Sensor data from the Internet of Things: column-family. User profiles: document. Fraud detection: graph.
+  > Right: carts are listed under key-value, IoT under column-family, user profiles under document, fraud detection under graph.
+> The other options each swap at least one pair, e.g. IoT is not a document use case and user profiles are not a column-family use case on the slides.
+
+[sum] Which of the following correctly describe a "V" of big data as presented in the lecture?
+@ L05 s10
+* Veracity: the data is validated and verified.
+* Variety: the data comes from various sources and in various formats.
+* Velocity: the data is generated very fast.
+* Volume: the size of the data is enormous.
+- Veracity: the size of the data is enormous.
+  > Wrong, that is Volume; Veracity is about validated and verified data.
+- Volume: the data comes from various sources and in various formats.
+  > Wrong, that is Variety.
+> Volume, Velocity, Variety, Veracity with those descriptions: right, as defined on the slide.
+
+[sum] Which statements about data management and data governance are correct?
+@ L05 s20, s21, s22
+* Minimising risks and implementing compliance requirements are key goals of data governance.
+  > Right, both are listed among the goals.
+* Data management covers the whole lifecycle of a data asset, from creation to retirement.
+  > Right, from the first creation to the final retirement.
+- Data governance is mainly about choosing which database vendor to buy.
+  > Wrong, governance is a set of principles and practices, not a product decision.
+* Data governance matters most in large enterprises.
+  > Right, that is where security, compliance and business performance benefit most.
+* Data governance involves people, processes and technologies that keep data correct, complete, secure and discoverable.
+  > Right, with quality maintained through the whole lifecycle.
+- Collecting a lot of data is enough to turn it into value, so management is optional.
+  > Wrong, the lecture says companies that collect well but manage badly do not turn raw data into value.
+
+[exact] Which order of data lifecycle stages follows the cycle shown in the lecture?
+@ L05 s23
+* Create, Store, Use, Share, Archive, Destroy
+- Store, Create, Use, Share, Archive, Destroy
+- Create, Use, Store, Share, Archive, Destroy
+- Create, Store, Use, Archive, Share, Destroy
+- Create, Store, Share, Use, Destroy, Archive
+> Only the first option follows the cycle on the slide; the others swap stages: use/store; share/use and destroy/archive; create/store; archive/share. Archiving always comes after sharing and before destruction.
+
+[sum] Which pairs of a use case or product and the NoSQL database type used for it are correct?
+@ L05 s15-19
+- HBase: key-value database.
+  > Wrong, it is given as an example of a column-based database.
+* Recommendation systems: graph database.
+  > Right, graph databases are used for relations between nodes.
+- Content management: column-family database.
+  > Wrong, it is listed under document databases.
+* Caching: key-value database.
+  > Right, listed among the key-value uses.
+- Stock market data: document database.
+  > Wrong, it is listed under column-family databases.

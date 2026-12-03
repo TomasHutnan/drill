@@ -9,7 +9,31 @@
       "title": "PB007 Software Engineering",
       "semester": "Podzim 2026 (Autumn 2026)",
       "sets": [
-        "pb007/exam.txt"
+        {
+          "id": "pb007/exam",
+          "title": "PB007 Software Engineering – exam practice",
+          "files": [
+            "pb007/exam/L01.txt",
+            "pb007/exam/L02.txt",
+            "pb007/exam/L03.txt",
+            "pb007/exam/L04.txt",
+            "pb007/exam/L05.txt",
+            "pb007/exam/L06.txt",
+            "pb007/exam/L07.txt",
+            "pb007/exam/L08.txt",
+            "pb007/exam/L09.txt",
+            "pb007/exam/L10.txt",
+            "pb007/exam/L11.txt",
+            "pb007/exam/D01.txt",
+            "pb007/exam/D02.txt",
+            "pb007/exam/D04.txt",
+            "pb007/exam/D05.txt",
+            "pb007/exam/D06.txt",
+            "pb007/exam/D07.txt",
+            "pb007/exam/D08.txt",
+            "pb007/exam/D10.txt"
+          ]
+        }
       ]
     }
   ]

@@ -31,13 +31,17 @@ function scramble(list) {
   return result;
 }
 
-export function mistakes(set, attempts) {
+// The questions of the chosen parts (files) of a multi-file set; all of them when none are chosen.
+export const inParts = (set, parts) =>
+  set.parts && parts ? set.questions.filter((q) => parts.includes(q.part)) : set.questions;
+
+export function mistakes(set, attempts, parts) {
   const stats = questionStats(attempts);
-  return set.questions.filter((q) => isMistake(stats.get(q.id)));
+  return inParts(set, parts).filter((q) => isMistake(stats.get(q.id)));
 }
 
 export function createSession(set, cfg, attempts) {
-  let pool = cfg.pool === 'wrong' ? mistakes(set, attempts) : set.questions;
+  let pool = cfg.pool === 'wrong' ? mistakes(set, attempts, cfg.parts) : inParts(set, cfg.parts);
   if (cfg.shuffleQuestions) pool = shuffle(pool);
   if (cfg.count) pool = pool.slice(0, cfg.count);
 

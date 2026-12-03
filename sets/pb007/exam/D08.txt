@@ -1,0 +1,36 @@
+title: Modelling demo 8 – Package, component and deployment diagrams
+tags: UML
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) modelling demo slides. Not affiliated with the course or
+# its teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[sum] Which statements about component diagram notation are correct?
+@ D08 s12-15
+* A provided interface says that a classifier implements the services defined in the interface.
+  > Right, e.g. Book and CD provide the Borrow interface.
+- A required interface says that a classifier implements the interface, so it is drawn as a lollipop on the class.
+  > Wrong, a required interface means the classifier uses the interface (socket or dependency).
+- A port is an artifact that is deployed onto a node.
+  > Wrong, a port is an interaction point of a classifier that groups a cohesive set of provided and required interfaces.
+* An assembly connector joins a required interface of one classifier to a provided interface of another.
+  > Right, it connects the socket with the lollipop.
+- In lollipop style notation, the operations of the interface are listed next to the lollipop.
+  > Wrong, the lollipop notation cannot show interface operations or attributes; class style does.
+
+[exact] Which statements about packages and deployment diagrams are correct?
+@ D08 s3, s19-22
+* Artifacts are the physical level and provide the physical manifestation of one or more components.
+  > Right, components are logical, artifacts (e.g. a JAR file) are physical.
+* Artifact instances are deployed on node instances.
+  > Right, in the instance form, artifact instances sit on node instances.
+* In an instance form deployment diagram, node instances have underlined names such as JimsPC:WindowsPC.
+  > Right, underlined names mark instances.
+- A descriptor form deployment diagram shows the actual physical machines, each as a separate node.
+  > Wrong, descriptor form nodes are types of hardware or environments; actual machines are node instances.
+- In UML 2, a package is a physical unit that is deployed onto a node as one file.
+  > Wrong, a package is a purely logical grouping of model elements; artifacts are what gets deployed.

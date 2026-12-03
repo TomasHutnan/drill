@@ -1,0 +1,177 @@
+title: Lecture 6 – High-level design
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] In a monitoring design, component A periodically emits a message and component B listens for it. When the messages stop, B notifies the fault correction component. Which run-time fault detection tactic is this?
+@ L06 s12
+- Active redundancy
+  > Wrong, that is a fault tolerance tactic, not a detection tactic.
+* Heartbeat
+  > Right, a periodic emission with a listener (dead man timer).
+- Monitoring and event processing
+  > Wrong, it collects and logs events that may signal problems.
+- Acceptance test
+  > Wrong, it checks individual methods or code fragments and raises a signal, possibly an exception.
+- Ping/echo
+  > Wrong, one component sends a ping and expects an echo within a time limit; here messages are emitted unprompted.
+
+[sum] Which pairs of a practice or property and its dependability category are correct?
+@ L06 s9, s10, s12, s13
+- Acceptance tests: fault tolerance
+  > Wrong, acceptance tests are a run-time fault detection tactic.
+- Ping/echo: fault avoidance
+  > Wrong, it is a run-time technique, therefore fault detection.
+* Heartbeat: fault detection
+  > Right, a run-time detection technique.
+- A well-defined, repeatable development process: fault detection
+  > Wrong, it is a fault avoidance measure that minimises the number of faults.
+* Verification and validation before delivery: fault avoidance
+  > Right, faults are found and removed before deployment.
+* Designing so that faults in delivered software do not lead to system failure: fault tolerance
+  > Right, this is the definition of fault tolerance.
+
+[exact] A system runs several redundant components. All of them receive every event and process it in parallel, so they are all in the same state, and the response of only one (usually the first) is used. Which tactic is this?
+@ L06 s16
+- Checkpoint/rollback
+  > Wrong, it records a consistent state to which the system can be restored.
+* Active redundancy
+  > Right, also called hot restart.
+- Voting
+  > Wrong, redundant processors compute an output value and a voter picks the non-deviant result; here one response is simply used.
+- Passive redundancy
+  > Wrong, there only the primary responds and informs the standbys of state updates.
+- N-version programming
+  > Wrong, it compares results of independently built versions by majority.
+
+[sum] Which statements about the N-version programming pattern are correct?
+@ L06 s17
+- All versions are the same code deployed on different hardware.
+  > Wrong, the point is diverse implementations.
+- Only one version is active and the others wait as standbys for a failure.
+  > Wrong, that is passive redundancy.
+* An output selector uses voting and the majority result is taken as correct.
+  > Right, the agreed result is the output.
+* Several versions of the system run the same computation at the same time.
+  > Right, they run at the same time.
+- The version that answers first is always selected.
+  > Wrong, that is active redundancy; N-version compares the results.
+* The versions should be built by different teams to avoid repeating the same mistake.
+  > Right, otherwise the same fault would appear in all versions.
+
+[sum] Which statements about redundancy and diversity are correct?
+@ L06 s14, s18
+- Protection systems should reuse the technology of the system they protect, so that they stay consistent with it.
+  > Wrong, they should be diverse and use different technology from the controlled software.
+* Using different operating systems for different servers is an example of diversity.
+  > Right, the lecture's own example.
+* Adding both can increase complexity, which can itself raise the chance of errors.
+  > Right, some engineers therefore prefer simplicity and extensive V&V.
+* Redundancy means keeping more than one version of a critical component so that a backup exists.
+  > Right, as described.
+- Diversity means keeping several identical copies of a component ready.
+  > Wrong, that is redundancy, not diversity.
+* Diversity means providing the same functionality in different ways so that components do not fail in the same way.
+  > Right, same functionality, different implementation.
+
+[exact] When designing an architecture for security, the lecture names two potentially conflicting issues, protection and distribution. Which statement describes the conflict?
+@ L06 s21, s23
+- Protecting assets makes attacks harder, but distributing them removes the effect of denial of service attacks completely.
+  > Wrong, distribution limits the effect of a successful attack and matters when DoS risk is high, but does not remove it.
+- Both are only relevant to systems with a single central database.
+  > Wrong, distribution is about spreading assets, so it concerns the opposite situation.
+- Protection concerns the physical location of assets, whereas distribution concerns passwords.
+  > Wrong, protection is about organising the system so critical assets resist external attack.
+- Distribution improves usability, whereas protection improves performance.
+  > Wrong, no such claim; distribution mainly limits the effects of an attack.
+* Distributed assets are more expensive to protect, and strong protection may compromise usability and performance.
+  > The lecture states exactly this cost trade-off.
+
+[sum] A layered protection architecture protects patient records. Which pairs of a mechanism and the level it belongs to are correct?
+@ L06 s22
+- Record access authorization: platform level
+  > Wrong, it is record level.
+* Record encryption: record level
+  > Right, invoked when specific information is requested.
+- File integrity management: application level
+  > Wrong, listed at the platform level (record integrity management is the record-level one).
+* Database login: application level
+  > Right, a protection mechanism inside the application.
+- Transaction management: record level
+  > Wrong, listed at the application level.
+* System authentication: platform level
+  > Right, a top-level control on the platform.
+
+[sum] Which designs follow the security guidelines from the lecture?
+@ L06 s25, s26, s27
+* Users can reach only the part of the information that they need.
+  > Right, compartmentalize your assets.
+* Login requires a password and an answer to a personal question, so one failed procedure does not open the system.
+  > Right, avoids a single point of failure.
+- All copies of the data run on the same infrastructure to keep the setup simple.
+  > Wrong, the guideline asks for multiple copies and diverse infrastructure.
+* The system keeps a log of user actions so that it can be analysed who did what.
+  > Right, and users who know about the log are less likely to behave irresponsibly.
+- Security always takes priority, even if the system becomes hard to use.
+  > Wrong, the guideline is to balance security and usability, sometimes accepting weaker security.
+- When the authentication service fails, everyone is let in so that work can continue.
+  > Wrong, violates "fail securely": sensitive data must stay protected even when normal procedures are unavailable.
+
+[sum] Which pairs of a tactic and the quality attribute it serves are correct?
+@ L06 s31, s32, s33, s34, s35
+* Maintain a model of the user: usability
+  > Right, a run-time usability tactic.
+- Configuration files: performance
+  > Wrong, they defer binding time, a modifiability tactic.
+* Separate the user interface from the rest of the application: usability
+  > Right, a design-time usability tactic that localises expected changes.
+* Introduce concurrency: performance
+  > Right, parallel processing reduces blocked time.
+- Maintaining multiple copies to reduce contention: modifiability
+  > Wrong, a performance tactic under resource management.
+* Hide information to prevent ripple effects: modifiability
+  > Right, it limits changes to modules not directly affected.
+
+[exact] Which statement about quality attributes is consistent with the lecture?
+@ L06 s36, s37
+- Redundancy with voting improves performance because the response is checked.
+  > Wrong, it delays the system response.
+- Quality attributes are independent, so each can be handled separately by a different team.
+  > Wrong, attributes can never be achieved in isolation.
+- With careful design, a system can be optimised for all quality attributes at once.
+  > Wrong, the lecture says this is not possible.
+- Portability improves performance, since it isolates system dependencies.
+  > Wrong, isolating dependencies adds overhead and so hurts performance.
+* Achieving one quality attribute affects others, so the quality plan should name the most important ones.
+  > Effects can be positive or negative, hence prioritising.
+
+[sum] Which statements about system design and tactics are correct?
+@ L06 s4-5
+- System design only has to ensure the functional requirements; non-functional requirements are checked later.
+  > Wrong, design also refines how non-functional requirements are ensured.
+* Design patterns are a specific, very popular tactic applied in low-level design.
+  > Right, a tactic used during low-level design.
+- Strategic design issues such as concurrency, redundancy, persistence and distribution are left to individual developers during coding.
+  > Wrong, the system design purpose is to decide them, and to create policies for tactical issues.
+- A decision record entry lists only the chosen option, without the alternatives that were considered or the consequences.
+  > Wrong, the example has context (options and criteria), decision with rationale, and consequences.
+* Quality-driven design decisions that capture best practice for a specific quality attribute are known as tactics.
+  > Right, they isolate design best practice for a quality attribute.
+
+[exact] A system is attacked and part of it is damaged. Its monitoring detects the attack, finds which parts failed and assesses the damage. Which of the three parts of survivability does this describe?
+@ L06 s28
+- Diversity
+- Resistance
+  > Wrong, it is about avoiding problems by resisting attacks.
+* Recognition
+  > Right, it means detecting attacks and failures and assessing the damage, with an important role for monitoring and event processing.
+- Recovery
+  > Wrong, it is about tolerating problems, i.e. delivering services while under attack.
+- Redundancy
+> Redundancy and diversity: wrong, these are fault tolerance concepts, not parts of survivability.

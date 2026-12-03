@@ -1,0 +1,184 @@
+title: Lecture 10 – Operation, maintenance and evolution
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] Before a system is released to everybody, a copy of it runs in an environment that is used by QA engineers and/or clients for user acceptance testing (UAT) and holds only limited production data. Which environment is this?
+@ L10 s6
+* Staging
+  > Right, QA and/or clients do UAT here on limited production data.
+- Development
+  > Wrong, used by developers and with no client data.
+- Testing
+  > Wrong, used by QA engineers and with no client data, so no UAT with clients.
+- Production
+  > Wrong, used live by clients with full production data.
+
+[sum] Which statements about the testing operation (a trial run before full operation) are correct?
+@ L10 s10-11
+* It takes place in the production environment.
+  > Right, the system must be tested/used there before full operation.
+* The participants are trained even before the testing operation starts.
+  > Right, the slide says testing participants are trained before it starts.
+- The system may still be a rough first version, because the testing operation is meant to find its basic functionality.
+  > Wrong, errors are fixed during testing operation but the system should already be fully functional and stable.
+* A small group of target users normally runs the trial and reports back to the developers.
+  > Right, they give feedback to the developers.
+- It is run by the developers in the development environment so that clients are not disturbed.
+  > Wrong, that is ordinary development; here the system is used by target users in production.
+
+[sum] Which statements about deploying a system to servers or to users' computers are correct?
+@ L10 s9
+- Automatic deployment support (e.g. OS updates) is available only for server installations.
+  > Wrong, OS-level support such as Windows or mobile app updates is automatic deployment on the user's side.
+- For remote installation on a user's computer the time of installation does not matter, because the user is not involved.
+  > Wrong, for remote installation one should choose a time convenient for the user and have a plan for failed installations.
+* Running different versions for different user groups also makes A/B testing possible.
+  > Right, the slide names it as a suitable use.
+* Running one common version for all users is the easiest option to maintain.
+  > Right, easiest to maintain.
+- With different versions for different user groups, a fix is needed only in the newest version.
+  > Wrong, with several versions, error correction is necessary in all existing versions.
+
+[exact] Which sequence matches the evolution process shown in the lecture, from the first to the last step?
+@ L10 s25
+- Release planning, change requests, impact analysis, change implementation, system release
+- Change requests, impact analysis, change implementation, release planning, system release
+- Impact analysis, change requests, release planning, system release, change implementation
+* Change requests, impact analysis, release planning, change implementation, system release
+- Change requests, release planning, impact analysis, change implementation, system release
+> The correct order is change requests, impact analysis (cost and impact of the proposal), release planning, change implementation, system release.
+> The other orders swap impact analysis with release planning or change implementation, or start somewhere other than a change request, which is the driver of evolution.
+
+[sum] A maintenance team takes over a system from the original developers. An urgent customer problem arrives. Which statements fit what the lecture says about change implementation?
+@ L10 s26
+* The team first has to understand the program, including how the change might affect it.
+  > Right, especially needed when the original developers are not involved.
+- Every urgent change has to pass all evolution stages, otherwise the release is invalid.
+  > Wrong, the lecture explicitly allows skipping for urgent changes.
+- A change may be implemented only by the original developers, so the team must hand it back.
+  > Wrong, the slide says the change may be done by a different team.
+* Such a shortcut can create technical debt, which must then be managed.
+  > Right, it may be created and has to be managed.
+* The urgent change may be implemented without going through all stages of the evolution process.
+  > Right, urgent changes may skip them.
+
+[sum] In the technical-debt analogy (Ward Cunningham), for which reasons can it be wise to "borrow", i.e. accept lower quality now?
+@ L10 s28
+* The team expects its developers to become more experienced and user needs to be easier to understand later.
+  > Right, the slide compares this to money devaluation.
+* A start-up expects to have more resources in the future.
+  > Right, expecting more money later is one of the three reasons.
+* The team has to act fast so as not to miss a market opportunity.
+  > Right, speed can justify the debt.
+- The team wants a system that will never need any change.
+  > Wrong, not a reason given; software change is described as inevitable.
+- The team expects the interest to shrink the longer the debt stays unpaid.
+  > Wrong, the analogy says that unpaid debt makes the interest increase, and one can get into trouble.
+
+[exact] Which statement correctly contrasts refactoring with reengineering?
+@ L10 s30, s32, s35-36, s38
+- Refactoring translates code to a new language, while reengineering renames variables and methods.
+  > Wrong, code translation is a reengineering activity and renaming is a typical refactoring, so the pair is reversed.
+- Both are one-off activities done at the end of the project, and the only difference is the tools used.
+  > Wrong, refactoring is explicitly continuous.
+- Refactoring adds new functionality while improving the structure, while reengineering must keep functionality unchanged.
+  > Wrong, refactoring must not add or change functionality, and reengineering also does not change functionality.
+* Refactoring is continuous, done in small steps without changing behaviour, while reengineering comes after a system has been maintained for some time and costs are rising.
+  > Right, refactoring is continuous and behaviour-preserving, while reengineering uses automated tools on a legacy system once maintenance costs grow.
+- Reengineering is a continuous improvement process during development, while refactoring starts only after maintenance costs rise and uses automated tools.
+  > Wrong, the two roles are reversed.
+
+[exact] A company classifies three tasks: (1) fixing a bug where the system violates its specification, (2) updating the system so that it runs on a new operating system, (3) adding a feature required by a new regulation. Which option assigns the maintenance types correctly?
+@ L10 s39, s42
+* (1) corrective, (2) adaptive, (3) evolutionary
+- (1) evolutionary, (2) adaptive, (3) corrective
+- (1) adaptive, (2) corrective, (3) evolutionary
+- (1) adaptive, (2) evolutionary, (3) corrective
+- (1) corrective, (2) evolutionary, (3) adaptive
+> Corrective repairs faults, so (1); adaptive makes software work in a different environment such as an OS, so (2); evolutionary adds or modifies functionality for new requirements, so (3).
+> All other options exchange at least two of the three types.
+
+[sum] Which statements about maintenance costs and their factors are correct?
+@ L10 s44-45, s48
+* Maintenance costs are lower when the same staff work on the system for some time.
+  > Right, it reduces maintenance costs.
+* If developers have no contractual responsibility for maintenance, they have little incentive to design for future change.
+  > Right, so there is no incentive to design for change.
+- A growing number of outstanding change requests suggests that maintainability is improving.
+  > Wrong, if outstanding change requests (or the other process metrics) increase, this may indicate a decline in maintainability.
+* As programs age, their structure degrades and they become harder to change.
+  > Right, the structure is degraded.
+- Maintenance staff are typically the most experienced people with deep domain knowledge.
+  > Wrong, the slide says maintenance staff are often inexperienced and have limited domain knowledge.
+
+[exact] A system is of low quality but has high business value: it makes an important contribution but is expensive to maintain. Which strategy does the lecture suggest?
+@ L10 s52-53
+- Scrap it, or try to increase its business value.
+  > This is for high quality and low business value.
+- Keep it unchanged, because high business value means that changes are risky.
+  > Keeping it unchanged is not one of the strategies (scrap, maintain, reengineer, replace) and ignores the high cost of maintenance.
+* Reengineer it, or replace it if a suitable system is available.
+  > Right for low quality and high business value.
+- Continue in operation with normal system maintenance.
+  > Normal maintenance is for high quality and high business value.
+- Scrap the system and change business processes so that it is not needed.
+  > Scrapping is for low quality and low business value.
+
+[sum] When assessing a legacy system, which of the following are factors of the application assessment (as opposed to the environment assessment)?
+@ L10 s55-58
+* Existence of test data and records of regression tests
+  > Right, an application assessment factor.
+- Age of the hardware and support software
+  > Wrong, an environment assessment factor.
+- Supplier stability
+  > Wrong, an environment assessment factor.
+* Availability and currency of documentation
+  > Right, an application assessment factor.
+* Understandability of the source code
+  > Right, an application assessment factor.
+
+[exact] Which option contains only goals of DevOps as presented in the lecture?
+@ L10 s18-19
+* Improve deployment frequency; achieve faster time to market; improve mean time to recovery.
+  > Right: the slide lists higher deployment frequency, faster time to market, lower failure rate of new releases, shorter lead time between fixes and improved mean time to recovery.
+- Improve deployment frequency; achieve faster time to market; increase the mean time to recovery.
+  > Wrong, the goal is to improve it, i.e. to recover faster.
+- Lower failure rate of new releases; shorten lead time between fixes; reduce the number of operations staff.
+  > Wrong, not a goal; DevOps joins Dev and Ops in collaboration rather than removing one of them.
+- Lower deployment frequency to reduce risk; achieve faster time to market; lower failure rate of new releases.
+  > Wrong, the goal is to improve (raise) it; DevOps aims at frequent, high-quality delivery.
+- Achieve faster time to market; lengthen the development life cycle to leave room for more testing; lower failure rate of new releases.
+  > Wrong, DevOps aims to shorten the development life cycle.
+
+[sum] Which statements about release, deployment, continuous integration and version control match the lecture?
+@ L10 s20-23
+* Version control records changes to files over time, so that versions can be compared, reverted and recalled later.
+  > Right, history, comparison and reverting are its purpose.
+* Continuous integration builds and tests the code automatically each time a team member commits changes, so errors are detected quickly and are easy to locate.
+  > Right, an automated build and test with every commit.
+- A deployment plan lets each environment be handled in its own way, so that no two deployments are alike.
+  > Wrong, the deployment plan makes sure that changes are made the same way every time.
+- Deployment is the distribution of a version of software, typically at the end of each iteration in agile methods.
+  > Wrong, that describes a release; deployment prepares an application to run in a specific environment.
+- In continuous integration, developers work separately and integrate their code into the shared repository once, at the end of the iteration.
+  > Wrong, CI means integrating regularly, not once.
+
+[sum] Which statements about the stages after initial development (evolution, servicing, phase-out) are correct?
+@ L10 s24
+* During servicing, faults are repaired but no new functionality is added.
+  > Right, fault repairs only.
+- Servicing comes before evolution.
+  > Wrong, the order is initial development, evolution, servicing, phase-out.
+* During evolution, new functionality is added and faults are repaired.
+  > Right, both new functionality and fault repairs.
+- During phase-out, only critical faults are still repaired.
+  > Wrong, in phase-out no further changes are made at all.
+- After phase-out begins, the software is no longer in use.
+  > Wrong, in phase-out the software is still used, it is just no longer changed.

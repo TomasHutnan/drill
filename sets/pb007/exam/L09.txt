@@ -1,0 +1,263 @@
+title: Lecture 9 – Testing, verification and validation
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] Which statements about verification and validation are correct?
+@ L09 s11
+- Verification asks whether the product meets the high-level user specification.
+  > Wrong, that is validation; the two are swapped.
+* Validation asks whether we are building the right product: does the software meet user expectations and requirements?
+  > Right, user expectations and high-level requirements.
+- Validation checks conformance to low-level programmer specifications.
+  > Wrong, that is verification.
+- Both terms mean the same activity and differ only in who performs it.
+  > Wrong, they answer different questions.
+* Verification asks whether we are building the product right: does it conform to a low-level specification such as test cases?
+  > Right, conformance to the detailed specification and defect-freedom.
+
+[sum] Which statements about the goals of program testing are correct?
+@ L09 s12-13
+- A successful validation test is one that makes the system fail, since this proves the requirements are checked.
+  > Wrong, a successful validation test shows the system operates as intended.
+* A successful defect test is one that makes the system behave incorrectly and so exposes a defect.
+  > Right, success means exposing a defect.
+- If all tests pass, the program is shown to be defect-free.
+  > Wrong, it only shows that no defect was found by these tests.
+* Testing can reveal the presence of errors, but not their absence.
+  > Right, the central limitation of testing.
+* Validation testing needs at least one test for every requirement or system feature.
+  > Right, validation testing demonstrates that the requirements are met.
+
+[exact] Which of the following are static verification techniques, i.e. do not require executing the program?
+@ L09 s14, s17
+- Unit testing with JUnit
+  > Wrong, it executes code with test data (dynamic).
+* Model checking
+  > Right, listed under static analysis as formal verification.
+* Automated static analysis of source code
+  > Right, tools parse the program text.
+- Stress testing a release
+  > Wrong, it overloads a running system (dynamic).
+* Software inspections of a design document
+  > Right, people examine a representation; no execution is needed.
+
+[sum] Which are advantages of software inspections over testing?
+@ L09 s18-19
+* An incomplete system can be inspected without writing special test harnesses.
+  > Right, no harness is needed to inspect the parts that exist.
+* Errors cannot mask other errors, because the program is not executed.
+  > Right, with a static process interactions between errors do not matter.
+* An inspection can also consider broader attributes such as compliance with standards, portability and maintainability.
+  > Right, listed advantage.
+- Inspections apply only to source code, never to requirements or design models.
+  > Wrong, any representation (requirements, design, configuration data, test data) can be inspected.
+- Inspections require a working, executable system.
+  > Wrong, inspections may be used before implementation.
+
+[sum] Which pairings of automated static analysis use and its purpose are correct?
+@ L09 s24-28
+- Issue detection: checks the formatting and code style.
+  > Wrong, formatting belongs to style checking; the two are swapped.
+* Type checking: checks that objects are assigned types correctly.
+  > Right.
+* Program understanding: helps developers make sense of a large codebase, e.g. through visualisations.
+  > Right, e.g. code-city or dependency visualisations.
+- Style checking: detects security vulnerabilities and code smells.
+  > Wrong, it checks code style and formatting; vulnerabilities and smells belong to issue detection.
+* Code modification: includes fault injection and code repair.
+  > Right, the mutants example is fault injection.
+
+[exact] An artefact has an estimated development cost of 250 hours and the summed remediation cost of its SQALE testability hierarchy is 15 hours. With the rating Rating = remediation cost / development cost and the table A up to 1 %, B up to 2 %, C up to 4 %, D up to 8 %, E above, which rating results?
+@ L09 s32
+* D
+  > Right, 15 h / 250 h = 6 %, which is above 4 % and up to 8 %.
+- B
+- C
+- A
+- E
+  > Wrong, E applies only above 8 % (more than 20 hours).
+> A, B, C: wrong, these require 2.5, 5 or 10 hours at most (1 %, 2 %, 4 % of 250 h), less than 15 h.
+
+[sum] Which are listed as arguments AGAINST formal methods?
+@ L09 s35-36
+* Writing a formal specification and proving that the implementation satisfies it costs a lot.
+  > Right, listed.
+- They cannot be applied to concurrent systems, where race conditions hide.
+  > Wrong, finding race conditions that lead to deadlock is an argument FOR formal methods.
+* They require specialised notations that domain experts find hard to understand.
+  > Right, listed.
+* Proofs may contain errors.
+  > Right, listed.
+- They can only start once the program has been fully implemented and tested.
+  > Wrong, a formal specification can be analysed early, and errors can be detected before testing.
+
+[exact] Which statements about model checking are correct?
+@ L09 s37-38
+- Its computational cost is low, so it is mainly used for very large systems.
+  > Wrong, it is computationally very expensive and practical for small to medium critical systems.
+* The result is either a confirmation or counter-examples.
+  > Right, as in the flowchart.
+* It is particularly valuable for concurrent systems, which are hard to test.
+  > Right.
+- It runs the real program on randomly generated test data and observes the failures.
+  > Wrong, it checks a model, not a running program.
+* The model checker explores all possible paths through an extended finite-state model and checks a user-specified property on each path.
+  > Right.
+
+[exact] A development team integrates components written by different teams and a third-party component into one version of the system. It tests whether the components interact correctly and pass the right data at the right time across their interfaces, hoping to discover bugs. Which kind of testing is this?
+@ L09 s43, s54, s64
+* System (integration) testing
+  > Right, the focus is on interactions between integrated components, done by the development team.
+- Component testing
+  > Wrong, it focuses on the interface of one composite component whose inner units are already unit tested.
+- Release testing
+  > Wrong, it is done by a separate team and is validation testing of a release for external use.
+- Acceptance testing
+  > Wrong, it is done by the customer to decide whether to accept the system.
+- Unit testing
+  > Wrong, it tests individual units in isolation.
+
+[exact] Match three interface faults to their error types. (X) A caller passes arguments in a different order than the called function expects. (Y) A caller assumes a lookup returns an empty result for an unknown key, but the component actually throws an exception. (Z) A component reads a value that the producer updates more slowly, so it works with out-of-date information. Which is the correct assignment (X, Y, Z)?
+@ L09 s53
+* X misuse, Y misunderstanding, Z timing error
+  > Right: X is interface misuse (wrong use of the interface), Y is a wrong assumption about the called component's behaviour (misunderstanding), Z is a timing error (components at different speeds, stale data).
+- X misuse, Y timing error, Z misunderstanding
+  > Wrong, Y is an assumption about behaviour, not a speed problem; Z is exactly the timing case.
+- X misunderstanding, Y misuse, Z timing error
+  > Wrong, it swaps misuse and misunderstanding.
+- X timing error, Y misuse, Z misunderstanding
+  > Wrong, X is not a timing issue, and Y and Z are mismatched.
+
+[sum] Input values should fall into three partitions: less than 4, between 4 and 10, and more than 10. Which of the following test sets contain at least one value from each partition?
+@ L09 s48-49
+* { 0, 9, 100 }
+  > Right, below 4, inside the range, above 10.
+* { 2, 5, 15 }
+  > Right, covers all three.
+* { 3, 7, 11 }
+  > Right, one value per partition.
+- { 5, 6, 7, 8 }
+  > Wrong, all in the middle partition.
+- { 1, 2, 20, 30 }
+  > Wrong, nothing from the middle partition.
+
+[exact] A method has three boolean parameters c1, c2 and c3. Its body is three independent if statements without else branches: if c1, it increments x; if c2, it decrements x; if c3, it adds 3 to x. What is the minimum number of different inputs needed for full statement coverage, full branch coverage and full path coverage, in this order?
+@ L09 s59
+* 1, 2, 8
+  > Right. One input with all conditions true runs every statement; true-true-true plus false-false-false gives both outcomes of every condition; three independent conditions have 2^3 = 8 paths.
+- 1, 2, 6
+  > Wrong, there are 8 combinations of three independent conditions.
+- 3, 2, 8
+  > Wrong, the all-true input already executes every statement.
+- 1, 3, 6
+  > Wrong, branch coverage does not need three tests, and path coverage needs 8.
+- 2, 4, 8
+  > Wrong, the first two numbers are too high.
+
+[sum] Which statements about test coverage are correct?
+@ L09 s12, s56-58
+* Coverage tells how much of the source code has been run by the tests.
+  > Right, that is the definition.
+* It should not be the only criterion of test quality.
+  > Right, stated on the slide.
+- 100 % coverage shows that the program contains no defects.
+  > Wrong, testing shows the presence of errors, not their absence.
+- A project with 80 % coverage is always better tested than one with 70 %.
+  > Wrong, the slide asks this rhetorically; the number says nothing about the quality of the assertions.
+* Two tests that execute the same lines can differ in how well they check the result.
+  > Right, the div example has two tests both at 100 % with different checking.
+
+[exact] Which statements about test-driven development are correct?
+@ L09 s60-62
+* When a test fails, the problem is most likely in the newly written code.
+  > Right, simplified debugging is a listed benefit.
+* Tests are written before the code, and passing them drives the development.
+  > Right, definition of TDD.
+- Tests are written after the release, once the users report failures.
+  > Wrong, tests come before code.
+- The tests cannot serve as documentation, since they describe only test data.
+  > Wrong, the tests document what the code should do.
+* A regression test suite is built up incrementally as the program is developed.
+  > Right, a listed benefit.
+
+[sum] Which statements about release testing and user testing are correct?
+@ L09 s63-64, s67
+- Acceptance testing is an informal activity without defined test criteria or plan.
+  > Wrong, it is a systematic activity with test criteria, a test plan and result reports.
+* Release testing is usually black-box testing derived from the system specification.
+  > Right, tests come only from the specification.
+* A team not involved in the development should be responsible for release testing.
+  > Right, one of the differences from development system testing.
+* In alpha testing, users work with the development team at the developer's site.
+  > Right, at the developer's site with the team.
+- In beta testing, users test only at the developer's site under the supervision of the team.
+  > Wrong, a release is made available to users who experiment and report problems; that describes alpha, not beta.
+
+[sum] Which statements about testing non-functional properties are correct?
+@ L09 s71-75
+- Tiger teams are tools such as password checkers that analyse the system in operation.
+  > Wrong, they are teams that simulate attacks; password checkers are tool-based validation.
+* Stress testing deliberately overloads the system to test how it fails.
+  > Right, a form of performance testing.
+* Reliability measurement uses a test data set that reflects the expected usage of the system.
+  > Right, listed reliability-measurement problem.
+- Performance tests start at the maximum load and decrease it until performance becomes acceptable.
+  > Wrong, load is steadily increased until performance becomes unacceptable.
+- Security requirements are easy to express as simple constraints the system can check by itself.
+  > Wrong, security requirements are "shall not" requirements and cannot usually be checked as simple constraints.
+* Highly reliable systems rarely fail, so it is hard to get enough failures to compute reliability statistically.
+> Operational profile: right, unlike defect testing where atypical usage gets more attention.
+
+[sum] A team wants to apply the ISO/IEC 25010 product quality model in its project. Which statements are consistent with the lecture?
+@ L09 s8
+* Testability and modularity are sub-characteristics of maintainability.
+  > Right, as in the hierarchy.
+- The model is used to choose the programming language of the project.
+  > Wrong, not a use of the quality model; the listed uses concern requirements, design and test objectives, acceptance criteria and measures.
+* The model can serve as a checklist when eliciting and defining requirements.
+  > Right, one of the listed uses; it also helps to check that a requirements definition is comprehensive.
+- Availability is a sub-characteristic of security.
+  > Wrong, availability is a sub-characteristic of reliability.
+- The model replaces the need to define acceptance criteria, because the characteristics are already measurable.
+  > Wrong, the model is used to define quality control and acceptance criteria, not to replace them.
+
+[exact] A tool parses source code into an abstract syntax tree and computes metrics from it. It flags a class as a God Class using the rule shown in the lecture. Which option describes the rule?
+@ L09 s21-23
+- Any one of these is enough: many foreign attributes used, or very high functional complexity, or low cohesion.
+  > Wrong, each replaces one condition with its opposite.
+* All three at once: the class directly uses many attributes of other classes, its functional complexity is very high, and its cohesion is low.
+  > Right: access to foreign data is high (ATFD above a few), weighted method complexity is very high (WMC), and tight class cohesion is low (TCC below one third), combined with an AND gate.
+- All three at once: the class rarely uses attributes of other classes, its functional complexity is very high, and its cohesion is low.
+- All three at once: the class directly uses many attributes of other classes, its functional complexity is very high, and its cohesion is high.
+- All three at once: the class directly uses many attributes of other classes, its functional complexity is low, and its cohesion is low.
+> Any one of the conditions: wrong, the metrics are combined with AND, so all three must hold; an OR would flag many ordinary classes.
+
+[exact] The lecture sorts quality engineering methods into a roadmap: define, prevent, detect, repair and keep track of quality issues. Which assignment of methods is correct?
+@ L09 s6-7
+* Code conventions: prevent; static code analysis: detect; security tactics: repair; issue tracking: keep track
+  > Right: conventions and standards prevent issues, analysis, reviews and testing detect them, reliability, performance, security and maintainability tactics repair them, and issue tracking, technical debt and configuration management keep track of them.
+- Code conventions: detect; static code analysis: prevent; security tactics: repair; issue tracking: keep track
+- Code conventions: prevent; static code analysis: repair; security tactics: detect; issue tracking: keep track
+- Code conventions: prevent; static code analysis: detect; security tactics: keep track; issue tracking: repair
+- Code conventions: keep track; static code analysis: detect; security tactics: prevent; issue tracking: repair
+> The other options swap two or more of these groups.
+
+[sum] Which statements about quality assurance (QA) and quality control (QC) match the lecture?
+@ L09 s4
+- QA starts only after the product has been delivered to the customer.
+  > Wrong, QA covers design, development and delivery, and its aim is to avoid problems before delivery.
+- QC is the umbrella term that covers both preventing and identifying defects.
+  > Wrong, the term covering both is quality engineering (QE).
+- QA and QC mean exactly the same thing, so the lecture uses them interchangeably.
+  > Wrong, the lecture says the terms are often used interchangeably, but QA prevents defects and QC identifies them.
+* QA is about preventing defects, with attention to every stage of design, development and delivery.
+  > Right, it is a process-driven approach across all stages.
+* QC focuses on identifying defects.
+  > Right.

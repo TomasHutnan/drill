@@ -1,0 +1,279 @@
+title: Lecture 3 – Agile and software process models
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] A product owner writes the following backlog item: "As a patient, I want to get an email reminder before my appointment so that I don't forget." Which statement about this item is correct?
+@ L03 s35
+- It is a sprint backlog task, because it is small enough to finish in one day.
+  > Wrong, a user story is a unit of work, but being a story does not make it a sprint task.
+- It is a use case, because it describes a goal of an actor.
+  > Wrong, the item is written in the user story template, not as a use case.
+* It is a user story: the "so that" part gives the reason behind the wanted goal.
+  > Right, the template is "As a <user>, I want <goal> so that <reason>", and this item follows it.
+- It is an epic, because it names a type of user.
+  > Wrong, an epic is formed by several related user stories, not by a single one.
+- It is a non-functional requirement, because it does not mention a screen or a button.
+  > Wrong, a reminder is a feature (desired outcome), not a quality constraint.
+
+[sum] Which of the following are listed as strengths of the waterfall model?
+@ L03 s12
+- Integration and performance problems are discovered at the start of the project.
+  > Wrong, integration and performance problems may appear late.
+- Users see working software early, so feedback arrives quickly.
+  > Wrong, feedback from users arrives late, which is a listed con.
+* It can work well when requirements are stable and well understood.
+  > Right, the model works when they are well understood.
+* It fits many contract and procurement models.
+  > Right, listed among the pros.
+* Milestones and deliverables are clear.
+  > Right, listed among the pros.
+- A change late in the project is cheap, because only the code is touched.
+  > Wrong, late changes may require updates to many documents and artifacts, and fault correction cost grows steeply in later phases.
+
+[exact] A regulator demands that a project passes formal approval gates, requires extensive documentation, and the requirements are well understood with few expected changes. Which process model does the lecture name as a good fit for this situation?
+@ L03 s11, s13
+- Kanban.
+  > Wrong, it skips iterations and focuses on visualising work and limiting work in progress.
+- Boehm's spiral model.
+  > Wrong, it is built around risk assessment in loops, not approval gates between fixed phases.
+- Test-driven development.
+  > Wrong, it is a short test-code-refactor cycle, not a project-level process model.
+* Waterfall.
+  > Right, well-understood requirements, limited changes, strong documentation and formal gates are exactly the "when to use" list.
+- Prototyping.
+  > Wrong, it suits unclear requirements and design exploration, not formal phase control.
+
+[sum] Which statements about iterative and incremental development are correct?
+@ L03 s14
+- Iterative means the product grows by adding useful functionality, incremental means repeating cycles.
+  > Wrong, the two terms are reversed here.
+* Iterative means the team repeats development cycles, so reviews happen more than once.
+  > Right, requirements, design, implementation and testing are repeated.
+* Each iteration should end with stable, integrated, tested software.
+  > Right, stable, integrated and tested.
+- Only the final iteration is tested, because it produces the complete product.
+  > Wrong, the final iteration produces the complete product, but every iteration produces tested software.
+* Incremental means the product grows by adding useful pieces of functionality.
+  > Right, the product grows over time.
+
+[exact] What does the lecture say about the role of a prototype?
+@ L03 s17
+- It is used only in the testing phase to find defects before release.
+  > Wrong, uses are in requirements and design.
+- It is the first increment of the final system and should be refined until it is released.
+  > Wrong, prototypes often have poor internal structure and should not become the foundation.
+* It helps elicit and validate requirements and explore design options, but it should usually not become the foundation of the final system.
+  > Right: the lecture names elicitation, consistency checking, validation and design exploration, and warns about poor internal structure.
+- It replaces requirements engineering, because customers see the system directly.
+  > Wrong, prototypes support requirements engineering.
+- It guarantees good internal structure, because it is built quickly in several loops.
+  > Wrong, the lecture says the opposite.
+
+[sum] Which statements describe Boehm's spiral model?
+@ L03 s18
+* Risks are assessed and resolved explicitly throughout the process.
+  > Right, it is the central feature.
+* The process is drawn as a spiral rather than as a sequence of activities with backtracking.
+  > Right, as the lecture states.
+- Each loop is a fixed phase, always in the order specification, design, coding.
+  > Wrong, that describes a sequential model.
+- Risk analysis happens only once, in the first loop.
+  > Wrong, risk analysis is part of each loop.
+* The loops are chosen according to what is required; there are no fixed phases such as specification or design.
+  > Right, no fixed phases.
+
+[exact] Which option lists the four RUP phases in the order in which a project passes through them?
+@ L03 s19
+- Inception, Construction, Elaboration, Transition
+* Inception, Elaboration, Construction, Transition
+  > Right: the phases run left to right in this order, and iterations happen inside the phases.
+- Elaboration, Inception, Construction, Transition
+- Inception, Elaboration, Transition, Construction
+- Construction, Inception, Elaboration, Transition
+> The other orders put the phases in the wrong sequence: wrong, e.g. the system is not constructed before the elaboration of requirements and design has happened.
+
+[sum] Which statements describe the Microsoft synchronise-and-stabilise process?
+@ L03 s20
+- Letting each team integrate its work only once, at the end of the whole project.
+  > Wrong, synchronise means integrating regularly, building and running tests, a precursor of continuous integration.
+* Restricting new feature work and concentrating on testing, debugging and fixing the build.
+  > Right, new features are restricted and testing and debugging dominate.
+* Dividing development into a small number of builds on which teams work in parallel.
+  > Right.
+* Starting from a product vision and a high-level specification.
+  > Right, this is how the process starts.
+- Running one team at a time, so that no parallel work needs synchronisation.
+  > Wrong, teams work in parallel.
+
+[exact] A team in a time-boxed iteration realises that two weeks before the iteration end not all selected requirements will fit. According to the lecture, what should the team do?
+@ L03 s28
+- Extend the iteration by a few days so that the scope stays complete.
+  > Wrong, time-boxing means the end date cannot change.
+- Keep the full scope and agree on overtime until the deadline is met.
+  > Wrong, the slide says time-boxing should not pressure developers into long hours; if the pace is insufficient, do less.
+- Cancel the iteration and restart with a new plan and new end date.
+  > Wrong, nothing in the lecture suggests cancelling; scope is simply reduced.
+- Stretch the iteration to three to six months so that the scope is realistic.
+  > Wrong, that is described as too long; normal is 1-6 weeks.
+* Keep the end date and move the lowest-priority requests back to the wish list.
+  > Right: the end date is fixed and the scope is reduced.
+
+[sum] Which of the following are among the principles of agile methods?
+@ L03 s26
+* Requirements are expected to change, and the system is designed to accommodate that.
+  > Right.
+* Simplicity is pursued both in the software and in the development process.
+  > Right.
+* Customers are closely involved, providing and prioritising requirements and evaluating iterations.
+  > Right.
+- The complete set of requirements is agreed with the customer before development starts.
+  > Wrong, in incremental delivery the customer specifies the requirements for each increment.
+- Team members follow a prescriptive process defined up front so that their work is predictable.
+  > Wrong, the principle "people not process" lets the team develop its own ways of working.
+
+[exact] The slide on the "iron triangle paradigm shift" compares the traditional and the agile approach. Which description of the agile triangle is correct?
+@ L03 s28
+* Cost and time are fixed, and the scope (features) is what varies.
+  > Right: agile fixes cost and time at the top of the inverted triangle, with scope (features) at the bottom.
+- Scope and cost are fixed, and the time is what varies.
+  > Wrong, time-boxing fixes the end date.
+- Scope and time are fixed, and the cost is what varies.
+  > Wrong, scope is fixed in the traditional (plan-driven) triangle together with estimated cost and time.
+- Scope, cost and time are all estimated up front and then fixed.
+  > Wrong, neither triangle does this; the traditional one fixes scope and estimates cost and time, which leaves it subject to cost, time and quality risks.
+- Quality is the only fixed corner and the other three vary.
+  > Wrong, quality sits in the centre of both triangles.
+
+[sum] Which of the following are listed as problems or challenges of agile development?
+@ L03 s30, s31
+- Prioritising changes is simple whenever several stakeholders are involved.
+  > Wrong, it is difficult with multiple stakeholders.
+* Scaling agile methods to large systems needs care, because they focus on small, tightly integrated teams.
+  > Right, listed as a challenge.
+* Documentation tends to get sidetracked.
+  > Right, listed as a challenge.
+- Measuring progress is easy, which makes the team overconfident.
+  > Wrong, the lecture lists difficult progress measurement.
+* It can be hard to keep customers interested and the level of collaboration high.
+  > Right, both are listed.
+
+[exact] A Scrum team finishes a sprint. It shows the working software to the product owner and the stakeholders and discusses what was not completed. Which Scrum event is this?
+@ L03 s38
+- Burndown chart update
+  > Wrong, a burndown chart tracks remaining work and is not a meeting.
+- Daily Scrum Meeting
+  > Wrong, a 15-minute meeting answering what was done, what is planned and what blocks.
+* Sprint Review
+  > Right, it demonstrates completed work to the product owner and stakeholders and plans the unfinished work.
+- Sprint Retrospective
+  > Wrong, the team reflects on the process and agrees on improvement actions, rather than demonstrating software.
+- Sprint Planning Meeting
+  > Wrong, the team selects from the top of the product backlog what it can commit to deliver in the sprint.
+
+[sum] Which statements about Kanban and test-driven development are correct?
+@ L03 s40, s42
+- A Kanban board is divided by sprints, each lasting one to four weeks.
+  > Wrong, sprints belong to Scrum; a Kanban board shows states such as To Do, In Progress, Testing and Done.
+* Kanban skips the concept of iterations.
+  > Right.
+* Two main Kanban practices are visualising the work and limiting work in progress.
+  > Right, these are the two main practices.
+- In TDD, the code is written first and the tests are added afterwards to cover it.
+  > Wrong, requirements become unit tests first, then the code is written to pass them.
+* In TDD, the cycle starts by writing a test that fails, then code is written to make it pass, then the code is cleaned up.
+  > Right.
+
+[sum] Which statements about software processes and sequential life-cycle models are correct?
+@ L03 s7-8, s10
+* In a sequential model each phase is completed before the next one starts, and its documents are reviewed, approved and frozen.
+  > Right, this is the core of the sequential model.
+- A team has a software process only after it has written it down formally.
+  > Wrong, every organisation has a process, even if it is not written down.
+- A sequential model puts the emphasis on flexibility, so planning and control are kept to a minimum.
+  > Wrong, sequential models stress planning and control.
+- In a sequential model, changes to approved documents are handled informally by whoever notices the problem.
+  > Wrong, changes go through formal change management.
+* A process description usually names the activities (what is done), the artifacts (what is produced or used) and the actors or roles (who is involved).
+  > Right, these are the three parts of a typical process description.
+
+[sum] A team uses an AI assistant in its daily work. Which of the following conclusions are consistent with the lecture?
+@ L03 s22
+- The assistant is limited to writing code and cannot support activities such as documentation or review.
+  > Wrong, the listed uses also include documentation, code explanation, and review and repair suggestions.
+- Evidence shows that AI assistance improves every kind of software engineering task, including vaguely specified ones.
+  > Wrong, the benefits are suggested only for some well-specified tasks.
+- If the assistant generated the code, the separate testing and validation step can be skipped.
+  > Wrong, generated artefacts may be incorrect, so validation stays essential.
+* Tests proposed by the assistant should still be reviewed by a person before they are trusted.
+  > Right, human review, testing and validation remain essential.
+* The assistant may be useful for well-specified tasks such as code completion or generating tests, but its output can be insecure or unsuitable for the context.
+  > Right, this is the evidence and the caveat given.
+
+[sum] During a project, a team follows the Agile Manifesto. Which of its decisions agree with the values of the manifesto?
+@ L03 s25
+- The team drops all documentation, because the items on the right-hand side of the manifesto have no value.
+  > Wrong, the manifesto says there is value in the right-hand items, the left ones are only valued more.
+* When the customer's priorities change after a demo, the team revises its plan instead of defending the original one.
+  > Right, responding to change is valued over following a plan.
+- The team selects a standard tool chain and process first and then expects people to adapt their interactions to it.
+  > Wrong, this prefers processes and tools over individuals and interactions.
+* The team keeps a short document for the next team, but spends most effort on a working product.
+  > Right, working product is valued over comprehensive documentation, but documentation is not worthless.
+- The team first agrees on a detailed contract with every obligation and then reduces contact with the customer to protect it.
+  > Wrong, this prefers contract negotiation over customer collaboration.
+
+[exact] In the XP planning and feedback loops, which level of planning or feedback works on a time scale of weeks?
+@ L03 s36
+- Unit test
+  > Wrong, it is at the scale of minutes.
+- Release plan
+  > Wrong, it is at the scale of months.
+- Pair negotiation
+  > Wrong, it is at the scale of hours.
+- Pair programming
+  > Wrong, it is the fastest loop, at the scale of seconds.
+* Iteration plan
+  > Right, it works on a scale of weeks.
+
+[sum] Which statements about Scrum backlogs and charts are correct?
+@ L03 s37-39
+* The sprint backlog holds the tasks taken from the product backlog that the team will complete in the next sprint.
+  > Right, it is the part of the product backlog the team commits to for the sprint.
+- The product backlog lists only the tasks of the current sprint and is owned by the development team.
+  > Wrong, it is the prioritised list of all product requirements; the sprint backlog is the sprint's part of it.
+- A burndown chart accumulates the completed story points over several sprints, with a line for scope.
+  > Wrong, a burndown chart plots remaining work against an ideal line; accumulating done work with a scope line is the burnup chart.
+- When the team is behind, the sprint end date is moved so that the planned sprint backlog stays complete.
+  > Wrong, the sprint end date and the team deliverable do not change.
+* A burnup chart shows the scope as a separate line next to the work done, so growth of scope is visible.
+  > Right, it plots TODO, scope and DONE, unlike the burndown chart.
+
+[exact] Which two items are among the principles of Feature-Driven Development?
+@ L03 s41
+* Individual class ownership and feature teams
+  > Right, both are listed FDD principles (together with domain object modelling, developing by feature, inspections, configuration management and progress reports).
+- Sprint backlog and daily scrum
+  > Wrong, these belong to Scrum.
+- Pair programming and test-driven development
+  > Wrong, these are the practices listed for Extreme Programming.
+- Pair programming and feature teams
+- Individual class ownership and daily scrum
+> One right item combined with a daily scrum or pair programming: wrong, a daily scrum belongs to Scrum and pair programming to XP; the exact set is needed.
+
+[exact] In reuse-oriented software engineering, in which order do the process stages run?
+@ L03 s21
+- Requirements modification, system design with reuse, component analysis, development and integration
+* Component analysis, requirements modification, system design with reuse, development and integration
+  > Right: the available components are analysed first, and the requirements are then adapted to what the components can do, before the design and the integration.
+- System design with reuse, component analysis, development and integration, requirements modification
+- Requirements modification, component analysis, system design with reuse, development and integration
+- Component analysis, system design with reuse, requirements modification, development and integration
+> Requirements first: wrong, the requirements are modified in response to the component analysis, so they cannot come before it.
+> The other orders: wrong, the design reuses the analysed components and the modified requirements, and integration comes last.

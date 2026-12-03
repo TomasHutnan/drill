@@ -1,0 +1,36 @@
+title: Modelling demo 6 – Design class diagram
+tags: UML
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) modelling demo slides. Not affiliated with the course or
+# its teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[sum] A designer refines an analysis association between two classes into aggregation or composition. Which statements about the two are correct?
+@ D06 s11-12, s17
+* A mouse owns its buttons: destroying the mouse destroys the buttons, so composition fits.
+  > Right, a composite's parts have no independent existence and go away with the whole.
+* A composite is responsible for creating its parts and for destroying them or handing them over to another object.
+  > Right, the composite has sole responsibility for the disposition of its parts.
+- Printers can be attached to several computers and exist without them, so this is composition.
+  > Wrong, that is the slide's example of aggregation: the part is independent and may be shared.
+* In an aggregation, one part may be shared by several wholes.
+  > Right, shared ownership of parts is possible with aggregation.
+- In a composition, a part may belong to several composites at the same time.
+  > Wrong, a part belongs to exactly one whole at a time.
+
+[exact] Which statements about refining analysis associations into design associations are correct?
+@ D06 s9, s13-16
+* A many-to-one association implies shared ownership and is refined into an aggregation.
+  > Right, many instances point to one shared target, which is aggregation.
+- An association class is kept unchanged in design, because languages support association classes.
+  > Wrong, it is refined into an ordinary design class, with one side having primacy.
+- A bi-directional association stays as one two-way association, because common OO languages support it directly.
+  > Wrong, no commonly used OO language supports it; it is resolved into two unidirectional associations.
+* A one-to-one association usually implies single ownership and is usually refined into a composition.
+  > Right, one-to-one means one owner, which is what composition expresses.
+- A many-to-many association must always be replaced by an intermediate design class.
+  > Wrong, the refinement may be done this way but does not have to be.

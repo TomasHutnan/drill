@@ -1,0 +1,196 @@
+title: Lecture 11 – Software management
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] Use the lecture's team productivity model: a team of 6 people, each working 10 hours a day, where, as in the lecture's formula, every pair of team members costs 2% of the team's total working time for communication. What is the team's productivity in hours per day?
+@ L11 s19
+- 54 hours
+- 24 hours
+- 60 hours
+* 42 hours
+- 48 hours
+> The team has 6 * 5 / 2 = 15 communication pairs, costing 15 * 2% = 30% of the 60 available hours, which leaves 60 * 0.70 = 42 hours.
+> 60 hours ignores communication; 54 hours counts only 5 links (one per person, 10%) instead of pairs; 48 hours uses the 10 pairs of a five-person team instead of 15; 24 hours takes 60% as the loss, i.e. counts each pair twice.
+
+[exact] Which statement correctly contrasts plan-driven and agile planning?
+@ L11 s20
+* Plan-driven approaches fix the functionality and set the time plan accordingly; agile approaches fix the time plan (e.g. weekly sprints) and decide the functionality accordingly.
+  > Right: this is the lecture's contrast, in agile the increments' functionality is decided during development.
+- Both approaches plan the functionality of every increment in advance and differ only in increment length.
+  > In agile, increment functionality is not planned in advance.
+- Agile approaches have no plan at all; the customer's priorities are not considered.
+  > Agile has a flexible plan that accommodates changing priorities, not no plan.
+- Plan-driven approaches fix the time plan and decide functionality along the way; agile approaches fix the functionality in advance.
+  > The reversed version swaps the two approaches.
+- Agile approaches fix both time and functionality but vary the cost.
+  > Time is fixed in agile, but functionality is not.
+
+[sum] Which of the following are situations in which a company may quote a lower price for a software system?
+@ L11 s22-23
+* It accepts a low profit now, hoping to make a greater profit in later projects.
+  > Right, a low price now for a later profit.
+- The developer is unsure of its cost estimate.
+  > Wrong, the developer adds a contingency, raising the price.
+* The customer lets the developer keep ownership of the source code and reuse it in other projects.
+  > Right, the price may then be less than if the source code is handed over.
+- The customer demands that the source code is handed over.
+  > Wrong, this is the case where the price is higher.
+* The developer is in financial difficulty and needs the contract to avoid going out of business.
+  > Right, cash flow matters more than profit in difficult times.
+
+[sum] Which statements about estimating effort and cost are correct?
+@ L11 s24-28
+* Experience-based estimation relies on judgments from past projects, and it helps to ask each member of an estimating group to explain their estimate.
+  > Right, based on the manager's experience and group discussion.
+- Estimates made at the feasibility stage are the most accurate ones, because the project is still simple.
+  > Wrong, the uncertainty is highest there (0.25x to 4x).
+* The size of a software system can be known accurately only once it is finished.
+  > Right, which is why estimates get more accurate as development progresses.
+- Algorithmic models use only product size, and ignore process and people attributes.
+  > Wrong, the formula Effort = (A * Size^B) * M includes a multiplier for product, process and people attributes.
+* The range of uncertainty in cost estimates narrows as the project moves from feasibility towards delivery.
+  > Right, the cone of uncertainty.
+
+[exact] A project manager lists three risks: (1) experienced staff leave before the project is finished, (2) a competitor's product reaches the market before the system is completed, (3) the CASE tools supporting the project do not perform as expected. Which classification is correct?
+@ L11 s34-35
+- (1) product, (2) business, (3) project
+- (1) project, (2) product, (3) business
+* (1) project, (2) business, (3) product
+- (1) business, (2) project, (3) product
+> Staff turnover affects the schedule or resources, so project risk; product competition affects the organisation, so business risk; CASE tool underperformance affects the quality of the software, so product risk.
+> The other assignments mix up project, product and business risk.
+
+[sum] Which statements about the risk management process are correct?
+@ L11 s37-38
+- Risk identification yields the risk avoidance and contingency plans.
+  > Identification yields only the list of potential risks, not the plans.
+* In the risk register example, priority is computed as impact times probability and the highest priority is addressed first.
+  > Right, as in the register form.
+- Risk planning yields the list of potential risks.
+  > Planning yields the avoidance and contingency plans, not the list of potential risks.
+* Risk analysis assesses the likelihood and consequences of risks and yields a prioritized risk list.
+  > Right, with a prioritized list as output.
+* Risk monitoring feeds back into risk analysis.
+  > Right, the feedback arrow leads back to risk analysis.
+
+[exact] A manager wants to satisfy the needs of the team members according to Maslow's hierarchy as used in the lecture: (1) a common room and informal communication channels, (2) public recognition of achievements and appropriate rewards, (3) training and more responsibility. Which option matches the actions to the needs?
+@ L11 s43-44
+- (1) social, (2) esteem, (3) safety
+  > Other options swap at least two needs; the last uses safety, which the lecture says is not an issue in software development groups.
+- (1) social, (2) self-realization, (3) esteem
+- (1) esteem, (2) social, (3) self-realization
+- (1) self-realization, (2) esteem, (3) social
+* (1) social, (2) esteem, (3) self-realization
+> Communal facilities and informal communication serve social needs, recognition and rewards serve esteem, training and responsibility serve self-realization.
+
+[sum] Which statements about diversity, inclusion and team composition are correct?
+@ L11 s48-49, s54-55
+- Extraversion, conscientiousness, agreeableness, openness and executing are the Big Five personality traits.
+  > Wrong, the Big Five include neuroticism (emotional stability), and "executing" is a Clifton Strengths domain.
+* Diversity describes WHAT the workforce is made up of, while inclusion describes HOW all individuals get equal access to opportunities and resources.
+  > Right, diversity is the "what", inclusion is the "how".
+* In Tuckman's model the heterogeneous team drops below the homogeneous one in the storming phase but ends with higher effectiveness in the performing phase.
+  > Right, according to the effectiveness chart.
+- Inclusion refers to the mix of ages, cultures and genders in a workforce.
+  > Wrong, the mix of people is diversity.
+* A homogeneous group is the comfortable choice when stuck at an airport, as it is easier to relate to and more predictable.
+  > Right, predictability and comfort; the heterogeneous team wins on an island needing a way out.
+
+[sum] Which statements about team size and group communication are correct?
+@ L11 s57, s59
+* Communication is better when different personality types are in the group and the group is mixed rather than single gender.
+  > Right, differing personalities and mixed gender help.
+* The larger the group, the harder it is for its members to communicate with each other.
+  > Right, larger groups communicate worse.
+- The optimal team size is always exactly 2, since that minimises communication overhead.
+  > Wrong, the range is 2-20 depending on the team's purpose, with 4-6 most common in software.
+- Communication is better in hierarchically structured groups than in informally structured ones.
+  > Wrong, informal structure supports communication better.
+* In software development, the most common optimal team size is 4-6 members.
+  > Right, the "Two Pizza Rule".
+- The physical work environment has no influence on group communication.
+  > Wrong, good workplace organisation encourages communication.
+
+[sum] Which statements about software project management are correct?
+@ L11 s6-9
+- Delivering as many features as possible is the main success criterion, even at the cost of the agreed time and budget.
+  > Wrong, the criteria are delivery at the agreed time, within budget, meeting the customer's expectations, and a well-functioning team.
+- A manager can see progress simply by looking at the artefact being built, because software is a visible product.
+  > Wrong, the product is intangible and progress cannot be seen just by looking at it.
+* Reporting on the progress to customers and to the managers of the developing company is usually the project manager's job.
+  > Right, a management activity next to planning, risk management, people management and contract negotiation.
+* Keeping a happy and well-functioning development team is one of the success criteria.
+  > Right, listed next to on-time delivery, budget and customer expectations.
+- Contract negotiation is finished once the proposal has been accepted and the contract signed.
+  > Wrong, the contract is later extended with requirements changes and changing schedule constraints.
+
+[sum] Which statements about project scheduling are correct?
+@ L11 s14-18
+* A staff allocation chart has a row for each team member and shows which tasks that person works on over time.
+  > Right, the rows are people and the bars are their tasks.
+- A Gantt chart shows for every week which team member is assigned to which task, and a staff allocation chart shows the task bars and milestones.
+  > Wrong, the Gantt chart shows task bars and milestones on a time axis; the staff allocation chart is the one with people.
+- A schedule needs no contingency when the tasks are estimated in detail.
+  > Wrong, the unexpected always happens, so always allow contingency.
+- Tasks should be split as finely as possible, down to hours, so that progress is always visible.
+  > Wrong, tasks should not be too small, about a week or two.
+* Putting extra staff on a project that is already behind tends to delay it further, because more people must coordinate.
+  > Right, productivity is not proportional to the number of people.
+
+[exact] The lecture presents sub-models of COCOMO II. Four estimates are described below, and the sub-models are labelled P to S.
+(1) A system developed with dynamic languages and database programming is sized by the number of application points.
+(2) The effort of integrating reusable components or generated code is estimated from the lines of code reused or generated.
+(3) An initial effort estimate is made from system requirements and design options, with size given in function points.
+(4) The development effort is estimated from the system design specification, with size given in lines of source code.
+Sub-models: P post-architecture, Q application composition, R early design, S reuse. Which assignment is correct?
+@ L11 s29-30
+- (1) Q, (2) R, (3) S, (4) P
+- (1) S, (2) Q, (3) R, (4) P
+- (1) R, (2) S, (3) Q, (4) P
+- (1) Q, (2) S, (3) P, (4) R
+* (1) Q, (2) S, (3) R, (4) P
+  > Right: application composition uses application points; the reuse model uses lines reused or generated; the early design model uses function points for initial estimates; the post-architecture model uses lines of source code once the design specification exists.
+> The other options swap two or more sub-models, e.g. early design with post-architecture (early vs late in the project), or application composition with reuse.
+
+[sum] Which statements about personality orientation and the Moving Motivators are correct?
+@ L11 s45-47
+* A developer who takes the job mainly to save money for travelling is self-oriented.
+  > Right, the work is a means to an end, such as travelling.
+* A developer who goes to work mostly because he enjoys the company of his co-workers is interaction-oriented.
+  > Right, the main motivation is the presence and actions of co-workers.
+- In the Moving Motivators, Order means that there is enough room to influence what happens around you.
+  > Wrong, that describes Power; Order means enough rules and policies for a stable environment.
+- Every person belongs to exactly one of the three orientations.
+  > Wrong, individual motivations are made up of elements of each class.
+- Task-oriented people see the work as a means to reach personal goals such as getting rich.
+  > Wrong, task-oriented people are motivated by the work itself; the described attitude is self-oriented.
+
+[exact] The lecture names four domains of Clifton Strengths: E executing, I influencing, R relationship building and S strategic thinking. Each of the following pairs of themes belongs to one domain: (1) Achiever and Discipline, (2) Command and Woo, (3) Empathy and Includer, (4) Analytical and Futuristic. Which assignment is correct?
+@ L11 s51-52
+- (1) E, (2) I, (3) S, (4) R
+* (1) E, (2) I, (3) R, (4) S
+  > Right: Achiever and Discipline make things happen (executing), Command and Woo take charge and speak up (influencing), Empathy and Includer build relationships, Analytical and Futuristic help the team consider what could be (strategic thinking).
+- (1) E, (2) R, (3) I, (4) S
+- (1) I, (2) E, (3) R, (4) S
+- (1) S, (2) I, (3) R, (4) E
+> The other options swap two or three domains, e.g. influencing with relationship building (talking to people is not the same as holding a team together) or strategic thinking with executing.
+
+[exact] Which statement correctly compares the roles in a waterfall team and in a Scrum team as shown in the lecture?
+@ L11 s63-64
+- Waterfall: a Project Manager covers only the Maintenance stage. Scrum: the Product Owner removes impediments and the Scrum Master optimizes the value of the product.
+  > Wrong, the bracket covers Analysis through Delivery.
+- Waterfall: the Developer is responsible for the Feasibility stage and the Technical Architect for Build. Scrum: the Product Owner manages the Scrum process and the Scrum Master manages the product backlog.
+* Waterfall: the Technical Architect takes the Design stage and the Project Manager spans the stages from Analysis to Delivery. Scrum: the Product Owner manages the product backlog and the Scrum Master removes impediments.
+  > Right: in the waterfall figure the Technical Architect is linked to Design and the Project Manager brackets Analysis through Delivery; in the Scrum figure the Product Owner manages the product backlog and optimizes its value, while the Scrum Master manages the process and removes impediments.
+- Waterfall: the Business Analyst takes the Design stage and Helpdesk & Support the Feasibility stage. Scrum: the Scrum Master manages the product backlog and the Product Owner manages the team.
+  > Developer for Feasibility, Tester for Build, Business Analyst for Design, Helpdesk for Feasibility: wrong, Feasibility is the Business Analyst, Build the Developer, Delivery the Tester and Helpdesk & Support are for Maintenance.
+- Waterfall: the Technical Architect takes the Design stage and the Tester takes Build. Scrum: the Business Owner is a member of the self-managing team that creates the increments.
+  > Wrong, the Business Owner is outside the Scrum team and works with the Product Owner.
+> Swapped Product Owner and Scrum Master duties: wrong, the Product Owner owns the backlog and the Scrum Master owns the process.

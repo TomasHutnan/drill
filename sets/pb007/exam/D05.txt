@@ -1,0 +1,36 @@
+title: Modelling demo 5 – Entity-relationship diagram
+tags: UML
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) modelling demo slides. Not affiliated with the course or
+# its teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] In a Crow's Foot ERD, the relationship `Reader ||--o{ Loan` is drawn (relationship name: has). Which statements are true?
+@ D05 s15, s17
+- A Reader has at most one Loan.
+  > Wrong, the `{` crow's foot at the Loan end allows many.
+- A Reader must have at least one Loan.
+  > Wrong, that would be `|{` (one or more).
+* A Reader may have no Loan at all.
+  > Right, `o{` at the Loan end means none or more.
+* Every Loan belongs to exactly one Reader.
+  > Right, `||` at the Reader end means exactly one.
+- A Loan may exist without any Reader.
+  > Wrong, the `||` at the Reader end requires exactly one Reader.
+
+[sum] Which statements about data modelling and normalisation are true?
+@ D05 s3, s21, s25, s28, s31
+- An ERD is a kind of UML diagram.
+  > Wrong, the slide stresses it is not a UML diagram.
+* 1NF removes repeating groups, so that attribute values are atomic.
+  > Right, a repeating group is moved to a separate linked table.
+- 2NF is violated when a non-key attribute depends transitively on the key.
+  > Wrong, 2NF concerns partial dependency on part of a candidate key; transitive dependency is a 3NF issue.
+* A table (empl#, name, salary, project, deadline) with project -> deadline is not in 3NF.
+  > Right, deadline depends on empl# only transitively via project.
+* An M:N relationship such as Teacher teaches Course can be resolved with an associative entity connected by two 1:N relationships.
+  > Right, e.g. a Teaching entity between Teacher and Course.

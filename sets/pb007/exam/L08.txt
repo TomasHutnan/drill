@@ -1,0 +1,142 @@
+title: Lecture 8 – Architectural design
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[sum] Which of the following are characteristics of architectural design decisions?
+@ L08 s13
+* They affect the system as a whole.
+  > Right, such decisions shape the overall system.
+- They concern only the internals of a single class and can be revised freely.
+  > Wrong, that is local design, cheap to change; architectural decisions are the opposite.
+* They affect multiple stakeholders.
+  > Right, the decision is of interest to more than one party.
+* They are expensive to change later.
+  > Right, this is how the lecture identifies a "significant" decision.
+- They are made once the implementation is finished, so they can be derived mechanically from the code.
+  > Wrong, architectural design is a creative process that happens early and differs by system type; it is not derived mechanically.
+
+[exact] A team wants a diagram showing the system hardware and how software components are distributed across the system's processors. Which view of the 4+1 model is this?
+@ L08 s17
+* Physical view
+  > Right, it covers the hardware and the distribution of components over processors.
+- Process view
+  > Wrong, it shows the run-time composition of interacting processes.
+- Use cases and scenarios view
+  > Wrong, it is the central view tying the other four together, not a hardware view.
+- Logical view
+  > Wrong, it shows key abstractions and domain concepts, often as classes and objects.
+- Development view
+  > Wrong, it shows code organisation: modules, packages, repositories.
+
+[sum] Which of the following are recommended architectural strategies for the given system characteristic?
+@ L08 s15
+* Security: layer the architecture and keep critical assets in the inner layers.
+  > Right, trust boundaries and critical assets deep inside the layers.
+* Reliability and availability: include redundancy, replication or other fault-tolerance mechanisms.
+  > Right, redundancy and replication tolerate faults.
+- Maintainability: merge everything into a few large components without explicit interfaces.
+  > Wrong, the lecture recommends interfaces and replaceable components.
+* Performance: localise critical operations and minimise communication between components.
+  > Right, fewer and more local interactions mean less communication cost.
+- Safety: spread safety-critical features over as many components as possible.
+  > Wrong, the recommendation is the reverse: localise safety-critical features in a small number of components.
+
+[exact] A web shop must show the same product data as a table, a chart and a mobile page. Changes made in one representation must appear in all of them, and future ways of presenting the data are not known yet. Which statements about applying the MVC pattern here are correct?
+@ L08 s21-22
+* The pattern suits the situation: it is used when there are multiple ways to view and interact with data.
+  > Right, multiple views and unknown future presentation needs are the "when used" conditions.
+- The View owns and manages the system data, so each representation keeps its own copy.
+  > Wrong, the View only defines how data is presented; the data lives in the Model.
+- Data and its representation are tightly bound together, which is the pattern's main advantage.
+  > Wrong, the advantage is the opposite: data can change independently of its representation and vice versa.
+* The Controller manages user interaction and passes it on to the View and the Model.
+  > Right, it maps user actions (clicks, key presses) to model updates and view selection.
+* The Model manages the data and the operations on it.
+  > Right, it holds data and associated operations and notifies the view of changes.
+
+[exact] Which statement about the layered architecture pattern is correct?
+@ L08 s23-24
+- It is unsuitable for multi-level security requirements.
+  > Wrong, a requirement for multi-level security is one of the cases where the pattern is used.
+* A whole layer can be replaced as long as its interface is kept.
+  > Right, this is a stated advantage.
+- Performance is a strength, because a request is interpreted only once, at the top layer.
+  > Wrong, multiple levels of interpretation of a request are a known performance problem.
+- A layer provides services to the layer below it, so the top layer holds the core services.
+  > Wrong, a layer serves the layer above it, and the lowest layers hold the core services.
+- A clean separation between layers is easy to achieve, so a high-level layer never needs to bypass its neighbour.
+  > Wrong, the lecture warns that in practice it is often difficult and high-level layers may talk directly to lower ones.
+
+[exact] In a cooking app built with Clean Architecture, the use-case component first called the database-access component directly, which lives in the Interface Adapters ring. The lecture shows this as wrong and corrects it. What does the corrected version do?
+@ L08 s25-27
+- It merges Use Cases and Interface Adapters into a single ring.
+  > Wrong, the rings remain separate; the fix is dependency inversion via an interface.
+- It lets the Entities ring call the data-access component, so entities can load themselves.
+  > Wrong, nothing in an inner circle may know about an outer circle.
+- It moves the database component into the Entities ring so that use cases can reach it.
+  > Wrong, that would put an outer-circle detail into the innermost ring.
+- It keeps the direct call but adds a second arrow from the database back to the use cases.
+  > Wrong, this still leaves a source-code dependency on the outer ring (and adds a second one).
+* It adds a data-access interface in the Use Cases ring, which the data-access component implements.
+  > Right, dependencies only point inwards, so the outer component implements an interface owned by the inner ring.
+
+[sum] Which pattern and disadvantage pairs are correct?
+@ L08 s30, s32, s35
+- Layered architecture: all components communicate only through a central store, which may be hard to distribute.
+  > Wrong, that disadvantage belongs to the repository pattern (components interact only through the repository).
+* Repository: the repository is a single point of failure, so a problem in it affects the whole system.
+  > Right, listed disadvantage.
+* Pipe and filter: each transformation must parse its input and unparse its output into an agreed format, which adds overhead.
+  > Right, agreed data format and parse/unparse overhead.
+* Client-server: each service is a single point of failure and performance depends on the network too.
+  > Right, listed disadvantage; the lecture adds that it is susceptible to denial of service and the network makes performance unpredictable.
+- Client-server: performance is highly predictable because it depends only on the server hardware.
+  > Wrong, the lecture says performance may be unpredictable because it depends on the network as well.
+
+[exact] Which statement about service-oriented and microservice architectures matches the lecture?
+@ L08 s36, s38
+- Microservices are the same as the monolithic style, only drawn with more boxes.
+  > Wrong, the monolith is a single stacked unit, while microservices are separately deployable and scalable.
+* Microservices structure an application as many small independent services that may use different languages and different data storage techniques.
+  > Right, small, independent, and free in language and storage choice.
+- SOA services must run on one computer from one provider so that they can be trusted.
+  > Wrong, SOA services may execute on different computers from different providers.
+- SOA services must all be written in the same language to use the standard protocols.
+  > Wrong, SOA services are language-independent.
+- In a microservice architecture all services must share one database to stay consistent.
+  > Wrong, in the lecture's picture each microservice has its own database.
+
+[sum] Which statements about software architecture and its representation match the lecture?
+@ L08 s11, s16
+- The required precision of an architectural model is the same for every use of the model.
+  > Wrong, the needed precision depends on how the model will be used.
+- A line in an informal block diagram has one precise meaning, namely a function call.
+  > Wrong, a line may mean dependency, data flow, call, deployment or communication.
+* Informal block diagrams are quick to create and easy to discuss, but their semantics are unclear.
+  > Right, exactly the strength and weakness named.
+* Every system has an architecture; the question is whether it is deliberate, understood and communicated.
+  > Right, the choice is whether it is made explicit.
+* A shared architectural model helps developers, customers, managers and specialists discuss the system.
+  > Right, this is the stakeholder-communication argument.
+
+[exact] The lecture lists several generic application types. Four systems are described below, and the application types are labelled P to S.
+(1) A nightly job reads the day's records from files and produces invoices, with nobody operating it while it runs.
+(2) A web shop takes a customer's order and updates the stock database.
+(3) An alarm controller decides what to do by interpreting signals arriving from sensors.
+(4) A tool reads a query written in a formal notation and executes it.
+Types: P event processing, Q language processing, R data processing, S transaction processing. Which assignment is correct?
+@ L08 s39-40
+- (1) R, (2) P, (3) S, (4) Q
+- (1) P, (2) S, (3) R, (4) Q
+* (1) R, (2) S, (3) P, (4) Q
+  > Right: batch processing without user intervention is data processing; updating a database on user requests is transaction processing; actions that depend on interpreting events from the environment are event processing; a formal language that is processed and interpreted is language processing.
+- (1) S, (2) R, (3) P, (4) Q
+- (1) R, (2) S, (3) Q, (4) P
+> The other options swap two types, e.g. the batch job and the web shop (data vs transaction processing), or the alarm controller and the query tool (event vs language processing).

@@ -30,12 +30,20 @@ The site is served by GitHub Pages from the root of `main` at https://drill.hutn
 {
   "sets": ["geography.txt"],
   "courses": [
-    { "id": "pb007", "title": "PB007 Software Engineering", "semester": "Podzim 2026 (Autumn 2026)", "sets": ["pb007/exam.txt"] }
+    {
+      "id": "pb007", "title": "PB007 Software Engineering", "semester": "Podzim 2026 (Autumn 2026)",
+      "sets": [
+        { "id": "pb007/exam", "title": "PB007 Software Engineering – exam practice",
+          "files": ["pb007/exam/L01.txt", "pb007/exam/L02.txt", "pb007/exam/D01.txt"] }
+      ]
+    }
   ]
 }
 ```
 
 Each course is shown as its own group with an "unofficial study notes" notice naming the semester. A plain list of filenames still works for an index without courses.
+
+A course set is either one file or `{ id, title, files }`: one set built from several files, which keeps a large set easy to edit. Each file is a part with its own `title:` and `tags:` lines. Before starting, the user picks which parts to practise; parts are grouped by their first tag, and a tag's checkbox switches all its parts (for example `tags: Theory` for lectures and `tags: UML` for notation questions). History and statistics belong to the whole set. Settings come from the first file that sets them.
 
 ### Sources
 
@@ -59,6 +67,7 @@ The check covers the sets inside `sets/<course>/`. If the private, gitignored `c
 
 ```text
 title: My question set
+tags: Geography
 
 # Optional default settings, before the first question:
 mode: answer
@@ -114,7 +123,7 @@ penalty: 0.5
 
 ### Settings
 
-Before the first question a file may preset any of these. They only pre-fill the options form: people can still change them, and each set then remembers the last values used.
+Before the first question a file may also have `title:` and `tags:` (comma-separated; used by multi-file sets, see above), and may preset any of these settings. They only pre-fill the options form: people can still change them, and each set then remembers the last values used.
 
 | Setting | Values |
 | --- | --- |

@@ -1,0 +1,137 @@
+title: Lecture 1 – Introduction
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] Which statement about how the course is evaluated is correct?
+@ L01 s9
+* The exam has a 35-point test and a 35-point on-site modelling part, and the modelling part has a minimum of 15 points.
+  > Right.
+- Bonus activity points of up to 20 can replace the minimum in the modelling part.
+  > Wrong, bonus activity points are 0-5 and are part of the seminar score.
+- The seminar project is graded YES/NO, and 74 total points are enough for grade A.
+  > Wrong, A starts at 82 (74-81 is B); the YES/NO project part is right.
+- The seminar project is graded 0-20 points, and the exam consists only of the on-site modelling.
+  > Wrong, the exam has both a test and modelling; the 0-20 points are the seminar assignments, not the project.
+- The written test is worth 35 points and at least 15 of them are required to pass.
+  > Wrong, the 15-point minimum applies to the on-site modelling, not the test.
+
+[exact] A team records the number of defects found per release and uses these numbers to decide where to improve its practices. Which attribute of the software engineering definition does this best illustrate?
+@ L01 s19-20
+- Systematic
+  > Wrong, that means intentional, repeatable ways of working, not measuring.
+- Cost-efficient
+  > Wrong, it is an aim named on another slide, not one of the four attributes of the definition.
+* Quantifiable
+  > Right, it stands for evidence, measurement and feedback.
+- Lifecycle-wide
+  > Wrong, that part of the definition says development, operation and maintenance are all covered.
+- Disciplined
+  > Wrong, that means agreed practices that the team actually follows.
+
+[sum] Which of the following activities are assigned to the correct SWEBOK knowledge area?
+@ L01 s23-26
+- Deployment, monitoring and support of a running system: maintenance.
+  > Wrong, this is operations; maintenance is fixing defects and adapting to changing needs.
+* Coding, debugging and integration: construction.
+  > Right, this is construction.
+* Version control, change control and releases: configuration management.
+  > Right, these make up configuration management.
+- Dynamic validation on selected test cases: quality.
+  > Wrong, this is testing; quality is quality management, assurance and improvement.
+- Making high-level structural decisions and quality trade-offs: design.
+  > Wrong, this is architecture; design defines interfaces, components, data and interactions.
+
+[sum] According to Brooks, which of the following are essential (not accidental) difficulties of building software?
+@ L01 s31
+* Software has no natural physical form, so it is hard to visualise fully.
+  > Right, this is invisibility.
+* The system must fit human institutions and legacy constraints.
+  > Right, this is conformity.
+- Development tools are slow or poorly suited to the task.
+  > Wrong, difficulties caused by tools are accidental.
+* The system has many interacting states, rules and exceptions.
+  > Right, this is complexity.
+- The team uses an unfavourable working environment or circumstances.
+  > Wrong, difficulties caused by circumstances are accidental; essential ones come from the nature of software itself.
+
+[sum] Which statements about why software fails are consistent with the lecture?
+@ L01 s15-16
+* A single deployment error can cost a company hundreds of millions in minutes.
+  > Right, Knight Capital lost $440M in 30 minutes.
+* Unclear or changing requirements and poor communication are typical sources of failure.
+  > Right, both are listed among the common origins of failures.
+- The main cause of failure is the lack of a sufficiently modern programming language.
+  > Wrong, not listed; the causes are requirements, expectations, communication, risk management and organisation.
+- Software failures are rare, but each one is expensive.
+  > Wrong, the slide calls failures persistent, common and expensive.
+* Failures are often socio-technical, not purely technical.
+  > Right, the slide states it explicitly.
+
+[exact] Match each need to the modelling approach that the lecture presents for it: (1) modelling a cyber-physical system including hardware, software and people, with better requirements traceability; (2) a lightweight, easy-to-learn approach with explicit levels (context, containers, components, code); (3) describing relations between business, application and technology for architecture roadmaps.
+@ L01 s43-45
+- (1) C4, (2) SysML, (3) ArchiMate
+- (1) C4, (2) ArchiMate, (3) SysML
+- (1) ArchiMate, (2) C4, (3) SysML
+- (1) SysML, (2) ArchiMate, (3) C4
+* (1) SysML, (2) C4, (3) ArchiMate
+  > Right: SysML extends UML for cyber-physical systems, C4 has the four lightweight levels, ArchiMate is the enterprise architecture language.
+> The other mappings swap two or three of the languages, e.g. ArchiMate is described as large and complex, so it does not fit the lightweight need, and C4 is not aimed at hardware or requirements traceability.
+
+[sum] Which of the following are listed in the lecture as disadvantages of UML?
+@ L01 s42-45
+- Many types of models, e.g. for behaviour, are missing.
+  > Wrong, this is a disadvantage of C4; UML has behaviour diagrams (activity, state machine, use case, sequence).
+* The notation is complex.
+  > Right.
+* The connections between different diagrams are less explicit.
+  > Right.
+- It is overkill for normal simple systems.
+  > Wrong, this is listed for ArchiMate.
+- The tools are heavyweight.
+  > Wrong, this is a disadvantage listed for SysML.
+
+[exact] Which situation does the lecture give as the background of the NATO conferences of 1968 and 1969, where the term software engineering emerged?
+@ L01 s17
+- Individual programming skill had become irrelevant, so the conferences replaced programmers with engineers from other fields.
+  > Wrong, projects had grown too large to depend only on individual skill and improvisation, which does not make skill irrelevant.
+- A standard definition of software engineering was needed for the IEEE vocabulary, and the conferences produced it.
+  > Wrong, the definition cited on the next slides is IEEE Std. 610.12 from 1990, not a result of the conferences.
+- The first catastrophic software failures, such as the loss of money at a trading company, had just happened.
+  > Wrong, the failures named in the lecture (Therac-25, Knight Capital) are examples of why failures matter, not the origin of the term.
+- Hardware had become so cheap that software was no longer worth planning, so teams improvised more.
+  > Wrong, nothing like this is given; the problem was the size and consequences of software projects.
+* Big projects kept missing deadlines and budgets, failed in operation and were hard to maintain, so a more systematic, professional discipline was wanted.
+  > Right, the term was a response to this, with the goal of an engineering-like discipline.
+
+[sum] Which statements about software engineering and AI are consistent with the lecture?
+@ L01 s29-30
+- AI removes the need for engineering judgement, because design exploration can be delegated to it.
+  > Wrong, AI does not remove engineering; it changes where engineering judgement is needed.
+- Software engineering for AI means using AI to generate code, tests and documentation.
+  > Wrong, that is AI for software engineering; software engineering for AI concerns data and model quality, evaluation, drift, security and accountability.
+* AI makes validation, review, monitoring and accountability more important.
+  > Right, this is the lecture's conclusion about the challenges of AI.
+* Responsibility for AI-generated results remains with the people and organisations using them.
+  > Right, listed among the challenges.
+- Once generated code passes its tests, responsibility for it moves from the team to the AI provider.
+  > Wrong, the lecture says it remains with the people and organisations.
+
+[exact] An architect splits a large system into layers, so that a reader can understand the top layer first and then go down one level at a time. Which cognitive mechanism does this structure support, according to the lecture?
+@ L01 s39-40
+- Modularity
+  > Wrong, modularity is a property of the architecture; it supports the chunking mechanism.
+- Pattern consistency
+  > Wrong, pattern consistency is a property of the architecture; it supports the schemata mechanism.
+* Hierarchies
+  > Right, hierarchical layering of a well-formed architecture supports the hierarchy mechanism.
+- Schemata
+  > Wrong, schemata are supported by pattern consistency (recurring, familiar structures).
+- Chunking
+  > Wrong, chunking is supported by modularity (independent pieces), not by levels.

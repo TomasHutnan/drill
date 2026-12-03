@@ -1,0 +1,189 @@
+title: Lecture 7 – Low-level design and implementation
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] Which option assigns the right group of the Gang of Four patterns to each pattern?
+@ L07 s8, s9, s10, s11
+- Observer: creational. Builder: structural. Adapter: behavioral.
+- Observer: structural. Builder: behavioral. Adapter: creational.
+- Observer: behavioral. Builder: structural. Adapter: creational.
+* Observer: behavioral. Builder: creational. Adapter: structural.
+  > The slides label Observer behavioral, Builder creational, Adapter structural.
+- Observer: creational. Builder: behavioral. Adapter: structural.
+> The other options each swap at least one label; e.g. Builder constructs complex objects (creational), and Adapter converts interfaces (structural).
+
+[sum] A developer faces the following design problems. Which pairs of problem and pattern correspond to the lecture?
+@ L07 s9, s11, s12
+* Several chart views must be told when the underlying data object changes: Observer.
+  > Right, notifies several objects of a state change.
+* The interfaces of several related, incrementally developed classes should be tidied up: Façade.
+  > Right, simplifies interfaces to related objects.
+* A legacy class has an incompatible interface and must work with new clients: Adapter.
+  > Right, wraps a new interface around an existing class.
+* Only one instance of a class may ever be created: Singleton.
+  > Right, restricts creation to one instance.
+- Tidying up interfaces of related classes: Flyweight.
+  > Wrong, Flyweight reduces the cost of many similar objects.
+- Reducing the cost of creating a large number of similar objects: Adapter.
+  > Wrong, that is Flyweight.
+
+[exact] A class Employee has methods calculatePay (needed by the finance department), reportHours (needed by operations) and save (needed by the technical department). A change requested by one department risks breaking the others. Which principle is violated and what is the fix?
+@ L07 s15
+* Single responsibility: split the responsibilities into separate classes, optionally with a facade in front.
+  > Right, one reason to change per class, and a facade can keep the original interface.
+- Interface segregation: make the three methods static so that no client depends on them.
+  > Wrong, it concerns clients forced to depend on unused methods of an interface; making methods static does not separate responsibilities.
+- Liskov substitution: replace Employee with a subtype that overrides all three methods.
+  > Wrong, no subtype relationship is involved.
+- Dependency inversion: let Employee create all collaborators itself.
+  > Wrong, creating collaborators itself is what the principle warns against.
+- Open/closed: Employee should be extended through inheritance for every department.
+  > Wrong, the issue is that the class has several reasons to change, not a missing extension point.
+
+[sum] AreaCalculator computes total area with an if/else chain using instanceof for Circle and Rectangle. A Triangle must now be added. Which statements are correct?
+@ L07 s17
+- The fix is to make Triangle inherit from Circle so that the existing branch is reused.
+  > Wrong, it misuses inheritance and does not remove the type-specific logic.
+- The best fix is to add another else-if branch for Triangle.
+  > Wrong, that is the problem rather than the fix.
+* After the fix the calculator depends on an abstraction and does not change when a new shape appears.
+  > Right, total += shape.area() works for any Shape.
+* A fix is an interface Shape with an area() method that Circle, Rectangle and Triangle implement.
+  > Right, it uses interfaces to avoid code changes.
+* The design breaks the open/closed principle, because each new shape forces an edit of the calculator.
+  > Right, extending the system requires editing existing code.
+- The principle says entities should be open for modification but closed for extension.
+  > Wrong, the principle is the reverse.
+
+[exact] The class FixedTermAccount extends Account, but its withdraw() method throws an exception because withdrawals are not allowed. Code using Account breaks when it receives such an object. Which redesign from the lecture solves this?
+@ L07 s19
+- Move getBalance() into the subclasses so that Account has no methods.
+  > Wrong, it removes the shared abstraction that is correct for balance queries.
+- Make withdraw() in FixedTermAccount do nothing silently.
+  > Wrong, it changes behaviour that callers rely on and still breaks substitutability.
+- Keep the hierarchy and let every client catch the exception.
+  > Wrong, clients should not need to know about the subtype, so substitution still fails.
+* Move withdraw() into a separate interface WithdrawableAccount; FixedTermAccount implements only the base interface with getBalance().
+  > Right, only accounts that can withdraw are treated as such (Liskov substitution).
+- Merge CheckingAccount and FixedTermAccount into one class with a flag.
+  > Wrong, it replaces the subtype problem with conditional logic.
+
+[sum] Which statements about the interface segregation principle are correct?
+@ L07 s21
+* No client should be forced to depend on methods that it does not use.
+  > Right, the principle's statement.
+* A BasicPrinter that must implement scan() and fax() as "not supported" is a sign of a violation.
+  > Right, the slide's example of a forced dependency on unneeded methods.
+- A class may implement at most one interface.
+  > Wrong, ScannerPrinter realizes both Printer and Scanner on the slide.
+- It requires high-level modules to depend on low-level modules through a common interface.
+  > Wrong, that is the opposite of dependency inversion, which is a different principle.
+* Large interfaces are split into smaller, more specific role interfaces.
+  > Right, e.g. Printer, Scanner and Fax.
+* It helps to keep the system decoupled and easier to refactor, change and redeploy.
+  > Right, the stated purpose.
+
+[sum] OrderService has a field of type MySqlOrderRepository and creates it itself. Which statements follow the dependency inversion principle?
+@ L07 s23
+* OrderService should use an interface OrderRepository instead of the concrete MySQL class.
+  > Right, the redesign shown on the slide.
+* MySqlOrderRepository and InMemoryOrderRepository should both implement that interface.
+  > Right, details depend on the abstraction.
+* The business logic and the database code should both depend on an abstraction, not the business logic on the database code.
+  > Right, part A of the principle.
+- It is better to move the SQL code into OrderService to remove one dependency.
+  > Wrong, the high-level module would then be tied even more tightly to a low-level detail.
+- Abstractions should depend on details, such as the SQL schema.
+  > Wrong, part B says the reverse.
+- The principle says details should depend on nothing, not even on abstractions.
+  > Wrong, details should depend on abstractions.
+
+[sum] A checkout() method is 60 lines long and mixes validation, discount rules, shipping, database saving and e-mail sending. Which statements reflect the lecture's Clean Code example?
+@ L07 s24, s25
+* The code should read top-down, each level being described by the next lower one (stepdown rule).
+  > Right, expressed as "TO checkout we ..." paragraphs.
+- The stepdown rule says low-level helper methods should appear before the method that uses them.
+  > Wrong, the stepdown rule goes from the high-level function down to the details.
+* checkout() should be rewritten as a few calls such as validate(), calculateTotal(), saveOrder() and sendConfirmation().
+  > Right, the refactored Cart does exactly this.
+- Calculation of subtotal, discount and shipping should stay inline in checkout() so that the whole logic is visible in one place.
+  > Wrong, mixing levels is what the example removes.
+- Clean code is only about formatting and naming.
+  > Wrong, the book also covers functions, error handling, concurrency and more.
+* Each function should work at one level of abstraction.
+  > Right, the slide's heading.
+
+[sum] Which practices follow the lecture's programming guidelines for dependability?
+@ L07 s28, s29, s32, s35, s36
+* Checking the size, range and representation of every input.
+  > Right, range, size, representation and reasonableness checks.
+- Comparing floating-point numbers for equality, since they are precise.
+  > Wrong, such numbers are inherently imprecise and lead to invalid comparisons.
+- Making many variables public so that every part of the program can fix invalid data.
+  > Wrong, visibility should be limited.
+* Giving a real-world value such as a tax rate a name and using only the name.
+  > Right, a change has to be made in one place only.
+- Calling a remote component without a timeout, since a failed computer will report the failure.
+  > Wrong, a silent failure would block the caller forever.
+* Adding a timeout to every call to a remote component.
+  > Right, failure of a remote computer can be silent.
+* Keeping data representation private and offering access only through get() and set().
+  > Right, it prevents accidental corruption of program state.
+
+[exact] A routine detects an error it cannot repair, because it lacks the information to recover. It signals the calling component and tells it the type of exception that occurred. Which exception handling strategy is this?
+@ L07 s31
+- Active redundancy
+  > Wrong, a redundancy tactic from the high-level design lecture.
+- Restart capability
+  > Wrong, it lets the system resume after failure without users redoing work; it is not an exception strategy.
+- Delegating responsibility to the callee
+  > Wrong, the callee performs alternative processing itself, which needs enough information to recover.
+- Delegating responsibility to the controller
+  > Wrong, control would be passed to a run-time support system.
+* Delegating responsibility to the caller
+  > Right, the exception and its type are signalled to the calling component.
+
+[exact] A team (1) uses a collection class from the standard library of its programming language, (2) applies a well-known design pattern without copying any code, (3) buys a commercial off-the-shelf application and integrates it, and (4) builds on a component framework. Which option assigns the reuse levels correctly?
+@ L07 s41
+- (1) system level, (2) abstraction level, (3) object level, (4) component level
+- (1) object level, (2) system level, (3) abstraction level, (4) component level
+- (1) abstraction level, (2) object level, (3) component level, (4) system level
+* (1) object level, (2) abstraction level, (3) system level, (4) component level
+  > Libraries give object-level reuse, patterns give abstraction-level reuse, COTS are system-level, frameworks are component-level.
+- (1) component level, (2) abstraction level, (3) system level, (4) object level
+> The other options swap two or more levels; for example, a design pattern is knowledge, not directly reused code, so it cannot be object or system level.
+
+[sum] Which statements about configuration management are correct?
+@ L07 s40, s42, s43
+* System integration defines which component versions make up each system version, so the system can be built automatically.
+  > Right, the description is used to compile and link the components.
+* Version management keeps track of versions of software components and coordinates development by several programmers.
+  > Right, as described.
+* It is essential when a team of people cooperates on developing software.
+  > Right, from the key points.
+* Problem tracking lets users report bugs and lets all developers see who works on them.
+  > Right, visibility of who fixes which problem and when.
+- It decides which design patterns should be applied in each module.
+  > Wrong, that belongs to low-level design.
+- It covers only the final deployment of the software to customers.
+  > Wrong, it manages changes to an evolving system and also covers versions and problems.
+
+[sum] A team reviews the guidelines for a long-running order-entry system. Which of the following are named as programming guidelines for performance (as opposed to dependability)?
+@ L07 s27, s33-34, s37
+- Save the state periodically, so that the system can restart from the saved state after a failure.
+  > Wrong, this is a restart capability, a dependability guideline for long transactions and user interactions.
+* Cache the results of computations that are repeated.
+  > Right, it reduces the number of processed computations.
+- If the language does not check array bounds, check yourself that every array access is inside the array.
+  > Wrong, a dependability guideline that prevents buffer overflow vulnerabilities.
+- Keep copies of forms, so that users do not have to fill them in again after a problem.
+  > Wrong, another example of restart capability, not of performance tuning.
+* Schedule non-urgent resource usage to off-peak hours.
+  > Right, it belongs to controlling the use of resources.

@@ -1,7 +1,7 @@
 import { check, field, h, select } from '../dom.js';
 import { percent } from '../grading.js';
 import { formatDate, t } from '../i18n.js';
-import { DEFAULTS, createSession, mistakes } from '../session.js';
+import { DEFAULTS, createSession, inParts, mistakes } from '../session.js';
 import { deleteImported, getSet } from '../sets.js';
 import { attemptsOf, clearAttempts, load, save } from '../store.js';
 import { exportPanel } from './exportPanel.js';
@@ -12,7 +12,7 @@ const number = (name, value, props) => h('input', { type: 'number', name, value,
 
 function readOptions(form) {
   const data = new FormData(form);
-  const cfg = {};
+  const cfg = form.elements.part ? { parts: data.getAll('part') } : {};
   for (const [key, fallback] of Object.entries(DEFAULTS)) {
     if (typeof fallback === 'boolean') cfg[key] = data.has(key);
     else if (typeof fallback === 'number') cfg[key] = Math.max(0, Number(data.get(key)) || 0);
@@ -21,21 +21,66 @@ function readOptions(form) {
   return cfg;
 }
 
+// Checkboxes for the parts (files) of a multi-file set, grouped by their first tag.
+// A group's own checkbox switches all its parts.
+function partsPicker(set, chosen) {
+  const groups = Map.groupBy(set.parts, (part) => part.tags[0] ?? '');
+  return h(
+    'fieldset',
+    { class: 'parts' },
+    h('legend', null, t('setup.parts')),
+    [...groups].map(([tag, parts]) => {
+      const boxes = parts.map((part) =>
+        h('input', { type: 'checkbox', name: 'part', value: part.file, checked: !chosen || chosen.includes(part.file) }),
+      );
+      const all = h('input', {
+        type: 'checkbox',
+        onChange: (event) => boxes.forEach((box) => (box.checked = event.target.checked)),
+      });
+      const sync = () => {
+        all.checked = boxes.every((box) => box.checked);
+        all.indeterminate = !all.checked && boxes.some((box) => box.checked);
+      };
+      boxes.forEach((box) => box.addEventListener('change', sync));
+      sync();
+      return h(
+        'div',
+        { class: 'part-group' },
+        h('label', { class: 'check part-tag' }, all, h('span', null, tag || t('setup.other'))),
+        h(
+          'div',
+          { class: 'checks' },
+          parts.map((part, i) => h('label', { class: 'check' }, boxes[i], h('span', null, `${part.title} (${part.count})`))),
+        ),
+      );
+    }),
+  );
+}
+
 function optionsForm(set, attempts) {
-  const cfg = { ...DEFAULTS, ...set.options, ...load('options', {})[set.id], pool: 'all' };
+  const saved = load('options', {})[set.id];
+  const cfg = { ...DEFAULTS, ...set.options, ...saved, pool: 'all' };
+  const chosen = set.parts && saved?.parts?.filter((file) => set.parts.some((part) => part.file === file));
   const hasMistakes = mistakes(set, attempts).length > 0;
   return h(
     'form',
     {
       class: 'card stack',
+      onChange: (event) => event.currentTarget.querySelector('[name=part]')?.setCustomValidity(''),
       onSubmit: (event) => {
         event.preventDefault();
         const options = readOptions(event.target);
+        if (options.parts && !inParts(set, options.parts).length) {
+          event.target.querySelector('[name=part]').setCustomValidity(t('setup.noParts'));
+          event.target.reportValidity();
+          return;
+        }
         save('options', { ...load('options', {}), [set.id]: options });
         startQuiz(createSession(set, options, attempts));
       },
     },
     h('h2', null, t('setup.title')),
+    set.parts && partsPicker(set, chosen?.length ? chosen : null),
     h(
       'div',
       { class: 'fields' },

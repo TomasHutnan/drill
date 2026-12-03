@@ -1,0 +1,256 @@
+title: Lecture 2 – Requirements engineering
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[sum] Which of the following statements are non-functional requirements?
+@ L02 s9, s36, s39-40
+- The system shall generate a monthly report of drug costs for each clinic.
+  > Wrong, generating a report is a service the system provides, so functional.
+* The system shall comply with privacy legislation.
+  > Right, an external (legislative) constraint.
+* The system shall be implemented in the programming language prescribed by the company standard.
+  > Right, a development constraint.
+* Any inquiry shall display its results within 4 seconds for at least 99% of inquiries.
+  > Right, performance (timing) is a property of the service, not a service itself.
+- A user shall be able to search the appointment lists of all clinics.
+  > Wrong, a service the system provides, so functional.
+
+[sum] Which requirements quality criteria are paired with the correct question?
+@ L02 s11
+- Realistic: are there conflicts or contradictions between requirements?
+  > Wrong, realism is about feasibility with the available resources.
+- Consistent: can the requirements be implemented with the available budget, time and technology?
+  > Wrong, consistency is about conflicts or contradictions.
+* Precise: is there one and only one interpretation in the system context?
+* Verifiable: can the requirements be checked?
+* Complete: are all functions required by the customer included?
+> Complete, Precise, Verifiable: right.
+
+[exact] Which sequence correctly lists the activities of the requirements engineering process as presented in the lecture (one iteration)?
+@ L02 s14
+- Specification, discovery and understanding, classification and prioritization, verification and validation
+- Discovery and understanding, classification and prioritization, verification and validation, specification
+* Discovery and understanding, classification and prioritization, specification, verification and validation
+  > Right: understand needs, then group and prioritise, then document, then check quality; the cycle then restarts.
+- Discovery and understanding, specification, classification and prioritization, verification and validation
+- Classification and prioritization, discovery and understanding, verification and validation, specification
+> The others place specification before the requirements are discovered and organised, or check requirements (V&V) before they are specified.
+
+[sum] Which statements about prioritising requirements with MoSCoW are correct?
+@ L02 s17
+- Could have: mandatory and fundamental.
+  > Wrong, it is truly optional; mandatory is Must have.
+- Must have: truly optional.
+  > Wrong, it is mandatory and fundamental.
+* Want to have: can wait for later releases.
+  > Right.
+* Should have: important, but may be omitted.
+  > Right.
+- Should have: can wait for later releases.
+  > Wrong, that is Want to have.
+
+[sum] Which examples are assigned to the correct way of specifying requirements?
+@ L02 s18
+- A finite state machine: structured language.
+  > Wrong, mathematical specification.
+- Textual specification of a UML use case: mathematical specification.
+  > Wrong, structured language (a template with fixed items).
+* A UML use case diagram: graphical notation.
+  > Right, a UML diagram is graphical notation.
+* A project assignment: natural language.
+  > Right, natural language.
+* A UML activity diagram: graphical notation.
+  > Right, a UML diagram is graphical notation.
+
+[exact] Reviewers check a requirements document for completeness, consistency, preciseness, verifiability and realism, while the customer tries a prototype to confirm this is really the system they need. Which statement describes this correctly?
+@ L02 s13, s21
+- Both activities are verification, because a prototype is only a form of review.
+- The reviewers do validation and the customer does verification.
+* The reviewers do verification and the prototype trial supports validation.
+  > Right: verification checks the quality criteria of the requirements; validation checks that they define what the customer really wants, and prototyping is a validation technique.
+- Both activities are validation, because both involve the customer.
+- Only the prototype trial is part of requirements engineering; the review is part of testing.
+> The swapped, merged and out-of-scope options misattribute the two activities.
+
+[exact] A developer assumes every month has 30 days and writes code that adds 30 days to compute a reminder date. When the code runs on 31 January, the stored reminder date is wrong, and the customer never receives the reminder. Which assignment of reliability terms is correct?
+@ L02 s30
+* Assumption: human error; code: system fault; wrong date: system error; no reminder: system failure
+  > Right: the human mistake introduces a fault (the code), executing it creates an erroneous state, and the unexpected behaviour seen by the user is the failure.
+- Assumption: human error; code: system fault; wrong date: system failure; no reminder: system error
+- Assumption: system fault; code: human error; wrong date: system failure; no reminder: system error
+- Assumption: human error; code: system error; wrong date: system fault; no reminder: system failure
+- Assumption: system fault; code: system error; wrong date: human error; no reminder: system failure
+> The other options swap terms; in particular, a failure is an event in which the service is not delivered as expected, while an error is an internal erroneous state.
+
+[sum] Which requirements are assigned to the correct category of non-functional requirements?
+@ L02 s24, s36, s39-40
+* Integration with a legacy system: organisational (environmental).
+  > Right, an environmental requirement under organisational.
+* Compliance with privacy law: external (legislative).
+  > Right, external requirements include legislative ones.
+- Projected lifetime of the system: product.
+  > Wrong, an operational requirement, so organisational.
+- A programming language mandated by company standard: external.
+  > Wrong, a development requirement, so organisational.
+- Limit on response time to events: organisational.
+  > Wrong, performance is a product (efficiency) requirement.
+
+[exact] A clinic keeps patient records. Staff allow easily guessable passwords. An attacker guesses a password and reads the records, and the clinic later suffers financial loss and reputation damage from legal action. Which assignment of security terms is correct?
+@ L02 s34
+- Asset: guessable passwords; vulnerability: patient records; exposure: financial loss
+- Asset: guessable passwords; vulnerability: financial loss; exposure: patient records
+* Asset: patient records; vulnerability: guessable passwords; exposure: financial loss and reputation damage
+  > Right: the asset is something of value to protect, the vulnerability is a weakness that may be exploited (weak password), and the exposure is the possible loss or harm.
+- Asset: financial loss; vulnerability: patient records; exposure: guessable passwords
+- Asset: patient records; vulnerability: financial loss; exposure: guessable passwords
+> The others swap the roles of the three terms.
+
+[sum] Which statements about dependability attributes are correct?
+@ L02 s28, s31, s33, s35
+- Safe operation depends only on the system being available and reliable.
+  > Wrong, it depends on them but not only on them.
+* An availability of 0.999 means the system is up and running 99.9% of the time.
+  > Right.
+- Safety requirements usually specify the services the system must provide rather than situations to exclude.
+  > Wrong, they are often exclusive requirements that exclude undesirable situations.
+- Availability can be computed as MTTR / (MTTF + MTTR).
+  > Wrong, availability is MTTF / (MTTF + MTTR).
+* Security is an essential prerequisite for availability, reliability and safety.
+  > Right.
+
+[exact] Which statement about implementing non-functional requirements is correct?
+@ L02 s41-42
+- To meet performance requirements, the system should be organised to maximise communication between components.
+  > Wrong, performance may call for minimising communication between components.
+- Non-functional requirements should be considered only once the architecture has been fixed.
+  > Wrong, NFRs should be considered right from the beginning.
+- A security requirement can only add functional requirements and never restricts existing ones.
+  > Wrong, it may also generate requirements that restrict existing ones.
+- Non-functional requirements affect only individual components, never the overall architecture.
+  > Wrong, NFRs may shape the whole architecture.
+* A single security requirement may generate several related functional requirements for services the system must provide.
+  > Right, and it may also restrict existing ones.
+
+[sum] The lecture shows one need at two levels: a user requirement asks for monthly management reports on the cost of drugs prescribed by each clinic. Which of the following statements would belong to the more detailed system requirements for this need?
+@ L02 s10
+* Access to the reports shall be restricted to authorised users listed in a management access control list.
+  > Right, a detailed system-level restriction, and such requirements are often part of the contract.
+* The summary shall be generated on the last working day of each month.
+  > Right, a detailed, implementable statement.
+- Management shall receive monthly reports on the cost of drugs prescribed by each clinic.
+  > Wrong, this is the user requirement itself, stated at the level of the service for users.
+- Managers shall be able to see how much each clinic spends on drugs.
+  > Wrong, a user-level statement of what service is wanted, without implementation detail.
+- The system shall help clinic managers keep an overview of prescriptions.
+  > Wrong, an even more abstract user-level wish, not detailed enough to implement.
+
+[exact] A team wants to find out how clerks in a hospital really handle patient admissions, including the social and organisational factors that affect the work, because the clerks themselves tend to describe the official procedure instead. Which requirements discovery technique fits best?
+@ L02 s15-16
+- Closed interviews based on a pre-determined list of questions.
+  > Wrong, they follow a fixed list of questions, so they capture what clerks say, not what they do.
+- Open interviews with a small number of clerks.
+  > Wrong, they explore various issues with a few stakeholders but rely on what the clerks report.
+- Questionnaires sent to all clerks.
+  > Wrong, they also collect stated answers and cannot reveal practices that clerks do not mention.
+* Ethnography.
+  > Right, it observes and analyses how people actually work and under what social and organisational factors.
+- Workshops with free brainstorming of all stakeholders.
+  > Wrong, they are free brainstorming of the stakeholders, again based on what they say.
+
+[sum] Which pairs of a user of the requirements specification and the use it makes of the document are correct?
+@ L02 s20
+- System maintenance engineers: specify the requirements and check that they meet their needs.
+  > Wrong, that is what customers do.
+- System engineers: understand the system and the relationships between its parts.
+  > Wrong, that is the use by maintenance engineers; system engineers use the requirements to understand what system is to be developed.
+* System test engineers: develop validation tests for the system.
+  > Right.
+- System customers: plan a bid for the system and the development process.
+  > Wrong, customers specify the requirements, read them to check their needs and specify changes.
+* Managers: plan a bid for the system and the development process.
+  > Right.
+
+[exact] Halfway through development, a customer asks to change one requirement. Which handling matches the lecture on requirements management?
+@ L02 s22
+* Analyse the change first, using the links between dependent requirements to assess its impact, and then decide whether to accept it.
+  > Right, every change should be analysed before it is accepted, and traceability serves impact assessment.
+- Accept the change if it comes from the customer and use the traceability links afterwards to decide which tests to rerun.
+  > Wrong, the analysis comes before the decision, and traceability links are links between dependent requirements.
+- Reject the change, since requirements are fixed when the specification is complete and later changes belong to the next project.
+  > Wrong, management is about handling changing requirements during the process and development; new requirements emerge from business, organisational and technical changes.
+- Accept the change at once, since the customer is the source of the requirement, and update only that requirement.
+  > Wrong, each change should be analysed before accepting, and dependent requirements may be affected.
+- Defer the decision until development is finished, because management of requirements takes place only after the system is delivered.
+  > Wrong, requirements management runs during the requirements engineering process and the system development.
+
+[exact] Which list contains only internal (invisible) software qualities, in the sense of the iceberg picture in the lecture?
+@ L02 s25
+- Reliability, security, program structure, maintainability
+  > Wrong, reliability and security are external (visible) qualities.
+* Coding practices, testability, maintainability, understandability
+  > Right, all four are below the waterline.
+- Program structure, flexibility, usability, reusability
+  > Wrong, usability is external; the other three are internal.
+- Cost, usability, testability, complexity
+  > Wrong, cost and usability are external; testability and complexity are internal.
+- Functional adequacy, performance, flexibility, reusability
+  > Wrong, functional adequacy and performance are external; flexibility and reusability are internal.
+
+[exact] Which statement correctly contrasts reliability and availability as presented in the lecture?
+@ L02 s28-29
+- Both describe the same property, and they differ only in whether MTTF or MTBF is used.
+  > Wrong, they are listed as two separate dependability attributes with different definitions and measures.
+* Reliability is the chance that the system works without failure for a stated period under stated conditions and use; availability is the probability that the system is operational and can deliver the requested services at a point in time.
+  > Right, the first is a failure-free period, the second concerns the state at a moment when services are requested.
+- Reliability is measured only by MTTR; availability only by the probability of failure on demand.
+  > Wrong, reliability uses MTBF and MTTF, or the probability of failure on demand for a single service execution; availability uses MTTF and MTTR.
+- Availability is concerned with how a failure is detected and what happens after it; reliability is concerned with how long an outage may last.
+  > Wrong, the concerns are reversed: detection and consequences of failures belong to reliability, allowed time out of operation to availability.
+- Reliability is the probability that the system is operational at a point in time; availability is the probability of failure-free operation over a specified period.
+  > Wrong, these two definitions are reversed.
+
+[sum] Which of the following scenarios is a threat to the integrity of a system and its data, as the lecture defines the three kinds of security threats?
+@ L02 s33-34
+- Data in the database is encrypted so that it cannot be read without a key.
+  > Wrong, this is a control that reduces a vulnerability, not a threat.
+- The staff use easily guessable passwords.
+  > Wrong, this is a vulnerability (a weakness), not one of the three kinds of threat.
+* Malware silently changes amounts stored in the invoices.
+  > Right, damaging or corrupting the software or its data is a threat to integrity.
+- A flood of requests prevents authorised users from reaching the system.
+  > Wrong, restricting access for authorised users is a threat to availability.
+- An outsider reads a list of patient records without authorisation.
+  > Wrong, disclosure to people without authorisation is a threat to confidentiality.
+
+[sum] Which statements about usability and modifiability are consistent with the lecture?
+@ L02 s37-38
+- Human-interface guidelines should be used only if no own design conventions exist.
+  > Wrong, the slide says to follow the human-interface guidelines if they are available.
+- Usability covers the response time of the system to user requests.
+  > Wrong, timing and response to events is performance, not usability.
+* An undo function mainly serves the usability area of minimising the impact of errors.
+  > Right, one of the listed usability areas is minimising the impact of errors.
+- Modifiability is concerned only with changes that a developer makes to the source code during implementation.
+  > Wrong, changes may be made at compile, build, configuration or execution time, by a developer, an end user or an administrator.
+* Modifiability is about the cost of change, and the change may concern the functions, the platform or the environment.
+  > Right, the artifacts that can change are functions, platform and environment.
+
+[sum] The lecture shows a survey on why projects fail. Which statements about its results are correct?
+@ L02 s6
+* Poor requirements definition was named roughly three times as often as the next most frequent cause.
+  > Right, 50 % against 17 % for inadequate risk management.
+- Technical problems with tools and programming languages made up about a third of the failures.
+  > Wrong, they are not a category in the survey at all.
+- Lack of qualified resources was the second most frequent cause.
+  > Wrong, it was one of the least frequent causes (3 %).
+- Communication problems were the most frequent cause.
+  > Wrong, they were 14 %, behind requirements, risk management and scope definition.
+* Poor requirements definition was given as the cause for about half of the failed projects.
+  > Right, 50 %.

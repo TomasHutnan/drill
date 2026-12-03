@@ -1,0 +1,49 @@
+title: Modelling demo 10 – State diagram
+tags: UML
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) modelling demo slides. Not affiliated with the course or
+# its teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[exact] A state machine of a bank account should execute notifyManager() at the moment the Boolean expression balance >= 5000 changes from false to true, with the condition being tested continually while in the state. Which kind of event models this?
+@ D10 s7-11
+- Time event, such as after( 3 months )
+  > Wrong, a time event is based on a time expression (elapsed or absolute), not on attribute values.
+- Call event, such as withdraw(m)
+  > Wrong, a call event is a call for an operation execution, not a condition becoming true.
+- An entry action, entry/ notifyManager()
+  > Wrong, an entry action runs once when the state is entered, not when a condition becomes true while in it.
+* Change event
+  > Right, it is edge triggered on a false to true change of a Boolean expression and implies continual testing.
+- Signal event, such as OverdrawnAccount
+  > Wrong, a signal is a package of information sent asynchronously between objects.
+
+[sum] Which statements about states and their syntax are correct?
+@ D10 s3-4
+* A state machine should have exactly one initial state, marking where the sequence starts.
+  > Right, one initial state indicates the first state.
+- Every state machine must have a final state, even if its states cycle endlessly.
+  > Wrong, a final state is expected unless the states cycle endlessly.
+* An internal transition happens within the state and does not fire a transition to a new state.
+  > Right, e.g. keypress / echo "*" inside EnteringPassword.
+- A do activity is instantaneous and cannot be interrupted.
+  > Wrong, activities take a finite amount of time and are interruptible.
+* Entry and exit actions are instantaneous and uninterruptible.
+  > Right, actions occur immediately on entering or leaving the state.
+
+[exact] Which statements about composite states are correct?
+@ D10 s12-13
+* The terminate pseudo-state terminates the whole state machine.
+  > Right, unlike a final state, which only ends its own region.
+* An orthogonal composite state has two or more regions, and entering it starts all regions concurrently (an implicit fork).
+  > Right, all submachines start executing at the same time.
+- A final state inside one region terminates the whole state machine.
+  > Wrong, a final state ends only its enclosing region; the other regions continue.
+- A simple composite state has two regions that run in parallel.
+  > Wrong, a simple composite state has exactly one region.
+- In a synchronized exit, the superstate is left as soon as any one region terminates.
+  > Wrong, synchronized exit waits until both regions have terminated; leaving on either is the unsynchronized exit.

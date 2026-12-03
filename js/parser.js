@@ -46,7 +46,7 @@ function validate(q) {
 }
 
 export function parseSet(text) {
-  const set = { title: '', options: {}, questions: [], errors: [] };
+  const set = { title: '', tags: [], options: {}, questions: [], errors: [] };
   const fail = (line, code) => set.errors.push({ line, code });
   let q = null;
 
@@ -67,6 +67,8 @@ export function parseSet(text) {
         fail(no, 'err.outside');
       } else if (metadata[1] === 'title') {
         set.title ||= metadata[2];
+      } else if (metadata[1] === 'tags') {
+        set.tags.push(...metadata[2].split(',').map((tag) => tag.trim()).filter(Boolean));
       } else {
         const value = parseOption(metadata[1], metadata[2]);
         if (value === undefined) fail(no, 'err.metadata');

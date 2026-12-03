@@ -58,8 +58,8 @@ export function checkCourse(course, { list = false, log = console.log } = {}) {
     log(`ERROR ${where}: ${message}`);
   };
 
-  const files = entry.sets.filter((file) => file.startsWith(`${course}/`));
-  const legacy = entry.sets.filter((file) => !file.startsWith(`${course}/`));
+  const files = entry.files.filter((file) => file.startsWith(`${course}/`));
+  const legacy = entry.files.filter((file) => !file.startsWith(`${course}/`));
   if (legacy.length) log(`skipped (not in sets/${course}/): ${legacy.join(', ')}`);
 
   for (const file of files) {
@@ -104,7 +104,7 @@ export function checkCourse(course, { list = false, log = console.log } = {}) {
     }
   }
   log(
-    `${course}: ${files.length} sets, ${questions} questions, ${bookOnly} book-only, ${errors} errors` +
+    `${course}: ${files.length} files, ${questions} questions, ${bookOnly} book-only, ${errors} errors` +
       (corpus ? '' : ' (corpus not found: slide and page checks skipped)'),
   );
   return errors;

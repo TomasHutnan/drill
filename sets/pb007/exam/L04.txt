@@ -1,0 +1,194 @@
+title: Lecture 4 – Analysis and design
+tags: Theory
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) lecture slides. Not affiliated with the course or its
+# teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[sum] Which statements about analysis, design and implementation match the lecture?
+@ L04 s6
+* Analysis is a creative activity identifying processes, entities (objects) and their relationships.
+  > Right.
+- Implementation refines the analysis models with interfaces and GUI classes.
+  > Wrong, that is the job of design; implementation produces the program.
+* Design refines the analysis models with implementation details.
+  > Right.
+* Implementation realises the design as a program.
+  > Right.
+- The three activities are strictly sequential, with a sharp border between them.
+  > Wrong, the activities are interleaved and the border is blurred.
+
+[sum] Which of the following are listed among the common activities of the design process?
+@ L04 s7
+- Choose the programming language and hire the team.
+  > Wrong, not listed.
+* Draft the system architecture.
+  > Right, the second activity.
+* Define the context and modes of use of the system.
+  > Right, the first listed activity.
+- Write the acceptance tests for the final release.
+  > Wrong, testing is not part of this list.
+* Specify component or object interfaces.
+  > Right, listed among the activities.
+
+[exact] A diagram shows the system under development and the users and other systems around it, with multiplicities such as 1 and 1..n on the links. What kind of model is this?
+@ L04 s9
+- A design class model with data-access classes.
+  > Wrong, it details classes and interfaces of the system itself, not its environment.
+* A system context model, which is structural.
+  > Right, it is a structural model showing users and other systems in the environment.
+- An interaction model, which is dynamic.
+  > Wrong, it is dynamic and shows how the system interacts with its environment as used, e.g. a use case diagram with actors and use cases.
+- A deployment model of the final system.
+  > Wrong, not what the slide describes.
+- A data flow diagram of the system processes.
+  > Wrong, a DFD belongs to structured methods and shows processes and data flows.
+
+[sum] Which statements about architectural design are correct?
+@ L04 s10
+* It represents the link between requirements specification and analysis/design.
+  > Right.
+* Its answers cover the most expensive questions about the software.
+  > Right, as the slide puts it.
+* It involves identifying the major system components and their communications.
+  > Right.
+- It decides the bodies of individual methods in the classes.
+  > Wrong, that is detailed implementation, far below the architecture.
+- It starts only after implementation has finished.
+  > Wrong, it starts the analysis and/or finishes the design.
+
+[exact] An online shop is built from a web application of one company, a payment system of another, and an inventory system of a third. They are distributed over different computers and communicate over the internet. Which statement fits the lecture?
+@ L04 s11
+- This is architecture in the small, because it is drawn with boxes and arrows.
+  > Wrong, the level depends on scope, not on drawing style.
+- This is not an architecture, because architecture only describes classes inside one program.
+  > Wrong, classes inside a program are the "small" case, and both levels are architecture.
+- This is architecture in the large, because it is created before the requirements specification.
+  > Wrong, the distinction is about scope, not about timing.
+* This is architecture in the large, concerned with distributed systems that may be owned and managed by different companies.
+  > Right, complex systems spanning several programs and computers, possibly of different companies.
+- This is architecture in the small, because every component is a program.
+  > Wrong, the small level is about how one program is decomposed into components.
+
+[sum] Which situations illustrate advantages of an explicit architecture named in the lecture?
+@ L04 s12
+* Before coding, the team checks whether the planned structure can meet the required response times.
+  > Right, this is the system analysis advantage.
+* A diagram of the main components is used in a meeting with the client to discuss the planned system.
+  > Right.
+- The architecture lets the team generate the program code without any design models.
+  > Wrong, not mentioned.
+* A product line reuses the same architecture across several related products.
+  > Right, large-scale reuse.
+- The team skips writing a requirements specification because the diagram already lists everything.
+  > Wrong, not an advantage given; the architecture documents components, interfaces and connections.
+
+[exact] Which statement about system analysis is supported by the lecture?
+@ L04 s13
+- Analysis concerns only the classes and ignores the key system processes.
+  > Wrong, distilling and documenting the key system processes is part of it.
+- Good analysts identify all objects and relationships correctly in the first pass if the requirements are complete.
+  > Wrong, "you are unlikely to get it right first time".
+- Analysis finishes when the interfaces of all components are specified.
+  > Wrong, specifying interfaces belongs to the design models.
+- Analysis is a mechanical activity that can follow a fixed procedure.
+  > Wrong, it is described as a difficult creative activity.
+* Good analysis cannot be reduced to a fixed recipe; it depends on the analyst's skill, experience and domain knowledge, and entities and processes are refined over several iterations.
+  > Right: the lecture calls analysis a difficult creative activity with no 'magic formula', and identification is iterative.
+
+[sum] Which statements about design models are correct?
+@ L04 s14
+- Static models describe how entities interact at run time.
+  > Wrong, static models describe structure.
+* Dynamic models describe the interactions between entities.
+  > Right.
+* Design models refine analysis models with information needed to communicate and document the intended implementation.
+  > Right.
+* Dependencies, interfaces, data-access classes and GUI classes are examples of such added information.
+  > Right, as given.
+- Dynamic models describe the static structure in terms of entities and relationships.
+  > Wrong, the two definitions are swapped.
+
+[exact] Which option matches each fundamental view of software systems with its description?
+@ L04 s17
+* Function-oriented: interacting functions linked by data and control flows. Data-oriented: search for the fundamental data structures. Object-oriented: interacting objects that encapsulate data and operations.
+  > Right, each view is matched with its slide description.
+- Function-oriented: interacting objects that encapsulate data and operations. Data-oriented: search for the fundamental data structures. Object-oriented: interacting functions linked by data and control flows.
+- Function-oriented: interacting objects that encapsulate data and operations. Data-oriented: interacting functions linked by data and control flows. Object-oriented: search for the fundamental data structures.
+- Function-oriented: search for the fundamental data structures. Data-oriented: interacting functions linked by data and control flows. Object-oriented: interacting objects that encapsulate data and operations.
+> Other options: wrong, they swap the descriptions of two or three views, e.g. the object view is the one that encapsulates both data and operations.
+
+[sum] Which of the following are core notations of structured methods named in the lecture?
+@ L04 s21
+* State diagram
+- Use case diagram
+  > Wrong, they belong to the object-oriented UML notation.
+* Context diagram
+* Data flow diagram
+* Entity relationship diagram
+- Class diagram
+> Context, DFD, ERD and state diagram: right, the four core notations of structured methods.
+
+[sum] A data flow diagram shows a Client who sends a "withdraw command" to "Account verification", which passes an "authorized command" to "Account update"; "Account update" writes a "transaction record" to "Transactions archive" and an "updated account" to "Account". Which statements about its elements are correct?
+@ L04 s23
+* Account verification is a process.
+  > Right, a process.
+* Transactions archive is a data store.
+  > Right, a data store.
+- Account update is a terminator.
+  > Wrong, it is a process that transforms data.
+- Withdraw command is a data store.
+  > Wrong, it labels an arrow, so it is a data flow.
+* Client is a terminator.
+  > Right, an external entity outside the system is a terminator.
+
+[sum] A context diagram of a book-selling e-shop shows the e-shop as one central process, surrounded by Customers, BookProduction, Accounting and Management. Which statements are correct?
+@ L04 s20-22
+- The central process is decomposed inside this diagram into level 1 processes with data stores.
+  > Wrong, decomposition into lower levels follows in further diagrams, level 0 and level 1.
+- Customers is a data store holding the orders.
+  > Wrong, Customers is an external entity; Account balance is the data store in that example.
+* The surrounding rectangles are external parties that exchange data with the system, for example Customers send orders and receive invoices.
+  > Right, matches the example.
+* A context diagram models the system boundary and its environment.
+  > Right.
+
+[exact] Which row correctly pairs an analysis aspect with the diagram used in the two approaches (structured analysis / object-oriented analysis)?
+@ L04 s28
+- Control: entity-relationship diagram / state diagram.
+  > Wrong, control is the state diagram in both approaches.
+- Functionality: activity and interaction diagrams / data flow diagram.
+  > Wrong, structured uses the data flow diagram and object-oriented uses activity and interaction diagrams.
+- System boundary: use case diagram / context diagram.
+  > Wrong, the context diagram is the structured one and the use case diagram the object-oriented one, so the pair is swapped.
+- Functionality: state diagram / data flow diagram.
+  > Wrong, structured analysis uses the data flow diagram for functionality, and state diagrams are for control.
+* Data: entity-relationship diagram / class and object diagram.
+  > Right.
+
+[exact] Which option assigns UML diagrams to the correct perspective?
+@ L04 s26
+- Use case diagram: external. Class diagram: structural. Component diagram: interaction. Sequence, activity and state diagrams: behavioral.
+- Use case diagram: structural. Class and component diagrams: external. Sequence diagram: interaction. Activity and state diagrams: behavioral.
+* Use case diagram: external. Class and component diagrams: structural. Sequence diagram: interaction. Activity and state diagrams: behavioral.
+  > Right, matches the four perspectives on the slide.
+- Use case diagram: interaction. Class and component diagrams: behavioral. Sequence diagram: structural. Activity and state diagrams: external.
+- Use case diagram: external. Class and component diagrams: structural. Sequence diagram: behavioral. Activity and state diagrams: interaction.
+> Others: wrong, each swaps at least two perspectives, e.g. sequence belongs to interaction, and activity and state to behavioral.
+
+[exact] In the RUP-style exemplary method, which diagrams are used in the analysis step to realise use cases?
+@ L04 s27
+- Refined class diagrams only.
+  > Wrong, class diagrams document analysis classes, but use case realisation uses the other diagrams.
+- Interaction and state diagrams.
+  > Wrong, that pair is used for detailed use case realisation in the design step.
+- Use case diagrams only.
+  > Wrong, they are used in the requirements step for boundary, actors and requirements.
+* Interaction and activity diagrams.
+  > Right, analysis realises use cases with these two.
+- Component and deployment diagrams.
+  > Wrong, components belong to the design step, and deployment is not named in this method outline.

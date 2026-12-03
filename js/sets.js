@@ -6,13 +6,35 @@ const sets = new Map();
 let courses = [];
 let failed = false;
 
+function add(set) {
+  sets.set(set.id, { ...set, byId: new Map(set.questions.map((q) => [q.id, q])) });
+}
+
 function register(id, text, fallbackTitle, imported, course = null) {
   const parsed = parseSet(text);
-  if (!parsed.errors.length) {
-    const byId = new Map(parsed.questions.map((q) => [q.id, q]));
-    sets.set(id, { ...parsed, id, title: parsed.title || fallbackTitle, imported, course, byId });
-  }
+  if (!parsed.errors.length) add({ ...parsed, id, title: parsed.title || fallbackTitle, imported, course });
   return parsed.errors;
+}
+
+// Joins several parsed files into one set. Each file is a part the user can switch on or off;
+// its questions carry `part` (the file) and the file's `tags`. Settings: the first file to set one wins.
+export function combineParts(id, title, parts) {
+  const questions = parts.flatMap(({ file, parsed }) =>
+    parsed.questions.map((q) => ({ ...q, part: file, tags: parsed.tags })),
+  );
+  questions.forEach((q, i) => (q.number = i + 1));
+  return {
+    id,
+    title,
+    options: Object.assign({}, ...parts.map(({ parsed }) => parsed.options).toReversed()),
+    parts: parts.map(({ file, parsed }) => ({
+      file,
+      title: parsed.title || file,
+      tags: parsed.tags,
+      count: parsed.questions.length,
+    })),
+    questions,
+  };
 }
 
 async function fetchText(path) {
@@ -22,11 +44,15 @@ async function fetchText(path) {
 }
 
 // sets/index.json is either a list of files or { sets: [...], courses: [{ id, title, semester, sets }] }.
+// A course set is a file, or { id, title, files } for one set made of several files (parts).
 // A course may have sets/<id>/sources.json mapping source ids to { title, kind }.
 export function readIndex(index) {
   if (Array.isArray(index)) return { files: index, courses: [] };
-  const list = (index.courses ?? []).map((course) => ({ ...course, sets: course.sets ?? [] }));
-  return { files: [...(index.sets ?? []), ...list.flatMap((course) => course.sets)], courses: list };
+  const list = (index.courses ?? []).map((course) => {
+    const entries = course.sets ?? [];
+    return { ...course, sets: entries, files: entries.flatMap((entry) => (typeof entry === 'string' ? [entry] : entry.files)) };
+  });
+  return { files: [...(index.sets ?? []), ...list.flatMap((course) => course.files)], courses: list };
 }
 
 async function fetchSources(course) {
@@ -42,11 +68,19 @@ export async function loadSets() {
       Promise.all(index.courses.map(fetchSources)),
     ]);
     courses = index.courses.map((course, i) => ({ ...course, sources: sources[i] }));
-    index.files.forEach((file, i) => {
+    const parsed = new Map(index.files.map((file, i) => [file, parseSet(texts[i])]));
+    for (const [file, { errors }] of parsed) if (errors.length) throw new Error(`${file}: ${JSON.stringify(errors)}`);
+    const grouped = new Set(courses.flatMap((c) => c.sets.filter((entry) => typeof entry !== 'string').flatMap((g) => g.files)));
+    for (const file of index.files.filter((f) => !grouped.has(f))) {
       const course = courses.find((c) => c.sets.includes(file)) ?? null;
-      const errors = register(file, texts[i], file.replace(/\.txt$/, ''), false, course);
-      if (errors.length) throw new Error(`${file}: ${JSON.stringify(errors)}`);
-    });
+      register(file, texts[index.files.indexOf(file)], file.replace(/\.txt$/, ''), false, course);
+    }
+    for (const course of courses) {
+      for (const group of course.sets.filter((entry) => typeof entry !== 'string')) {
+        const parts = group.files.map((file) => ({ file, parsed: parsed.get(file) }));
+        add({ ...combineParts(group.id, group.title, parts), imported: false, course });
+      }
+    }
   } catch (error) {
     failed = true;
     console.error(error);

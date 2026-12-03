@@ -1,0 +1,62 @@
+title: Modelling demo 4 – Class and object diagrams
+tags: UML
+
+# Unofficial study notes for PB007 Software Engineering (FI MUNI), based on the
+# Podzim 2026 (Autumn 2026) modelling demo slides. Not affiliated with the course or
+# its teachers. All questions are written from the slides; none comes from a real exam.
+# [exact] = exact fit, [sum] = sum of options (3.5 points each, see README.md).
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+[sum] A class diagram contains the association `Order "1" -- "1..*" OrderLine`. Which statements follow from it?
+@ D04 s24
+- If an association end shows no multiplicity, it means exactly 1.
+  > Wrong, the slides state there is no default multiplicity: an omitted one is undecided.
+* Every OrderLine belongs to exactly one Order.
+  > Right, the multiplicity at the Order end is 1.
+* An Order has one or more OrderLines.
+  > Right, 1..* means one or more.
+- An Order has at most one OrderLine.
+  > Wrong, the upper bound * allows many lines per Order.
+- An Order can exist with no OrderLines.
+  > Wrong, the lower bound is 1, so zero lines are not allowed.
+
+[exact] A Person can work for the same Company several times (for example in different years), and each employment has its own salary. Which model records this correctly?
+@ D04 s30, s31
+- An attribute salary in Person.
+  > Wrong, a person with several employments would still have just one salary value.
+- An association class Job with salary, attached to a `"0..*" -- "0..*"` association between Person and Company.
+  > Wrong, an association class has exactly one instance per link, so a Person could have only one Job with a Company.
+- A generalisation from Person to Company.
+  > Wrong, it expresses "is kind of", which is not the relationship of an employment.
+* A class Job with salary, linked to Company by `"1" -- "0..*"` and to Person by `"0..*" -- "1"` (a reified association).
+  > Right, a reified association allows several Jobs for the same Person and Company.
+- An attribute salary in Company.
+  > Wrong, the salary belongs to the employment, not to the company.
+
+[sum] Which statements about UML class notation are true?
+@ D04 s10, s11
+- The multiplicity `[0..1]` after an attribute type means a list of any length.
+  > Wrong, it means the attribute is optional (zero or one value).
+- A `~` in front of an attribute name marks it as private.
+  > Wrong, `~` means package visibility; private is `-`.
+* A `#` in front of an attribute name marks it as protected.
+  > Right, `+` public, `-` private, `#` protected, `~` package.
+* A parameter without a stated direction is taken as `in`.
+  > Right, `in` is the default direction.
+* Class-scope attributes and operations are underlined.
+  > Right, instance scope is the default and needs no marking.
+
+[exact] Which statements about inheritance and abstract classes are true?
+@ D04 s37, s38, s39, s43
+- A concrete (non-abstract) operation of the superclass cannot be overridden.
+  > Wrong, the BankAccount example overrides deposit() in ShareAccount although it is not abstract.
+- A subclass inherits the attributes and operations of its superclass, but not its relationships.
+  > Wrong, subclasses inherit all features including relationships, stereotypes, tags and constraints.
+* To override a superclass operation, a subclass provides an operation with the same signature.
+  > Right, the signature is the name, return type and parameter types.
+* Abstract class and operation names are written in italics.
+  > Right, that is how the diagram marks them.
+* A class with at least one abstract operation cannot be instantiated.
+  > Right, such a class is abstract.
