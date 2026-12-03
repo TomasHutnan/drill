@@ -277,10 +277,9 @@ input[type='checkbox'], input[type='radio'] { width: 1.15rem; height: 1.15rem; f
 }
 
 label.option { justify-content: flex-start; cursor: pointer; }
-label.option:hover { border-color: var(--accent); }
+label.option:not(:has(:disabled)):hover { border-color: var(--accent); }
 label.option:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--paper)); }
 label.option:has(:disabled) { cursor: default; }
-label.option:has(:disabled):not(.correct, .wrong):hover { border-color: var(--edge); }
 
 .option-text { flex: 1; display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
 .option-note { color: var(--muted); font-size: 0.9rem; font-weight: 400; line-height: 1.45; }
