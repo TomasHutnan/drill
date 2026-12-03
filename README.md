@@ -93,9 +93,13 @@ penalty: 0.5
 @ L02 s3-5, s9
 @ B1 p7
 * Whale
+  > It breathes air and feeds its young with milk.
 - Shark
+  > A fish: it breathes through gills.
 * Bat
 - Penguin
+  > A bird.
+> Mammals feed their young with milk.
 ```
 
 - `[single]` needs exactly one answer marked `*`; `[multi]` needs at least one.
@@ -103,9 +107,10 @@ penalty: 0.5
 - `[exact]` (exact fit) and `[sum]` (sum of options) are scored like the PB007 exam, 3.5 points per question, whatever the set's `mode`, `points` and `penalty`:
   - `[exact]`: 3.5 points only for exactly the correct set of options, otherwise 0.
   - `[sum]`: +3.5 is split among the correct options and −3.5 among the wrong ones, in 0.5-point steps that keep the totals (4 options with 2 correct: ±2 and ±1.5). Uneven shares go to the options listed first in the file. Each ticked option adds its share; unticked options score 0, so a question can go below zero unless `floor` is on.
+- An indented `>` line right after an option explains that option. It is shown under the option once the question is checked, and the results page lists the notes of the options answered wrongly. Unindented `>` lines after the options explain the whole question.
 - `@ <id> <location>` lines cite a source and may appear anywhere in a question. Locations are `s12` (slide), `s12-14`, `p7` (page) or `p7-9`, separated by commas; anything else is shown as written.
 - Question text may continue on the following lines, up to the first answer.
-- Editing a question's text, answers or type makes it a new question, so its previous statistics no longer apply to it. Changing its explanation or `@` sources does not.
+- Editing a question's text, answers or type makes it a new question, so its previous statistics no longer apply to it. Changing its explanations, option notes or `@` sources does not.
 
 ### Settings
 

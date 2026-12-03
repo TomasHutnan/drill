@@ -114,6 +114,21 @@ test('reads source lines anywhere in a question', () => {
   assert.deepEqual(codes('@ L04 s12\n[single] Q\n- a\n* b'), [[1, 'err.outside']]);
 });
 
+test('indented > lines after an option explain that option', () => {
+  const set = parseSet('[sum] Q\n* a\n  > a is right\n  > really\n- b\n@ L01 s1\n  > b is wrong\n- c\n> general\n  > still general');
+  assert.deepEqual(set.errors, []);
+  const [q] = set.questions;
+  assert.deepEqual(q.notes, ['a is right\nreally', 'b is wrong']);
+  assert.equal(q.explanation, 'general\nstill general');
+  assert.equal(q.noteFor, undefined);
+});
+
+test('option notes do not change the question id', () => {
+  const plain = parseSet('[sum] Q\n* a\n- b').questions[0];
+  const noted = parseSet('[sum] Q\n* a\n  > why a\n- b\n  > why not b').questions[0];
+  assert.equal(noted.id, plain.id);
+});
+
 test('sources do not change the question id', () => {
   const plain = parseSet('[single] Q\n- a\n* b').questions[0];
   const cited = parseSet('[single] Q\n@ L04 s12\n- a\n* b').questions[0];

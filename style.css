@@ -220,3 +220,7 @@ label.option:has(:disabled) { cursor: default; }
   font-size: 0.9rem;
 }
 .source { font-size: 0.85rem; }
+.option-text { display: flex; flex-direction: column; gap: 0.25rem; }
+.option-note { color: var(--muted); font-size: 0.85rem; }
+.option-notes { margin: 0; padding-left: 1.25rem; font-size: 0.9rem; }
+.option-notes li + li { margin-top: 0.25rem; }

@@ -57,7 +57,7 @@ export function parseSet(text) {
 
     const header = line.match(HEADER);
     if (header) {
-      q = { type: header[1].toLowerCase(), text: header[2], options: [], correct: [], explanation: '', sources: [], line: no };
+      q = { type: header[1].toLowerCase(), text: header[2], options: [], correct: [], explanation: '', notes: [], sources: [], line: no };
       set.questions.push(q);
       return;
     }
@@ -84,9 +84,16 @@ export function parseSet(text) {
 
     const option = line.match(OPTION);
     const explanation = line.match(EXPLANATION);
+    // An indented `>` line right after an option (or its previous note) explains that option.
+    const noteFor = q.noteFor;
+    q.noteFor = undefined;
     if (option) {
       if (option[1] === '*') q.correct.push(q.options.length);
+      q.noteFor = q.options.length;
       q.options.push(option[2]);
+    } else if (explanation && noteFor !== undefined && /^\s/.test(raw)) {
+      q.notes[noteFor] = [q.notes[noteFor], explanation[1]].filter(Boolean).join('\n');
+      q.noteFor = noteFor;
     } else if (explanation) {
       q.explanation = [q.explanation, explanation[1]].filter(Boolean).join('\n');
     } else if (!q.options.length) {
@@ -97,6 +104,7 @@ export function parseSet(text) {
   });
 
   set.questions.forEach((question, index) => {
+    delete question.noteFor;
     const error = validate(question);
     if (error) fail(question.line, error);
     if (question.type === 'order') question.correct = question.options.map((_, i) => i);

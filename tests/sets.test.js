@@ -61,7 +61,7 @@ test('pb007/exam.txt is exam-style, cited and not guessable', () => {
   for (const q of questions) {
     assert.ok(['exact', 'sum'].includes(q.type), `line ${q.line}: ${q.type}`);
     assert.ok(q.sources.length, `line ${q.line}: no source`);
-    assert.ok(q.explanation, `line ${q.line}: no explanation`);
+    assert.ok(q.explanation || q.options.every((_, i) => q.notes[i]), `line ${q.line}: no explanation`);
     assert.ok(q.correct.length < q.options.length, `line ${q.line}: every option is correct`);
   }
   const single = questions.filter((q) => q.correct.length === 1);

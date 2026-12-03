@@ -9,6 +9,21 @@ import { exportPanel } from './exportPanel.js';
 import { sourceNote } from './sourceNote.js';
 import { startQuiz } from './quiz.js';
 
+// Notes of the options this answer got wrong: wrongly ticked or wrongly left out.
+function missedNotes(q, item) {
+  if (q.type === 'order' || !q.notes?.length) return null;
+  const chosen = item.answer ?? [];
+  const missed = q.options
+    .map((_, i) => i)
+    .filter((i) => q.notes[i] && chosen.includes(i) !== q.correct.includes(i));
+  if (!missed.length) return null;
+  return h(
+    'ul',
+    { class: 'option-notes' },
+    missed.map((i) => h('li', null, h('strong', null, q.options[i]), ' – ', h('span', { class: 'text' }, q.notes[i]))),
+  );
+}
+
 function reviewItem(q, item, set) {
   return h(
     'li',
@@ -22,6 +37,7 @@ function reviewItem(q, item, set) {
     item.status !== 'correct' &&
       h('p', null, `${t('col.answer')}: ${answerText(q, item.answer) || t('status.skipped')}`),
     item.status !== 'correct' && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
+    item.status !== 'correct' && missedNotes(q, item),
     q.explanation && h('p', { class: 'muted text' }, q.explanation),
     sourceNote(q, set),
   );

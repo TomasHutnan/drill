@@ -9,7 +9,9 @@ const catalogue = { L04: { title: 'Lecture 4', kind: 'lecture' }, B1: { title: '
 test('formats locations', () => {
   assert.equal(locationText('s12', t), 'slide 12');
   assert.equal(locationText('s12-14', t), 'slides 12–14');
-  assert.equal(locationText('p7, p9', t), 'p. 7, p. 9');
+  assert.equal(locationText('p7, p9', t), 'pp. 7, 9');
+  assert.equal(locationText('s9, s10, s12', t), 'slides 9, 10, 12');
+  assert.equal(locationText('s9, s12-14', t), 'slide 9, slides 12–14');
   assert.equal(locationText('Figure 3.2', t), 'Figure 3.2');
 });
 

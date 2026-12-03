@@ -4,8 +4,13 @@ const LOCATION = /^([sp])(\d+(?:[-–]\d+)?)$/;
 
 // `s12` -> slide 12, `p7-9` -> pages 7-9; anything else is shown as written.
 export function locationText(loc, t) {
-  return loc
-    .split(/\s*,\s*/)
+  // A list of single slides (or pages) reads better as one plural: "slides 9, 10, 12".
+  const parts = loc.split(/\s*,\s*/).filter(Boolean);
+  const singles = parts.map((part) => part.match(/^([sp])(\d+)$/));
+  if (parts.length > 1 && singles.every((m) => m && m[1] === singles[0][1])) {
+    return t(singles[0][1] === 's' ? 'source.slides' : 'source.pages', { n: singles.map((m) => m[2]).join(', ') });
+  }
+  return parts
     .filter(Boolean)
     .map((part) => {
       const match = part.match(LOCATION);

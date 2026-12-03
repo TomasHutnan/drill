@@ -15,6 +15,9 @@ export function startQuiz(session) {
   location.hash = '#/quiz';
 }
 
+// With a note under every option, the highlighted options already show the correct answer.
+const allNoted = (q) => q.type !== 'order' && q.options.every((_, i) => q.notes?.[i]);
+
 const clock = (seconds) => {
   const whole = Math.ceil(seconds);
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`;
@@ -153,7 +156,12 @@ export function quizView() {
             disabled: item.checked,
             onChange: (event) => pick(option, event.target.checked),
           }),
-          h('span', null, q.options[option]),
+          h(
+            'span',
+            { class: 'option-text' },
+            q.options[option],
+            item.checked && q.notes?.[option] && h('small', { class: 'option-note text' }, q.notes[option]),
+          ),
         );
       }),
     );
@@ -210,7 +218,7 @@ export function quizView() {
       'div',
       { class: cls('feedback', status) },
       h('strong', null, `${t(`status.${status}`)} (${round(earned)} / ${round(max)})`),
-      status !== 'correct' && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
+      status !== 'correct' && !allNoted(q) && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
       q.explanation && h('p', { class: 'text' }, q.explanation),
       sourceNote(q, set),
     );
