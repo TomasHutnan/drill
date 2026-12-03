@@ -107,6 +107,7 @@ test('weak spots rank categories by share of missed checks', () => {
 
 test('saved progress is cleaned before use', () => {
   assert.deepEqual(cleanProgress(null), {});
+  assert.deepEqual(cleanProgress(JSON.parse('{"__proto__": {"history": []}}')), {});
   assert.deepEqual(cleanProgress({ a: 5, b: { history: 'x', solution: 3 }, c: { history: [null, { date: 'd', passed: [1, 'x'] }] } }), {
     b: { solution: '', history: [] },
     c: { solution: '', history: [{ date: 'd', items: [], passed: ['x'], total: 0 }] },

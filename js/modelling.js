@@ -118,7 +118,7 @@ export function cleanProgress(progress) {
   const texts = (list) => (Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []);
   const clean = {};
   for (const [id, entry] of Object.entries(progress && typeof progress === 'object' ? progress : {})) {
-    if (!entry || typeof entry !== 'object') continue;
+    if (id === '__proto__' || !entry || typeof entry !== 'object') continue;
     const history = (Array.isArray(entry.history) ? entry.history : [])
       .filter((c) => c && typeof c === 'object' && typeof c.date === 'string')
       .map((c) => ({ date: c.date, items: texts(c.items), passed: texts(c.passed), total: Number(c.total) || 0 }));

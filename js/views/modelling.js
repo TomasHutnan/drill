@@ -75,7 +75,9 @@ function diagram(source) {
     onClick: async () => {
       renderButton.disabled = true;
       try {
-        figure.replaceChildren(h('img', { src: await plantumlUrl(source), alt: t('model.diagramAlt') }));
+        const img = h('img', { src: await plantumlUrl(source), alt: t('model.diagramAlt') });
+        img.addEventListener('error', () => (renderButton.disabled = false));
+        figure.replaceChildren(img);
       } catch (error) {
         console.error(error);
         renderButton.disabled = false;

@@ -59,7 +59,7 @@ Paused --> [*] : cancel() / closeAccount()
 
 Design decisions. The first branch after the trial and the "too many failures" branch are choice pseudo-states with mutually exclusive guards. "Credit reaches the fee" is a change event (an expression without brackets, true only after it changes from false to true); the guards in square brackets are used only with call and time events. All time events use `after(...)`, because they measure a duration, not a calendar date. No constructor or creation call is written on the initial transition. The final state is reached only by transitions that also call `closeAccount()`.
 
-Acceptable alternatives: one transition from Paused for each of `resume()` and `after(3 months)`; the choice for the failed charge replaced by two guarded transitions from Renewing (with the action on both); `[paymentMethodRegistered]` and `[not paymentMethodRegistered]` spelled differently.
+Acceptable alternatives: one transition from Paused for each of `resume()` and `after(3 months)`; `[paymentMethodRegistered]` and `[not paymentMethodRegistered]` spelled differently.
 
 Common mistakes: writing `when(3 months)` instead of `after(3 months)`; guards in square brackets on the credit-balance transition (a change event is not a guard); `cancel` without parentheses; a transition from the initial state labelled `create()` or `new Subscription()`; two transitions from one state with the same event and an overlapping or missing guard; a missing exit for the case `failedAttempts >= 3`; a `cancel()` transition from Renewing (the task forbids it); using attributes that were not given (such as `trialDaysLeft`); an unlabelled transition from Trial to Renewing (the event is the 14 days).
 
