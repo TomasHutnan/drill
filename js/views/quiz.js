@@ -24,6 +24,7 @@ export function quizView() {
   const s = load('session');
   const set = s && getSet(s.setId);
   if (set) s.items = s.items.filter((item) => set.byId.has(item.id));
+  if (set) s.pos = Math.min(s.pos, s.items.length - 1);
   if (!set || !s.items.length) {
     remove('session');
     location.hash = '#/';

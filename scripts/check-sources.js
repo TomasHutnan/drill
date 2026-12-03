@@ -69,9 +69,9 @@ export function checkCourse(course, { list = false, log = console.log } = {}) {
       questions += 1;
       const where = `sets/${file}:${q.line}`;
       if (!q.sources.length) error(where, 'no source');
-      if (q.sources.length && q.sources.every(({ doc }) => catalogue[doc]?.kind === 'book')) bookOnly += 1;
+      if (q.sources.length && q.sources.every(({ doc }) => Object.hasOwn(catalogue, doc) && catalogue[doc].kind === 'book')) bookOnly += 1;
       for (const { doc, loc } of q.sources) {
-        if (!catalogue[doc]) {
+        if (!Object.hasOwn(catalogue, doc)) {
           error(where, `unknown source id ${doc}`);
           continue;
         }

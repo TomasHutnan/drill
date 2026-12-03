@@ -20,6 +20,7 @@ Gemini should read by its absolute path.
 """
 import json
 import os
+import shlex
 import shutil
 import stat
 import tempfile
@@ -29,7 +30,7 @@ from agy_headless_bridge.bridge import run
 
 REPO = Path(__file__).resolve().parent.parent
 HOME = Path.home()
-STATE_DIRS = [HOME / ".gemini", HOME / ".cache" / "antigravity", HOME / ".cache" / "agy-bridge"]
+STATE_DIRS = [(HOME / d).resolve() for d in (".gemini", ".cache/antigravity", ".cache/agy-bridge")]
 
 
 def run_sandboxed(prompt: str, model: str, out: str, write_dir: str | None = None, read_dirs=()) -> str:
@@ -41,7 +42,8 @@ def run_sandboxed(prompt: str, model: str, out: str, write_dir: str | None = Non
     write = Path(write_dir).resolve() if write_dir else None
     if write:
         write.mkdir(parents=True, exist_ok=True)
-        if write == REPO or REPO.is_relative_to(write) or write == HOME:
+        system = [Path("/tmp"), HOME, *STATE_DIRS]
+        if write == REPO or REPO.is_relative_to(write) or any(d.is_relative_to(write) for d in system):
             raise SystemExit(f"--write must be a dedicated folder, not {write}")
     reads = [REPO] + [Path(d).resolve() for d in read_dirs]
 
@@ -63,7 +65,7 @@ def run_sandboxed(prompt: str, model: str, out: str, write_dir: str | None = Non
     # The bridge spawns $AGY_PATH inside a pty; point it at a bwrap launcher.
     with tempfile.TemporaryDirectory() as tmp:
         launcher = Path(tmp) / "agy-sandboxed"
-        args = " ".join(f"'{a}'" for a in [bwrap, *binds, "--die-with-parent", "--", agy])
+        args = " ".join(shlex.quote(a) for a in [bwrap, *binds, "--die-with-parent", "--", agy])
         launcher.write_text(f'#!/bin/sh\nexec {args} "$@"\n')
         launcher.chmod(launcher.stat().st_mode | stat.S_IXUSR)
         os.environ["AGY_PATH"] = str(launcher)
