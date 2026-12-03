@@ -104,13 +104,14 @@ function importPanel() {
 
 export const courseNotice = (course) => h('p', { class: 'notice' }, t('course.notice', { semester: course.semester }));
 
+// A course is one catalogue card: a header strip, the title and notice, then one row per set.
 function courseSection(course, sets) {
   return h(
     'section',
-    { class: 'stack' },
-    h('h2', null, course.title),
-    courseNotice(course),
-    h('div', { class: 'grid' }, sets.map(setCard), modellingCard(course)),
+    { class: 'card course' },
+    h('header', { class: 'card-head' }, h('span', null, course.id.toUpperCase()), h('span', { class: 'muted' }, course.semester)),
+    h('div', { class: 'course-body' }, h('h2', null, course.title), courseNotice(course)),
+    h('div', { class: 'course-sets' }, sets.map(setCard), modellingCard(course)),
   );
 }
 
@@ -137,7 +138,7 @@ export function homeView() {
     'div',
     { class: 'stack' },
     continueBanner(),
-    h('h1', null, t('home.title')),
+    h('section', { class: 'card title-card' }, h('h1', null, 'Drill'), h('p', { class: 'lined' }, t('home.tagline'))),
     loadFailed() && h('p', { class: 'errors' }, t('home.loadError')),
     courses.length > 0 && h('p', { class: 'muted' }, t('home.notice')),
     courses.map(([course, list]) => courseSection(course, list)),

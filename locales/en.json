@@ -7,7 +7,6 @@
   "theme.system": "system",
   "theme.light": "light",
   "theme.dark": "dark",
-  "home.title": "Choose a question set",
   "home.continue": "Continue: {title}",
   "home.empty": "No question sets yet.",
   "home.loadError": "The built-in question sets could not be loaded.",
@@ -145,5 +144,9 @@
   "model.download": "Download .md",
   "model.render": "Render (plantuml.com)",
   "model.diagramAlt": "Rendered diagram",
-  "model.history": "Self-check history"
+  "model.history": "Self-check history",
+  "home.tagline": "Practice tests for exam study. Your progress stays in this browser.",
+  "quiz.missed": "missed",
+  "quiz.right": "right",
+  "quiz.wrong": "wrong"
 }

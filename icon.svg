@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Drill logo: a twist drill bit touching the card's red heading rule. Blueprint version in dark mode. -->
+  <style>
+    .tile { fill: #fbfcfd; stroke: #c3cbd4; }
+    .grid { display: none; stroke: #1f4475; }
+    .rule { stroke: #d27a74; }
+    .shank { fill: #535e6b; }
+    .body { fill: #23508f; }
+    .flutes { fill: #fbfcfd; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #12305a; stroke: #2f5384; }
+      .grid { display: inline; }
+      .rule { stroke: #e88f86; }
+      .shank { fill: #aec2db; }
+      .body { fill: #a8cbff; }
+      .flutes { fill: #12305a; }
+    }
+  </style>
+  <rect class="tile" x="1" y="1" width="62" height="62" rx="13" stroke-width="2"/>
+  <path class="grid" d="M16 2v60M32 2v60M48 2v60M2 16h60M2 32h60M2 48h60" stroke-width="1"/>
+  <path class="rule" d="M9 56.5h46" stroke-width="3"/>
+  <g transform="translate(21 54) rotate(35)">
+    <rect class="shank" x="-3.5" y="-53" width="7" height="15" rx="1.5"/>
+    <path class="body" d="M-7 -38h14v26l-7 12-7-12z"/>
+    <path class="flutes" d="M-7 -34l14 7v5l-14-7zM-7 -23l14 7v4.5l-14-7z"/>
+  </g>
+</svg>

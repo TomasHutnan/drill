@@ -7,7 +7,6 @@
   "theme.system": "systémový",
   "theme.light": "světlý",
   "theme.dark": "tmavý",
-  "home.title": "Vyberte si sadu otázek",
   "home.continue": "Pokračovat: {title}",
   "home.empty": "Zatím tu nejsou žádné sady otázek.",
   "home.loadError": "Vestavěné sady otázek se nepodařilo načíst.",
@@ -145,5 +144,9 @@
   "model.download": "Stáhnout .md",
   "model.render": "Vykreslit (plantuml.com)",
   "model.diagramAlt": "Vykreslený diagram",
-  "model.history": "Historie kontrol"
+  "model.history": "Historie kontrol",
+  "home.tagline": "Cvičné testy pro přípravu na zkoušky. Postup zůstává v tomto prohlížeči.",
+  "quiz.missed": "chybí",
+  "quiz.right": "správně",
+  "quiz.wrong": "špatně"
 }

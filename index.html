@@ -4,7 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Drill</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='m9 17 5 5 9-11' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#e2e6ea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1f3a" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="fonts/source-serif-4-normal-400-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="style.css" />
     <script>
       // Applied before first paint to avoid a flash of the wrong theme.
@@ -14,7 +18,18 @@
   </head>
   <body>
     <nav class="navbar">
-      <a class="brand" href="#/">Drill</a>
+      <a class="brand" href="#/">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect class="logo-tile" x="1" y="1" width="62" height="62" rx="13" />
+          <path class="logo-rule" d="M9 56.5h46" />
+          <g transform="translate(21 54) rotate(35)">
+            <rect class="logo-shank" x="-3.5" y="-53" width="7" height="15" rx="1.5" />
+            <path class="logo-body" d="M-7 -38h14v26l-7 12-7-12z" />
+            <path class="logo-flutes" d="M-7 -34l14 7v5l-14-7zM-7 -23l14 7v4.5l-14-7z" />
+          </g>
+        </svg>
+        <span>Drill</span>
+      </a>
       <div class="nav-actions">
         <button id="backup" class="icon" type="button">
           <svg viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M4 19h16" /></svg>

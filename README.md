@@ -205,3 +205,6 @@ With `mode: answer`, an incomplete question counts as partly correct when at lea
 | `js/dom.js` | DOM helpers |
 | `js/app.js` | Navbar and routing |
 | `js/views/` | One module per page |
+| `style.css` | The "catalogue card" design: index cards with a red heading rule, light and dark (blueprint) themes |
+| `icon.svg` | Logo and favicon (a drill bit on the card's red rule; switches to the blueprint version in dark mode) |
+| `fonts/` | Self-hosted Source Serif 4 and IBM Plex Mono (SIL Open Font License, see `fonts/OFL-*.txt`) |

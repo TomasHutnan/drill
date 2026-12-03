@@ -9,6 +9,16 @@ import { sourceNote } from './sourceNote.js';
 
 let justStarted = false;
 
+// After answering: a tick or a cross (and "missed" for a correct option left unticked), so the
+// verdict never relies on colour alone.
+const mark = (right, missed) =>
+  h(
+    'span',
+    { class: cls('mark', right ? 'right' : 'wrong') },
+    h('span', { 'aria-hidden': 'true' }, right ? '✓' : '✗'),
+    h('span', { class: missed ? 'tag' : 'sr-only' }, t(missed ? 'quiz.missed' : right ? 'quiz.right' : 'quiz.wrong')),
+  );
+
 export function startQuiz(session) {
   justStarted = true;
   save('session', session);
@@ -146,9 +156,10 @@ export function quizView() {
       item.opts.map((option) => {
         const chosen = !!item.answer?.includes(option);
         const right = q.correct.includes(option);
+        const missed = item.checked && right && !chosen && q.type !== 'single';
         return h(
           'label',
-          { class: cls('option', item.checked && right && 'correct', item.checked && chosen && !right && 'wrong') },
+          { class: cls('option', item.checked && right && 'correct', missed && 'missed', item.checked && chosen && !right && 'wrong') },
           h('input', {
             type: q.type === 'single' ? 'radio' : 'checkbox',
             name: 'answer',
@@ -159,9 +170,10 @@ export function quizView() {
           h(
             'span',
             { class: 'option-text' },
-            q.options[option],
+            h('span', { class: 'option-label' }, q.options[option]),
             item.checked && q.notes?.[option] && h('small', { class: 'option-note text' }, q.notes[option]),
           ),
+          item.checked && (right || chosen) && mark(right, missed),
         );
       }),
     );
@@ -198,6 +210,7 @@ export function quizView() {
           },
           !item.checked && h('span', { class: 'handle', 'aria-hidden': 'true' }, '⠿'),
           h('span', { class: 'option-text' }, q.options[option]),
+          item.checked && mark(option === q.correct[index], false),
           !item.checked &&
             h(
               'span',
@@ -229,11 +242,15 @@ export function quizView() {
     const q = question();
     return h(
       'article',
-      { class: 'card stack' },
-      h('p', { class: 'muted' }, t(`type.${q.type}`)),
-      h('h2', { class: 'text' }, q.text),
-      q.type === 'order' ? orderList() : choiceList(),
-      item.checked && feedback(),
+      { class: 'card question' },
+      h('header', { class: 'card-head' }, h('span', null, t(`type.${q.type}`))),
+      h(
+        'div',
+        { class: 'card-body stack' },
+        h('h2', { class: 'text' }, q.text),
+        q.type === 'order' ? orderList() : choiceList(),
+        item.checked && feedback(),
+      ),
     );
   }
 

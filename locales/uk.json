@@ -7,7 +7,6 @@
   "theme.system": "системна",
   "theme.light": "світла",
   "theme.dark": "темна",
-  "home.title": "Оберіть набір запитань",
   "home.continue": "Продовжити: {title}",
   "home.empty": "Наборів запитань ще немає.",
   "home.loadError": "Не вдалося завантажити вбудовані набори запитань.",
@@ -145,5 +144,9 @@
   "model.download": "Завантажити .md",
   "model.render": "Відобразити (plantuml.com)",
   "model.diagramAlt": "Відображена діаграма",
-  "model.history": "Історія перевірок"
+  "model.history": "Історія перевірок",
+  "home.tagline": "Тренувальні тести для підготовки до іспитів. Ваш прогрес зберігається в цьому браузері.",
+  "quiz.missed": "пропущено",
+  "quiz.right": "правильно",
+  "quiz.wrong": "неправильно"
 }
