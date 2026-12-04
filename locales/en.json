@@ -172,7 +172,5 @@
   "conf.guess": "Guess",
   "conf.sureWrong": "You were sure, but it was wrong: worth a closer look. It comes back tomorrow, first in the review.",
   "results.confidence": "Sure: {sure} ({sureWrong} not right) · Unsure: {unsure} · Guess: {guess}",
-  "set.due": "Due today: {n}",
-  "sched.examFormat": "dd/mm/yyyy",
-  "sched.examInvalid": "Enter the date as dd/mm/yyyy, e.g. 18/12/2026."
+  "set.due": "Due today: {n}"
 }

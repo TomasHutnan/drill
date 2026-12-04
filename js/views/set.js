@@ -1,7 +1,7 @@
 import { check, field, h, select } from '../dom.js';
 import { percent } from '../grading.js';
 import { formatDate, t } from '../i18n.js';
-import { dayOf, daysBetween, formatDay, parseDay, reviewState, scheduleSummary } from '../review.js';
+import { dayOf, daysBetween, formatDay, isDay, reviewState, scheduleSummary } from '../review.js';
 import { DEFAULTS, createSession, examKey, inParts, mistakes } from '../session.js';
 import { deleteImported, getSet } from '../sets.js';
 import { attemptsOf, clearAttempts, examOf, load, save, setExam } from '../store.js';
@@ -77,24 +77,14 @@ function schedule(set, attempts, summary) {
     const cfg = { ...DEFAULTS, ...set.options, ...saved, parts: set.parts ? chosen ?? undefined : undefined, pool };
     startQuiz(createSession(set, cfg, attempts, { exam }));
   };
-  // A text field rather than type=date, whose format follows the browser's locale.
   const date = h('input', {
-    type: 'text',
+    type: 'date',
     name: 'exam',
-    autocomplete: 'off',
-    placeholder: t('sched.examFormat'),
-    value: exam ? formatDay(exam) : '',
-    onInput: (event) => event.target.setCustomValidity(''),
-    onKeyDown: (event) => event.key === 'Enter' && event.target.blur(), // blur fires change
+    value: exam ?? '',
     onChange: (event) => {
-      const text = event.target.value.trim();
-      const day = text ? parseDay(text) : null;
-      if (text && !day) {
-        event.target.setCustomValidity(t('sched.examInvalid'));
-        event.target.reportValidity();
-        return;
-      }
-      setExam(key, day);
+      const value = event.target.value;
+      if (value && !isDay(value)) return;
+      setExam(key, value || null);
       refresh();
     },
   });

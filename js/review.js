@@ -24,18 +24,10 @@ export const addDays = (day, n) => new Date(toUtc(day) + n * DAY).toISOString().
 export const daysBetween = (from, to) => Math.round((toUtc(to) - toUtc(from)) / DAY);
 export const isDay = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(toUtc(value)) && addDays(value, 0) === value;
 
-// Dates are shown and typed as dd/mm/yyyy (owner's choice), whatever the language.
+// Dates are shown as dd/mm/yyyy (owner's choice), whatever the language.
 export function formatDay(day) {
   const [year, month, date] = day.split('-');
   return `${date}/${month}/${year}`;
-}
-
-// "18/12/2026" (also with . or - and one-digit day or month) -> "2026-12-18"; null if not a real date.
-export function parseDay(text) {
-  const match = String(text).trim().match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
-  if (!match) return null;
-  const day = `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`;
-  return isDay(day) ? day : null;
 }
 
 function interval(box, day, exam) {

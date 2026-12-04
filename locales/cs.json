@@ -172,7 +172,5 @@
   "conf.guess": "Tipuji",
   "conf.sureWrong": "Byli jste si jistí, ale bylo to špatně: stojí za to se na to podívat. Otázka se vrátí zítra jako první.",
   "results.confidence": "Jistě: {sure} (z toho ne zcela správně {sureWrong}) · Nejistě: {unsure} · Tip: {guess}",
-  "set.due": "Dnes k opakování: {n}",
-  "sched.examFormat": "dd/mm/rrrr",
-  "sched.examInvalid": "Zadejte datum ve tvaru dd/mm/rrrr, např. 18/12/2026."
+  "set.due": "Dnes k opakování: {n}"
 }
