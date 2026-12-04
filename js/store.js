@@ -1,6 +1,11 @@
 // Thin wrapper around localStorage; all progress lives here.
 const PREFIX = 'drill.';
-const MAX_ATTEMPTS = 100; // per set, to stay within the storage quota
+// Saved attempts are kept within a size budget rather than a count: the review schedule is
+// computed from them, and short review sessions are small (a full 179-question run is ~18 KB,
+// a 5-question review under 1 KB). localStorage allows ~5 MB per site, shared with imported
+// sets, modelling solutions and the running session, so attempts may use about 3 MB.
+export const ATTEMPTS_BUDGET = 3_000_000; // characters of JSON
+const MAX_ATTEMPTS = 2000; // per set, a sanity limit only
 const BACKUP_KEYS = ['attempts', 'imported', 'options', 'modelling', 'exams'];
 
 export function load(key, fallback = null) {
@@ -17,9 +22,21 @@ export const remove = (key) => localStorage.removeItem(PREFIX + key);
 
 export const attemptsOf = (setId) => load('attempts', {})[setId] ?? [];
 
-export function addAttempt(attempt) {
+// Adds an attempt; while over budget, drops the oldest attempt of any set (never the new one).
+export function addAttempt(attempt, budget = ATTEMPTS_BUDGET) {
   const all = load('attempts', {});
   all[attempt.setId] = [...(all[attempt.setId] ?? []), attempt].slice(-MAX_ATTEMPTS);
+  let size = JSON.stringify(all).length;
+  while (size > budget) {
+    const oldest = Object.values(all)
+      .flatMap((list) => list.map((a, i) => ({ list, i, date: String(a.date ?? '') })))
+      .filter(({ list, i }) => list[i] !== attempt)
+      .sort((a, b) => a.date.localeCompare(b.date))[0];
+    if (!oldest) break;
+    size -= JSON.stringify(oldest.list[oldest.i]).length + 1;
+    oldest.list.splice(oldest.i, 1);
+  }
+  for (const [setId, list] of Object.entries(all)) if (!list.length) delete all[setId];
   save('attempts', all);
 }
 

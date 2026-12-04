@@ -81,11 +81,11 @@ function schedule(set, attempts, summary) {
   const date = h('input', {
     type: 'text',
     name: 'exam',
-    inputMode: 'numeric',
     autocomplete: 'off',
     placeholder: t('sched.examFormat'),
     value: exam ? formatDay(exam) : '',
     onInput: (event) => event.target.setCustomValidity(''),
+    onKeyDown: (event) => event.key === 'Enter' && event.target.blur(), // blur fires change
     onChange: (event) => {
       const text = event.target.value.trim();
       const day = text ? parseDay(text) : null;
