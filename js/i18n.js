@@ -29,5 +29,9 @@ export function t(key, params = {}) {
   return text.replace(/\{(\w+)\}/g, (_, name) => params[name] ?? '');
 }
 
-export const formatDate = (iso) =>
-  new Date(iso).toLocaleString(lang, { dateStyle: 'medium', timeStyle: 'short' });
+// dd/mm/yyyy hh:mm in local time, whatever the language (owner's choice).
+export function formatDate(iso) {
+  const d = new Date(iso);
+  const two = (n) => String(n).padStart(2, '0');
+  return `${two(d.getDate())}/${two(d.getMonth() + 1)}/${d.getFullYear()} ${two(d.getHours())}:${two(d.getMinutes())}`;
+}

@@ -380,7 +380,8 @@ label.option:has(:disabled):not(.correct, .wrong) { color: var(--muted); }
 .counts dt { font: 500 0.78rem/1.3 var(--mono); color: var(--muted); }
 .counts dd { margin: 0; font: 600 1.9rem/1 var(--mono); }
 .counts div:first-child dd { color: var(--accent); }
-.schedule input[type='date'] {
+.schedule input[name='exam'] {
+  width: 100%;
   min-height: 2.75rem;
   padding: 0.45rem 0.6rem;
   border: 1px solid var(--edge);

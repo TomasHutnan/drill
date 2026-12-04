@@ -149,3 +149,14 @@ test('exam dates are stored per course and travel with backups', () => {
   localStorage.setItem('drill.exams', JSON.stringify({ x: 'not a date' }));
   assert.equal(examOf('x'), null);
 });
+
+test('dates are shown and typed as dd/mm/yyyy', async () => {
+  const { formatDay, parseDay } = await import('../js/review.js');
+  assert.equal(formatDay('2026-12-18'), '18/12/2026');
+  assert.equal(parseDay('18/12/2026'), '2026-12-18');
+  assert.equal(parseDay(' 8.1.2027 '), '2027-01-08');
+  assert.equal(parseDay('18-12-2026'), '2026-12-18');
+  for (const bad of ['31/02/2026', '12/31/2026', '2026-12-18', '18/12/26', '', 'soon']) assert.equal(parseDay(bad), null, bad);
+  const { formatDate } = await import('../js/i18n.js');
+  assert.equal(formatDate(new Date(2026, 11, 4, 9, 5).toISOString()), '04/12/2026 09:05');
+});
