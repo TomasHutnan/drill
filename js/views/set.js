@@ -120,7 +120,9 @@ function schedule(set, attempts, summary) {
 
 const examText = (left) => (left > 0 ? t('sched.daysLeft', { n: left }) : left === 0 ? t('sched.examToday') : t('sched.examPassed'));
 
-function optionsForm(set, attempts, summary) {
+// summary: for the saved topics (picks the default pool); whole: for the whole set (enables pools,
+// since the topics can still change in the form).
+function optionsForm(set, attempts, summary, whole) {
   const { saved, chosen } = savedOptions(set);
   const cfg = { ...DEFAULTS, ...set.options, ...saved, pool: summary.due ? 'due' : 'all' };
   const hasMistakes = mistakes(set, attempts).length > 0;
@@ -152,8 +154,8 @@ function optionsForm(set, attempts, summary) {
         t('setup.pool'),
         select('pool', cfg.pool, [
           ['all', t('setup.poolAll')],
-          ['due', t('setup.poolDue', { n: summary.due }), !summary.due],
-          ['new', t('setup.poolNew', { n: summary.new }), !summary.new],
+          ['due', t('setup.poolDue'), !whole.due],
+          ['new', t('setup.poolNew'), !whole.new],
           ['wrong', t('setup.poolWrong'), !hasMistakes],
         ]),
       ),
@@ -239,7 +241,9 @@ export function setView(id) {
   const attempts = attemptsOf(id);
   const { chosen } = savedOptions(set);
   const state = reviewState(attempts, examOf(examKey(set)));
-  const summary = scheduleSummary(inParts(set, chosen ?? undefined), state, dayOf(Date.now()));
+  const today = dayOf(Date.now());
+  const summary = scheduleSummary(inParts(set, chosen ?? undefined), state, today);
+  const whole = chosen ? scheduleSummary(set.questions, state, today) : summary;
   return h(
     'div',
     { class: 'stack' },
@@ -249,7 +253,7 @@ export function setView(id) {
     h('p', { class: 'muted' }, t('set.questions', { n: set.questions.length })),
     hasExamTypes(set) && h('p', { class: 'muted' }, t('setup.examHint', { floor: t('setup.floor') })),
     schedule(set, attempts, summary),
-    optionsForm(set, attempts, summary),
+    optionsForm(set, attempts, summary, whole),
     history(set, attempts),
     set.imported &&
       h(
