@@ -28,7 +28,7 @@ The site is served by GitHub Pages from the root of `main` at https://drill.hutn
 
 ```json
 {
-  "sets": ["geography.txt"],
+  "sets": ["my-set.txt"],
   "courses": [
     {
       "id": "pb007", "title": "PB007 Software Engineering", "semester": "Podzim 2026 (Autumn 2026)",
