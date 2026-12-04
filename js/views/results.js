@@ -32,7 +32,9 @@ function reviewItem(q, item, set) {
       'p',
       { class: 'muted' },
       `#${q.number} · ${t(`status.${item.status}`)} · ${round(item.earned)} / ${round(item.max)}`,
+      item.confidence && ` · ${t(`conf.${item.confidence}`)}`,
     ),
+    isSureWrong(item) && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
     h('p', { class: 'text' }, h('strong', null, q.text)),
     item.status !== 'correct' &&
       h('p', null, `${t('col.answer')}: ${answerText(q, item.answer) || t('status.skipped')}`),
@@ -40,6 +42,20 @@ function reviewItem(q, item, set) {
     item.status !== 'correct' && missedNotes(q, item),
     q.explanation && h('p', { class: 'muted text' }, q.explanation),
     sourceNote(q, set),
+  );
+}
+
+const isSureWrong = (item) => item.confidence === 'sure' && item.status !== 'correct' && item.status !== 'skipped';
+
+// "Sure: 8 (2 wrong) · Unsure: 3 · Guess: 1", when the learner rated their answers.
+function confidenceTally(items) {
+  const rated = items.filter((item) => item.confidence);
+  if (!rated.length) return null;
+  const n = (level) => rated.filter((item) => item.confidence === level).length;
+  return h(
+    'span',
+    { class: 'muted' },
+    t('results.confidence', { sure: n('sure'), sureWrong: rated.filter(isSureWrong).length, unsure: n('unsure'), guess: n('guess') }),
   );
 }
 
@@ -79,6 +95,7 @@ export function resultsView(setId, attemptId) {
           .map((status) => `${t(`status.${status}`)}: ${count(status)}`)
           .join(' · '),
       ),
+      confidenceTally(attempt.items),
       hasMistakes && h('button', { class: 'button primary', type: 'button', onClick: retryMistakes }, t('results.retry')),
     ),
     h('section', { class: 'card stack' }, h('h2', null, t('export.title')), exportPanel(set, attempt)),

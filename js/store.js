@@ -1,7 +1,7 @@
 // Thin wrapper around localStorage; all progress lives here.
 const PREFIX = 'drill.';
 const MAX_ATTEMPTS = 100; // per set, to stay within the storage quota
-const BACKUP_KEYS = ['attempts', 'imported', 'options', 'modelling'];
+const BACKUP_KEYS = ['attempts', 'imported', 'options', 'modelling', 'exams'];
 
 export function load(key, fallback = null) {
   try {
@@ -23,6 +23,19 @@ export function addAttempt(attempt) {
   save('attempts', all);
 }
 
+// Exam dates, per course (or per set outside a course), as YYYY-MM-DD.
+export const examOf = (key) => {
+  const day = load('exams', {})[key];
+  return typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : null;
+};
+
+export function setExam(key, day) {
+  const exams = load('exams', {});
+  if (day) exams[key] = day;
+  else delete exams[key];
+  save('exams', exams);
+}
+
 export function clearAttempts(setId) {
   const all = load('attempts', {});
   delete all[setId];
@@ -38,13 +51,14 @@ const isRecord = (value) => typeof value === 'object' && value !== null && !Arra
 
 function isValidBackup(backup) {
   if (backup?.app !== 'drill' || !isRecord(backup.data)) return false;
-  const { attempts = {}, imported = [], options = {}, modelling = {} } = backup.data;
+  const { attempts = {}, imported = [], options = {}, modelling = {}, exams = {} } = backup.data;
   return (
     isRecord(attempts) &&
     Object.values(attempts).every(Array.isArray) &&
     Array.isArray(imported) &&
     isRecord(options) &&
-    isRecord(modelling)
+    isRecord(modelling) &&
+    isRecord(exams)
   );
 }
 

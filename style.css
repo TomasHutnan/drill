@@ -351,3 +351,44 @@ label.option:has(:disabled):not(.correct, .wrong) { color: var(--muted); }
 .checklist input { margin-top: 0.3rem; }
 .task-text ul, .task-text ol { margin: 0; padding-left: 1.4rem; }
 .task-text p { margin: 0; }
+
+/* ---------- Confidence and spaced repetition ---------- */
+
+/* Sure / unsure / guess: real radio buttons drawn as a segmented control. */
+.confidence { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0; padding: 0; border: 0; }
+.confidence legend { float: left; width: 100%; padding: 0; font: 500 0.85rem/1.3 var(--mono); color: var(--muted); }
+.confidence label { position: relative; display: inline-flex; }
+.confidence input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.confidence span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font: 600 0.85rem/1 var(--mono);
+}
+.confidence label:hover span { border-color: var(--accent); }
+.confidence input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.confidence input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.sure-wrong { margin: 0; padding: 0.5rem 0.75rem; border: 1px dashed var(--bad); border-radius: var(--radius); color: var(--bad); font-size: 0.92rem; }
+
+.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.75rem; margin: 0; }
+.counts div { display: flex; flex-direction: column-reverse; gap: 0.2rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); }
+.counts dt { font: 500 0.78rem/1.3 var(--mono); color: var(--muted); }
+.counts dd { margin: 0; font: 600 1.9rem/1 var(--mono); }
+.counts div:first-child dd { color: var(--accent); }
+.schedule input[type='date'] {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: 0.95rem var(--mono);
+}
+
+.due-line { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.due-line.has-due { color: var(--accent); font-weight: 600; }

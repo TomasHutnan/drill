@@ -1,9 +1,11 @@
-import { h } from '../dom.js';
+import { cls, h } from '../dom.js';
 import { isMistake, questionStats } from '../grading.js';
 import { t } from '../i18n.js';
 import { cleanProgress } from '../modelling.js';
 import { allCourses, allSets, getSet, importSet, loadFailed, tasksOf } from '../sets.js';
-import { attemptsOf, load } from '../store.js';
+import { dayOf, daysBetween, reviewState, scheduleSummary } from '../review.js';
+import { examKey } from '../session.js';
+import { attemptsOf, examOf, load } from '../store.js';
 
 const EXAMPLE = `title: My question set
 
@@ -47,6 +49,16 @@ function continueBanner() {
   );
 }
 
+// "Due today: 18 · Days to the exam: 14", once the set has been practised or has an exam date.
+function dueLine(set, attempts) {
+  const exam = examOf(examKey(set));
+  const today = dayOf(Date.now());
+  const { due } = scheduleSummary(set.questions, reviewState(attempts, exam), today);
+  const left = exam && daysBetween(today, exam);
+  const parts = [attempts.length > 0 && t('set.due', { n: due }), left > 0 && t('sched.daysLeft', { n: left })].filter(Boolean);
+  return parts.length ? h('small', { class: cls('due-line', due > 0 && 'has-due') }, parts.join(' · ')) : null;
+}
+
 function setCard(set) {
   const attempts = attemptsOf(set.id);
   const stats = questionStats(attempts);
@@ -66,6 +78,7 @@ function setCard(set) {
     ),
     h('progress', { max: total, value: mastered, ariaLabel: t('set.mastered', { n: mastered, total }) }),
     h('small', { class: 'muted' }, t('set.mastered', { n: mastered, total })),
+    dueLine(set, attempts),
   );
 }
 

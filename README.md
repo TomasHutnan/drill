@@ -21,6 +21,19 @@ The site is served by GitHub Pages from the root of `main` at https://drill.hutn
 2. In the repository, open Settings → Pages, deploy from the `main` branch and `/ (root)`, and set the custom domain to `drill.hutnan.dev`.
 3. Turn on "Enforce HTTPS" once GitHub has issued the certificate.
 
+## Review schedule
+
+Every answer can be rated **sure**, **unsure** or **guess** before it is checked (a setup option, on by default). The results page counts the ratings, and a wrong or partly right answer rated "sure" is flagged as a likely misconception.
+
+Each set page shows a spaced-repetition schedule computed from the saved attempts (`js/review.js`, Leitner boxes):
+
+- A right answer moves a question up one box, so it comes back after 1, 3, 7, 14 and then 30 days. It only counts when the question was due: answering again the same day does not promote it.
+- "Unsure" keeps the question in its box, and "guess" sends it back to box 1, as does a wrong or partly right answer (due tomorrow). Skipped questions do not count.
+- Due questions start with the confident mistakes, then the longest overdue. A question count keeps the most urgent ones.
+- With an exam date (stored per course, included in backups), the gap is at most half the days left, so every answered question comes up again before the exam.
+
+The question pools are all questions, due for review, never answered, and mistakes (last answer not right).
+
 ## Adding a question set
 
 1. Add a text file to `sets/`, or to `sets/<course>/` for a course.
@@ -197,6 +210,7 @@ With `mode: answer`, an incomplete question counts as partly correct when at lea
 | `js/sources.js` | Source citations and their display text |
 | `scripts/check-sources.js` | Checks that course questions cite known sources |
 | `js/grading.js` | Scoring and per-question statistics |
+| `js/review.js` | Spaced repetition: review boxes, due and new questions, exam-date intervals |
 | `js/session.js` | Quiz session creation and completion |
 | `js/export.js` | Statistics tables and file formats |
 | `js/sets.js` | Built-in and imported sets |

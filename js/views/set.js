@@ -1,9 +1,10 @@
 import { check, field, h, select } from '../dom.js';
 import { percent } from '../grading.js';
 import { formatDate, t } from '../i18n.js';
-import { DEFAULTS, createSession, mistakes } from '../session.js';
+import { dayOf, daysBetween, isDay, reviewState, scheduleSummary } from '../review.js';
+import { DEFAULTS, createSession, examKey, inParts, mistakes } from '../session.js';
 import { deleteImported, getSet } from '../sets.js';
-import { attemptsOf, clearAttempts, load, save } from '../store.js';
+import { attemptsOf, clearAttempts, examOf, load, save, setExam } from '../store.js';
 import { exportPanel } from './exportPanel.js';
 import { courseNotice } from './home.js';
 import { startQuiz } from './quiz.js';
@@ -57,10 +58,71 @@ function partsPicker(set, chosen) {
   );
 }
 
-function optionsForm(set, attempts) {
+const refresh = () => dispatchEvent(new HashChangeEvent('hashchange'));
+
+function savedOptions(set) {
   const saved = load('options', {})[set.id];
-  const cfg = { ...DEFAULTS, ...set.options, ...saved, pool: 'all' };
   const chosen = set.parts && saved?.parts?.filter((file) => set.parts.some((part) => part.file === file));
+  return { saved, chosen: chosen?.length ? chosen : null };
+}
+
+// Exam date, today's spaced-repetition counts and one-click review sessions, for the chosen topics.
+function schedule(set, attempts, summary) {
+  const key = examKey(set);
+  const exam = examOf(key);
+  const today = dayOf(Date.now());
+  const left = exam && daysBetween(today, exam);
+  const start = (pool) => {
+    const { saved, chosen } = savedOptions(set);
+    const cfg = { ...DEFAULTS, ...set.options, ...saved, parts: set.parts ? chosen ?? undefined : undefined, pool };
+    startQuiz(createSession(set, cfg, attempts, { exam }));
+  };
+  const date = h('input', {
+    type: 'date',
+    name: 'exam',
+    value: exam ?? '',
+    onChange: (event) => {
+      const value = event.target.value;
+      if (value && !isDay(value)) return;
+      setExam(key, value || null);
+      refresh();
+    },
+  });
+  return h(
+    'section',
+    { class: 'card schedule' },
+    h('header', { class: 'card-head' }, h('span', null, t('sched.title')), exam && h('span', { class: 'muted' }, examText(left))),
+    h(
+      'div',
+      { class: 'card-body stack' },
+      h(
+        'dl',
+        { class: 'counts' },
+        [
+          ['due', summary.due],
+          ['new', summary.new],
+          ['learning', summary.learning],
+          ['known', summary.known],
+        ].map(([name, n]) => h('div', null, h('dt', null, t(`sched.${name}`)), h('dd', null, String(n)))),
+      ),
+      summary.sureWrong > 0 && h('p', { class: 'sure-wrong' }, t('sched.sureWrong', { n: summary.sureWrong })),
+      h(
+        'div',
+        { class: 'row' },
+        h('button', { class: 'button primary', type: 'button', disabled: !summary.due, onClick: () => start('due') }, t('sched.review', { n: summary.due })),
+        h('button', { class: 'button', type: 'button', disabled: !summary.new, onClick: () => start('new') }, t('sched.learnNew', { n: summary.new })),
+      ),
+      h('div', { class: 'fields' }, field(t('sched.exam'), date)),
+      h('p', { class: 'muted' }, t(exam ? 'sched.hint' : 'sched.hintNoExam')),
+    ),
+  );
+}
+
+const examText = (left) => (left > 0 ? t('sched.daysLeft', { n: left }) : left === 0 ? t('sched.examToday') : t('sched.examPassed'));
+
+function optionsForm(set, attempts, summary) {
+  const { saved, chosen } = savedOptions(set);
+  const cfg = { ...DEFAULTS, ...set.options, ...saved, pool: summary.due ? 'due' : 'all' };
   const hasMistakes = mistakes(set, attempts).length > 0;
   return h(
     'form',
@@ -70,7 +132,7 @@ function optionsForm(set, attempts) {
       onSubmit: (event) => {
         event.preventDefault();
         const options = readOptions(event.target);
-        const session = createSession(set, options, attempts);
+        const session = createSession(set, options, attempts, { exam: examOf(examKey(set)) });
         if (!session.items.length) {
           // No questions in the chosen topics (or no mistakes among them).
           event.target.querySelector('[name=pool]').setCustomValidity(t('setup.noParts'));
@@ -82,14 +144,16 @@ function optionsForm(set, attempts) {
       },
     },
     h('h2', null, t('setup.title')),
-    set.parts && partsPicker(set, chosen?.length ? chosen : null),
+    set.parts && partsPicker(set, chosen),
     h(
       'div',
       { class: 'fields' },
       field(
         t('setup.pool'),
-        select('pool', 'all', [
+        select('pool', cfg.pool, [
           ['all', t('setup.poolAll')],
+          ['due', t('setup.poolDue', { n: summary.due }), !summary.due],
+          ['new', t('setup.poolNew', { n: summary.new }), !summary.new],
           ['wrong', t('setup.poolWrong'), !hasMistakes],
         ]),
       ),
@@ -108,6 +172,7 @@ function optionsForm(set, attempts) {
       { class: 'checks' },
       check('shuffleQuestions', t('setup.shuffleQuestions'), cfg.shuffleQuestions),
       check('shuffleAnswers', t('setup.shuffleAnswers'), cfg.shuffleAnswers),
+      check('confidence', t('setup.confidence'), cfg.confidence),
     ),
     h('h3', null, t('setup.grading')),
     h(
@@ -155,7 +220,7 @@ function history(set, attempts) {
         onClick: () => {
           if (!confirm(t('set.clearConfirm'))) return;
           clearAttempts(set.id);
-          dispatchEvent(new HashChangeEvent('hashchange'));
+          refresh();
         },
       },
       t('set.clear'),
@@ -172,6 +237,9 @@ export function setView(id) {
     return null;
   }
   const attempts = attemptsOf(id);
+  const { chosen } = savedOptions(set);
+  const state = reviewState(attempts, examOf(examKey(set)));
+  const summary = scheduleSummary(inParts(set, chosen ?? undefined), state, dayOf(Date.now()));
   return h(
     'div',
     { class: 'stack' },
@@ -180,7 +248,8 @@ export function setView(id) {
     set.course && courseNotice(set.course),
     h('p', { class: 'muted' }, t('set.questions', { n: set.questions.length })),
     hasExamTypes(set) && h('p', { class: 'muted' }, t('setup.examHint', { floor: t('setup.floor') })),
-    optionsForm(set, attempts),
+    schedule(set, attempts, summary),
+    optionsForm(set, attempts, summary),
     history(set, attempts),
     set.imported &&
       h(

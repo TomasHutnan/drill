@@ -2,6 +2,7 @@ import { cls, h } from '../dom.js';
 import { answerText } from '../export.js';
 import { grade, round } from '../grading.js';
 import { t } from '../i18n.js';
+import { CONFIDENCE } from '../review.js';
 import { finishSession } from '../session.js';
 import { getSet } from '../sets.js';
 import { addAttempt, load, remove, save } from '../store.js';
@@ -223,14 +224,44 @@ export function quizView() {
     );
   }
 
+  // Asked before checking: how sure the learner is. Spaced repetition uses it, and a confident
+  // mistake is flagged as a misconception.
+  function confidencePicker() {
+    const item = current();
+    return h(
+      'fieldset',
+      { class: 'confidence' },
+      h('legend', null, t('conf.legend')),
+      CONFIDENCE.map((level) =>
+        h(
+          'label',
+          null,
+          h('input', {
+            type: 'radio',
+            name: 'confidence',
+            value: level,
+            checked: item.confidence === level,
+            onChange: () => {
+              item.confidence = level;
+              persist();
+            },
+          }),
+          h('span', null, t(`conf.${level}`)),
+        ),
+      ),
+    );
+  }
+
   function feedback() {
     const item = current();
     const q = question();
     const { status, earned, max } = grade(q, item.answer, s.cfg);
+    const sureWrong = item.confidence === 'sure' && status !== 'correct' && status !== 'skipped';
     return h(
       'div',
       { class: cls('feedback', status) },
       h('strong', null, `${t(`status.${status}`)} (${round(earned)} / ${round(max)})`),
+      sureWrong && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
       status !== 'correct' && !allNoted(q) && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
       q.explanation && h('p', { class: 'text' }, q.explanation),
       sourceNote(q, set),
@@ -249,6 +280,7 @@ export function quizView() {
         { class: 'card-body stack' },
         h('h2', { class: 'text' }, q.text),
         q.type === 'order' ? orderList() : choiceList(),
+        s.cfg.confidence && !item.checked && confidencePicker(),
         item.checked && feedback(),
       ),
     );

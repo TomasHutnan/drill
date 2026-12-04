@@ -1,5 +1,6 @@
 // Creates quiz sessions and turns finished ones into stored attempts.
 import { grade, isMistake, questionStats, round } from './grading.js';
+import { dayOf, dueQuestions, newQuestions, reviewState } from './review.js';
 
 export const DEFAULTS = {
   shuffleQuestions: true,
@@ -12,6 +13,7 @@ export const DEFAULTS = {
   points: 1,
   penalty: 0,
   floor: false,
+  confidence: true,
 };
 
 export function shuffle(list) {
@@ -35,15 +37,30 @@ function scramble(list) {
 export const inParts = (set, parts) =>
   set.parts && parts ? set.questions.filter((q) => parts.includes(q.part)) : set.questions;
 
+// Exam dates belong to a course; a set outside a course has its own.
+export const examKey = (set) => set.course?.id ?? set.id;
+
 export function mistakes(set, attempts, parts) {
   const stats = questionStats(attempts);
   return inParts(set, parts).filter((q) => isMistake(stats.get(q.id)));
 }
 
-export function createSession(set, cfg, attempts) {
-  let pool = cfg.pool === 'wrong' ? mistakes(set, attempts, cfg.parts) : inParts(set, cfg.parts);
-  if (cfg.shuffleQuestions) pool = shuffle(pool);
-  if (cfg.count) pool = pool.slice(0, cfg.count);
+// pool: all | wrong (last answer not correct) | due (spaced repetition) | new (never answered).
+// Due questions are taken most urgent first, so a question count keeps the urgent ones.
+export function createSession(set, cfg, attempts, { exam = null, today = dayOf(Date.now()) } = {}) {
+  const questions = inParts(set, cfg.parts);
+  let pool;
+  if (cfg.pool === 'wrong') pool = mistakes(set, attempts, cfg.parts);
+  else if (cfg.pool === 'due') pool = dueQuestions(questions, reviewState(attempts, exam), today);
+  else if (cfg.pool === 'new') pool = newQuestions(questions, reviewState(attempts, exam));
+  else pool = questions;
+  if (cfg.pool === 'due') {
+    if (cfg.count) pool = pool.slice(0, cfg.count);
+    if (cfg.shuffleQuestions) pool = shuffle(pool);
+  } else {
+    if (cfg.shuffleQuestions) pool = shuffle(pool);
+    if (cfg.count) pool = pool.slice(0, cfg.count);
+  }
 
   const items = pool.map((q) => {
     const indices = q.options.map((_, i) => i);
@@ -54,9 +71,10 @@ export function createSession(set, cfg, attempts) {
 }
 
 export function finishSession(session, set) {
-  const items = session.items.map(({ id, answer }) => ({
+  const items = session.items.map(({ id, answer, confidence }) => ({
     id,
     answer,
+    ...(confidence && { confidence }),
     ...grade(set.byId.get(id), answer, session.cfg),
   }));
   return {
