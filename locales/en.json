@@ -200,5 +200,9 @@
   "click.point": "Point {n}",
   "click.group": "Answers in the graph",
   "err.clickGraph": "a [click] question needs a ```graph block in its text",
-  "err.clickTarget": "each [click] answer must name a different region or target of the graph"
+  "err.clickTarget": "each [click] answer must name a different region or target of the graph",
+  "setup.style": "Question style",
+  "setup.style.all": "All",
+  "setup.style.exam": "Exam style only",
+  "setup.style.interactive": "Interactive only (graphs to click or pick)"
 }

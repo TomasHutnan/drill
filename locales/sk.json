@@ -200,5 +200,9 @@
   "click.point": "Bod {n}",
   "click.group": "Odpovede v grafe",
   "err.clickGraph": "otázka [click] potrebuje v texte blok ```graph",
-  "err.clickTarget": "každá odpoveď [click] musí menovať inú oblasť (region) alebo cieľ (target) grafu"
+  "err.clickTarget": "každá odpoveď [click] musí menovať inú oblasť (region) alebo cieľ (target) grafu",
+  "setup.style": "Štýl otázok",
+  "setup.style.all": "Všetky",
+  "setup.style.exam": "Len ako na skúške",
+  "setup.style.interactive": "Len interaktívne (klikanie do grafov, grafy ako odpovede)"
 }

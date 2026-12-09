@@ -51,3 +51,20 @@ test('the mistakes pool only contains questions last answered incorrectly', () =
   const session = createSession(set, { ...cfg, pool: 'wrong' }, attempts);
   assert.deepEqual(session.items.map((item) => item.id), [two.id]);
 });
+
+test('the question style filter picks exam-style or interactive questions', async () => {
+  const { parseSet } = await import('../js/parser.js');
+  const { createSession, hasBothStyles, inParts, isInteractive } = await import('../js/session.js');
+  const graph = '```graph\nx 0..1\ny 0..1\ntarget P (1,1)\ntarget Q (0,0)\n```';
+  const parsed = parseSet(`[single] Plain\n* a\n- b\n\n[click] Click\n${graph}\n* P a\n- Q b\n\n[single] Graphs\n* (a)\n\`\`\`graph\nx 0..1\ny 0..1\n\`\`\`\n- (b)\n`);
+  assert.deepEqual(parsed.errors, []);
+  const set = { id: 's', questions: parsed.questions };
+  assert.deepEqual(parsed.questions.map(isInteractive), [false, true, true]);
+  assert.ok(hasBothStyles(set.questions));
+  assert.deepEqual(inParts(set, undefined, 'exam').map((q) => q.text), ['Plain']);
+  assert.equal(inParts(set, undefined, 'interactive').length, 2);
+  const session = createSession(set, { pool: 'all', style: 'exam', shuffleQuestions: false, shuffleAnswers: true, count: 0 }, []);
+  assert.equal(session.items.length, 1);
+  const click = createSession(set, { pool: 'all', style: 'interactive', shuffleQuestions: false, shuffleAnswers: true, count: 0 }, []);
+  assert.deepEqual(click.items[0].opts, [0, 1]); // [click] answers are never shuffled
+});

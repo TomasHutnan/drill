@@ -200,5 +200,9 @@
   "click.point": "Точка {n}",
   "click.group": "Відповіді на графіку",
   "err.clickGraph": "питання [click] потребує блоку ```graph у тексті",
-  "err.clickTarget": "кожна відповідь [click] має називати іншу область (region) або ціль (target) графіка"
+  "err.clickTarget": "кожна відповідь [click] має називати іншу область (region) або ціль (target) графіка",
+  "setup.style": "Тип питань",
+  "setup.style.all": "Усі",
+  "setup.style.exam": "Лише як на іспиті",
+  "setup.style.interactive": "Лише інтерактивні (клацання на графіку, графіки як відповіді)"
 }
