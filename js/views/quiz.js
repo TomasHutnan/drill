@@ -173,7 +173,7 @@ export function quizView() {
             'span',
             { class: 'option-text' },
             h('span', { class: 'option-label' }, q.options[option]),
-            item.checked && q.notes?.[option] && h('div', { class: 'option-note' }, rich(q.notes[option], { context: { checked: true } })),
+            item.checked && q.notes?.[option] && h('div', { class: 'option-note' }, rich(q.notes[option], { context: { checked: true, decimal: set.options.decimal } })),
           ),
           item.checked && (right || chosen) && mark(right, missed),
         );
@@ -264,7 +264,7 @@ export function quizView() {
       h('strong', null, `${t(`status.${status}`)} (${round(earned)} / ${round(max)})`),
       sureWrong && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
       status !== 'correct' && !allNoted(q) && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
-      rich(q.explanation, { context: { checked: true } }),
+      rich(q.explanation, { context: { checked: true, decimal: set.options.decimal } }),
       sourceNote(q, set),
     );
   }
@@ -279,7 +279,7 @@ export function quizView() {
       h(
         'div',
         { class: 'card-body stack' },
-        h('div', { class: 'question-text' }, rich(q.text, { context: { checked: item.checked } })),
+        h('div', { class: 'question-text' }, rich(q.text, { context: { checked: item.checked, decimal: set.options.decimal } })),
         q.type === 'order' ? orderList() : choiceList(),
         s.cfg.confidence && !item.checked && confidencePicker(),
         item.checked && feedback(),

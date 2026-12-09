@@ -11,7 +11,7 @@ import { sourceNote } from './sourceNote.js';
 import { startQuiz } from './quiz.js';
 
 // Notes of the options this answer got wrong: wrongly ticked or wrongly left out.
-function missedNotes(q, item) {
+function missedNotes(q, item, set) {
   if (q.type === 'order' || !q.notes?.length) return null;
   const chosen = item.answer ?? [];
   const missed = q.options
@@ -21,7 +21,7 @@ function missedNotes(q, item) {
   return h(
     'ul',
     { class: 'option-notes' },
-    missed.map((i) => h('li', null, h('strong', null, q.options[i]), ' – ', rich(q.notes[i], { tag: 'span', context: { checked: true } }))),
+    missed.map((i) => h('li', null, h('strong', null, q.options[i]), ' – ', rich(q.notes[i], { tag: 'span', context: { checked: true, decimal: set.options.decimal } }))),
   );
 }
 
@@ -36,12 +36,12 @@ function reviewItem(q, item, set) {
       item.confidence && ` · ${t(`conf.${item.confidence}`)}`,
     ),
     isSureWrong(item) && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
-    h('div', { class: 'review-question' }, rich(q.text, { context: { checked: true } })),
+    h('div', { class: 'review-question' }, rich(q.text, { context: { checked: true, decimal: set.options.decimal } })),
     item.status !== 'correct' &&
       h('p', null, `${t('col.answer')}: ${answerText(q, item.answer) || t('status.skipped')}`),
     item.status !== 'correct' && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
-    item.status !== 'correct' && missedNotes(q, item),
-    q.explanation && h('div', { class: 'muted' }, rich(q.explanation, { context: { checked: true } })),
+    item.status !== 'correct' && missedNotes(q, item, set),
+    q.explanation && h('div', { class: 'muted' }, rich(q.explanation, { context: { checked: true, decimal: set.options.decimal } })),
     sourceNote(q, set),
   );
 }

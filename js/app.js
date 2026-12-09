@@ -4,6 +4,7 @@ import { quizView } from './views/quiz.js';
 import { resultsView } from './views/results.js';
 import { modellingView, taskView } from './views/modelling.js';
 import { setView } from './views/set.js';
+import './views/graphView.js';
 import { download, h } from './dom.js';
 import { LANGS, currentLang, initI18n, setLang, t } from './i18n.js';
 import { loadSets } from './sets.js';

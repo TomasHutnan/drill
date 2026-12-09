@@ -26,3 +26,16 @@ export function download(filename, text, type) {
   h('a', { href: url, download: filename }).click();
   setTimeout(() => URL.revokeObjectURL(url));
 }
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+// SVG elements: every prop is an attribute (except on* listeners).
+export function svg(tag, props, ...children) {
+  const el = document.createElementNS(SVG_NS, tag);
+  el.append(...children.flat().filter((child) => child != null && child !== false));
+  for (const [key, value] of Object.entries(props ?? {})) {
+    if (key.startsWith('on')) el.addEventListener(key.slice(2).toLowerCase(), value);
+    else if (value != null && value !== false) el.setAttribute(key, value);
+  }
+  return el;
+}

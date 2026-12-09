@@ -22,6 +22,7 @@ const OPTIONS = {
   penalty: 'number',
   feedback: ['end', 'immediate'],
   mode: ['question', 'answer'],
+  decimal: ['dot', 'comma'],
 };
 const BOOLEANS = { __proto__: null, yes: true, true: true, no: false, false: false };
 

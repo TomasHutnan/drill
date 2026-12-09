@@ -1,0 +1,60 @@
+title: Graphs demo (not listed)
+decimal: comma
+feedback: immediate
+shuffleAnswers: no
+shuffleQuestions: no
+
+[single] Supply and demand. What is the equilibrium price?
+```graph
+x 0..4 step 1 "množství"
+y 0..12 step 3 "cena"
+grid
+line S (0,2) (4,10)
+line D (0,12) (4,0)
+point E (2,6) guides after
+area after "přebytek spotřebitele" (0,12) (2,6) (0,6)
+area after "přebytek výrobce" (0,6) (2,6) (0,2)
+```
+- 2
+* 6
+- 8
+- 12
+> At E, supply meets demand: quantity 2, price 6.
+> ```graph
+> x 0..4 step 1 "množství"
+> y 0..12 step 3 "cena"
+> line S (0,2) (4,10)
+> line D (0,12) (4,0)
+> line D' (0,14) (4,2) dashed
+> arrow (2.6,4.2) (3.1,4.7)
+> point E' (2.5,7) guides
+> ```
+
+[single] The firm's costs are in the table. At which output is average total cost lowest?
+| Q | TC | ATC |
+|---|---:|---:|
+| 1 | 10 | 10 |
+| 2 | 16 | 8 |
+| 3 | 21 | 7 |
+| 4 | 30 | 7,5 |
+- 1
+- 2
+* 3
+- 4
+  > ATC rises again at Q = 4.
+
+[single] Which panel shows an indifference curve?
+```graph
+panel "(a)"
+x 0..10 step 2 "x"
+y 0..10 step 2 "y"
+curve I1 (1,9) (2.5,4) (5,2) (9,1.1)
+panel "(b)"
+x 0..10 step 2 "Q"
+y 0..10 step 2 "náklady"
+curve ATC (1,9) (3,4.5) (5,3.6) (7,4.2) (9,6.5)
+curve MC (1,6) (3,3) (5,3.6) (7,6.5) (8.5,10)
+point min (5,3.6) guides s
+```
+* (a)
+- (b)
