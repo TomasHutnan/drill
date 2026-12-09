@@ -34,3 +34,13 @@ test('option graphs on every option; book-only marking follows the primary sourc
   assert.equal(bookOnly([{ doc: 'B1' }], catalogue), true);
   assert.equal(bookOnly([{ doc: 'B1' }], catalogue, 'book'), false);
 });
+
+test('the demo set parses and its graphs pass every check', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { parseSet } = await import('../js/parser.js');
+  const text = readFileSync(new URL('../sets/demo/graphs.txt', import.meta.url), 'utf8');
+  assert.deepEqual(parseSet(text).errors, []);
+  const blocks = graphBlocks(text);
+  assert.ok(blocks.length >= 6);
+  assert.deepEqual(blocks.flatMap((b) => checkGraph(b.lines)), []);
+});

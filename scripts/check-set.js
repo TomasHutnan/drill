@@ -49,7 +49,7 @@ function readCorpus(dir) {
 }
 
 export function checkCourse(course, { list = false, log = console.log } = {}) {
-  const index = readIndex(JSON.parse(readFileSync(join(ROOT, 'sets/index.json'), 'utf8')));
+  const index = readIndex(JSON.parse(readFileSync(join(ROOT, 'sets/index.json'), 'utf8')), { drafts: true });
   const entry = index.courses.find((c) => c.id === course);
   if (!entry) throw new Error(`unknown course ${course}`);
   const catalogue = JSON.parse(readFileSync(join(ROOT, `sets/${course}/sources.json`), 'utf8'));
@@ -103,7 +103,8 @@ export function checkCourse(course, { list = false, log = console.log } = {}) {
   for (const file of files) {
     const text = readFileSync(join(ROOT, 'sets', file), 'utf8');
     const set = parseSet(text);
-    for (const { line, code } of set.errors) error(`sets/${file}:${line}`, code);
+    // A draft course may still have empty chapters.
+    for (const { line, code } of set.errors) if (!(entry.draft && code === 'err.noQuestions')) error(`sets/${file}:${line}`, code);
     for (const block of graphBlocks(text)) {
       graphs += 1;
       for (const { line, message } of checkGraph(block.lines)) error(`sets/${file}:${block.line + Math.max(0, line - 1)}`, `graph: ${message}`);

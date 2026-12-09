@@ -2,7 +2,7 @@
 
 A static test drill website in plain HTML, CSS and JavaScript.
 
-> **Unofficial.** The course question sets (currently PB007 Software Engineering at FI MUNI, based on the Podzim 2026 / Autumn 2026 materials) are a student's own study notes. They are not affiliated with the courses or their teachers, and they contain no real exam questions. There is no build step and no runtime dependency, and all progress stays in the browser's `localStorage`.
+> **Unofficial.** The course question sets (PB007 Software Engineering at FI MUNI, and BPE_MIE1 Mikroekonomie 1 at ESF MUNI in preparation, both based on the Podzim 2026 / Autumn 2026 materials) are a student's own study notes. They are not affiliated with the courses or their teachers, and they contain no real exam questions. There is no build step and no runtime dependency, and all progress stays in the browser's `localStorage`.
 
 ## Running
 
@@ -67,14 +67,16 @@ A course has `sets/<course>/sources.json`, which maps source ids to public title
   "B1": { "title": "Sommerville, Software Engineering, 10th ed., ch. 1 – Introduction", "kind": "book" } }
 ```
 
-Questions cite them with `@` lines (see below). The source is shown under the explanation, and a question whose sources are all `"kind": "book"` is marked "book only".
+Questions cite them with `@` lines (see below). The source is shown under the explanation, and a question whose sources are all `"kind": "book"` is marked "book only", because lectures are PB007's primary source. A course whose primary source is the book sets `"primary": "book"` in `sets/index.json` (BPE_MIE1), and then nothing is marked.
+
+A course with `"draft": true` in `sets/index.json` is left out of the site but still checked by `check-set.js`: use it while a course's chapters are still empty.
 
 ```sh
-node scripts/check-sources.js pb007          # every question has a known source
-node scripts/check-sources.js pb007 --list   # also print where each cited slide is in the corpus
+node scripts/check-set.js pb007          # sources and graphs of every question
+node scripts/check-set.js pb007 --list   # also print where each cited slide is in the corpus
 ```
 
-The check covers the sets inside `sets/<course>/`. If the private, gitignored `corpus/<course>/` exists, it also checks that each cited slide or page exists there. Without the corpus that part is skipped.
+(`scripts/check-sources.js` is the old name and still works.) The check covers the sets inside `sets/<course>/`. It also checks every graph (see [Graphs](#graphs)). If the private, gitignored `corpus/<course>/` exists, it also checks that each cited slide or page exists there. Without the corpus that part is skipped.
 
 ## Modelling tasks
 
@@ -119,7 +121,7 @@ Notes: decisions, acceptable alternatives, common mistakes.
 - (requirements) A member books 0..* classes. @ task
 ````
 
-`## Given` is optional. Each checklist item has a category in parentheses (used for weak spots) and a source (`@ task` when it only follows from the requirements). `check-sources.js` checks the task and checklist sources too.
+`## Given` is optional. Each checklist item has a category in parentheses (used for weak spots) and a source (`@ task` when it only follows from the requirements). `check-set.js` checks the task and checklist sources too.
 
 ## Question format
 
@@ -170,6 +172,7 @@ penalty: 0.5
 ```
 
 - `[single]` needs exactly one answer marked `*`; `[multi]` needs at least one.
+- `[click]` answers by clicking a graph: see [Graphs](#graphs).
 - `[order]` lists its items with `-` in the correct order. They are always shuffled when shown.
 - `[exact]` (exact fit) and `[sum]` (sum of options) are scored like the PB007 exam, 3.5 points per question, whatever the set's `mode`, `points` and `penalty`:
   - `[exact]`: 3.5 points only for exactly the correct set of options, otherwise 0.
@@ -177,6 +180,7 @@ penalty: 0.5
 - An indented `>` line right after an option explains that option. It is shown under the option once the question is checked, and the results page lists the notes of the options answered wrongly. Unindented `>` lines after the options explain the whole question.
 - `@ <id> <location>` lines cite a source and may appear anywhere in a question. Locations are `s12` (slide), `s12-14`, `p7` (page) or `p7-9`, separated by commas; anything else is shown as written.
 - Question text may continue on the following lines, up to the first answer.
+- Question text, explanations and option notes may contain tables (GFM pipe tables: lines starting with `|`, an optional `|---|--:|` row under the header) and fenced blocks (```` ``` ````). Inside a block, lines are read as they are: a `- ` line is not an answer and `#` is not a comment. In explanations and notes, prefix each block line with `>` like the rest of the text.
 - Editing a question's text, answers or type makes it a new question, so its previous statistics no longer apply to it. Changing its explanations, option notes or `@` sources does not.
 
 ### Settings
@@ -193,8 +197,69 @@ Before the first question a file may also have `title:` and `tags:` (comma-separ
 | `points` | points for a correct question or answer |
 | `penalty` | points lost for a wrong question or answer |
 | `floor` | `yes` to stop a question scoring below zero |
+| `decimal` | `dot` or `comma`: how graph ticks and coordinates are written (`1.5` or `1,5`) |
 
 With `mode: answer`, an incomplete question counts as partly correct when at least one answer is right and its sum before `floor` is not negative. Otherwise it counts as wrong.
+
+### Graphs
+
+A ```` ```graph ```` block draws a graph (inline SVG, no library). One command per line; coordinates use a decimal point whatever the `decimal` setting:
+
+````text
+```graph
+x 0..4 step 1 "množství"          axis range, tick step and label (step and label optional)
+y 0..12 step 3 "cena"
+grid                              background grid at the ticks
+line S (0,2) (4,10)               polyline, named at its last point
+line D' (0,14) (4,2) dashed
+curve I1 (1,10) (2,5) (4,2.5)     smooth curve through the points
+point E (2,6) guides              dot; guides: dashed lines to both axes, values on the axes
+label "S'" (3.6,9) nw             free text
+arrow (2.6,4.2) (3.1,4.7)         e.g. a shift
+area after "ztráta mrtvé váhy" (1,9) (2,6) (1,4)
+panel "(b)"                       starts the next panel (2-column grid); each panel has its own x and y
+```
+````
+
+- Flags after a command: `dashed`; `after` (shown only once the question is checked, so an explanation or the checked question can show the surplus or the deadweight loss); `guides` (points); a label position `n ne e se s sw w nw`.
+- Areas are hatched (never colour alone) and their labels form a legend. Every graph has a generated text description ("Graph description") that screen readers also get.
+- Lines starting with `#` are comments. `# check:` lines are assertions that `check-set.js` verifies, so a calculation answer matches its figure: `# check: area(R2) = 2.5` (an area or region with a name: `area A1 "label" …`), `# check: E on S D` (a point on lines or curves), `# check: x(E) = 2`, `# check: y(E) = 6`.
+- The graph source is part of the question text, so changing a figure makes a new question.
+
+**Graphs as options.** A graph block right after an option line belongs to that option, and the option text is its caption. The options are shown as a grid of graphs. Every option needs a graph.
+
+````text
+[single] Which graph shows an increase in demand?
+* (a)
+```graph
+...
+```
+  > Option notes follow the graph.
+- (b)
+```graph
+...
+```
+````
+
+**`[click]` questions.** The graph in the question text declares invisible `region NAME (..) (..) (..)` polygons and `target NAME (x,y)` points; each answer names one, followed by its text:
+
+````text
+[click] Click the deadweight loss.
+```graph
+...
+region R1 (0,9) (1,9) (1,4) (0,4)
+region R2 (1,9) (2,6) (1,4)
+# check: area(R2) = 2.5
+```
+* R2 Ztráta mrtvé váhy
+- R1 Daňový příjem
+````
+
+One `*` scores like `[single]`, several like `[multi]`. Answers are never shuffled. Before checking, targets are named neutrally ("Area 1", "Point 2") and can be chosen with Tab and Enter; after checking each chosen target gets ✓ or ✗, a missed one is hatched, and every answer is listed with its note. Regions must not overlap (`check-set.js`).
+
+**Question style.** `[click]` questions and questions with graph options are *interactive*; all others are *exam style*. When a set has both, its options offer a "Question style" filter (all, exam style only, interactive only), remembered per set; it applies to every pool and to the review schedule.
+
+`sets/demo/graphs.txt` (not listed on the site) shows every feature.
 
 ## Adding a language
 
@@ -206,9 +271,13 @@ With `mode: answer`, an incomplete question counts as partly correct when at lea
 | Path | Purpose |
 | --- | --- |
 | `js/parser.js` | Question format parser |
+| `js/rich.js`, `js/views/rich.js` | Tables and fenced blocks in question text: splitting, plain text, rendering |
+| `js/graph.js`, `js/views/graphView.js` | Graph notation: parser, layout, description; SVG rendering |
+| `js/views/clickGraph.js` | Clickable targets of `[click]` questions |
+| `js/graphCheck.js` | Graph assertions and overlap checks for `check-set.js` |
 | `js/modelling.js` | Modelling tasks: parser, LLM review prompt, PlantUML links, weak spots |
 | `js/sources.js` | Source citations and their display text |
-| `scripts/check-sources.js` | Checks that course questions cite known sources |
+| `scripts/check-set.js` | Checks course questions: sources, graphs and their assertions (`check-sources.js` is an alias) |
 | `js/grading.js` | Scoring and per-question statistics |
 | `js/review.js` | Spaced repetition: review boxes, due and new questions, exam-date intervals |
 | `js/session.js` | Quiz session creation and completion |

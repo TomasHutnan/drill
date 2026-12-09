@@ -1,0 +1,9 @@
+title: Kap. 10 – Externality
+tags: Mikroekonomie
+mode: question
+points: 1
+penalty: 0
+decimal: comma
+
+# Otázky ke kapitole 10 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
+# (tištěné číslo), např. `@ B10 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.

@@ -50,9 +50,11 @@ async function fetchText(path) {
 // sets/index.json is either a list of files or { sets: [...], courses: [{ id, title, semester, sets }] }.
 // A course set is a file, or { id, title, files } for one set made of several files (parts).
 // A course may have sets/<id>/sources.json mapping source ids to { title, kind }.
-export function readIndex(index) {
+// A course with "draft": true is still being written: the site leaves it out (drafts: false),
+// scripts/check-set.js checks it (drafts: true).
+export function readIndex(index, { drafts = false } = {}) {
   if (Array.isArray(index)) return { files: index, courses: [] };
-  const list = (index.courses ?? []).map((course) => {
+  const list = (index.courses ?? []).filter((course) => drafts || !course.draft).map((course) => {
     const entries = course.sets ?? [];
     return { ...course, sets: entries, files: entries.flatMap((entry) => (typeof entry === 'string' ? [entry] : entry.files)) };
   });

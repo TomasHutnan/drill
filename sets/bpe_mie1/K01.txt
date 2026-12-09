@@ -1,0 +1,9 @@
+title: Kap. 1 – Deset principů ekonomie
+tags: Mikroekonomie
+mode: question
+points: 1
+penalty: 0
+decimal: comma
+
+# Otázky ke kapitole 1 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
+# (tištěné číslo), např. `@ B01 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.

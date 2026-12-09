@@ -1,0 +1,9 @@
+title: Kap. 5 – Elasticita a její aplikace
+tags: Mikroekonomie
+mode: question
+points: 1
+penalty: 0
+decimal: comma
+
+# Otázky ke kapitole 5 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
+# (tištěné číslo), např. `@ B05 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.

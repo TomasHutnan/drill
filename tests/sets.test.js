@@ -89,3 +89,10 @@ test('a question repeated in a second file is kept once', () => {
   assert.deepEqual(set.questions.map((q) => q.part), ['1']);
   assert.deepEqual(set.parts.map((p) => p.count), [1, 0]);
 });
+
+test('draft courses are left out of the site but kept for checks', () => {
+  const index = { courses: [{ id: 'a', sets: ['a/x.txt'] }, { id: 'b', draft: true, sets: ['b/y.txt'] }] };
+  assert.deepEqual(readIndex(index).courses.map((c) => c.id), ['a']);
+  assert.deepEqual(readIndex(index).files, ['a/x.txt']);
+  assert.deepEqual(readIndex(index, { drafts: true }).files, ['a/x.txt', 'b/y.txt']);
+});

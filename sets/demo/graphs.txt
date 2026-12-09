@@ -109,6 +109,8 @@ point B (1,4) guides
 region R1 (0,9) (1,9) (1,4) (0,4)
 region R2 (1,9) (2,6) (1,4)
 region R3 (0,12) (1,9) (0,9)
+# check: area(R2) = 2.5
+# check: area(R1) = 5
 ```
 * R2 Ztráta mrtvé váhy
   > The trades between Q = 1 and Q = 2 that the tax prevents.
@@ -124,6 +126,8 @@ line D (0,12) (4,0)
 target E (2,6)
 target T (0,12)
 target X (3,8)
+# check: E on S D
+# check: X on S
 ```
 * E Rovnováha
 * T Průsečík poptávky s osou ceny
