@@ -1,11 +1,12 @@
 import { cls, h } from '../dom.js';
 import { answerText } from '../export.js';
-import { grade, round } from '../grading.js';
+import { choiceType, grade, round } from '../grading.js';
 import { t } from '../i18n.js';
 import { CONFIDENCE } from '../review.js';
 import { finishSession } from '../session.js';
 import { getSet } from '../sets.js';
 import { addAttempt, load, remove, save } from '../store.js';
+import { clickLayer, clickResults } from './clickGraph.js';
 import { renderGraph } from './graphView.js';
 import { rich } from './rich.js';
 import { sourceNote } from './sourceNote.js';
@@ -29,7 +30,7 @@ export function startQuiz(session) {
 }
 
 // With a note under every option, the highlighted options already show the correct answer.
-const allNoted = (q) => q.type !== 'order' && q.options.every((_, i) => q.notes?.[i]);
+const allNoted = (q) => q.type !== 'order' && (q.type === 'click' || q.options.every((_, i) => q.notes?.[i]));
 
 const clock = (seconds) => {
   const whole = Math.ceil(seconds);
@@ -96,13 +97,28 @@ export function quizView() {
 
   function pick(option, selected) {
     const item = current();
-    if (question().type !== 'single') {
+    if (choiceType(question()) !== 'single') {
       const answer = (item.answer ?? []).filter((other) => other !== option);
       item.answer = selected ? [...answer, option] : answer;
     } else {
       item.answer = [option];
     }
     persist();
+  }
+
+  // [click]: the graph is redrawn to show the choice, and focus returns to the clicked target.
+  function pickTarget(option, selected, target) {
+    pick(option, selected);
+    draw();
+    root.querySelector(`.click-target[data-target="${CSS.escape(target)}"]`)?.focus();
+  }
+
+  function clickPanel() {
+    const item = current();
+    const q = question();
+    const context = { checked: true, decimal: set.options.decimal };
+    if (!item.checked) return h('p', { class: 'click-hint' }, t(q.correct.length > 1 ? 'click.hintMany' : 'click.hintOne', { n: q.correct.length }));
+    return clickResults(q, item, mark, (option) => q.notes?.[option] && h('div', { class: 'option-note' }, rich(q.notes[option], { context })), choiceType(q) === 'multi');
   }
 
   function setOrder(order) {
@@ -294,8 +310,18 @@ export function quizView() {
       h(
         'div',
         { class: 'card-body stack' },
-        h('div', { class: 'question-text' }, rich(q.text, { context: { checked: item.checked, decimal: set.options.decimal } })),
-        q.type === 'order' ? orderList() : choiceList(),
+        h(
+          'div',
+          { class: 'question-text' },
+          rich(q.text, {
+            context: {
+              checked: item.checked,
+              decimal: set.options.decimal,
+              extra: q.type === 'click' ? clickLayer(q, item, pickTarget, choiceType(q) === 'multi') : undefined,
+            },
+          }),
+        ),
+        q.type === 'order' ? orderList() : q.type === 'click' ? clickPanel() : choiceList(),
         s.cfg.confidence && !item.checked && confidencePicker(),
         item.checked && feedback(),
       ),

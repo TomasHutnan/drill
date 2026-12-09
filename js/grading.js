@@ -34,9 +34,13 @@ function gradeExam(q, answer, floor) {
   return { status, earned: floor ? Math.max(0, raw) : raw, max };
 }
 
+// How a choice question is answered: a [click] question with one correct target works like
+// [single], with several like [multi].
+export const choiceType = (q) => (q.type === 'click' ? (q.correct.length === 1 ? 'single' : 'multi') : q.type);
+
 export function grade(q, answer, { mode, points, penalty, floor }) {
   if (q.type === 'exact' || q.type === 'sum') return gradeExam(q, answer, floor);
-  const perAnswer = mode === 'answer' && q.type !== 'single';
+  const perAnswer = mode === 'answer' && choiceType(q) !== 'single';
   const max = points * (perAnswer ? q.correct.length : 1);
   if (!answer?.length) return { status: 'skipped', earned: 0, max };
 

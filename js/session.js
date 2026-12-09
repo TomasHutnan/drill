@@ -64,7 +64,7 @@ export function createSession(set, cfg, attempts, { exam = null, today = dayOf(D
 
   const items = pool.map((q) => {
     const indices = q.options.map((_, i) => i);
-    const opts = q.type === 'order' ? scramble(indices) : cfg.shuffleAnswers ? shuffle(indices) : indices;
+    const opts = q.type === 'order' ? scramble(indices) : cfg.shuffleAnswers && q.type !== 'click' ? shuffle(indices) : indices;
     return { id: q.id, opts, answer: null, checked: false };
   });
   return { setId: set.id, cfg, items, pos: 0, left: cfg.time || null, paused: false };

@@ -97,3 +97,27 @@ test('exact fit is all or nothing and never negative', () => {
   assert.deepEqual(grade(q, [0, 4, 1], settings), { status: 'wrong', earned: 0, max: 3.5 });
   assert.deepEqual(grade(q, null, settings), { status: 'skipped', earned: 0, max: 3.5 });
 });
+
+test('[click] questions grade like single or multi by their correct count', async () => {
+  const { parseSet } = await import('../js/parser.js');
+  const graph = '```graph\nx 0..4\ny 0..4\nregion R1 (0,0) (1,0) (1,1)\nregion R2 (1,1) (2,1) (2,2)\ntarget P (3,3)\n```';
+  const set = parseSet(`[click] One\n${graph}\n* R2 Loss\n- R1 Revenue\n\n[click] Two\n${graph}\n* R1 a\n* P b\n- R2 c\n`);
+  assert.deepEqual(set.errors, []);
+  const [one, two] = set.questions;
+  assert.deepEqual(one.targets, ['R2', 'R1']);
+  assert.deepEqual(one.options, ['Loss', 'Revenue']);
+  const cfg = { mode: 'answer', points: 1, penalty: 1, floor: false };
+  assert.deepEqual(grade(one, [0], cfg), { status: 'correct', earned: 1, max: 1 });
+  assert.deepEqual(grade(one, [1], cfg), { status: 'wrong', earned: -1, max: 1 });
+  assert.equal(grade(two, [0], cfg).status, 'partial');
+  assert.equal(grade(two, [0, 1], cfg).earned, 2);
+});
+
+test('[click] errors: no graph, unknown or repeated target', async () => {
+  const { parseSet } = await import('../js/parser.js');
+  const codes = (text) => parseSet(text).errors.map((e) => e.code);
+  assert.deepEqual(codes('[click] Q\n* R1 a\n- R2 b\n'), ['err.clickGraph']);
+  const graph = '```graph\nx 0..4\ny 0..4\nregion R1 (0,0) (1,0) (1,1)\n```';
+  assert.deepEqual(codes(`[click] Q\n${graph}\n* R1 a\n- R9 b\n`), ['err.clickTarget']);
+  assert.deepEqual(codes(`[click] Q\n${graph}\n* R1 a\n- R1 b\n`), ['err.clickTarget']);
+});

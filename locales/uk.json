@@ -192,5 +192,13 @@
   "graph.err.step": "неправильний крок {detail}",
   "graph.err.points": "неправильна кількість точок для {detail}",
   "graph.err.name": "{detail} потребує назви",
-  "graph.err.axes": "панель {detail} потребує рядків x і y"
+  "graph.err.axes": "панель {detail} потребує рядків x і y",
+  "type.click": "Клацніть на графіку",
+  "click.hintOne": "Клацніть одну область або точку на графіку (або виберіть її клавішами Tab і Enter).",
+  "click.hintMany": "Клацніть усі правильні області або точки на графіку ({n}) (або виберіть їх клавішами Tab і Enter).",
+  "click.area": "Область {n}",
+  "click.point": "Точка {n}",
+  "click.group": "Відповіді на графіку",
+  "err.clickGraph": "питання [click] потребує блоку ```graph у тексті",
+  "err.clickTarget": "кожна відповідь [click] має називати іншу область (region) або ціль (target) графіка"
 }

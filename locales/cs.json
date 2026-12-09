@@ -192,5 +192,13 @@
   "graph.err.step": "neplatný krok {detail}",
   "graph.err.points": "nesprávný počet bodů pro {detail}",
   "graph.err.name": "{detail} potřebuje jméno",
-  "graph.err.axes": "panel {detail} potřebuje řádek x i y"
+  "graph.err.axes": "panel {detail} potřebuje řádek x i y",
+  "type.click": "Klikněte do grafu",
+  "click.hintOne": "Klikněte na jednu oblast nebo bod v grafu (nebo ji vyberte klávesami Tab a Enter).",
+  "click.hintMany": "Klikněte na všechny správné oblasti nebo body v grafu ({n}) (nebo je vyberte klávesami Tab a Enter).",
+  "click.area": "Oblast {n}",
+  "click.point": "Bod {n}",
+  "click.group": "Odpovědi v grafu",
+  "err.clickGraph": "otázka [click] potřebuje v textu blok ```graph",
+  "err.clickTarget": "každá odpověď [click] musí jmenovat jinou oblast (region) nebo cíl (target) grafu"
 }

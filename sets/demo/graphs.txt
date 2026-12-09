@@ -97,3 +97,34 @@ point B (5,3)
 arrow (2.4,5.6) (4.6,3.4)
 ```
   > A movement along the demand curve, not a shift.
+
+[click] A per-unit tax is levied. Click the deadweight loss.
+```graph
+x 0..4 step 1 "množství"
+y 0..12 step 3 "cena"
+line S (0,2) (4,10)
+line D (0,12) (4,0)
+point A (1,9) guides
+point B (1,4) guides
+region R1 (0,9) (1,9) (1,4) (0,4)
+region R2 (1,9) (2,6) (1,4)
+region R3 (0,12) (1,9) (0,9)
+```
+* R2 Ztráta mrtvé váhy
+  > The trades between Q = 1 and Q = 2 that the tax prevents.
+- R1 Daňový příjem
+- R3 Přebytek spotřebitele
+
+[click] Click the equilibrium point and the point where demand meets the vertical axis.
+```graph
+x 0..4 step 1 "Q"
+y 0..12 step 3 "P"
+line S (0,2) (4,10)
+line D (0,12) (4,0)
+target E (2,6)
+target T (0,12)
+target X (3,8)
+```
+* E Rovnováha
+* T Průsečík poptávky s osou ceny
+- X Bod na křivce nabídky

@@ -192,5 +192,13 @@
   "graph.err.step": "invalid tick step {detail}",
   "graph.err.points": "wrong number of points for {detail}",
   "graph.err.name": "{detail} needs a name",
-  "graph.err.axes": "panel {detail} needs both an x and a y line"
+  "graph.err.axes": "panel {detail} needs both an x and a y line",
+  "type.click": "Click on the graph",
+  "click.hintOne": "Click one area or point in the graph (or select it with Tab and Enter).",
+  "click.hintMany": "Click all {n} correct areas or points in the graph (or select them with Tab and Enter).",
+  "click.area": "Area {n}",
+  "click.point": "Point {n}",
+  "click.group": "Answers in the graph",
+  "err.clickGraph": "a [click] question needs a ```graph block in its text",
+  "err.clickTarget": "each [click] answer must name a different region or target of the graph"
 }
