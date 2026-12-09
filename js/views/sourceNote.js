@@ -10,6 +10,6 @@ export function sourceNote(q, set) {
     'p',
     { class: 'muted source' },
     `${t('source.label')}: ${q.sources.map((source) => sourceText(source, catalogue, t)).join('; ')}`,
-    bookOnly(q.sources, catalogue) && h('span', { class: 'badge' }, t('source.bookOnly')),
+    bookOnly(q.sources, catalogue, set.course?.primary) && h('span', { class: 'badge' }, t('source.bookOnly')),
   );
 }
