@@ -58,3 +58,42 @@ point min (5,3.6) guides s
 ```
 * (a)
 - (b)
+
+[single] Which graph shows a demand increase (a shift to the right)?
+* (a)
+```graph
+x 0..10 step 2 "Q"
+y 0..10 step 2 "P"
+line D (0,8) (8,0)
+line D' (0,10) (10,0) dashed
+arrow (3,5) (4.5,5)
+```
+  > Both curves slope down and D' lies to the right of D.
+- (b)
+```graph
+x 0..10 step 2 "Q"
+y 0..10 step 2 "P"
+line D (0,10) (10,0)
+line D' (0,8) (8,0) dashed
+arrow (4.5,5) (3,5)
+```
+  > D' lies to the left: demand fell.
+- (c)
+```graph
+x 0..10 step 2 "Q"
+y 0..10 step 2 "P"
+line S (0,2) (8,10)
+line S' (2,2) (10,10) dashed
+arrow (4,6) (5.5,6)
+```
+  > These are supply curves.
+- (d)
+```graph
+x 0..10 step 2 "Q"
+y 0..10 step 2 "P"
+line D (0,8) (8,0)
+point A (2,6)
+point B (5,3)
+arrow (2.4,5.6) (4.6,3.4)
+```
+  > A movement along the demand curve, not a shift.

@@ -51,3 +51,26 @@ test('plain text replaces graphs and flattens tables', () => {
   assert.equal(plainText('Plain'), 'Plain');
   assert.equal(plainText('A\n| x | y |\n|---|---|\n| 1 | 2 |\n```graph\nx 0..1\n```\nB', '[graf]'), 'A\nx | y\n1 | 2\n[graf]\nB');
 });
+
+test('a graph block right after an option belongs to that option', () => {
+  const set = parseSet(`[single] Which graph?
+* (a)
+\`\`\`graph
+x 0..1
+y 0..1
+\`\`\`
+  > note a
+- (b)
+\`\`\`graph
+x 0..2
+y 0..2
+\`\`\`
+`);
+  assert.deepEqual(set.errors, []);
+  const [q] = set.questions;
+  assert.deepEqual(q.options, ['(a)', '(b)']);
+  assert.deepEqual(q.optionGraphs, ['x 0..1\ny 0..1', 'x 0..2\ny 0..2']);
+  assert.deepEqual(q.notes, ['note a']);
+  const changed = parseSet(set.questions[0] && `[single] Which graph?\n* (a)\n\`\`\`graph\nx 0..1\ny 0..1\n\`\`\`\n- (b)\n\`\`\`graph\nx 0..3\ny 0..2\n\`\`\`\n`);
+  assert.notEqual(changed.questions[0].id, q.id);
+});

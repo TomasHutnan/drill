@@ -6,6 +6,7 @@ import { CONFIDENCE } from '../review.js';
 import { finishSession } from '../session.js';
 import { getSet } from '../sets.js';
 import { addAttempt, load, remove, save } from '../store.js';
+import { renderGraph } from './graphView.js';
 import { rich } from './rich.js';
 import { sourceNote } from './sourceNote.js';
 
@@ -152,30 +153,44 @@ export function quizView() {
   function choiceList() {
     const item = current();
     const q = question();
+    const context = { checked: true, decimal: set.options.decimal };
+    const graphs = !!q.optionGraphs;
     return h(
       'div',
-      { class: 'options' },
+      { class: cls('options', graphs && 'graph-options') },
       item.opts.map((option) => {
         const chosen = !!item.answer?.includes(option);
         const right = q.correct.includes(option);
         const missed = item.checked && right && !chosen && q.type !== 'single';
+        const state = cls('option', item.checked && right && 'correct', missed && 'missed', item.checked && chosen && !right && 'wrong');
+        const input = h('input', {
+          type: q.type === 'single' ? 'radio' : 'checkbox',
+          name: 'answer',
+          checked: chosen,
+          disabled: item.checked,
+          onChange: (event) => pick(option, event.target.checked),
+        });
+        const note = item.checked && q.notes?.[option] && h('div', { class: 'option-note' }, rich(q.notes[option], { context }));
+        const verdict = item.checked && (right || chosen) && mark(right, missed);
+        const graph = q.optionGraphs?.[option];
+        if (graphs) {
+          // The graph is outside the label (a figure is not phrasing content); clicking it picks the option.
+          const figure = graph != null && renderGraph(graph.split('\n'), { checked: item.checked, decimal: set.options.decimal });
+          figure?.querySelector('svg')?.addEventListener('click', () => !item.checked && input.click());
+          return h(
+            'div',
+            { class: cls(state, 'graph-option') },
+            h('label', { class: 'graph-option-head' }, input, h('span', { class: 'option-label' }, q.options[option]), verdict),
+            figure,
+            note,
+          );
+        }
         return h(
           'label',
-          { class: cls('option', item.checked && right && 'correct', missed && 'missed', item.checked && chosen && !right && 'wrong') },
-          h('input', {
-            type: q.type === 'single' ? 'radio' : 'checkbox',
-            name: 'answer',
-            checked: chosen,
-            disabled: item.checked,
-            onChange: (event) => pick(option, event.target.checked),
-          }),
-          h(
-            'span',
-            { class: 'option-text' },
-            h('span', { class: 'option-label' }, q.options[option]),
-            item.checked && q.notes?.[option] && h('div', { class: 'option-note' }, rich(q.notes[option], { context: { checked: true, decimal: set.options.decimal } })),
-          ),
-          item.checked && (right || chosen) && mark(right, missed),
+          { class: state },
+          input,
+          h('span', { class: 'option-text' }, h('span', { class: 'option-label' }, q.options[option]), note),
+          verdict,
         );
       }),
     );

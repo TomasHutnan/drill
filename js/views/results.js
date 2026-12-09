@@ -6,6 +6,7 @@ import { createSession, mistakes } from '../session.js';
 import { getSet } from '../sets.js';
 import { attemptsOf } from '../store.js';
 import { exportPanel } from './exportPanel.js';
+import { renderGraph } from './graphView.js';
 import { rich } from './rich.js';
 import { sourceNote } from './sourceNote.js';
 import { startQuiz } from './quiz.js';
@@ -25,6 +26,20 @@ function missedNotes(q, item, set) {
   );
 }
 
+// For graph options: the chosen and the correct graphs, captioned, so "(b)" means something here.
+function optionGraphs(q, item, set) {
+  if (!q.optionGraphs) return null;
+  const shown = q.options.map((_, i) => i).filter((i) => q.optionGraphs[i] != null && (q.correct.includes(i) || item.answer?.includes(i)));
+  return h(
+    'div',
+    { class: 'review-graphs' },
+    shown.map((i) => {
+      const role = [q.correct.includes(i) && t('col.correct'), item.answer?.includes(i) && t('col.answer')].filter(Boolean).join(' · ');
+      return renderGraph(q.optionGraphs[i].split('\n'), { checked: true, decimal: set.options.decimal, caption: `${q.options[i]} – ${role}` });
+    }),
+  );
+}
+
 function reviewItem(q, item, set) {
   return h(
     'li',
@@ -40,6 +55,7 @@ function reviewItem(q, item, set) {
     item.status !== 'correct' &&
       h('p', null, `${t('col.answer')}: ${answerText(q, item.answer) || t('status.skipped')}`),
     item.status !== 'correct' && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
+    item.status !== 'correct' && optionGraphs(q, item, set),
     item.status !== 'correct' && missedNotes(q, item, set),
     q.explanation && h('div', { class: 'muted' }, rich(q.explanation, { context: { checked: true, decimal: set.options.decimal } })),
     sourceNote(q, set),

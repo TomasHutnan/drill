@@ -237,7 +237,9 @@ function layoutPanel(panel, index, ox, oy, decimal, out) {
       push({ tag: 'path', attrs: { d }, cls: `curve${dashed}${after ? ' late' : ''}`, after, clip: true });
       if (item.label) {
         const end = pts.at(-1);
-        push(textAt([clampX(end[0]), clampY(end[1])], item.position ?? 'e', item.label, 'curve-label', { after }));
+        // A line ending on the x axis gets its name above the axis, not on it.
+        const onAxis = Math.abs(clampY(end[1]) - baseY) < 6;
+        push(textAt([clampX(end[0]), clampY(end[1])], item.position ?? (onAxis ? 'ne' : 'e'), item.label, 'curve-label', { after }));
       }
     } else if (item.kind === 'point') {
       const [x, y] = at(item.at);
