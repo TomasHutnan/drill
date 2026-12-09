@@ -6,6 +6,7 @@ import { CONFIDENCE } from '../review.js';
 import { finishSession } from '../session.js';
 import { getSet } from '../sets.js';
 import { addAttempt, load, remove, save } from '../store.js';
+import { rich } from './rich.js';
 import { sourceNote } from './sourceNote.js';
 
 let justStarted = false;
@@ -172,7 +173,7 @@ export function quizView() {
             'span',
             { class: 'option-text' },
             h('span', { class: 'option-label' }, q.options[option]),
-            item.checked && q.notes?.[option] && h('small', { class: 'option-note text' }, q.notes[option]),
+            item.checked && q.notes?.[option] && h('div', { class: 'option-note' }, rich(q.notes[option], { context: { checked: true } })),
           ),
           item.checked && (right || chosen) && mark(right, missed),
         );
@@ -263,7 +264,7 @@ export function quizView() {
       h('strong', null, `${t(`status.${status}`)} (${round(earned)} / ${round(max)})`),
       sureWrong && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
       status !== 'correct' && !allNoted(q) && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
-      q.explanation && h('p', { class: 'text' }, q.explanation),
+      rich(q.explanation, { context: { checked: true } }),
       sourceNote(q, set),
     );
   }
@@ -278,7 +279,7 @@ export function quizView() {
       h(
         'div',
         { class: 'card-body stack' },
-        h('h2', { class: 'text' }, q.text),
+        h('div', { class: 'question-text' }, rich(q.text, { context: { checked: item.checked } })),
         q.type === 'order' ? orderList() : choiceList(),
         s.cfg.confidence && !item.checked && confidencePicker(),
         item.checked && feedback(),

@@ -6,6 +6,7 @@ import { createSession, mistakes } from '../session.js';
 import { getSet } from '../sets.js';
 import { attemptsOf } from '../store.js';
 import { exportPanel } from './exportPanel.js';
+import { rich } from './rich.js';
 import { sourceNote } from './sourceNote.js';
 import { startQuiz } from './quiz.js';
 
@@ -20,7 +21,7 @@ function missedNotes(q, item) {
   return h(
     'ul',
     { class: 'option-notes' },
-    missed.map((i) => h('li', null, h('strong', null, q.options[i]), ' – ', h('span', { class: 'text' }, q.notes[i]))),
+    missed.map((i) => h('li', null, h('strong', null, q.options[i]), ' – ', rich(q.notes[i], { tag: 'span', context: { checked: true } }))),
   );
 }
 
@@ -35,12 +36,12 @@ function reviewItem(q, item, set) {
       item.confidence && ` · ${t(`conf.${item.confidence}`)}`,
     ),
     isSureWrong(item) && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
-    h('p', { class: 'text' }, h('strong', null, q.text)),
+    h('div', { class: 'review-question' }, rich(q.text, { context: { checked: true } })),
     item.status !== 'correct' &&
       h('p', null, `${t('col.answer')}: ${answerText(q, item.answer) || t('status.skipped')}`),
     item.status !== 'correct' && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
     item.status !== 'correct' && missedNotes(q, item),
-    q.explanation && h('p', { class: 'muted text' }, q.explanation),
+    q.explanation && h('div', { class: 'muted' }, rich(q.explanation, { context: { checked: true } })),
     sourceNote(q, set),
   );
 }

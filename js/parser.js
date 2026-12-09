@@ -5,6 +5,10 @@ const OPTION = /^([-*])\s+(.+)$/;
 const EXPLANATION = /^>\s*(.*)$/;
 const SOURCE = /^@\s+(\S+)(?:\s+(.+))?$/;
 const METADATA = /^(\w+):\s*(.+)$/;
+// A fenced block (```graph, ```, …): its lines are read as they are, so `- `, `#`, `>` or `@`
+// inside it is not an option, comment, explanation or source.
+const FENCE_OPEN = /^```\s*([\w-]*)\s*$/;
+const FENCE_CLOSE = /^```\s*$/;
 
 // Settings a set file may preset in its metadata: a value type or the allowed values.
 const OPTIONS = {
@@ -49,10 +53,39 @@ export function parseSet(text) {
   const set = { title: '', tags: [], options: {}, questions: [], errors: [] };
   const fail = (line, code) => set.errors.push({ line, code });
   let q = null;
+  let block = null;
+
+  // A block before the first answer belongs to the question text; a ```graph block right after
+  // an option line (before its notes) is that option's graph.
+  function closeBlock() {
+    const { lang, lines, target } = block;
+    if (target === 'text') q.text = [q.text, ['```' + lang, ...lines, '```'].join('\n')].filter(Boolean).join('\n');
+    else if (typeof target === 'number') {
+      q.optionGraphs ??= [];
+      q.optionGraphs[target] = lines.join('\n');
+      q.noteFor = target;
+    }
+    block = null;
+  }
 
   text.split(/\r?\n/).forEach((raw, index) => {
     const line = raw.trim();
     const no = index + 1;
+    if (block) {
+      if (FENCE_CLOSE.test(line)) closeBlock();
+      else block.lines.push(line);
+      return;
+    }
+    const fence = q && line.match(FENCE_OPEN);
+    if (fence) {
+      const option = q.noteFor !== undefined && q.notes[q.noteFor] === undefined && fence[1] === 'graph' ? q.noteFor : null;
+      const target = !q.options.length ? 'text' : option ?? 'none';
+      if (target === 'none') fail(no, 'err.unexpected');
+      if (option !== null && q.optionGraphs?.[option] !== undefined) fail(no, 'err.unexpected');
+      block = { lang: fence[1], lines: [], target, line: no };
+      q.noteFor = undefined;
+      return;
+    }
     if (!line || line.startsWith('#')) return;
 
     const header = line.match(HEADER);
@@ -105,13 +138,21 @@ export function parseSet(text) {
     }
   });
 
+  if (block) {
+    fail(block.line, 'err.unclosedBlock');
+    block = null;
+  }
+
   set.questions.forEach((question, index) => {
     delete question.noteFor;
     const error = validate(question);
     if (error) fail(question.line, error);
     if (question.type === 'order') question.correct = question.options.map((_, i) => i);
     question.number = index + 1;
-    question.id = hash(JSON.stringify([question.type, question.text, question.options, question.correct]));
+    // Option graphs are part of the question; without them the id stays as it always was.
+    const key = [question.type, question.text, question.options, question.correct];
+    if (question.optionGraphs) key.push(question.options.map((_, i) => question.optionGraphs[i] ?? null));
+    question.id = hash(JSON.stringify(key));
   });
   if (!set.questions.length) fail(1, 'err.noQuestions');
   set.errors.sort((a, b) => a.line - b.line);

@@ -172,5 +172,7 @@
   "conf.guess": "Tipujem",
   "conf.sureWrong": "Boli ste si istí, ale bolo to zle: oplatí sa na to pozrieť. Otázka sa vráti zajtra ako prvá.",
   "results.confidence": "Isto: {sure} (z toho nie úplne správne {sureWrong}) · Neisto: {unsure} · Tip: {guess}",
-  "set.due": "Dnes na opakovanie: {n}"
+  "set.due": "Dnes na opakovanie: {n}",
+  "rich.graph": "[graf]",
+  "err.unclosedBlock": "blok ``` nie je uzavretý"
 }
