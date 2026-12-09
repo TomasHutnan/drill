@@ -27,7 +27,7 @@ function element(item, prefix) {
 
 // Builds the <svg>. `extra(layout, prefix)` may add nodes on top (click targets).
 export function graphSvg(model, { decimal, checked, label, extra } = {}) {
-  const layout = layoutGraph(model, { decimal });
+  const layout = layoutGraph(model, { decimal, checked });
   const prefix = `g${++serial}`;
   const shown = layout.items.filter((item) => checked || !item.after);
   const clips = layout.panels.map(({ plot }, i) =>
@@ -43,7 +43,8 @@ export function graphSvg(model, { decimal, checked, label, extra } = {}) {
     prefix,
     node: svg(
       'svg',
-      { viewBox: `0 0 ${layout.width} ${layout.height}`, class: 'graph-svg', role: 'img', 'aria-label': label },
+      // A plain graph is one image; with click targets it is a group, so the targets stay reachable.
+      { viewBox: `0 0 ${layout.width} ${layout.height}`, class: 'graph-svg', role: extra ? 'group' : 'img', 'aria-label': label },
       svg('defs', null, patterns(prefix), clips),
       nodes,
       extra?.(layout, prefix),

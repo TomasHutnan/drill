@@ -179,7 +179,7 @@ function textAt([x, y], position, text, cls, extra = {}) {
 }
 
 // Lays out one panel at (ox, oy). Items: { tag, attrs, text?, cls, after, clip, title?, target? }.
-function layoutPanel(panel, index, ox, oy, decimal, out) {
+function layoutPanel(panel, index, ox, oy, decimal, checked, out) {
   const { width, height, left, right, top, bottom } = PANEL;
   const plot = { x: ox + left, y: oy + top, w: width - left - right, h: height - top - bottom };
   const { x: ax, y: ay } = panel;
@@ -213,7 +213,7 @@ function layoutPanel(panel, index, ox, oy, decimal, out) {
   push({ tag: 'line', attrs: { x1: plot.x, y1: r(baseY), x2: plot.x + plot.w + 8, y2: r(baseY) }, cls: 'axis' });
   push({ tag: 'line', attrs: { x1: r(baseX), y1: plot.y + plot.h, x2: r(baseX), y2: plot.y - 8 }, cls: 'axis' });
   // A guide's value replaces a tick label it would overlap.
-  const guides = panel.items.filter((item) => item.kind === 'point' && item.guides);
+  const guides = panel.items.filter((item) => item.kind === 'point' && item.guides && (checked || !item.after));
   const near = (ticks, scale, gap, pick) => (v) => guides.some((g) => Math.abs(scale(pick(g.at)) - scale(v)) < gap && Math.abs(pick(g.at) - v) > 1e-9);
   const hideX = near(xTicks, sx, 18, ([x]) => x);
   const hideY = near(yTicks, sy, 11, ([, y]) => y);
@@ -273,12 +273,13 @@ function layoutPanel(panel, index, ox, oy, decimal, out) {
 }
 
 // { width, height, panels: [{ title, plot }], items, legend } for a parsed graph without errors.
-export function layoutGraph({ panels }, { decimal = 'dot' } = {}) {
+// `checked`: whether `after` items will be shown (their guide values replace tick labels only then).
+export function layoutGraph({ panels }, { decimal = 'dot', checked = true } = {}) {
   const cols = panels.length > 1 ? 2 : 1;
   const rows = Math.ceil(panels.length / cols);
   const out = { items: [], legend: [] };
   const laid = panels.map((panel, i) => {
-    const plot = layoutPanel(panel, i, (i % cols) * PANEL.width, Math.floor(i / cols) * PANEL.height, decimal, out);
+    const plot = layoutPanel(panel, i, (i % cols) * PANEL.width, Math.floor(i / cols) * PANEL.height, decimal, checked, out);
     return { title: panel.title, plot };
   });
   return { width: cols * PANEL.width, height: rows * PANEL.height, panels: laid, items: out.items, legend: out.legend };

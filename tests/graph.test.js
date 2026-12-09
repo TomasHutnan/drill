@@ -65,3 +65,10 @@ test('numbers, curves and descriptions', () => {
   assert.equal(before[2], 'graph.line:S|(0; 2) – (4; 10)');
   assert.equal(describeGraph(g, { t, checked: true }).length, 6);
 });
+
+test('a hidden guide does not hide tick labels before checking', () => {
+  const g = parseGraph([...SD, 'point E (2.1,6.3) guides after']);
+  const ticks = (checked) => layoutGraph(g, { checked }).items.filter((i) => i.cls === 'tick').map((i) => i.text);
+  assert.ok(ticks(false).includes('2') && ticks(false).includes('6'));
+  assert.ok(!ticks(true).includes('2'));
+});
