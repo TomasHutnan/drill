@@ -7,3 +7,292 @@ decimal: comma
 
 # Otázky ke kapitole 14 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B14 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 14.1 Dokonalá konkurence a příjem firmy
+# -----------------------------------------------------------------------------
+
+[single] Mlékárna působí na dokonale konkurenčním trhu a prodává 200 litrů denně za tržní cenu 20 Kč za litr. Co se stane, když zdvojnásobí prodej na 400 litrů denně?
+@ B14 p292-293
+- Cena klesne a celkový příjem vzroste méně než dvojnásobně.
+  > Špatně, takto by reagovala firma s tržní silou. Příjemce ceny prodá libovolné množství za stejnou tržní cenu.
+- Cena i celkový příjem zůstanou stejné, protože firma nemůže prodat víc.
+  > Špatně, příjemce ceny prodá za tržní cenu tolik, kolik chce, takže se celkový příjem mění.
+* Cena zůstane 20 Kč a celkový příjem se zdvojnásobí na 8 000 Kč.
+  > Správně, cena nezávisí na množství, které jednotlivá firma vyrobí, takže TR = P · Q je přímo úměrný množství (20 · 400 = 8 000 Kč).
+- Cena se zdvojnásobí na 40 Kč a celkový příjem vzroste čtyřnásobně.
+  > Špatně, cena je pro firmu daná trhem a její prodej ji nemění.
+
+[single] Která dvojice tvrzení o příjmech firmy je správná?
+@ B14 p293
+* Průměrný příjem se rovná ceně u každé firmy, mezní příjem se rovná ceně jen u firem, které jsou příjemci ceny.
+  > Správně, AR = TR/Q = P platí vždy. MR = P platí jen tehdy, když cena nezávisí na prodaném množství.
+- Průměrný příjem i mezní příjem se rovnají ceně u každé firmy.
+  > Špatně, firma s tržní silou musí snížit cenu, aby prodala další jednotku, takže její MR je nižší než cena.
+- Průměrný příjem se rovná ceně jen u příjemců ceny, mezní příjem se rovná ceně u každé firmy.
+  > Špatně, je to obráceně: AR = P platí vždy, MR = P jen u příjemců ceny.
+- Průměrný příjem i mezní příjem se rovnají ceně jen u firem, které jsou příjemci ceny.
+  > Špatně, průměrný příjem (TR/Q = P·Q/Q) se rovná ceně u každé firmy.
+
+# -----------------------------------------------------------------------------
+# 14.2 Maximalizace zisku a nabídka firmy
+# -----------------------------------------------------------------------------
+
+[single] Firma na dokonale konkurenčním trhu prodává za cenu 9 Kč za kus. Její fixní náklady jsou 5 Kč a celkové náklady při jednotlivých množstvích jsou v tabulce.
+
+| Množství (ks) | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| Celkové náklady (Kč) | 5 | 8 | 12 | 18 | 26 | 36 | 48 |
+
+Jaký největší zisk může firma dosáhnout?
+@ B14 p294-295
+- 9 Kč
+  > Špatně, to je zisk při 3 ks nebo při 5 ks (27 − 18 = 9, resp. 45 − 36 = 9). Při 3 ks je MC (6 Kč) ještě pod cenou, při 5 ks je MC (10 Kč) už nad cenou.
+* 10 Kč
+  > Správně, MC páté jednotky je 10 Kč a je nad cenou 9 Kč, MC čtvrté jednotky je 8 Kč a je pod cenou. Zisk je maximální při 4 ks: TR = 36 Kč, TC = 26 Kč, zisk 10 Kč.
+- 15 Kč
+  > Špatně, to je TR − VC = 36 − 21. Chybí odečíst fixní náklady 5 Kč.
+- 36 Kč
+  > Špatně, to je celkový příjem při 4 ks, ne zisk.
+
+[single] Které tvrzení popisuje křivku nabídky dokonale konkurenční firmy v krátkém období?
+@ B14 p296, p298
+- Celá křivka mezních nákladů.
+  > Špatně, pod minimem průměrných variabilních nákladů by firma uzavřela provoz a nenabízela by nic.
+- Část křivky mezních nákladů nad minimem průměrných celkových nákladů.
+  > Špatně, to je křivka nabídky firmy v dlouhém období, kdy se firma musí vyhnout i fixním nákladům.
+- Křivka průměrných variabilních nákladů.
+  > Špatně, množství, které firma při dané ceně nabízí, určují mezní náklady, ne průměrné.
+* Část křivky mezních nákladů nad minimem průměrných variabilních nákladů.
+  > Správně, firma vyrábí tam, kde P = MC, a to jen dokud je cena aspoň na úrovni AVC.
+
+[single] Graf ukazuje mezní náklady (MC) a průměrné celkové náklady (ATC) firmy na dokonale konkurenčním trhu a tržní cenu 12 Kč. Fixní náklady firmy jsou zahrnuty v ATC. Jaký zisk firma dosáhne, když maximalizuje zisk?
+
+```graph
+x 0..60 step 10 "množství (ks)"
+y 0..16 step 2 "Kč"
+grid
+line MC (0,4) (60,16)
+curve ATC (10,13) (20,10) (30,9.67) (40,10) (50,10.6) (60,11.33)
+line P (0,12) (60,12) n
+point E (40,12) guides
+point F (40,10) guides
+area after "zisk" (0,10) (40,10) (40,12) (0,12)
+# check: E on MC P
+# check: F on ATC
+# check: x(E) = 40
+# check: y(E) = 12
+# check: y(F) = 10
+```
+@ B14 p295-296, p301
+* 80 Kč
+  > Správně, firma vyrábí tam, kde P = MC, tedy 40 ks. Zisk = (P − ATC) · Q = (12 − 10) · 40 = 80 Kč.
+- 480 Kč
+  > Špatně, to je celkový příjem P · Q = 12 · 40, ne zisk.
+- 400 Kč
+  > Špatně, to jsou celkové náklady ATC · Q = 10 · 40.
+- 2 Kč
+  > Špatně, to je zisk na jednu jednotku (P − ATC). Je třeba ho vynásobit množstvím.
+
+# -----------------------------------------------------------------------------
+# 14.3 Uzavření firmy a odchod z odvětví
+# -----------------------------------------------------------------------------
+
+[single] Firma na dokonale konkurenčním trhu prodává za cenu 12 Kč a při této ceně vyrábí 100 ks (cena se rovná mezním nákladům). Celkové náklady při tomto množství jsou 1 500 Kč, z toho fixní náklady jsou 400 Kč. Jaká je ztráta firmy a co má udělat v krátkém období?
+@ B14 p297-298
+- Ztráta 300 Kč, firma má uzavřít výrobu, protože cena je nižší než průměrné celkové náklady.
+  > Špatně, ATC je 15 Kč, tedy cena je pod ATC, ale to je kritérium pro odchod z odvětví v dlouhém období. V krátkém období rozhoduje srovnání s AVC.
+- Ztráta 400 Kč, firma má uzavřít výrobu, protože ztrácí fixní náklady.
+  > Špatně, 400 Kč by firma ztratila při uzavření. Při výrobě ztratí méně, protože příjem 1 200 Kč pokryje variabilní náklady 1 100 Kč a ještě 100 Kč fixních.
+* Ztráta 300 Kč, firma má vyrábět dál, protože cena je vyšší než průměrné variabilní náklady.
+  > Správně, TR = 1 200 Kč, TC = 1 500 Kč, ztráta 300 Kč. VC = 1 500 − 400 = 1 100 Kč, AVC = 11 Kč < 12 Kč. Při uzavření by ztráta byla 400 Kč (fixní náklady).
+- Zisk 100 Kč, firma má vyrábět dál.
+  > Špatně, 100 Kč je TR − VC = 1 200 − 1 100. Chybí odečíst fixní náklady 400 Kč, výsledkem je ztráta 300 Kč.
+
+[single] Cena na trhu je 20 Kč a všechny tři firmy vyrábějí tam, kde se cena rovná mezním nákladům.
+
+| Firma | Množství (ks) | ATC (Kč) | AVC (Kč) |
+|---|---|---|---|
+| A | 90 | 18 | 12 |
+| B | 50 | 24 | 17 |
+| C | 80 | 26 | 21 |
+
+Jaká je ztráta té firmy, která v krátkém období vyrábí dál, ale v dlouhém období by z odvětví odešla?
+@ B14 p297, p299-300
+- 180 Kč
+  > Špatně, to je zisk firmy A ((20 − 18) · 90). Firma A má cenu nad ATC, a proto neodejde.
+* 200 Kč
+  > Správně, firma B má AVC (17 Kč) pod cenou, takže v krátkém období vyrábí, ale ATC (24 Kč) je nad cenou, takže v dlouhém období odejde. Ztráta (ATC − P) · Q = (24 − 20) · 50 = 200 Kč.
+- 480 Kč
+  > Špatně, to je ztráta firmy C při výrobě ((26 − 20) · 80). Firma C má ale cenu pod AVC (21 Kč), takže už v krátkém období uzavře výrobu.
+- 150 Kč
+  > Špatně, to je (P − AVC) · Q = (20 − 17) · 50, tedy příjem nad variabilními náklady. Ztrátu určuje rozdíl vůči ATC.
+
+[single] Majitel kina má pronajatý sál na celý rok a nájem nelze vypovědět ani snížit, i když kino nebude promítat. Jak má v tichém měsíci rozhodnout, zda promítat?
+@ B14 p297, p299
+- Promítat, jen když tržby pokryjí variabilní náklady i nájem.
+  > Špatně, nájem se platí tak jako tak. Kdyby tržby pokryly jen variabilní náklady a část nájmu, promítání by ztrátu snížilo.
+- Nájem je náklad příležitosti, a proto ho musí zahrnout do rozhodování.
+  > Špatně, v krátkém období je nájem utopený náklad, který už nelze ušetřit, a tedy ani nemá cenu příležitosti.
+* Promítat, když tržby pokryjí variabilní náklady, a nájem při rozhodování nezohlednit.
+  > Správně, utopené náklady jsou irelevantní. Rozhoduje, zda TR ≥ VC, tedy P ≥ AVC.
+- Zavřít vždy, když kino vykazuje účetní ztrátu.
+  > Špatně, ztráta kvůli nájmu vznikne i při zavření. Zavřít se vyplatí, jen když tržby nepokryjí variabilní náklady.
+
+# -----------------------------------------------------------------------------
+# 14.4 Nabídka na trhu a dlouhé období
+# -----------------------------------------------------------------------------
+
+[single] Na trhu je 300 identických firem a počet firem se v krátkém období nemění. Mezní náklady každé firmy jsou MC = 1 + 0,05Q (v Kč, Q v ks), minimum jejích AVC je 1 Kč. Kolik ks bude nabízeno na celém trhu při ceně 6 Kč?
+@ B14 p296, p302
+- 100 ks
+  > Špatně, to je množství jedné firmy ((6 − 1)/0,05). Tržní nabídka je součet za všech 300 firem.
+- 1 500 ks
+  > Špatně, to je 300 · (6 − 1). Chybí vydělit sklonem 0,05 při výpočtu množství z P = MC.
+- 36 000 ks
+  > Špatně, to je 300 · (6/0,05). Při řešení P = MC se zapomnělo odečíst konstantu 1 z mezních nákladů.
+* 30 000 ks
+  > Správně, firma vyrábí tam, kde 6 = 1 + 0,05Q, tedy Q = 100 ks, a cena je nad minimem AVC. Tržní množství je 300 · 100 = 30 000 ks.
+
+[single] V dlouhodobé rovnováze na trhu s volným vstupem a odchodem mají firmy nulový ekonomický zisk. Proč majitelé firem přesto zůstávají v podnikání?
+@ B14 p303
+* Celkové náklady zahrnují náklady příležitosti času a kapitálu majitelů, takže příjmy je pokrývají a účetní zisk je kladný.
+  > Správně, nulový ekonomický zisk znamená, že příjmy pokryjí i to, co majitelé obětovali (ušlou mzdu, úrok z vloženého kapitálu).
+- Nulový zisk je jen účetní, ekonomický zisk firem zůstává kladný.
+  > Špatně, je to obráceně: ekonomický zisk je nulový, účetní kladný.
+- Firmy nemohou odejít, protože jejich fixní náklady jsou utopené.
+  > Špatně, v dlouhém období se firma může vyhnout všem nákladům, a proto při ceně pod ATC z odvětví odchází.
+- Příjmy pokrývají jen výdaje, které firma platí penězi, ale ne ušlé výdělky majitelů.
+  > Špatně, ekonomický zisk počítá i náklady příležitosti. Pokrývat jen peněžní výdaje by znamenalo záporný ekonomický zisk (ztrátu), nikoli nulový.
+
+[single] Co platí pro dokonale konkurenční trh s volným vstupem a odchodem a s identickými firmami v dlouhodobé rovnováze?
+@ B14 p304-305
+- Cena se rovná mezním nákladům a je vyšší než minimum ATC, takže firmy mají kladný zisk.
+  > Špatně, kladný zisk by přilákal nové firmy a cena by klesala.
+- Cena je vyšší než mezní náklady, protože firmy musí pokrýt i fixní náklady.
+  > Špatně, firma maximalizující zisk vyrábí vždy tam, kde P = MC, a fixní náklady zahrnuje ATC, ne cena nad MC.
+- Cena se rovná ATC, ale mezní náklady jsou nižší, takže firmy vyrábějí pod efektivním rozsahem.
+  > Špatně, jestliže P = MC a zároveň P = ATC, musí být MC = ATC, tedy firma je v minimu ATC.
+* Cena se rovná mezním nákladům i minimu průměrných celkových nákladů, takže firmy vyrábějí v efektivním rozsahu.
+  > Správně, P = MC z maximalizace zisku, P = ATC z nulového zisku, a MC = ATC platí jen v minimu ATC.
+
+[single] Trh s identickými firmami a volným vstupem je v dlouhodobé rovnováze. Poptávka po zboží trvale vzroste. Co platí po úplném přizpůsobení v dlouhém období ve srovnání s původní rovnováhou?
+@ B14 p305-306
+- Cena je vyšší a firmy mají kladný zisk.
+  > Špatně, to je situace v krátkém období po růstu poptávky. Zisk láká nové firmy, které cenu tlačí zpět.
+* Cena je stejná, tržní množství je vyšší, firem je více a zisk je nulový.
+  > Správně, vstup firem pokračuje, dokud cena neklesne zpět na minimum ATC. Množství je vyšší, protože je na trhu víc firem.
+- Cena i tržní množství se vrátí na původní úroveň.
+  > Špatně, cena se vrátí, ale poptávka je vyšší, takže při stejné ceně se prodá větší množství.
+- Cena je nižší než původně a firmy mají kladný zisk.
+  > Špatně, cena nemůže klesnout pod minimum ATC, protože firmy by byly ztrátové a odcházely by.
+
+# -----------------------------------------------------------------------------
+# 14.2 Maximalizace zisku konkurenční firmy (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Konkurenční firma je příjemcem ceny 29 Kč za kus (vodorovná přerušovaná čára P). Graf ukazuje její křivky MC, ATC a AVC. Klikněte na bod, v němž firma maximalizuje zisk.
+@ B14 p295-296
+```graph
+x 0..6 step 1 "množství (kusy)"
+y 0..40 step 5 "Kč na kus"
+grid
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+line P (0,29) (6,29) dashed
+target A (3,5)
+target B (4,14)
+target C (5,29)
+target D (5,15.4)
+# check: A on MC AVC
+# check: B on MC ATC
+# check: C on MC P
+# check: D on ATC
+```
+- A Minimum křivky AVC
+  > Špatně, při 3 kusech je MC jen 5 Kč, tedy mnohem pod cenou 29 Kč. Každý další kus přinese víc, než stojí (MR > MC), takže firma by měla výrobu zvyšovat.
+- B Minimum křivky ATC
+  > Špatně, při 4 kusech jsou náklady na kus nejnižší, ale to není cíl. MC je 14 Kč a cena 29 Kč, takže ještě stojí za to vyrábět dál.
+* C Průsečík ceny s křivkou MC
+  > Správně, zisk je největší tam, kde se mezní příjem (u konkurenční firmy rovný ceně) rovná mezním nákladům: P = MC = 29 Kč při 5 kusech. Při větším výstupu by MC převýšily cenu.
+- D Bod na křivce ATC při 5 kusech
+  > Špatně, leží na stejném množství (5 kusů), ale ukazuje průměrné celkové náklady 15,4 Kč. Správný bod rozhodnutí leží na MC, ne na ATC. Zisk na kus (29 − 15,4 = 13,6 Kč) se čte z rozdílu mezi cenou a ATC, ne z polohy tohoto bodu.
+
+# -----------------------------------------------------------------------------
+# 14.3 Uzavření firmy a odchod z trhu (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Konkurenční firma s křivkami MC, ATC a AVC na obrázku (náklady v Kč na kus) v krátkém období stále platí fixní náklady. Klikněte na bod, který určuje cenu, pod kterou firma v krátkém období přestane vyrábět úplně.
+@ B14 p297-298
+```graph
+x 0..6 step 1 "množství (kusy)"
+y 0..40 step 5 "Kč na kus"
+grid
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+target A (2,2)
+target B (3,5)
+target C (4,14)
+target D (5,29)
+# check: A on MC
+# check: B on MC AVC
+# check: C on MC ATC
+# check: D on MC
+```
+- A Minimum křivky MC
+  > Špatně, MC má nejnižší hodnotu 2 Kč, ale rozhodnutí o uzavření se neřídí minimem MC. Rozhoduje, zda cena pokryje průměrné variabilní náklady.
+* B Minimum křivky AVC
+  > Správně, pod cenou 5 Kč (minimum AVC) by příjem nepokryl ani variabilní náklady (P < AVC), takže se firmě vyplatí dočasně nevyrábět a ztratit jen fixní náklady. Od této ceny výš začíná krátkodobá nabídková křivka (část MC nad minimem AVC).
+- C Minimum křivky ATC
+  > Špatně, to je hranice pro trvalý odchod z trhu v dlouhém období (14 Kč): pod ní firma nepokryje všechny náklady, včetně fixních. V krátkém období jsou fixní náklady utopené a o výrobě nerozhodují.
+- D Bod na křivce MC při 5 kusech
+  > Špatně, MC je zde 29 Kč. To je cena, při které firma nabízí 5 kusů, ne hranice, pod kterou přestává vyrábět.
+
+# -----------------------------------------------------------------------------
+# 14.3 Zisk a ztráta v grafu (interaktivní)
+# -----------------------------------------------------------------------------
+
+[single] Všechny čtyři grafy ukazují stejnou firmu a její křivky MC, ATC a AVC, liší se jen cenou na trhu (přerušovaná čára P). Ve kterém grafu firma vykazuje ztrátu, ale přesto v krátkém období vyrábí?
+@ B14 p297-301
+- (a)
+```graph
+x 0..7 step 1 "množství"
+y 0..40 step 10 "Kč na kus"
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+line P (0,3.5) (7,3.5) dashed
+```
+  > Špatně, cena 3,5 Kč je pod minimem AVC (5 Kč). Firma nepokryje ani variabilní náklady, proto v krátkém období přestane vyrábět.
+- (b)
+```graph
+x 0..7 step 1 "množství"
+y 0..40 step 10 "Kč na kus"
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+line P (0,20) (7,20) dashed
+```
+  > Špatně, cena 20 Kč je nad minimem ATC (14 Kč), takže firma při P = MC vykazuje zisk (P > ATC).
+- (c)
+```graph
+x 0..7 step 1 "množství"
+y 0..40 step 10 "Kč na kus"
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+line P (0,14) (7,14) dashed
+```
+  > Špatně, cena 14 Kč je rovna minimu ATC: firma vyrábí a má nulový ekonomický zisk, ne ztrátu.
+* (d)
+```graph
+x 0..7 step 1 "množství"
+y 0..40 step 10 "Kč na kus"
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+line P (0,9) (7,9) dashed
+```
+  > Správně, cena 9 Kč je pod minimem ATC (14 Kč), takže firma má ztrátu (P < ATC), ale nad minimem AVC (5 Kč): příjem pokryje variabilní náklady a část fixních, a proto je v krátkém období lepší vyrábět než zavřít.

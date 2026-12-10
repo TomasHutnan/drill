@@ -7,3 +7,187 @@ decimal: comma
 
 # Otázky ke kapitole 11 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B11 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 11.1 Různé druhy statků
+# -----------------------------------------------------------------------------
+
+[single] V tabulce je pět statků a jejich vlastnosti.
+
+| Statek | Lze vyloučit neplatící? | Užívání jedním snižuje užívání druhým? |
+|---|---|---|
+| Pouliční osvětlení v obci | ne | ne |
+| Pizza v restauraci | ano | ano |
+| Borůvky v obecním lese, kam může každý | ne | ano |
+| Signál volně šířeného rozhlasového vysílání | ne | ne |
+| Předplacený online časopis | ano | ne |
+
+Kolik z těchto statků jsou veřejné statky?
+@ B11 p232-233
+- 1
+  > Špatně, veřejné jsou dva statky: osvětlení i rozhlasový signál. Jedna by vyšla, kdybyste jeden z těchto dvou statků přehlédli.
+* 2
+  > Správně, veřejný statek není ani vylučitelný, ani rivalitní: pouliční osvětlení a rozhlasový signál.
+- 3
+  > Špatně, tři statky nelze vyloučit, ale borůvky v lese jsou rivalitní, takže jde o společný zdroj, ne o veřejný statek.
+- 4
+  > Špatně, pizza (soukromý statek) a online časopis (vylučitelný, nerivalitní) veřejné statky nejsou, protože u nich lze vyloučit neplatící.
+
+[single] Okresní silnice, na kterou se nevybírá mýtné, je v noci prázdná, ale každé ráno v dopravní špičce je zacpaná. Jak se mění její povaha z hlediska typů statků?
+@ B11 p233, p241
+- V noci i ve špičce je společným zdrojem, protože ji nikdo nevlastní.
+  > Špatně, v noci je nerivalitní (jeden řidič ostatním nebrání), takže nejde o společný zdroj.
+- Ve špičce je soukromým statkem, protože je přeplněná.
+  > Špatně, soukromý statek musí být vylučitelný, ale na silnici bez mýtného nikoho vyloučit nelze.
+- Ve špičce je přirozeným monopolem, protože zácpa způsobuje rivalitu.
+  > Špatně, přirozený monopol je vylučitelný a nerivalitní; zde je statek rivalitní a nevylučitelný.
+* V noci je veřejným statkem, ve špičce společným zdrojem.
+  > Správně, bez zácpy je silnice nerivalitní i nevylučitelná, se zácpou se stane rivalitní, ale stále nevylučitelná.
+
+[single] Silvestrovský ohňostroj se pořádá jednou na volném městském náměstí a podruhé uvnitř oploceného areálu, kam se vstupuje za vstupné. Které tvrzení je správné?
+@ B11 p233, p236
+* Na náměstí je ohňostroj veřejným statkem, v oploceném areálu je blíže soukromému statku, protože neplatící lze vyloučit.
+  > Správně, zařazení závisí na okolnostech: u vstupného je statek vylučitelný, takže se přibližuje soukromému statku.
+- Ohňostroj je veřejným statkem v obou případech, protože oblohu nelze vlastnit.
+  > Špatně, vstupné z areálu vyloučí neplatící, tím se statek stává vylučitelným.
+- V areálu se ohňostroj stal rivalitním, protože platí jen určitý počet diváků.
+  > Špatně, rivalita znamená, že užívání jedním snižuje užívání druhým, a to se u dívání se na ohňostroj nemění; mění se vylučitelnost.
+- Na náměstí je ohňostroj společným zdrojem, protože je zdarma.
+  > Špatně, společný zdroj je rivalitní, ale divák ohňostroj ostatním neubírá; je nerivalitní, tedy veřejný statek.
+
+# -----------------------------------------------------------------------------
+# 11.2 Veřejné statky a problém černého pasažéra
+# -----------------------------------------------------------------------------
+
+[single] Dvanáct domácností ve vchodu hodnotí společné osvětlení po 100 Kč měsíčně, celkové měsíční náklady na světla jsou 600 Kč. Správce vybírá dobrovolné příspěvky. Proč světla pravděpodobně nebudou svítit?
+@ B11 p233-234
+- Osvětlení je rivalitní, takže si ho domácnosti navzájem berou.
+  > Špatně, osvětlení vchodu je nerivalitní: světlo jedné domácnosti neubírá světlo druhé.
+* Z osvětlení mají užitek i ti, kdo nepřispějí, protože nikoho nelze vyloučit, a proto má každý motiv nepřispět.
+  > Správně, jde o problém černého pasažéra: přínos (1 200 Kč) převyšuje náklady (600 Kč), ale při dobrovolných platbách by si na něj každý chtěl jen užívat.
+- Celkový přínos 1 200 Kč je nižší než náklady 600 Kč, takže světla nejsou efektivní.
+  > Špatně, 12 × 100 = 1 200 Kč je víc než 600 Kč, světla by tedy byla efektivní.
+- Světla vytvářejí negativní externality, které nikdo nehradí.
+  > Špatně, světla vytvářejí pozitivní externality (užitek pro ostatní), ne negativní.
+
+[single] Obec s 300 obyvateli zvažuje veřejné osvětlení dětského hřiště. Každý obyvatel si užitku z něj cení na 40 Kč, náklady na světla jsou 9 000 Kč. Zastupitelstvo vybere rovnoměrnou daň od každého obyvatele, která přesně pokryje náklady. Jaký je čistý přínos osvětlení pro jednoho obyvatele a pro obec dohromady?
+@ B11 p233-234
+* 10 Kč na obyvatele a 3 000 Kč za obec
+  > Správně, daň je 9 000 / 300 = 30 Kč, čistý přínos na osobu 40 − 30 = 10 Kč, celkem 12 000 − 9 000 = 3 000 Kč.
+- 30 Kč na obyvatele a 9 000 Kč za obec
+  > Špatně, to jsou daň na osobu a celkové náklady, ne čistý přínos.
+- 40 Kč na obyvatele a 12 000 Kč za obec
+  > Špatně, to jsou hrubé přínosy; náklady (daň) nejsou odečteny.
+- 10 Kč na obyvatele a 12 000 Kč za obec
+  > Špatně, čistý přínos na osobu je správně, ale 12 000 Kč jsou celkové hrubé přínosy; čistý je 12 000 − 9 000 = 3 000 Kč.
+
+[single] Které tvrzení o základním výzkumu a patentech odpovídá textu kapitoly?
+@ B11 p235
+- Obecné znalosti jsou rivalitní, proto je firmy zbytečně nenakupují.
+  > Špatně, obecné znalosti nejsou rivalitní: když je někdo používá, ostatním neubývají.
+- Konkrétní technologii nelze patentovat, takže firmy do ní neinvestují.
+  > Špatně, patent právě učiní konkrétní technologickou znalost vylučitelnou a vynálezce získá většinu přínosů.
+- Základní výzkum nemá pozitivní externality, takže ho soukromé firmy nabízejí v efektivním množství.
+  > Špatně, přínosy základního výzkumu plynou i ostatním, firmy proto přistupují k cizím znalostem jako černí pasažéři a vynakládají na výzkum příliš málo.
+* Soukromé firmy na základní výzkum vynakládají málo, protože obecné znalosti jsou nevylučitelné a firmy jsou černými pasažéry na výzkumu druhých.
+  > Správně, obecné znalosti (např. matematická věta) nelze patentovat, jde o veřejný statek.
+
+[single] Zastánci vládních programů proti chudobě někdy tvrdí, že snížení chudoby je veřejný statek. Který argument s tímto názorem souvisí?
+@ B11 p235
+- Chudí lidé jsou rivalitní, takže bohatí je vylučují.
+  > Špatně, nejde o rivalitu chudých lidí; argument se týká toho, že snížení chudoby užívají i ti, kdo na ně nepřispěli.
+- Každý jednotlivec může chudobu sám odstranit, takže soukromé dárcovství stačí.
+  > Špatně, text říká opak: chudobu žádný jednotlivec sám odstranit nemůže.
+* Kdo na charitu nepřispívá, může mít ze štědrosti ostatních užitek, takže soukromé dárcovství je nedostatečné a zdanění může pomoci všem.
+  > Správně, nepřispívající jsou černí pasažéři na ušlechtilosti druhých, a proto může zdanění zvýšit blahobyt chudých i plátců.
+- Boj proti chudobě je společný zdroj, protože ho lidé nadužívají.
+  > Špatně, argument je o nevylučitelnosti a černých pasažérech, ne o nadužívání rivalitního zdroje.
+
+# -----------------------------------------------------------------------------
+# 11.3 Analýza nákladů a přínosů a hodnota života
+# -----------------------------------------------------------------------------
+
+[single] Město chce zjistit hodnotu nové volně přístupné cyklostezky pomocí dotazníku mezi občany. Proč jsou odpovědi nespolehlivým podkladem pro analýzu nákladů a přínosů?
+@ B11 p237
+- Cyklostezka je soukromý statek, takže ji lze ocenit pouze trhem.
+  > Špatně, volně přístupná stezka je nevylučitelný statek bez tržní ceny, proto trh ocenění neposkytne.
+* Budoucí uživatelé mají motiv přínos nadhodnocovat, protože chtějí, aby se stezka postavila, a odpůrci naopak nadhodnocují své náklady.
+  > Správně, tržní ceny chybí a dotazovaní nemají motiv mluvit pravdu.
+- Uživatelé mají motiv přínos vždy podhodnotit, aby nemuseli přispět na stavbu.
+  > Špatně, text říká, že příznivci přínosy nadhodnocují, aby byl projekt schválen.
+- Cena stezky je nulová, takže její hodnota je také nulová.
+  > Špatně, nulová cena neznamená nulovou hodnotu; jen nelze hodnotu odvodit z ceny.
+
+[single] Město uvažuje o stavbě přechodu s ostrůvkem za 250 000 Kč. Podle podobných projektů sníží přechod riziko smrtelné nehody na dané křižovatce během své životnosti z 2,0 % na 1,2 %. Hodnotu lidského života odhadněte na 50 milionů Kč. Jaký je očekávaný čistý přínos projektu (očekávaný přínos minus náklady)?
+@ B11 p237-238
+- 400 000 Kč
+  > Špatně, to je očekávaný přínos (0,008 × 50 000 000), ale nejsou odečteny náklady 250 000 Kč.
+- 350 000 Kč
+  > Špatně, při výpočtu se použilo zbytkové riziko 1,2 % místo poklesu rizika: 0,012 × 50 000 000 − 250 000.
+* 150 000 Kč
+  > Správně, pokles rizika je 2,0 − 1,2 = 0,8 % = 0,008; očekávaný přínos 0,008 × 50 000 000 = 400 000 Kč; čistý přínos 400 000 − 250 000 = 150 000 Kč.
+- 39 750 000 Kč
+  > Špatně, 0,8 % bylo chybně vzato jako 0,8 (0,8 × 50 000 000 − 250 000).
+
+[single] Jaký je podle textu vhodnější způsob, jak ocenit lidský život v analýze nákladů a přínosů?
+@ B11 p237-238
+* Porovnat mzdy v rizikových a méně rizikových povoláních a zjistit, kolik peněz lidé požadují za dobrovolně podstupované riziko.
+  > Správně, takový přístup odhaduje ochotu lidí snášet riziko za peníze.
+- Počítat veškerý příjem, který by člověk do konce života vydělal.
+  > Špatně, tento přístup někdy používají soudy, ale ekonomové ho kritizují, protože vede k závěru, že život důchodce nebo postiženého nemá hodnotu.
+- Přiřadit životu nekonečnou hodnotu, protože ho nelze nahradit.
+  > Špatně, nekonečná hodnota by vedla k nesmyslům, např. k semaforům na každém rohu a nejbezpečnějším autům pro všechny.
+- Analýzu nákladů a přínosů nepoužít, protože lidský život nelze vyjádřit v penězích.
+  > Špatně, text uvádí, že bez peněžní hodnoty života nelze rozhodnout, např. zda stavět semafor, a lidé ve skutečnosti riziko za peníze podstupují.
+
+# -----------------------------------------------------------------------------
+# 11.4 Společné zdroje
+# -----------------------------------------------------------------------------
+
+[single] Osm vlastníků pozemků nad jedním ložiskem ropy se rozhoduje, kolik vrtů vyvrtat. Každý jedná sám za sebe. Proč se vyvrtá příliš mnoho vrtů?
+@ B11 p241
+- Každý vrt vytváří pozitivní externalitu pro ostatní vlastníky, takže vlastníci vrtají víc.
+  > Špatně, ropa je rivalitní, a když ji vytěží jeden, ostatním zbývá méně, takže externalita je negativní.
+* Vlastník bere v úvahu jen svůj zisk z vrtu, ne to, že ostatním zbývá méně ropy, takže společenský přínos vrtu je menší než jeho soukromý.
+  > Správně, ropa je společný zdroj; negativní externalita vede k nadměrnému využití.
+- Ropa je veřejný statek, takže každý vlastník čeká, až vrt vyvrtá soused.
+  > Špatně, ropa je rivalitní, a proto ji nelze zaměnit s veřejným statkem a černým pasažérem; hrozí nadužívání, ne nedostatek vrtů.
+- Ropa je vylučitelná, a proto trh zajistí efektivní počet vrtů.
+  > Špatně, ropa ve společném ložisku mezi vlastníky vylučitelná není: každý čerpá ze stejné zásoby, proto jde o společný zdroj a trh vede k příliš mnoha vrtům.
+
+[single] Město chce snížit dopravní zácpy na jediném mostě, které vznikají jen v dopravní špičce. Jaký je hlavní důvod, proč je mýtné odstupňované podle denní doby vhodnější než daň z benzinu?
+@ B11 p241, p243
+- Benzin je substitut k jízdě autem, takže jeho zdražení zácpy nesníží.
+  > Špatně, benzin je komplement k jízdě autem a jeho zdražení poptávku po jízdě snižuje.
+- Vybírání mýtného je vždy zadarmo, kdežto daň z benzinu stojí hodně.
+  > Špatně, text uvádí, že mýtné někdy není praktické právě kvůli vysokým nákladům na vybírání.
+- Daň z benzinu nesníží počet jízd, takže zácpy zůstanou stejné.
+  > Špatně, daň zvyšuje cenu benzinu, poptávka po jízdě klesá, takže zácpy snižuje; potíž je jinde.
+* Daň z benzinu odrazuje i od jízd tam a tehdy, kde zácpa nevzniká, kdežto mýtné míří přímo na externalitu zácpy.
+  > Správně, daň z benzinu mění i jiná rozhodnutí a způsobuje ztráty mrtvé váhy; mýtné se chová jako pigouovská daň.
+
+[single] Obec vlastní rybník, ve kterém může lovit každý. Ryby ubývají, protože každý rybář odlovuje co nejvíc. Zastupitelstvo rybník rozdělí na oplocené části mezi rodiny. Proč to omezí nadměrný lov?
+@ B11 p239-240, p245
+* Statek se stane vylučitelným (soukromým) a každá rodina nese následky svého lovu, takže negativní externalita zmizí.
+  > Správně, jde o přeměnu společného zdroje na soukromý statek, jako v případě ohrazování pastvin.
+- Rybník se stane veřejným statkem, takže ho všichni budou šetřit.
+  > Špatně, veřejný statek není vylučitelný ani rivalitní, a po rozdělení je rybník vylučitelný a rivalitní, tedy soukromý statek.
+- Ryby přestanou být rivalitní, takže si je lidé nebudou navzájem brát.
+  > Špatně, ryby zůstanou rivalitní; změní se vylučitelnost, ne rivalita.
+- Zastupitelstvo tím zavede pigouovskou daň z každé ulovené ryby.
+  > Špatně, rozdělení rybníka není daň; je to jiné řešení (zavedení vlastnických práv).
+
+# -----------------------------------------------------------------------------
+# 11.5 Vlastnická práva
+# -----------------------------------------------------------------------------
+
+[single] Která myšlenka nejlépe vystihuje společný základ tržního selhání u znečištění, národní obrany a nadměrného rybolovu podle závěru kapitoly?
+@ B11 p245
+- Všechny tyto statky jsou rivalitní.
+  > Špatně, národní obrana rivalitní není.
+- Všechny tyto statky jsou poskytovány pouze vládou.
+  > Špatně, jde o důsledek, ne o společnou příčinu, a rybolov či znečištění vláda neposkytuje.
+- U všech těchto případů jsou ceny vždy příliš vysoké.
+  > Špatně, tržní cena v těchto případech často chybí.
+* U všech chybí dobře definovaná vlastnická práva, takže nikdo nemůže účtovat cenu za užívání nebo znečištění.
+  > Správně, tržní síly nefungují, protože hodnotná položka nemá vlastníka s právní mocí ji kontrolovat.

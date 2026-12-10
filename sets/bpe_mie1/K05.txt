@@ -7,3 +7,251 @@ decimal: comma
 
 # Otázky ke kapitole 5 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B05 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 5.1 Elasticita poptávky: determinanty
+# -----------------------------------------------------------------------------
+
+[single] Které z následujících položek má nejspíše nejelastičtější poptávku?
+@ B05 p110
+- Potraviny jako celek
+  > Špatně, široce vymezený trh (potraviny jako celek) nemá blízké substituty, a poptávka je proto spíše neelastická.
+* Müsli tyčinka jedné konkrétní značky
+  > Správně, úzce vymezený trh s mnoha blízkými substituty (tyčinky jiných značek) má elastickou poptávku: kupující snadno přejdou k jiné značce.
+- Inzulín pro diabetiky
+  > Špatně, nezbytný statek bez blízkého substitutu má poptávku neelastickou.
+- Pitná voda v domácnosti
+  > Špatně, jde o nezbytnost bez dobrého substitutu, poptávka je neelastická.
+
+[single] Cena benzinu na čerpacích stanicích výrazně vzroste a zůstane vysoká. Jak se bude lišit reakce poptávaného množství po třech měsících a po pěti letech?
+@ B05 p110
+- Po pěti letech bude pokles množství menší, protože si lidé na vyšší cenu zvyknou.
+  > Špatně, vztah je opačný: s delším časem se poptávka zpravidla stává elastičtější, ne neelastičtější.
+- V obou případech bude reakce stejná, protože elasticita závisí jen na tom, zda je statek nezbytný.
+  > Špatně, elasticitu ovlivňuje i časový horizont, nejen povaha statku.
+- Po třech měsících bude pokles množství větší, protože ceny reagují hned.
+  > Špatně, v prvních měsících se množství mění jen málo: spotřebitelé zatím nemají jak spotřebu omezit.
+* Po pěti letech bude pokles množství výraznější, protože lidé stihnou přejít na úspornější auta, veřejnou dopravu nebo se přestěhovat blíže k práci.
+  > Správně, v delším období je poptávka elastičtější, protože se mohou přizpůsobit.
+
+# -----------------------------------------------------------------------------
+# 5.2 Výpočet a rozmanitost poptávkových křivek
+# -----------------------------------------------------------------------------
+
+[single] Cena rohlíku v pekárně vzrostla z 8 Kč na 12 Kč a denní prodej klesl ze 110 na 90 kusů. Jaká je cenová elasticita poptávky podle metody středního bodu?
+@ B05 p111-112
+- 5
+  > Špatně, to je poměr absolutních změn ΔQ / ΔP = 20 / 4. Elasticita je poměr procentuálních změn.
+- 0,36
+  > Špatně, procentuální změny jsou tu počítány od počátečních hodnot (18,2 % / 50 %). Metoda středního bodu dělí průměrem obou hodnot.
+* 0,5
+  > Správně, průměrná cena je 10 Kč, změna ceny 4 / 10 = 40 %. Průměrné množství je 100, změna množství 20 / 100 = 20 %. Elasticita = 20 / 40 = 0,5.
+- 2
+  > Špatně, to je převrácená hodnota (40 / 20): procentní změna ceny je ve jmenovateli, ne v čitateli.
+
+[single] Které z následujících tvrzení o poptávkových křivkách je pravdivé? Označte úplný seznam pravdivých tvrzení.
+
+(i) Dokonale neelastická poptávka má svislou poptávkovou křivku.
+(ii) Dokonale elastická poptávka má vodorovnou poptávkovou křivku.
+(iii) Čím plošší je poptávková křivka v daném bodě, tím vyšší je tam cenová elasticita poptávky.
+(iv) U lineární klesající poptávkové křivky je elasticita ve všech bodech stejná, protože sklon je konstantní.
+@ B05 p112, p116
+* (i), (ii) a (iii)
+  > Správně, (i)–(iii) odpovídají textu. Tvrzení (iv) neplatí: sklon je konstantní, ale elasticita je poměr procentních změn a podél přímky se mění.
+- (i), (ii) a (iv)
+  > Špatně, (iv) neplatí, elasticita se podél lineární poptávky mění, a (iii) naopak platí.
+- (ii), (iii) a (iv)
+  > Špatně, (iv) neplatí, a (i) naopak platí.
+- Pouze (i) a (iii)
+  > Špatně, je neúplné: pravdivé je i (ii), dokonale elastická poptávka je vodorovná.
+
+[single] Poptávka po jízdném na lince je popsána tabulkou. Poptávková křivka je přímka.
+
+| Cena jízdenky (Kč) | Prodané jízdenky za den |
+|---:|---:|
+| 2 | 80 |
+| 4 | 60 |
+| 6 | 40 |
+| 8 | 20 |
+
+Které tvrzení je správné (elasticita podle metody středního bodu)?
+@ B05 p112, p115-116
+- Elasticita je ve všech úsecích stejná, protože sklon přímky je konstantní.
+  > Špatně, elasticita je poměr procentních změn, a ty závisí na úrovni ceny a množství (průměru obou bodů); podél přímky se elasticita mění.
+- Zvýšení ceny ze 6 na 8 Kč zvýší celkový příjem, protože cena roste.
+  > Špatně, v tomto úseku je poptávka elastická (procentní pokles množství 66,7 % je větší než růst ceny 28,6 %) a příjem klesne ze 240 na 160 Kč.
+* Zvýšení ceny ze 4 na 6 Kč nezmění celkový příjem, protože v tomto úseku je poptávka jednotkově elastická.
+  > Správně, průměrná cena 5 Kč a průměrné množství 50: změna ceny 2 / 5 = 40 %, změna množství 20 / 50 = 40 %, elasticita 1. Příjem 4 × 60 = 240 i 6 × 40 = 240 Kč.
+- Mezi cenou 2 a 4 Kč je poptávka elastická, protože množství klesne o 20 jízdenek.
+  > Špatně, rozhoduje poměr procentních změn: změna množství 20 / 70 = 28,6 %, změna ceny 2 / 3 = 66,7 %, elasticita 0,43, tedy neelastická poptávka (příjem vzroste ze 160 na 240 Kč).
+
+# -----------------------------------------------------------------------------
+# 5.3 Celkový příjem
+# -----------------------------------------------------------------------------
+
+[single] Cena jednoho kusu zboží je 50 Kč a týdně se prodá 200 kusů. V tomto rozmezí cen je cenová elasticita poptávky rovna 2. Cena vzroste o 10 %. Jaký bude přibližně týdenní celkový příjem prodejce?
+@ B05 p112, p115
+* 8 800 Kč
+  > Správně, množství klesne o 2 × 10 = 20 % na 160 kusů, nová cena je 55 Kč, příjem 55 × 160 = 8 800 Kč (z původních 10 000 Kč). Poptávka je elastická, takže zdražení příjem sníží.
+- 11 000 Kč
+  > Špatně, to je 55 × 200: počítá se zdražení bez reakce množství.
+- 13 200 Kč
+  > Špatně, to je 55 × 240: množství se chybně zvýšilo o 20 % místo poklesu (znaménková chyba).
+- 8 000 Kč
+  > Špatně, to je 10 000 × 0,8: započítán pokles množství o 20 %, ale zapomnělo se na zvýšení ceny.
+
+# -----------------------------------------------------------------------------
+# 5.4 Důchodová elasticita
+# -----------------------------------------------------------------------------
+
+[single] Měsíční příjem domácnosti vzrostl ze 40 000 Kč na 60 000 Kč a počet jízd autobusem se snížil z 50 na 30 měsíčně. Jaká je důchodová elasticita poptávky po jízdách autobusem (střední bod) a o jaký statek jde?
+@ B05 p112, p117
+- 1,25; normální statek
+  > Špatně, zapomnělo se na znaménko: množství kleslo, zatímco příjem vzrostl, elasticita je záporná.
+- −0,8; podřadný statek
+  > Špatně, poměr je obrácený (40 / 50): procentní změna příjmu je ve jmenovateli.
+- 0,8; normální statek
+  > Špatně, obrácený poměr i chybějící znaménko.
+* −1,25; podřadný statek
+  > Správně, příjem se změnil o 20 000 / 50 000 = 40 %, množství o −20 / 40 = −50 %, elasticita = −50 / 40 = −1,25. Záporná elasticita znamená podřadný statek.
+
+# -----------------------------------------------------------------------------
+# 5.5 Elasticita nabídky
+# -----------------------------------------------------------------------------
+
+[single] Cena kilogramu jablek vzrostla z 90 Kč na 110 Kč a sadař začal týdně nabízet 520 kg místo 480 kg. Jaká je cenová elasticita nabídky (střední bod)?
+@ B05 p112, p119
+- 2,5
+  > Špatně, poměr je obrácený (20 % / 8 %): procentní změna ceny patří do jmenovatele.
+* 0,4
+  > Správně, průměrná cena 100 Kč, změna ceny 20 / 100 = 20 %; průměrné množství 500 kg, změna množství 40 / 500 = 8 %; elasticita = 8 / 20 = 0,4. Nabídka je neelastická.
+- 2
+  > Špatně, to je poměr absolutních změn 40 / 20; elasticita je poměr procentních změn.
+- 0,38
+  > Špatně, procenta jsou počítána od výchozích hodnot (8,3 % / 22,2 %) místo od středního bodu.
+
+# -----------------------------------------------------------------------------
+# 5.6 Aplikace: zemědělství a zákaz drog
+# -----------------------------------------------------------------------------
+
+[single] Nová odrůda zvýšila nabídku brambor. Cena a množství na trhu před a po:
+
+| | Cena (Kč/kg) | Prodané množství (miliony kg) |
+|---|---:|---:|
+| Před | 30 | 1 000 |
+| Po | 20 | 1 200 |
+
+Příjem pěstitelů je cena krát množství. Co platí o změně příjmu a o poptávce po bramborách?
+@ B05 p122-123
+- Příjem klesl o 6 mld. Kč, protože poptávka je elastická.
+  > Špatně, příjem skutečně klesl, ale důvod je opačný: při elastické poptávce by pokles ceny příjem zvýšil.
+- Příjem vzrostl o 6 mld. Kč, protože poptávka je elastická.
+  > Špatně, příjem 30 × 1 000 = 30 000 mil. Kč (30 mld.) klesl na 20 × 1 200 = 24 000 mil. Kč (24 mld.).
+* Příjem klesl o 6 mld. Kč, protože poptávka je neelastická.
+  > Správně, 30 × 1 000 = 30 mld. Kč a 20 × 1 200 = 24 mld. Kč. Cena klesla proporcionálně více než vzrostlo množství (40 % proti 18,2 %), elasticita je přibližně 0,45. Při neelastické poptávce pokles ceny příjem snižuje.
+- Příjem vzrostl o 6 mld. Kč, protože poptávka je neelastická.
+  > Špatně, 6 mld. Kč je jen hodnota přírůstku množství při staré ceně (200 mil. kg × 30 Kč); nová nižší cena platí za všechny prodané kusy a příjem klesne.
+
+[single] Vláda zesílí kontroly na hranicích, čímž zdraží dovoz nelegální drogy a sníží její nabídku. Poptávka po droze je v krátkém období neelastická. Co se stane s celkovými výdaji uživatelů drogy?
+@ B05 p125-126
+* Vzrostou, protože cena stoupne proporcionálně více, než poklesne užívané množství.
+  > Správně, nabídková křivka se posune doleva, cena roste a množství klesá; při neelastické poptávce je pokles množství proporcionálně menší než růst ceny, a proto P × Q roste. Zákaz proto může zvyšovat kriminalitu spojenou s drogami.
+- Poklesnou, protože se sníží užívané množství.
+  > Špatně, pokles množství je menší než růst ceny, takže výdaje (P × Q) rostou.
+- Nezmění se, protože zdražení a pokles množství se přesně vyruší.
+  > Špatně, vyrušení by nastalo jen při jednotkové elasticitě; zde je poptávka neelastická.
+- Vzrostou, protože poptávka je elastická.
+  > Špatně, při elastické poptávce by zdražení výdaje snížilo. Předpoklad v zadání je neelastická poptávka.
+
+# -----------------------------------------------------------------------------
+# Kapitola 5 – interaktivní otázky (elasticita poptávky, celkový příjem)
+# -----------------------------------------------------------------------------
+
+# 5.1 Cenová elasticita poptávky: tvar křivky
+[single] Který graf ukazuje dokonale neelastickou poptávku?
+@ B05 p112-113
+- (a)
+```graph
+x 0..12 step 2 "množství"
+y 0..10 step 2 "cena"
+line D (0,5) (10,5)
+```
+  > Špatně, vodorovná poptávková křivka je dokonale elastická: při jediné ceně kupující koupí libovolné množství a při sebemenším zvýšení ceny nekoupí nic.
+* (b)
+```graph
+x 0..12 step 2 "množství"
+y 0..10 step 2 "cena"
+line D (5,0) (5,10)
+```
+  > Správně, svislá křivka znamená, že poptávané množství se s cenou vůbec nemění: elasticita je nulová.
+- (c)
+```graph
+x 0..12 step 2 "množství"
+y 0..10 step 2 "cena"
+line D (4,10) (6,0)
+```
+  > Špatně, i velmi strmá šikmá křivka je jen neelastická (elasticita je menší než 1, ale ne nulová): množství na změnu ceny trochu reaguje.
+- (d)
+```graph
+x 0..12 step 2 "množství"
+y 0..10 step 2 "cena"
+curve D (1,10) (2,5) (4,2.5) (8,1.25) (10,1)
+```
+  > Špatně, tato křivka (konstantní příjem P × Q) má jednotkovou elasticitu: množství se mění ve stejném procentu jako cena, ne vůbec.
+
+# 5.2 Elasticita a celkový příjem
+[click] Poptávka po zboží je na grafu. Prodejce zvýšil cenu ze 4 Kč na 6 Kč a prodává místo 4 jen 3 kusy. Klikněte na plochu, která ukazuje příjem, o který prodejce přišel kvůli poklesu prodaného množství.
+@ B05 p114-115
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+grid
+line D (0,12) (6,0)
+point A (4,4) guides
+point B (3,6) guides
+region R1 (0,0) (3,0) (3,4) (0,4)
+region R2 (0,4) (3,4) (3,6) (0,6)
+region R3 (3,0) (4,0) (4,4) (3,4)
+region R4 (3,4) (4,4) (3,6)
+# check: A on D
+# check: B on D
+# check: area(R1) = 12
+# check: area(R2) = 6
+# check: area(R3) = 4
+# check: area(R4) = 1
+```
+- R1 Obdélník pod původní cenou, ke třem prodaným kusům
+  > Špatně, tento příjem (4 Kč × 3 kusy = 12 Kč) prodejce má před zdražením i po něm; nic se na něm nemění.
+- R2 Obdélník mezi cenami, ke třem prodaným kusům
+  > Špatně, to je příjem navíc: za 3 kusy, které se prodají i po zdražení, dostane prodejce o 2 Kč více (3 × 2 = 6 Kč).
+* R3 Obdélník pod původní cenou, mezi 3 a 4 kusy
+  > Správně, čtvrtý kus se už neprodá a prodejce přichází o jeho příjem při původní ceně: 4 Kč × 1 kus = 4 Kč.
+- R4 Trojúhelník pod poptávkou mezi oběma body
+  > Špatně, trojúhelník není součástí žádného z obdélníků celkového příjmu P × Q (před: 4 × 4 = 16, po: 6 × 3 = 18), takže neznázorňuje ani zisk, ani ztrátu příjmu.
+> Příjem vzrostl z 16 Kč na 18 Kč: zisk 6 Kč převýšil ztrátu 4 Kč. Přesně to platí u neelastické poptávky (elasticita středním bodem je zde 28,6 % / 40 % = přibližně 0,7).
+
+# 5.2 Elasticita podél přímkové poptávky
+[click] Lineární poptávková křivka je na grafu. Klikněte na bod, ve kterém je celkový příjem prodejce (P × Q) největší.
+@ B05 p116
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+grid
+line D (0,12) (6,0)
+target A (1,10)
+target B (3,6)
+target C (5,2)
+target X (2,8)
+# check: A on D
+# check: B on D
+# check: C on D
+# check: X on D
+```
+- A Bod (1; 10), vysoká cena a malé množství
+  > Špatně, celkový příjem je jen 10 × 1 = 10 Kč; v horní části přímky je poptávka elastická, takže snížení ceny by příjem zvýšilo.
+* B Bod (3; 6), střed přímky
+  > Správně, příjem je 6 × 3 = 18 Kč, nejvíc ze všech bodů; ve středu přímkové poptávky je elasticita rovna 1. Nad ním je poptávka elastická, pod ním neelastická.
+- X Bod (2; 8)
+  > Špatně, příjem je 8 × 2 = 16 Kč, ještě menší než ve středu; poptávka je tu elastická, tedy snížení ceny by příjem ještě zvýšilo.
+- C Bod (5; 2), nízká cena a velké množství
+  > Špatně, příjem je jen 2 × 5 = 10 Kč; v dolní části přímky je poptávka neelastická, takže další snížení ceny by příjem snížilo.

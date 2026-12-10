@@ -7,3 +7,103 @@ decimal: comma
 
 # Otázky ke kapitole 19 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B19 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 19.1 Některé determinanty rovnovážných mezd
+# -----------------------------------------------------------------------------
+
+[single] Město hledá pracovníky do čistírny odpadních vod a do městské knihovny. Obě místa vyžadují stejné vzdělání a praxi. Co předpovídá teorie kompenzujících rozdílů?
+@ B19 p399-400
+- Mzda v čistírně bude nižší, protože se na špinavou práci hlásí méně lidí a firmy proto mohou tlačit mzdu dolů.
+  > Špatně, je to obráceně: méně uchazečů znamená nižší nabídku práce, a tedy vyšší rovnovážnou mzdu.
+- Mzdy budou stejné, protože oba pracovníci mají stejný lidský kapitál.
+  > Špatně, lidský kapitál není jediným určujícím faktorem; mzdu ovlivňují i nepeněžní charakteristiky práce.
+* Mzda v čistírně bude vyšší, protože méně příjemná práce má nižší nabídku práce a vyšší mzda vyrovnává její nevýhody.
+  > Správně, kompenzující rozdíl plyne z nepeněžních charakteristik práce: špinavá a nepříjemná práce musí být placena více, aby ji lidé přijali.
+- Mzda v čistírně bude vyšší, protože čistírna musí platit za vyšší mezní produkt práce, než je v knihovně.
+  > Špatně, vyšší mzda tu nevyplývá z vyššího mezního produktu, ale z kompenzace nepeněžních nevýhod práce.
+
+[single] Absolvent středoškolského studia vydělává 300 000 Kč ročně. Rozhodne se pro dvouleté magisterské studium: během něj nepracuje (nevydělává nic) a platí školné 60 000 Kč za rok. Po absolutoriu pak vydělává o 120 000 Kč ročně více, než by vydělával bez studia. Za kolik let práce po škole se investice do vzdělání splatí, pokud neuvažujeme diskontování a studium trvá právě dva roky?
+@ B19 p401, p405
+* 6 let
+  > Správně, náklady = 2 · (300 000 + 60 000) = 720 000 Kč (ušlá mzda je náklad příležitosti, plus školné); 720 000 / 120 000 = 6 let.
+- 1 rok
+  > Špatně, to vyjde, když se do nákladů započte jen školné za dva roky (120 000 Kč); ušlé mzdy se přitom zapomněly.
+- 3 roky
+  > Špatně, to vyjde, když se do nákladů započte jen jeden rok studia: (300 000 + 60 000) / 120 000 = 3.
+- 5 let
+  > Špatně, to vyjde, když se zapomene na školné: 2 · 300 000 / 120 000 = 5. Školné je ale také náklad na vzdělání.
+
+[single] Vláda zavede opatření, které prodlouží vzdělání všech pracovníků o dva roky. Který výrok o dopadu na mzdy je správný?
+@ B19 p401, p404
+- Podle teorie lidského kapitálu mzdy nevzrostou, podle signalizační teorie vzrostou, protože firmy uvidí delší vzdělání.
+  > Špatně, předpovědi jsou přesně opačné.
+- Podle obou teorií mzdy vzrostou, protože delší vzdělání je ve všech případech spojeno s vyšší mzdou.
+  > Špatně, signalizační teorie tvrdí, že vzdělání produktivitu nezvyšuje, takže plošné prodloužení mzdy nezvedne.
+- Podle obou teorií se mzdy nezmění, protože vzdělání není spojeno s produktivitou.
+  > Špatně, podle teorie lidského kapitálu vzdělání produktivitu zvyšuje, a tedy zvyšuje i mzdu.
+* Podle teorie lidského kapitálu mzdy vzrostou, podle signalizační teorie celkovou úroveň mezd nijak neovlivní.
+  > Správně, podle lidského kapitálu vzdělání zvyšuje produktivitu; podle signalizace jen odlišuje schopnější od méně schopných, vzdělání podle ní produktivitu nezvyšuje, takže plošné prodloužení studia celkovou úroveň mezd nezvedne (signál se jen posune na delší studium).
+
+[single] Studie vysvětluje rozdíly ve mzdách pomocí délky vzdělání, praxe, věku a popisu práce. Dohromady tyto proměnné vysvětlí méně než polovinu pozorovaných rozdílů ve mzdách. Co z toho podle učebnice plyne?
+@ B19 p402-403
+- Mzdy jsou do značné míry náhodné a nabídka a poptávka po práci je neurčují.
+  > Špatně, nabídka a poptávka mzdy určují dál; nevysvětlená část jen říká, že důležité jsou další, hůře měřitelné faktory.
+* Důležitou roli musí hrát i hůře měřitelné faktory, například schopnosti, úsilí a náhoda.
+  > Správně, protože tak velká část rozdílů zůstává nevysvětlena, musí hrát důležitou roli veličiny, které se obtížně měří: schopnosti, úsilí a náhoda.
+- Nevysvětlenou část tvoří diskriminace, protože ostatní faktory byly zahrnuty.
+  > Špatně, nevysvětlená část nemusí být diskriminace; zahrnuje i schopnosti, úsilí a náhodu a ty se měří těžko.
+- Teorie lidského kapitálu je vyvrácena, protože vzdělání mzdy téměř nevysvětluje.
+  > Špatně, vzdělání a praxe ovlivňují mzdu tak, jak teorie předpokládá; jen společně nevysvětlí většinu rozdílů.
+
+# -----------------------------------------------------------------------------
+# 19.2 Fenomén superhvězdy
+# -----------------------------------------------------------------------------
+
+[single] Na kterém z následujících trhů je nejpravděpodobnější vznik superhvězd s extrémními příjmy?
+@ B19 p405-406
+- Na trhu služeb zubních lékařů, kde si lidé chtějí vybrat nejlepšího zubaře ve svém městě.
+  > Špatně, zubař může ošetřit jen omezený počet pacientů, takže druhá podmínka (nízké náklady obsloužení celého trhu) chybí.
+- Na trhu s obědy v jedné restauraci, kde vaří vynikající šéfkuchař.
+  > Špatně, jeden kuchař uvaří jídlo jen pro omezený počet hostů; nemůže obsloužit celý trh.
+* Na trhu s hudebními nahrávkami, kde si každý chce poslechnout nejlepšího zpěváka a nahrávku lze šířit milionům posluchačů s nízkými náklady.
+  > Správně, jsou splněny obě podmínky: každý zákazník chce statek od nejlepšího výrobce a technologie jej umožňuje nabízet každému s nízkými náklady.
+- Na trhu s ručním malováním pokojů, kde nejlepší malíř nabízí o něco vyšší cenu než průměrný.
+  > Špatně, malíř může obsloužit jen omezený počet zákazníků, a průměrní malíři si proto stále slušně vydělají.
+
+# -----------------------------------------------------------------------------
+# 19.3 Ekonomie diskriminace
+# -----------------------------------------------------------------------------
+
+[single] Průměrná hodinová mzda skupiny A je o 25 % nižší než mzda skupiny B. Co z toho samotného lze podle učebnice usoudit o diskriminaci?
+@ B19 p406-408
+* Nic jednoznačného: skupiny se mohou lišit lidským kapitálem, praxí i povoláními, a mzdový rozdíl sám neříká nic o rozsahu diskriminace.
+  > Správně, prostý rozdíl průměrných mezd neodhlíží od rozdílů v množství a kvalitě lidského kapitálu ani od kompenzujících rozdílů.
+- Že celých 25 % rozdílu způsobuje diskriminace ze strany zaměstnavatelů.
+  > Špatně, rozdíl může být zčásti vysvětlen jinými determinanty mezd.
+- Že diskriminace neexistuje, protože mzdy se vždy rovnají hodnotě mezního produktu.
+  > Špatně, jde o opačnou chybu: z rozdílu průměrných mezd se neplyne ani existence, ani neexistence diskriminace.
+- Že diskriminace existuje pouze v rozsahu, o který rozdíl převyšuje 10 %.
+  > Špatně, žádná takto pevná hranice neexistuje; rozdíl průměrných mezd sám o sobě rozsah diskriminace neurčuje.
+
+[single] Na dokonale konkurenčním trhu práce zaměstnavatelé z předsudků odmítají najímat skupinu X, jejíž pracovníci mají stejné dovednosti jako ostatní, a mzdy skupiny X jsou proto nižší. Zákazníkům je příslušnost pracovníků ke skupině lhostejná. Co se podle učebnice bude dít?
+@ B19 p408
+- Mzdový rozdíl se bude postupně zvětšovat, protože diskriminující firmy získají tržní sílu.
+  > Špatně, diskriminující firmy mají vyšší náklady, a tedy konkurenční nevýhodu.
+- Mzdový rozdíl zůstane trvale stejný, protože se firmy nemohou změnit.
+  > Špatně, vstup nových firem a odchod starých poptávku po skupině X mění, a tím i její mzdu.
+- Diskriminující firmy budou zvyšovat ceny a přenesou tak své vyšší náklady na zákazníky, takže zůstanou na trhu.
+  > Špatně, na dokonale konkurenčním trhu a při lhostejnosti zákazníků si vyšší ceny účtovat nemohou.
+* Firmy, které najímají skupinu X, budou mít nižší náklady, budou vstupovat na trh a vytlačovat diskriminující firmy, dokud mzdový rozdíl nezmizí.
+  > Správně, ziskový motiv: nediskriminující firmy mají nižší náklady, poptávka po skupině X roste a mzdy se vyrovnávají.
+
+[single] Na dokonale konkurenčním trhu se v dlouhém období udrží mzdový rozdíl mezi dvěma stejně produktivními skupinami. Které z následujících situací to mohou vysvětlit? (i) zákazníci jsou ochotni platit vyšší ceny za obsluhu pracovníky určité skupiny, (ii) zákon zakazuje jedné skupině vykonávat některá povolání, (iii) předsudky jednotlivých zaměstnavatelů při volném vstupu firem na trh.
+@ B19 p409-410
+- pouze (i)
+  > Špatně, správné je i (ii): také zákon může diskriminaci udržet.
+* pouze (i) a (ii)
+  > Správně, diskriminace přetrvá na konkurenčním trhu, jen pokud za ni zákazníci ochotně platí nebo ji nařídí vláda.
+- pouze (ii) a (iii)
+  > Špatně, předsudky zaměstnavatelů samy o sobě ziskový motiv a vstup nediskriminujících firem odstraní.
+- (i), (ii) i (iii)
+  > Špatně, (iii) nestačí: firmy bez předsudků by měly nižší náklady a diskriminující firmy by vytlačily.

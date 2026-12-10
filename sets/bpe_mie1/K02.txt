@@ -7,3 +7,251 @@ decimal: comma
 
 # Otázky ke kapitole 2 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B02 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 2.2 Modely: ekonomický koloběh
+# -----------------------------------------------------------------------------
+
+[single] V modelu ekonomického koloběhu s domácnostmi a firmami přiřazuje každá možnost transakci trh a roli jejího účastníka. Která možnost je správná?
+@ B02 p48-049
+- Domácnost platí za večeři v restauraci: trh výrobních faktorů, domácnost je kupující.
+  > Špatně, restaurace prodává službu, takže jde o trh zboží a služeb; tam je domácnost kupující, ne na trhu výrobních faktorů.
+* Domácnost pronajímá firmě pozemek: trh výrobních faktorů, domácnost je prodávající.
+  > Správně, domácnosti vlastní výrobní faktory (práci, půdu, kapitál) a na trhu výrobních faktorů je nabízejí firmám.
+- Domácnost kupuje nový telefon: trh zboží a služeb, domácnost je prodávající.
+  > Špatně, trh je určen správně, ale na trhu zboží a služeb jsou domácnosti kupujícími a firmy prodávajícími.
+- Firma najímá zaměstnance: trh zboží a služeb, firma je kupující.
+  > Špatně, práce je výrobní faktor, takže jde o trh výrobních faktorů; role firmy (kupující) je určena správně.
+
+# -----------------------------------------------------------------------------
+# 2.2 Modely: hranice produkčních možností
+# -----------------------------------------------------------------------------
+
+[single] Ekonomika vyrábí jen obilí a látku a využívá všechny zdroje. Každý řádek tabulky leží na její hranici produkčních možností.
+
+| Bod | Obilí (tuny) | Látka (tisíce metrů) |
+|-----|-------------:|---------------------:|
+| A   | 0            | 90                   |
+| B   | 10           | 80                   |
+| C   | 20           | 60                   |
+| D   | 30           | 35                   |
+| E   | 40           | 0                    |
+
+Kolik tisíc metrů látky ekonomika průměrně obětuje za každou další tunu obilí, když se přesune z bodu C do bodu D?
+@ B02 p50
+* 2,5
+  > Správně, z C do D roste obilí o 10 t a látka klesá o 60 − 35 = 25 tisíc metrů, tedy 25 / 10 = 2,5 tisíce metrů na tunu.
+- 25
+  > Špatně, to je celkový pokles látky za celý přesun, nikoli za jednu tunu obilí.
+- 0,4
+  > Špatně, 10 / 25 = 0,4 je převrácený poměr (tuny obilí na tisíc metrů látky), ne náklad příležitosti tuny obilí.
+- 3,5
+  > Špatně, 35 / 10 = 3,5 platí pro přesun z D do E, tedy pro jiný úsek; náklady příležitosti obilí s jeho množstvím rostou.
+
+[single] Hranice produkčních možností ekonomiky vyrábějící stoly a židle je přímka na obrázku. Ekonomika se přesune z bodu A do bodu B, oba leží na hranici.
+
+```graph
+x 0..7 step 1 "stoly (tisíce ks)"
+y 0..13 step 1 "židle (tisíce ks)"
+grid
+line HPM (0,12) (6,0)
+point A (1,10) guides
+point B (4,4) guides
+# check: A on HPM
+# check: B on HPM
+# check: x(A) = 1
+# check: y(A) = 10
+# check: x(B) = 4
+# check: y(B) = 4
+```
+
+Kolik tisíc židlí ekonomika obětuje za každý tisíc stolů navíc?
+@ B02 p50
+- 6
+  > Špatně, 6 tisíc židlí je celkový pokles (10 − 4), ne ztráta na jeden tisíc stolů.
+- 0,5
+  > Špatně, 3 / 6 = 0,5 je převrácený poměr: tisíce stolů na tisíc židlí. Ptáme se na židle obětované za stůl.
+* 2
+  > Správně, stoly rostou o 4 − 1 = 3 tisíce, židle klesají o 10 − 4 = 6 tisíc, tedy 6 / 3 = 2 tisíce židlí na tisíc stolů; to je absolutní hodnota sklonu přímky.
+- 3
+  > Špatně, 3 je jen přírůstek stolů (4 − 1), nikoli poměr obětovaných židlí k získaným stolům.
+
+[single] Na přímce jsou dva body: při ceně 50 Kč se prodá 20 lístků denně, při ceně 30 Kč se prodá 60 lístků denně. Na vodorovné ose je množství lístků, na svislé ose cena v Kč. Jaký je sklon přímky (změna svislé proměnné dělená změnou vodorovné)?
+@ B02 p65-066
+- 0,5
+  > Špatně, velikost je správná, ale přímka je klesající, takže sklon je záporný (chyba ve znaménku).
+- −2
+  > Špatně, −2 vznikne, když se změna množství dělí změnou ceny (40 / −20); sklon je změna ceny dělená změnou množství.
+- −20
+  > Špatně, −20 je jen změna ceny (30 − 50); chybí dělení změnou množství.
+* −0,5
+  > Správně, sklon = (30 − 50) / (60 − 20) = −20 / 40 = −0,5 Kč na lístek.
+
+[single] Které z následujících tvrzení o hranici produkčních možností ekonomiky vyrábějící dva statky, X a Y, jsou pravdivá?
+
+(i) Bod uvnitř hranice znamená, že ekonomika vyrábí méně, než by při daných zdrojích dokázala.
+(ii) Bod vně hranice se stane dosažitelným, jakmile ekonomika odstraní nezaměstnanost.
+(iii) Technologický pokrok pouze ve výrobě Y posune hranici ven; největší možné množství X se přitom nemusí změnit.
+@ B02 p49-051
+- Pouze (i).
+  > Špatně, (i) platí, ale (iii) také: technologický pokrok v jednom odvětví posune hranici ven v rozměru toho statku a zvětší možnosti obou statků.
+* Pouze (i) a (iii).
+  > Správně, (i) je definice neefektivního bodu; (iii) platí, protože při pokroku jen v Y se maximum X při využití všech zdrojů pro X nemění, ale hranice se posune ven.
+- Pouze (ii) a (iii).
+  > Špatně, (ii) neplatí: odstranění nezaměstnanosti přesune ekonomiku z vnitřního bodu na hranici, ale body vně hranice zůstávají nedosažitelné.
+- (i), (ii) i (iii).
+  > Špatně, (ii) neplatí: body vně hranice jsou při daných zdrojích a technologii nedosažitelné a nezmění to ani plné využití zdrojů.
+
+[single] Hranice produkčních možností ekonomiky vyrábějící statky X (vodorovná osa) a Y je vypuklá směrem ven. Ekonomika již vyrábí velké množství X a chce vyrobit ještě jednu jednotku X navíc. Co platí?
+@ B02 p50-051
+- Obětuje stejný počet jednotek Y jako při první jednotce X, protože náklady příležitosti se na hranici nemění.
+  > Špatně, stálé náklady příležitosti by odpovídaly přímce; vypuklá hranice znamená, že se mění s objemem výroby.
+- Obětuje méně jednotek Y než při první jednotce X, protože s větším objemem výroby se firmy učí výrobě.
+  > Špatně, vypuklost nevychází z učení, ale z různé vhodnosti zdrojů; při velkém objemu X jsou náklady příležitosti X vyšší, ne nižší.
+* Obětuje více jednotek Y než při první jednotce X, protože zdroje, které se hodí nejvíce k výrobě Y, jsou už v odvětví X.
+  > Správně, při velké výrobě X je hranice strmá: i zdroje nejvhodnější pro Y jsou využity na X, takže každé další X stojí víc Y.
+- Neobětuje nic, protože ekonomika získá nové zdroje z nevyužitých kapacit.
+  > Špatně, na hranici jsou všechny zdroje plně využity; nevyužité kapacity by znamenaly bod uvnitř hranice.
+
+# -----------------------------------------------------------------------------
+# 2.3 Mikroekonomie a makroekonomie
+# -----------------------------------------------------------------------------
+
+[single] Která z následujících otázek patří do makroekonomie?
+@ B02 p52
+- Jak ovlivní povinná školní docházka pracovní výdělky jednotlivců?
+  > Špatně, zkoumá rozhodování jednotlivců a jejich důsledek; to je mikroekonomie.
+- Jak se změní situace automobilového odvětví, když přibudou zahraniční konkurenti?
+  > Špatně, jde o jedno odvětví a jeho firmy na trhu, tedy o mikroekonomii.
+- Jak ovlivní zavedení stropu nájemného bytovou situaci v jednom městě?
+  > Špatně, jde o jeden konkrétní trh, tedy o mikroekonomii.
+* Proč se míra nezaměstnanosti v zemi v posledních letech mění?
+  > Správně, nezaměstnanost, inflace a růst jsou témata makroekonomie, která zkoumá ekonomiku jako celek.
+
+# -----------------------------------------------------------------------------
+# 2.4 Pozitivní a normativní analýza, neshody ekonomů
+# -----------------------------------------------------------------------------
+
+[single] Který z výroků je pozitivní, přestože se nemusí zakládat na pravdě?
+@ B02 p53
+* Zvýšení daně z cukrovinek o 20 % sníží jejich spotřebu o více než 5 %.
+  > Správně, výrok popisuje, jak svět funguje, a lze ho ověřit daty; pozitivní neznamená pravdivý, jen ověřitelný.
+- Je škodlivé, když nájmy rostou rychleji než mzdy.
+  > Špatně, slovo „škodlivé“ je hodnotící soud o tom, jaký by svět měl být; je to normativní výrok.
+- Je spravedlivé, aby domácnosti s vyššími příjmy platily vyšší sazbu daně.
+  > Špatně, o spravedlnosti rozhodují hodnotové soudy, nikoli pouhá data; je normativní.
+- Je důležitější udržet nízkou inflaci než nízkou nezaměstnanost.
+  > Špatně, jde o hodnotové pořadí cílů, tedy o normativní výrok.
+
+[single] Dva ekonomové oba chtějí rychlejší růst životní úrovně. První tvrdí, že přechod z daně z příjmu na daň ze spotřeby nezvýší úspory domácností, proto změnu nedoporučuje. Druhý tvrdí, že úspory vzrostou, a změnu doporučuje. Co je hlavním zdrojem jejich neshody?
+@ B02 p55
+- Odlišné hodnotové systémy: každý jinak váží spravedlnost a efektivnost.
+  > Špatně, zadání říká, že oba sledují stejný cíl; neshodnou se v tom, jak se úspory zachovají.
+* Odlišné pozitivní soudy o tom, jak úspory reagují na daňové pobídky.
+  > Správně, odlišné normativní doporučení vychází z různých pozitivních názorů na velikost reakce úspor.
+- Vliv šarlatánů a amatérů, kteří zatemňují jinak existující shodu odborníků.
+  > Špatně, jde o spor mezi dvěma ekonomy o platnost pozitivní teorie, ne o módní recept amatérů.
+- Jeden z nich zaměnil příčinu a následek (obrácená kauzalita).
+  > Špatně, zadání nic takového nenaznačuje; jde o spor o velikost reakce úspor, ne o směr příčinnosti na grafu.
+
+# -----------------------------------------------------------------------------
+# 2.D Dodatek: čtení grafů a příčinnost
+# -----------------------------------------------------------------------------
+
+[single] Dvě studie našly kladnou souvislost mezi dvěma veličinami. Studie 1: regiony s více lékaři mají více nemocných a autor tvrdí, že lékaři nemoci způsobují; ve skutečnosti se lékaři usazují tam, kde je více nemocných. Studie 2: ve dnech s vyšším prodejem zmrzliny se víc lidí utopí a autor tvrdí, že zmrzlina způsobuje utonutí; ve skutečnosti oboje souvisí s horkým počasím. Jaké chyby se autoři dopustili?
+@ B02 p67-069
+- Studie 1: opomenutá proměnná; studie 2: obrácená kauzalita.
+  > Špatně, je to naopak: ve studii 1 působí nemoc na počet lékařů (obrácená kauzalita), ve studii 2 je třetí, nezobrazenou veličinou počasí.
+- Obě studie: opomenutá proměnná.
+  > Špatně, opomenutá proměnná platí jen pro studii 2; ve studii 1 je opačně určen směr působení.
+* Studie 1: obrácená kauzalita; studie 2: opomenutá proměnná.
+  > Správně, ve studii 1 je příčina a následek prohozen (nemoc přitahuje lékaře); ve studii 2 působí třetí nezanesená proměnná, počasí.
+- Obě studie: obrácená kauzalita.
+  > Špatně, obrácená kauzalita platí jen pro studii 1; ve studii 2 nepůsobí zmrzlina na utonutí ani utonutí na zmrzlinu, oba jevy způsobuje počasí.
+
+# -----------------------------------------------------------------------------
+# 2.3 Hranice produkčních možností (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Pekárna vyrábí chléb (vodorovná osa) a koláče (svislá osa) a omezují ji dané pracovní síly, pece a technologie. Křivka je její hranice produkčních možností. Klikněte na bod, který ukazuje, že pekárna nevyužívá všechny své zdroje.
+@ B02 p49-50
+```graph
+x 0..8 step 1 "chléb (kusy)"
+y 0..9 step 1 "koláče (kusy)"
+grid
+curve HPM (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+target A (2,7.5)
+target B (3,4)
+target C (5,6)
+target D (6,3.5)
+# check: A on HPM
+# check: D on HPM
+```
+- A Bod na hranici, vlevo nahoře
+  > Špatně, bod A leží přímo na hranici: při daných zdrojích je to efektivní kombinace, víc chleba by stálo část koláčů.
+* B Bod pod hranicí
+  > Správně, bod B leží uvnitř hranice. Pekárna by mohla vyrábět víc chleba i víc koláčů současně, takže část zdrojů nevyužívá (nebo je používá neefektivně).
+- C Bod nad hranicí
+  > Špatně, bod C leží vně hranice, takže je při daných zdrojích a technologii nedosažitelný. Nejde o nevyužití zdrojů, ale o nemožnou kombinaci.
+- D Bod na hranici, vpravo dole
+  > Špatně, bod D leží na hranici, tedy zdroje jsou využity plně. Pekárna vyrábí hodně chleba a málo koláčů, ale efektivně.
+
+[single] Pekárna vyrábí chléb (vodorovná osa) a koláče (svislá osa). Plná křivka je její hranice produkčních možností. Pak nová technologie zrychlí pečení chleba, zatímco výroba koláčů zůstane úplně stejná. Který graf ukazuje novou hranici (čárkovaně)?
+@ B02 p51
+- (a)
+```graph
+x 0..10 step 2 "chléb"
+y 0..10 step 2 "koláče"
+curve H (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+curve H' (0,10) (2.5,9.5) (5,7.5) (7.5,4.5) (8.75,0) dashed
+```
+  > Špatně, hranice se posunula ven u obou statků. Zlepšení v pečení chleba ale nezvýší maximum koláčů, když se všechny zdroje věnují koláčům.
+- (b)
+```graph
+x 0..10 step 2 "chléb"
+y 0..10 step 2 "koláče"
+curve H (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+curve H' (0,6) (1.5,5.5) (3,4.5) (4.5,2.5) (5.5,0) dashed
+```
+  > Špatně, hranice se posunula dovnitř, tedy pekárna by dokázala vyrobit méně. Technologické zlepšení tohle nezpůsobí.
+- (c)
+```graph
+x 0..10 step 2 "chléb"
+y 0..10 step 2 "koláče"
+curve H (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+curve H' (0,10) (2,9.5) (4,7.5) (6,4.5) (7,0) dashed
+```
+  > Špatně, tady se zvýšilo jen maximum koláčů (svislý průsečík), ale technologie se zlepšila u chleba, ne u koláčů.
+* (d)
+```graph
+x 0..10 step 2 "chléb"
+y 0..10 step 2 "koláče"
+curve H (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+curve H' (0,8) (2.5,7.5) (5,6) (7.5,3.5) (9,0) dashed
+```
+  > Správně, maximum koláčů zůstává 8, maximum chleba roste ze 7 na 9. Hranice se posune ven jen podél osy chleba, a při každém počtu koláčů tak lze vyrobit víc chleba (srov. posun hranice při pokroku v jednom odvětví).
+
+[click] Graf ukazuje hranici produkčních možností země. Hranice je vypuklá směrem ven, takže náklad příležitosti dalšího kusu chleba (v koláčích) se mění podle toho, kolik chleba země už vyrábí. Klikněte na bod, v němž je tento náklad příležitosti nejvyšší.
+@ B02 p50
+```graph
+x 0..8 step 1 "chléb (kusy)"
+y 0..9 step 1 "koláče (kusy)"
+grid
+curve HPM (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+target P1 (0,8)
+target P2 (2,7.5)
+target P3 (4,6)
+target P4 (6,3.5)
+# check: P1 on HPM
+# check: P2 on HPM
+# check: P3 on HPM
+# check: P4 on HPM
+```
+- P1 Bod na svislé ose
+  > Špatně, tady hranice klesá nejpozvolněji: zde se pro další chléb vzdáme jen velmi málo koláčů, protože zdroje nejvhodnější pro chléb jsou ještě volné.
+- P2 Bod vlevo nahoře
+  > Špatně, v tomto bodě je hranice ještě plochá, takže další chléb stojí málo koláčů.
+- P3 Bod uprostřed
+  > Špatně, hranice je tu už strmější než vlevo, ale ne nejstrmější. Náklad příležitosti chleba ještě roste dál.
+* P4 Bod vpravo dole
+  > Správně, vpravo je hranice nejstrmější. Země už vyrábí hodně chleba, takže další chléb odčerpává i zdroje vhodné spíš na koláče a stojí hodně koláčů. Proto je hranice vypuklá a náklad příležitosti roste s objemem výroby.

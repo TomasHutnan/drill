@@ -7,3 +7,267 @@ decimal: comma
 
 # Otázky ke kapitole 17 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B17 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 17.1 Znaky monopolistické konkurence
+# -----------------------------------------------------------------------------
+
+[single] Který z následujících trhů nejlépe odpovídá monopolistické konkurenci?
+@ B17 p365-366
+- Trh s pšenicí, kde tisíce farmářů prodávají identickou plodinu a žádný neovlivní cenu.
+  > Špatně, identický produkt a příjemci ceny jsou znaky dokonalé konkurence.
+* Kavárny ve velkém městě, z nichž každá nabízí trochu jiné prostředí, nápoje a dezerty a kdokoli může otevřít další.
+  > Správně, je tu mnoho prodávajících, diferencovaný produkt a volný vstup, takže každá kavárna čelí klesající poptávce.
+- Jediná železniční společnost obsluhující celé město, do jejíhož podnikání nelze vstoupit.
+  > Špatně, jeden prodávající bez blízkých substitutů a bez volného vstupu je monopol.
+- Dva největší výrobci dopravních letadel, kteří při každém rozhodnutí zohledňují reakci toho druhého.
+  > Špatně, malý počet prodávajících s vzájemnou strategickou závislostí je oligopol.
+
+# -----------------------------------------------------------------------------
+# 17.2 Krátké a dlouhé období
+# -----------------------------------------------------------------------------
+
+[single] V odvětví s monopolistickou konkurencí je při množství, kde MR = MC, cena firem nižší než jejich průměrné celkové náklady. Co se bude v odvětví dít v dalším průběhu?
+@ B17 p366-367
+- Do odvětví budou vstupovat nové firmy a poptávka po výrobcích stávajících firem se posune doleva.
+  > Špatně, vstup láká zisk, ne ztráta. Vstup by poptávku po výrobcích stávajících firem posunul doleva a ztráty by prohloubil.
+- Firmy budou odcházet a poptávka po výrobcích firem, které zůstaly, se posune doleva.
+  > Špatně, odchod snižuje počet substitutů, takže poptávka po výrobcích zbývajících firem roste, tedy se posouvá doprava.
+- Počet firem se nezmění, protože ztráta v krátkém období nevyvolává žádný pohyb firem.
+  > Špatně, při volném vstupu a odchodu ztráta firmy z odvětví vytlačuje, dokud zisk nedosáhne nuly.
+* Firmy budou odcházet a poptávka po výrobcích firem, které zůstaly, se posune doprava, takže ztráta se zmenšuje.
+  > Správně, proces odchodů pokračuje, dokud ekonomický zisk není nulový.
+
+[single] Které z následujících tvrzení o dlouhodobé rovnováze firmy v monopolistické konkurenci jsou pravdivá?
+
+(i) Cena se rovná průměrným celkovým nákladům.
+(ii) Cena se rovná mezním nákladům.
+(iii) Křivka poptávky firmy se dotýká křivky ATC.
+@ B17 p367-369
+- Pouze (i).
+  > Špatně, (i) platí, ale neplatí jen ono: i (iii) je pravdivé, protože při nulovém zisku se poptávka a ATC dotýkají.
+- Pouze (i) a (ii).
+  > Špatně, P = MC neplatí. Výroba leží v klesající části ATC, kde je MC < ATC = P, takže P > MC.
+* Pouze (i) a (iii).
+  > Správně, nulový zisk znamená P = ATC a poptávka se jako tečna dotýká klesající části ATC. P > MC.
+- Pouze (ii) a (iii).
+  > Špatně, P = MC neplatí. Nulový zisk zaručuje jen P = ATC, nikoli rovnost s mezními náklady.
+
+# -----------------------------------------------------------------------------
+# 17.2 Výpočty: množství maximalizující zisk a přirážka
+# -----------------------------------------------------------------------------
+
+[single] Firma v monopolistické konkurenci má fixní náklady 100 Kč a čelí poptávce a nákladům podle tabulky. Jaká je cena a zisk při množství maximalizujícím zisk?
+
+| Množství (ks) | Cena (Kč) | Celkové náklady (Kč) |
+|---|---|---|
+| 0 | – | 100 |
+| 1 | 100 | 125 |
+| 2 | 90 | 152 |
+| 3 | 80 | 184 |
+| 4 | 70 | 220 |
+| 5 | 60 | 260 |
+| 6 | 50 | 305 |
+@ B17 p366-367
+* Cena 70 Kč, zisk 60 Kč.
+  > Správně, MR = 100, 80, 60, 40, 20, 0 a MC = 25, 27, 32, 36, 40, 45. Poslední jednotka s MR ≥ MC je čtvrtá (40 > 36), pátá už ne (20 < 40). Při 4 ks je TR = 280, TC = 220, zisk 60 Kč.
+- Cena 60 Kč, zisk 40 Kč.
+  > Špatně, to je 5 ks (TR 300 − TC 260). Pátá jednotka má MR = 20, ale MC = 40, takže zisk snižuje.
+- Cena 80 Kč, zisk 56 Kč.
+  > Špatně, to je 3 ks (TR 240 − TC 184). Při 3 ks je MR = 60 > MC = 32, další jednotky tedy ještě zisk zvyšují.
+- Cena 70 Kč, zisk 280 Kč.
+  > Špatně, 280 Kč jsou tržby (4 × 70). Zisk je po odečtení celkových nákladů 220 Kč jen 60 Kč.
+
+[single] Firma v monopolistické konkurenci je v dlouhodobé rovnováze s nulovým ekonomickým ziskem. Měsíčně prodá 100 kusů za 60 Kč, fixní náklady jsou 1 800 Kč měsíčně a mezní náklady jsou konstantní, 42 Kč. Jak velká je její cenová přirážka k mezním nákladům na kus?
+@ B17 p367-369
+- 0 Kč
+  > Špatně, nulový zisk znamená P = ATC, ne P = MC. ATC = (1 800 + 4 200) / 100 = 60 Kč, ale MC je jen 42 Kč.
+* 18 Kč
+  > Správně, přirážka je P − MC = 60 − 42 = 18 Kč. Kontrola: TR = 6 000 = TC = 1 800 + 42 × 100.
+- 42 Kč
+  > Špatně, to jsou samotné mezní náklady, ne rozdíl proti ceně.
+- 60 Kč
+  > Špatně, to je cena. Přirážka je rozdíl ceny a mezních nákladů.
+
+# -----------------------------------------------------------------------------
+# 17.2 Srovnání s dokonalou konkurencí, monopolem a oligopolem
+# -----------------------------------------------------------------------------
+
+[single] Firma na trhu s dokonalou konkurencí a firma v monopolistické konkurenci jsou obě v dlouhodobé rovnováze. Který výrok o jejich objemu výroby je správný?
+@ B17 p368-369
+- Firma v monopolistické konkurenci vyrábí nad efektivním rozsahem, protože její křivka ATC v rovnováze roste.
+  > Špatně, monopolisticky konkurenční firma vyrábí pod efektivním rozsahem, v klesající části ATC.
+- Obě firmy vyrábějí v minimu ATC, liší se jen tím, že monopolisticky konkurenční firma má vyšší cenu.
+  > Špatně, v minimu ATC vyrábí jen dokonale konkurenční firma. Monopolisticky konkurenční se dotýká ATC v klesající části.
+- Obě firmy mají nulový zisk, a proto se každá nachází v bodě minima ATC.
+  > Špatně, nulový zisk znamená jen P = ATC. Minimum ATC plyne z vodorovné poptávky, kterou monopolisticky konkurenční firma nemá.
+* Dokonale konkurenční firma vyrábí efektivní rozsah (minimum ATC), monopolisticky konkurenční méně, takže má nadbytek kapacit a mohla by zvýšením výroby snížit ATC.
+  > Správně, volný vstup dotlačí dokonale konkurenční firmy do minima ATC, kdežto monopolisticky konkurenční firmy zůstávají v klesající části ATC.
+
+[single] Které tvrzení správně srovnává dlouhodobou rovnováhu monopolu a monopolistické konkurence?
+@ B17 p367-368
+* V obou je cena vyšší než mezní náklady, ale jen monopol může udržet kladný ekonomický zisk i v dlouhém období.
+  > Správně, volný vstup v monopolistické konkurenci tlačí zisk k nule, monopol před vstupem chrání jeho postavení jediného prodejce.
+- V obou je cena rovna mezním nákladům, ale monopol má vyšší fixní náklady.
+  > Špatně, v žádné z těchto struktur se cena nerovná mezním nákladům.
+- V obou je ekonomický zisk nulový, protože každá firma čelí klesající poptávce.
+  > Špatně, klesající poptávka sama zisk nenuluje. Nulu zajišťuje volný vstup, který monopol nemá.
+- Monopolisticky konkurenční firma má cenu rovnou mezním nákladům, monopol má cenu nad nimi.
+  > Špatně, i monopolisticky konkurenční firma má P > MC.
+
+[single] Na trhu A působí čtyři velké firmy, které při volbě ceny pečlivě sledují a odhadují kroky ostatních. Na trhu B působí stovky malých firem s mírně odlišnými výrobky a volným vstupem. Který výrok je správný?
+@ B17 p365-366
+- Trh A je monopolistická konkurence a trh B oligopol.
+  > Špatně, je to naopak: čtyři strategicky provázané firmy znamenají oligopol.
+- Oba trhy jsou oligopoly, protože na obou firmy volí cenu.
+  > Špatně, na trhu B je mnoho malých firem bez strategické provázanosti.
+* Trh A je oligopol a trh B monopolistická konkurence.
+  > Správně, oligopol má málo prodejců se strategickou závislostí, monopolistická konkurence mnoho malých prodejců s diferencovanými výrobky.
+- Trh A je dokonalá konkurence a trh B monopolistická konkurence.
+  > Špatně, dokonalá konkurence vyžaduje mnoho příjemců ceny s identickým produktem, ne čtyři firmy.
+
+# -----------------------------------------------------------------------------
+# 17.3 Blahobyt společnosti
+# -----------------------------------------------------------------------------
+
+[single] Firma v monopolistické konkurenci prodává svůj výrobek za 70 Kč, mezní náklady jsou 40 Kč. Zájemce by za výrobek byl ochoten zaplatit 55 Kč, ale za 70 Kč jej nekoupí. Co z toho plyne?
+@ B17 p370
+- Žádná neefektivita nevzniká, protože ochota platit 55 Kč je nižší než cena 70 Kč.
+  > Špatně, pro společnost se srovnává hodnota s mezními náklady (55 > 40), ne s cenou.
+- Žádná neefektivita nevzniká, protože firma má v dlouhém období nulový zisk.
+  > Špatně, nulový zisk zaručuje jen P = ATC. Přirážka P > MC přesto zákazníky vyřazuje.
+* Vzniká ztráta mrtvé váhy, protože obchod, který by společnosti přinesl hodnotu 55 Kč při nákladech 40 Kč, se neuskuteční.
+  > Správně, přirážka P > MC odrazuje zákazníky s ochotou platit mezi MC a P.
+- Zákazník získá přebytek spotřebitele 15 Kč, protože 55 − 40 = 15.
+  > Špatně, zákazník nekoupil, takže žádný přebytek nezískal. Těch 15 Kč je ušlý společenský přínos.
+
+[single] Do čtvrti s několika pekárnami vstoupí nová pekárna s nabídkou originálního kvasového chleba. Část zákazníků přejde od stávajících pekáren k ní. Který výrok o externalitách vstupu je správný?
+@ B17 p370
+- Vstup přináší jen negativní externalitu snížení tržního podílu, a proto je pekáren vždy příliš mnoho.
+  > Špatně, existuje i pozitivní externalita různorodosti a o počtu firem rozhoduje, která z nich převáží.
+- Vstup přináší jen pozitivní externalitu různorodosti, a proto je pekáren vždy příliš málo.
+  > Špatně, stávající pekárny přicházejí o zákazníky a zisk, což je negativní externalita.
+* Vstup přináší pozitivní externalitu různorodosti i negativní externalitu snížení tržního podílu, takže pekáren může být příliš mnoho i příliš málo.
+  > Správně, spotřebitelé získají přebytek z nové nabídky, stávající firmy ztratí zákazníky a zisk. Výsledek závisí na tom, která externalita je větší.
+- Vstup nevyvolává žádné externality, protože nová pekárna se rozhoduje podle vlastního zisku.
+  > Špatně, rozhodování podle vlastního zisku externality právě neodstraňuje, nový podnik nezohlední dopady na ostatní.
+
+# -----------------------------------------------------------------------------
+# 17.4 Reklama a značky
+# -----------------------------------------------------------------------------
+
+[single] Která z následujících tvrzení o reklamě odpovídají argumentům v učebnici?
+
+(i) Kritici: reklama zvyšuje věrnost značce, tím snižuje cenovou elasticitu poptávky a umožňuje vyšší přirážku k mezním nákladům.
+(ii) Zastánci: i reklama bez věcné informace může signalizovat kvalitu, protože se vyplatí jen firmě, jejíž zákazníci budou kupovat opakovaně.
+(iii) Zastánci: nejlepším signálem kvality je co nejlevnější reklama, protože ji zvládne každá firma.
+@ B17 p372-374
+* Pouze (i) a (ii).
+  > Správně, (i) je argument kritiků, (ii) teorie signalizace kvality drahou reklamou.
+- Pouze (i).
+  > Špatně, (i) platí, ale platí i (ii).
+- Pouze (ii) a (iii).
+  > Špatně, (iii) je opak teorie: levná reklama by se vyplatila i firmám s podprůměrným výrobkem, takže nic nesignalizuje.
+- Pouze (iii).
+  > Špatně, (iii) je opak teorie signalizace a (i) a (ii) pravdivé jsou.
+
+[single] Na dálnici si můžete vybrat mezi restaurací známého řetězce a neznámým místním podnikem. Podle obránců značek má řetězec větší motivaci udržovat kvalitu jídla. Jaký je důvod?
+@ B17 p375
+- Řetězec má nižší mezní náklady, a proto si může dovolit kvalitnější suroviny.
+  > Špatně, argument obránců značek se netýká nákladů, ale pověsti.
+- Řetězec musí podle zákona prodávat za cenu rovnou mezním nákladům, takže kvalitou soutěží.
+  > Špatně, i značkové firmy mají P > MC a vláda ceny na úroveň MC nenutí.
+- Kvalita nehraje roli, protože zákazníci jsou na značce věrni z iracionálních důvodů.
+  > Špatně, to je argument kritiků značek. Obránci mluví o informaci a pověsti.
+* Případná zkažená jídla by poškodila pověst značky budované dlouhou reklamou a snížila tržby v mnoha provozovnách, kdežto u místního podniku by se ztráta omezila na jedno místo.
+  > Správně, značka je pro firmu finanční motiv kvalitu udržet a informuje zákazníky o kvalitě, kterou nelze před nákupem snadno posoudit.
+
+# -----------------------------------------------------------------------------
+# 17.1 Monopolisticky konkurenční firma: krátké a dlouhé období (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Firma v monopolistické konkurenci v krátkém období maximalizuje zisk (minimalizuje ztrátu) při MR = MC. Graf ukazuje její poptávku D, mezní příjmy MR, mezní náklady MC a průměrné celkové náklady ATC. Klikněte na plochu, která představuje její ztrátu.
+@ B17 p366-367
+```graph
+x 0..9 step 1 "množství (kusy)"
+y 0..16 step 4 "cena a náklady (Kč)"
+grid
+line D (0,12) (6,0)
+line MR (0,12) (3,0)
+line MC (0,2) (8,10)
+curve ATC (1.5,14.75) (2,12) (3,9.5) (4,8.5) (6,8) (8,8.25)
+region R1 (0,0) (2,0) (2,8) (0,8)
+region R2 (0,8) (2,8) (2,12) (0,12)
+region R3 (2,8) (3.333,5.333) (2,4)
+# check: area(R1) = 16
+# check: area(R2) = 8
+```
+- R1 Obdélník pod cenou (celkové příjmy)
+  > Špatně, to jsou celkové příjmy P × Q = 8 × 2 = 16 Kč, nikoli ztráta. Ztráta je rozdíl mezi celkovými příjmy a celkovými náklady.
+* R2 Obdélník mezi cenou a ATC
+  > Správně, firma vyrábí 2 kusy (MR = MC = 4 Kč), cenu 8 Kč čte z poptávky, ale ATC jsou 12 Kč. Ztráta = (ATC − P) × Q = (12 − 8) × 2 = 8 Kč.
+- R3 Trojúhelník mezi poptávkou a MC
+  > Špatně, to je plocha mezi D a MC vpravo od vyráběného množství. Nemá s ekonomickou ztrátou firmy nic společného, ztráta se čte z obdélníku mezi cenou a ATC.
+
+[click] Graf ukazuje firmu v monopolistické konkurenci v dlouhodobé rovnováze (poptávka D, mezní příjmy MR, mezní náklady MC, průměrné celkové náklady ATC). Klikněte na bod, v němž by firma vyráběla v efektivním rozsahu.
+@ B17 p367-369
+```graph
+x 0..8 step 1 "množství (kusy)"
+y 0..12 step 2 "cena a náklady (Kč)"
+grid
+line D (0,10) (6,1)
+line MR (0,10) (3,1)
+line MC (0,2) (6,8)
+curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
+target E (2,7)
+target A (2,4)
+target M (4,6)
+target X (3,5.5)
+# check: E on D ATC
+# check: A on MR MC
+# check: M on ATC MC
+# check: X on D
+```
+- E Bod, v němž se D dotýká ATC
+  > Špatně, tento bod ukazuje, co firma skutečně vyrábí (2 kusy za 7 Kč, P = ATC). Je to produkce v klesající části ATC, tedy méně než efektivní rozsah.
+- A Průsečík MR a MC
+  > Špatně, to určuje množství maximalizující zisk (2 kusy) a leží na úrovni MC = 4 Kč. S efektivním rozsahem nesouvisí.
+* M Minimum ATC
+  > Správně, efektivní rozsah je množství, kde jsou ATC nejnižší (4 kusy, ATC = 6 Kč); tam MC protíná ATC. Firma vyrábí v dlouhém období méně (2 kusy), má tedy nadbytek kapacit: vyšší výrobou by snížila ATC. Cena 7 Kč je přitom nad MC 4 Kč (přirážka 3 Kč).
+- X Bod na poptávce při 3 kusech
+  > Špatně, při 3 kusech leží poptávka (5,5 Kč) pod ATC (asi 6,2 Kč): firma by byla ve ztrátě. Navíc nejde o minimum ATC.
+
+[single] Firma v monopolistické konkurenci (mnoho prodávajících diferencovaného zboží, volný vstup a odchod) je v dlouhodobé rovnováze. Který graf s její poptávkou D a průměrnými celkovými náklady ATC to ukazuje?
+@ B17 p367-368
+- (a)
+```graph
+x 0..8 step 2 "množství"
+y 0..12 step 2 "cena a náklady"
+line D (0,12) (8,0)
+curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
+```
+  > Špatně, poptávka leží nad ATC, takže firma má kladný ekonomický zisk. To láká nové firmy; vstup posune poptávku doleva a zisk zanikne.
+* (b)
+```graph
+x 0..8 step 2 "množství"
+y 0..12 step 2 "cena a náklady"
+line D (0,10) (6,1)
+curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
+```
+  > Správně, D se dotýká ATC v jediném bodě na její klesající části: P = ATC, ekonomický zisk je nulový, a tak nikdo nechce vstoupit ani odejít.
+- (c)
+```graph
+x 0..8 step 2 "množství"
+y 0..12 step 2 "cena a náklady"
+line D (0,8) (4,2)
+curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
+```
+  > Špatně, poptávka je celá pod ATC, firma je ve ztrátě. Firmy by z trhu odcházely a poptávka zbylých by se posouvala doprava.
+- (d)
+```graph
+x 0..8 step 2 "množství"
+y 0..12 step 2 "cena a náklady"
+line D (0,6) (8,6)
+curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
+```
+  > Špatně, vodorovná poptávka (cenu bere firma jako danou) a dotyk v minimu ATC je dlouhodobá rovnováha dokonalé konkurence. Monopolisticky konkurenční firma má klesající poptávku a dotýká se ATC vlevo od minima.

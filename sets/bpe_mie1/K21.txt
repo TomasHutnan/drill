@@ -7,3 +7,455 @@ decimal: comma
 
 # Otázky ke kapitole 21 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B21 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 21.1 Rozpočtové omezení
+# -----------------------------------------------------------------------------
+
+[single] Spotřebitel má měsíční příjem 600 Kč a utrácí ho za obědy (60 Kč za oběd) a kávy (30 Kč za kávu). V tabulce jsou čtyři koše. Který z nich si spotřebitel může dovolit a přitom utratí celý příjem, tedy leží přímo na jeho rozpočtovém omezení?
+
+| Koš | Počet obědů | Počet káv |
+|-----|-------------|-----------|
+| K1  | 5           | 12        |
+| K2  | 3           | 14        |
+| K3  | 8           | 3         |
+| K4  | 4           | 10        |
+@ B21 p442-443
+- K1
+  > Špatně, 5 · 60 + 12 · 30 = 300 + 360 = 660 Kč, což je víc než příjem; koš je nedosažitelný.
+* K2
+  > Správně, 3 · 60 + 14 · 30 = 180 + 420 = 600 Kč, celý příjem je utracen.
+- K3
+  > Špatně, 8 · 60 + 3 · 30 = 480 + 90 = 570 Kč; koš je dosažitelný, ale leží uvnitř rozpočtového omezení a část příjmu zůstává nevyužita.
+- K4
+  > Špatně, 4 · 60 + 10 · 30 = 240 + 300 = 540 Kč; koš je dosažitelný, ale leží uvnitř rozpočtového omezení.
+
+[single] Spotřebitel s příjmem 1 200 Kč kupuje jen vstupenky (vodorovná osa) a svačiny (svislá osa) a celý příjem utratí. Jeho rozpočtové omezení je na obrázku. Jaká je cena jedné svačiny?
+
+```graph
+x 0..14 step 2 "vstupenky"
+y 0..28 step 4 "svačiny"
+grid
+line L (0,24) (12,0)
+point P (4,16)
+# check: P on L
+# check: x(P) = 4
+# check: y(P) = 16
+```
+@ B21 p442-443
+- 100 Kč
+  > Špatně, 1 200 / 12 = 100 Kč je cena vstupenky (průsečík s vodorovnou osou), ne svačiny.
+- 33 Kč
+  > Špatně, vzniklo dělením příjmu součtem obou průsečíků (1 200 / 36); cenu určuje jen průsečík se svislou osou.
+- 2 Kč
+  > Špatně, 24 / 12 = 2 je sklon omezení, tedy relativní cena (kolik svačin se vyměňuje za vstupenku), ne cena v korunách.
+* 50 Kč
+  > Správně, kdyby celý příjem šel na svačiny, koupil by jich 24, takže cena je 1 200 / 24 = 50 Kč.
+
+[single] Spotřebitel má příjem 800 Kč a kupuje knihy (40 Kč za kus, vodorovná osa) a vstupenky do kina (80 Kč za kus, svislá osa). Cena knihy klesne na 20 Kč, ostatní se nemění. Co platí o jeho novém rozpočtovém omezení?
+@ B21 p451-452
+* Nejvíc může koupit 40 knih a 10 vstupenek; sklon klesne z 0,5 na 0,25.
+  > Správně, 800 / 20 = 40 knih, 800 / 80 = 10 vstupenek se nezměnilo; sklon je poměr cen kniha / vstupenka: 40 / 80 = 0,5, nově 20 / 80 = 0,25. Omezení se otočí kolem průsečíku na svislé ose.
+- Nejvíc může koupit 40 knih a 20 vstupenek; sklon se nezmění.
+  > Špatně, zlevnila jen kniha, takže se průsečík na ose vstupenek nemění (800 / 80 = 10).
+- Nejvíc může koupit 40 knih a 10 vstupenek; sklon se nezmění.
+  > Špatně, průsečíky jsou správně, ale změna ceny jednoho statku mění relativní cenu, a tím sklon. Beze změny sklonu by se omezení posouvalo jen při změně příjmu.
+- Nejvíc může koupit 40 knih a 10 vstupenek; sklon vzroste ze 2 na 4.
+  > Špatně, 2 a 4 jsou obrácené poměry (cena vstupenky / cena knihy). Při osách ze zadání je sklon svislá / vodorovná vzdálenost, tedy 0,5 a po zlevnění knihy 0,25, takže omezení se zplošťuje, nezestrmí.
+
+[single] Spotřebitel má příjem 800 Kč a kupuje kávu (20 Kč za šálek, vodorovná osa) a sendviče (40 Kč za kus, svislá osa). Jeho příjem vzroste na 1 000 Kč, ceny se nemění. Co platí o novém rozpočtovém omezení?
+@ B21 p449-450
+- Průsečík s osou káv se posune na 50, průsečík s osou sendvičů zůstane 20.
+  > Špatně, příjem se dělí oběma cenami, proto se zvýší oba průsečíky (1 000 / 40 = 25 sendvičů).
+- Průsečíky jsou 50 a 25, sklon vzroste na 0,625.
+  > Špatně, sklon je poměr cen 20 / 40 = 0,5; při změně příjmu se nemění. Hodnota 0,625 vznikne spojením nesprávných průsečíků (25 / 40).
+* Průsečíky jsou 50 a 25, sklon zůstane 0,5.
+  > Správně, 1 000 / 20 = 50 káv, 1 000 / 40 = 25 sendvičů; ceny jsou stejné, omezení se tedy posune rovnoběžně směrem ven.
+- Průsečíky zůstanou 40 a 20, omezení se jen otočí.
+  > Špatně, 40 a 20 jsou průsečíky při příjmu 800 Kč; změna příjmu bez změny cen omezení otočit nemůže, jen ho posune rovnoběžně.
+
+# -----------------------------------------------------------------------------
+# 21.2 Preference a indiferenční křivky
+# -----------------------------------------------------------------------------
+
+[single] Proč se dvě indiferenční křivky téhož spotřebitele nemohou protínat?
+@ B21 p445
+- Protože by spotřebitel pak nemohl utratit celý příjem.
+  > Špatně, příjem a rozpočtové omezení s tvarem a polohou indiferenčních křivek nesouvisejí.
+- Protože sklon indiferenční křivky je vždy záporný.
+  > Špatně, klesající sklon je samostatná vlastnost (č. 2) a nevysvětluje, proč se křivky neprotínají.
+- Protože mezní míra substituce je ve všech bodech stejná.
+  > Špatně, MMS se podél zahnuté křivky mění; konstantní je jen u dokonalých substitutů.
+* Protože by koš s větším množstvím obou statků dával stejné uspokojení jako koš s menším.
+  > Správně, kdyby se křivky protnuly, ležel by koš s více obou statků na stejné úrovni uspokojení jako koš s méně obou statků (oba by byly lhostejné ke společnému průsečíku), což odporuje předpokladu, že spotřebitel dává přednost většímu množství.
+
+[single] Hana kupuje sendviče (vodorovná osa) a nápoje (svislá osa). V koši A má mnoho sendvičů a jen málo nápojů. Co platí pro její mezní míru substituce (MMS) v bodě A na zahnuté indiferenční křivce?
+@ B21 p444-446
+- MMS je vysoká: Hana by se sendviče vzdala, jen kdyby dostala mnoho nápojů.
+  > Špatně, vysoká MMS odpovídá opačné situaci, kdy má Hana málo sendvičů a hodně nápojů.
+* MMS je nízká: Hana se sendviče vzdá už za malé množství nápojů.
+  > Správně, spotřebitel se snáze odepře statku, kterého má hodně; křivka je v bodě A plochá.
+- MMS je nulová, protože křivka je v bodě A vodorovná.
+  > Špatně, zahnutá indiferenční křivka je klesající, MMS (absolutní hodnota sklonu) je kladná, jen menší než jinde.
+- MMS je stejná jako v ostatních bodech téže křivky.
+  > Špatně, stejná MMS ve všech bodech je jen u dokonalých substitutů (přímky); u zahnutých křivek se MMS s množstvími mění.
+
+[single] Spotřebitel posuzuje vodu jen podle celkového počtu litrů, ať je od jakékoli ze dvou značek, kterou nerozliší. Rukavice posuzuje jen podle počtu kompletních párů (levá + pravá). Jaký tvar mají jeho indiferenční křivky?
+@ B21 p446-448
+* Voda dvou značek: přímky; levé a pravé rukavice: pravé úhly.
+  > Správně, snadno zaměnitelné statky (dokonalé substituty) mají konstantní MMS, tedy přímky; statky spotřebovávané v pevném poměru (dokonalé komplementy) mají křivky svírající pravý úhel.
+- Voda dvou značek: pravé úhly; levé a pravé rukavice: přímky.
+  > Špatně, tvary jsou zaměněny: substituty dávají přímky, komplementy pravý úhel.
+- U obou dvojic přímky.
+  > Špatně, rukavice mají hodnotu jen jako pár, nelze je navzájem nahrazovat konstantním poměrem.
+- U obou dvojic křivky zahnuté dovnitř, u vody méně než u rukavic.
+  > Špatně, zahnuté křivky jsou typické, ale tady jde o dva extrémní případy: voda je dokonalý substitut a rukavice dokonalý komplement.
+
+# -----------------------------------------------------------------------------
+# 21.3 Optimální volba
+# -----------------------------------------------------------------------------
+
+[single] Který popis spotřebitelova optima je správný?
+@ B21 p448-449
+- Bod, v němž indiferenční křivka protíná rozpočtové omezení ve dvou bodech.
+  > Špatně, mezi oběma průsečíky leží na rozpočtovém omezení koše nad touto indiferenční křivkou, takže existuje vyšší dosažitelná indiferenční křivka.
+- Bod na nejvyšší indiferenční křivce, i když leží mimo rozpočtové omezení.
+  > Špatně, bod mimo rozpočtové omezení si spotřebitel nemůže dovolit.
+* Bod, v němž se nejvyšší dosažitelná indiferenční křivka dotýká rozpočtového omezení a MMS se rovná relativní ceně.
+  > Správně, v bodě dotyku je sklon křivky (MMS) roven sklonu omezení (relativní ceně).
+- Bod, v němž se MMS rovná 1.
+  > Špatně, MMS je rovna jedné jen tehdy, jsou-li ceny obou statků stejné.
+
+[single] Spotřebitel s příjmem 6 000 Kč kupuje vstupenky na koncert (300 Kč, vodorovná osa) a knihy (100 Kč, svislá osa). Kolik knih je v optimu ochoten vyměnit za jednu vstupenku (MMS)?
+@ B21 p443, p449
+- 0,33 knihy
+  > Špatně, 100 / 300 je obrácený poměr (cena knihy dělená cenou vstupenky).
+* 3 knihy
+  > Správně, v optimu se MMS rovná relativní ceně: 300 / 100 = 3 knihy za vstupenku (příjem na tom nezáleží).
+- 2 knihy
+  > Špatně, (300 − 100) / 100 = 2 vychází z rozdílu cen; MMS v optimu je poměr cen 300 / 100, ne rozdíl.
+- 1 kniha
+  > Špatně, MMS = 1 by platilo jen při stejných cenách obou statků.
+
+# -----------------------------------------------------------------------------
+# 21.4 Změna příjmu a změna ceny
+# -----------------------------------------------------------------------------
+
+[single] Markovi vzroste příjem o 30 %. Začne kupovat méně instantních polévek a častěji chodí na večeře do restaurace. Jak lze tyto statky z jeho pohledu klasifikovat?
+@ B21 p450
+* Polévky jsou podřadný statek, restaurace normální statek.
+  > Správně, spotřeba podřadného statku s růstem příjmu klesá, normálního roste.
+- Polévky jsou normální statek, restaurace podřadný statek.
+  > Špatně, jsou zaměněny: statek, jehož spotřeba klesá, je podřadný.
+- Polévky jsou Giffenův statek, restaurace normální statek.
+  > Špatně, Giffenův statek se posuzuje podle reakce na změnu ceny (rostoucí poptávka při růstu ceny), zde se změnil jen příjem.
+- Oba statky jsou normální, protože příjem vzrostl.
+  > Špatně, o tom, zda je statek normální, rozhoduje reakce spotřeby na příjem, ne samotný růst příjmu.
+
+[single] Cena kávy klesne. Káva i koláče jsou pro spotřebitele normální statky. Co platí o jeho nákupech koláčů, jejichž cena se nezměnila?
+@ B21 p452-453
+- Koláčů koupí jistě méně, protože káva je relativně levnější.
+  > Špatně, to je jen substituční efekt; důchodový efekt působí opačně.
+- Koláčů koupí jistě více, protože je spotřebitel reálně bohatší.
+  > Špatně, to je jen důchodový efekt; substituční efekt ho tlačí k méně koláčům.
+* Důchodový efekt tlačí k více koláčům, substituční k méně, výsledek je nejasný.
+  > Správně, oba efekty u druhého statku působí opačně, takže celkový směr závisí na tvaru indiferenčních křivek.
+- Koupí stejně, protože se cena koláčů nezměnila.
+  > Špatně, změna ceny kávy mění rozpočtové omezení, a tím i optimální koš.
+
+[single] Při poklesu ceny jednoho statku rozložíme změnu spotřeby na dva kroky: z původního optima A do hypotetického bodu B a poté z B do nového optima C na vyšší indiferenční křivce. Co představuje pohyb z A do B?
+@ B21 p452-453
+- Důchodový efekt, protože se spotřebitel stal bohatším.
+  > Špatně, důchodový efekt je pohyb na vyšší křivku, tedy z B do C.
+- Substituční efekt, přičemž B leží na vyšší křivce než A.
+  > Špatně, při substitučním efektu se spotřebitel pohybuje po téže indiferenční křivce.
+- Celkový efekt změny ceny, B je nové optimum.
+  > Špatně, nové optimum je bod C; celkový efekt je A → C.
+* Substituční efekt: B leží na téže křivce jako A a má MMS rovnou nové relativní ceně.
+  > Správně, v B se uspokojení nezměnilo, změnila se jen MMS.
+
+# -----------------------------------------------------------------------------
+# 21.5 Čtyři aplikace
+# -----------------------------------------------------------------------------
+
+[single] Který z výroků o Giffenově statku je správný?
+@ B21 p455-456
+- Každý podřadný statek je Giffenův statek.
+  > Špatně, u běžného podřadného statku převažuje substituční efekt a poptávka klesá; Giffenův je jen silně podřadný.
+* Je to silně podřadný statek, u něhož důchodový efekt převáží substituční, takže růst ceny zvýší poptávané množství.
+  > Správně, poptávková křivka je u něj rostoucí.
+- Je to statek, u něhož převažuje substituční efekt, a poptávka proto klesá nejrychleji.
+  > Špatně, převaha substitučního efektu vede ke klesající poptávce.
+- Je to normální statek, jehož poptávka roste při růstu ceny kvůli substitučnímu efektu.
+  > Špatně, substituční efekt vždy vede k nákupu relativně zlevněného statku.
+
+[single] Petr je vzhůru 80 hodin týdně, jeho hodinová mzda je 150 Kč a veškerý výdělek utratí za spotřebu. Pracuje 30 hodin týdně. Který koš (volný čas; spotřeba) odpovídá jeho rozpočtovému omezení?
+@ B21 p456-457
+- 30 hodin; 4 500 Kč
+  > Špatně, 30 hodin je práce, volného času je 80 − 30 = 50 hodin.
+- 50 hodin; 7 500 Kč
+  > Špatně, 50 · 150 = 7 500 je mzda za volný čas, který Petr nepracuje.
+* 50 hodin; 4 500 Kč
+  > Správně, volný čas 80 − 30 = 50 h, spotřeba 30 · 150 = 4 500 Kč.
+- 50 hodin; 12 000 Kč
+  > Špatně, 12 000 Kč (80 · 150) je spotřeba při práci všech 80 hodin, tedy bez volného času.
+
+[single] Zuzaně vzroste hodinová mzda a ona začne pracovat méně hodin. Jak to vysvětlit?
+@ B21 p456-458
+* Důchodový efekt (je bohatší a chce více volného času) převáží nad substitučním.
+  > Správně, to je případ zpětně zakřivené křivky nabídky práce.
+- Substituční efekt převáží nad důchodovým.
+  > Špatně, převaha substitučního efektu by hodiny práce zvýšila.
+- Vyšší mzda zlevnila volný čas, proto ho chce víc.
+  > Špatně, vyšší mzda volný čas zdražuje, protože každá hodina volna stojí víc ušlého výdělku.
+- To není možné, vyšší mzda vždy zvyšuje nabídku práce.
+  > Špatně, teorie nedává jednoznačnou odpověď.
+
+[single] Člověk vyhraje velkou částku v loterii, mzda se mu nezmění, ale přestane pracovat. Proč jde o čistý důchodový efekt?
+@ B21 p459
+- Výhra otočila rozpočtové omezení a změnila relativní cenu volného času.
+  > Špatně, rotace by znamenala substituční efekt.
+- Výhra zvýšila mzdu, proto začal pracovat méně.
+  > Špatně, mzda se podle zadání nezměnila.
+- Volný čas se stal podřadným statkem.
+  > Špatně, výsledek, že pracuje méně, odpovídá normálnímu statku volného času.
+* Výhra posunula omezení rovnoběžně ven, sklon (mzda) se nezměnil, substituční efekt je nulový.
+  > Správně, zbývá jen důchodový efekt.
+
+[single] Kamil si v mládí vydělá 200 000 Kč a ve stáří nepracuje, jeho jediným zdrojem jsou úspory z mládí. Úroková míra je 5 %. V mládí spotřebuje 120 000 Kč a zbytek uspoří. Kolik bude moci spotřebovat ve stáří?
+@ B21 p459-460
+- 80 000 Kč
+  > Špatně, to jsou úspory bez úroku.
+* 84 000 Kč
+  > Správně, 80 000 · 1,05 = 84 000 Kč.
+- 126 000 Kč
+  > Špatně, úrok se nepřipisuje ke spotřebě, ale jen k úsporám.
+- 4 000 Kč
+  > Špatně, to je jen úrok z úspor, ne celá částka.
+
+[single] Úroková míra vzroste. Co o dopadu na úspory říká teorie spotřebitelské volby?
+@ B21 p460-461
+- Úspory jistě vzrostou, protože spoření je výnosnější.
+  > Špatně, důchodový efekt působí proti.
+- Úspory jistě klesnou, protože je spotřebitel bohatší.
+  > Špatně, substituční efekt působí proti.
+* Substituční efekt úspory zvyšuje, důchodový snižuje, celkový dopad je nejasný.
+  > Správně, záleží, který efekt převáží.
+- Úroková míra nemá vliv, protože se ceny spotřeby v mládí a stáří mění stejně.
+  > Špatně, změna úrokové míry mění relativní cenu spotřeby v obou obdobích.
+
+[single] Eva by při hotovostním transferu 1 000 Kč utratila za potraviny celkem 2 000 Kč. Stát jí místo toho nabídne potravinové poukázky v hodnotě 1 000 Kč, použitelné jen na potraviny. Jak se srovnají obě formy pomoci?
+@ B21 p462-463
+* Spotřeba i uspokojení budou stejné, omezení není aktivní.
+  > Správně, Eva by na potraviny dala víc než 1 000 Kč, takže ji poukázky nijak neomezují.
+- Hotovost je lepší, protože poukázky vždy zhoršují situaci.
+  > Špatně, poukázky ji zhorší jen tehdy, nutí-li ji koupit víc potravin, než by chtěla.
+- Poukázky jsou lepší, protože zajistí spotřebu potravin.
+  > Špatně, Eva by potraviny koupila i tak.
+- Poukázky ji posunou na nižší indiferenční křivku.
+  > Špatně, to by platilo při aktivním omezení.
+
+# -----------------------------------------------------------------------------
+# 21.1 Rozpočtové omezení (interaktivní)
+# -----------------------------------------------------------------------------
+
+[single] Spotřebitel utrácí příjem za dva statky, ceny se nemění. Jeho příjem vzroste. Který graf ukazuje, jak se změní jeho rozpočtové omezení (původní je plná čára BC, nové je čárkovaná BC')?
+@ B21 p449-450
+- (a)
+```graph
+x 0..14 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,6) (8,0)
+line BC' (0,6) (12,0) dashed
+```
+  > Špatně, takto se rozpočtové omezení otočí při poklesu ceny statku X: průsečík se svislou osou (příjem / cena Y) zůstává, mění se sklon.
+- (b)
+```graph
+x 0..14 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,6) (8,0)
+line BC' (0,3) (4,0) dashed
+```
+  > Špatně, rovnoběžný posun dovnitř znamená pokles příjmu při stejných cenách.
+* (c)
+```graph
+x 0..14 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,6) (8,0)
+line BC' (0,9) (12,0) dashed
+```
+  > Správně, při stejných cenách se sklon (relativní cena) nemění; vyšší příjem zvětší oba průsečíky s osami stejným poměrem, takže se omezení posune rovnoběžně ven.
+- (d)
+```graph
+x 0..14 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,6) (8,0)
+line BC' (0,9) (8,0) dashed
+```
+  > Špatně, tak se omezení otočí při poklesu ceny statku Y; změna příjmu při stálých cenách sklon nemění.
+
+# -----------------------------------------------------------------------------
+# 21.2 Preference a optimum (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Spotřebitel má rozpočtové omezení BC a indiferenční křivky I1, I2 a I3 (vyšší křivka znamená vyšší užitek). Klikněte na koš, který si spotřebitel zvolí.
+```graph
+x 0..12 step 2 "statek X"
+y 0..12 step 2 "statek Y"
+grid
+line BC (0,10) (10,0)
+curve I1 (1,9) (1.8,5) (3,3) (5,1.8) (9,1)
+curve I2 (2.5,10) (4,6.25) (5,5) (6.25,4) (10,2.5)
+curve I3 (3,12) (4,9) (6,6) (9,4) (12,3)
+target A (5,5)
+target B (3,3)
+target C (6,6)
+target D (2.5,10)
+# check: A on BC I2
+# check: B on I1
+# check: C on I3
+# check: D on I2
+```
+@ B21 p448-449
+* A Bod A
+  > Správně, A leží na rozpočtovém omezení a zároveň na nejvyšší křivce, kterou si lze dovolit; křivka I2 se tam rozpočtového omezení dotýká.
+- B Bod B
+  > Špatně, B je dosažitelný (leží uvnitř omezení, 3 + 3 = 6 < 10), ale leží na nižší křivce I1; spotřebitel by si mohl dovolit lepší koš.
+- C Bod C
+  > Špatně, C leží na vyšší křivce I3, ale mimo rozpočtové omezení: nedosažitelný koš.
+- D Bod D
+  > Špatně, D leží na téže křivce I2 jako optimum, ale mimo rozpočtové omezení (2,5 + 10 = 12,5 > 10), takže si ho spotřebitel dovolit nemůže.
+
+[click] Spotřebitel má rozpočet 12 a koupí statky X a Y. Cena Y je 1. Cena statku X klesne ze 2 na 1. Původní optimum je v bodě A (na I1 a na omezení BC1), nové optimum v C (na I2 a na omezení BC2). Klikněte na koš, který zachycuje čistý substituční efekt poklesu ceny, tedy bod na původní indiferenční křivce I1, v němž má omezení nový sklon.
+```graph
+x 0..14 step 2 "statek X"
+y 0..14 step 2 "statek Y"
+grid
+line BC1 (0,12) (6,0)
+line BC2 (0,12) (12,0)
+curve I1 (1.5,12) (2,9) (3,6) (4.25,4.25) (6,3) (9,2)
+curve I2 (3,12) (4,9) (6,6) (9,4) (12,3)
+target A (3,6)
+target B (4.25,4.25)
+target C (6,6)
+target D (6,3)
+# check: A on BC1 I1
+# check: B on I1
+# check: C on BC2 I2
+# check: D on I1
+```
+@ B21 p452-453
+- A Bod A
+  > Špatně, A je původní optimum před změnou ceny; změna v něm ještě nic nezměnila.
+* B Bod B
+  > Správně, při nové relativní ceně (sklon -1) je nejlepším košem na stejné křivce I1 bod B; přesun A → B je substituční efekt (užitek se nemění), přesun B → C důchodový efekt.
+- C Bod C
+  > Špatně, C je nové optimum na vyšší křivce I2; celý přesun A → C je součet substitučního a důchodového efektu.
+- D Bod D
+  > Špatně, D leží na téže křivce I1, ale v něm je křivka plošší (sklon 0,5), zatímco nová relativní cena má sklon 1; při nové relativní ceně by spotřebitel z D přešel k jinému koši.
+
+[click] Spotřebitel kupuje levé a pravé boty a používá je vždy jen v párech. Jeho indiferenční křivky jsou na obrázku, rozpočtové omezení je BC. Klikněte na koš, který si zvolí.
+```graph
+x 0..12 step 2 "levé boty"
+y 0..12 step 2 "pravé boty"
+grid
+line BC (0,8) (8,0)
+line I1 (2,12) (2,2) (12,2)
+line I2 (4,12) (4,4) (12,4)
+line I3 (6,12) (6,6) (12,6)
+target A (4,4)
+target B (6,2)
+target C (2,6)
+target D (6,6)
+# check: A on BC I2
+# check: B on BC I1
+# check: C on BC I1
+# check: D on I3
+```
+@ B21 p447-448
+- B Koš (6 levých, 2 pravé)
+  > Špatně, koš leží na omezení, ale jen na I1: pravých bot jsou jen 2, takže použitelné jsou 2 páry; čtyři přebytečné levé boty užitek nezvyšují.
+- D Koš (6, 6)
+  > Špatně, koš leží na I3 s vyšším užitkem, ale stojí víc, než dovoluje příjem (leží vně omezení).
+- C Koš (2 levé, 6 pravých)
+  > Špatně, přebytečné pravé boty užitek nezvyšují; koš je na I1, tedy stejně dobrý jako 2 páry.
+* A Koš (4, 4)
+  > Správně, u dokonalých komplementů je optimum v rohu křivky, kde je počet levých a pravých bot stejný; I2 je nejvyšší křivka, kterou si lze dovolit.
+
+[single] Který panel ukazuje indiferenční křivky dvou dokonalých substitutů (například dvou značek balené vody, z nichž jedna se dá vždy vyměnit za dvě druhé)?
+@ B21 p446-448
+- (a)
+```graph
+x 0..10 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line I1 (2,10) (2,2) (10,2)
+line I2 (4,10) (4,4) (10,4)
+```
+  > Špatně, pravoúhlé křivky patří dokonalým komplementům (levé a pravé boty), které se spotřebovávají v pevném poměru.
+- (b)
+```graph
+x 0..10 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+curve I1 (1,9) (2.5,4) (5,2) (9,1.1)
+curve I2 (2,9) (4,6) (6,4.5) (9,3.5)
+```
+  > Špatně, takto vypadají běžné křivky, kde MMS postupně klesá; u dokonalých substitutů je MMS stále stejná.
+* (c)
+```graph
+x 0..10 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line I1 (0,4) (2,0)
+line I2 (0,8) (4,0)
+```
+  > Správně, při konstantní mezní míře substituce (zde 2 : 1) jsou indiferenční křivky klesající přímky.
+- (d)
+```graph
+x 0..10 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line I1 (0,1) (4,5)
+line I2 (0,3) (6,9)
+```
+  > Špatně, indiferenční křivky u dvou žádoucích statků klesají: víc jednoho statku musí být vyváženo méně druhého.
+
+[single] Příjem spotřebitele vzroste při nezměněných cenách. Plná čára je původní omezení, čárkovaná nové; A je původní optimum, B nové. Který graf ukazuje, že statek X je podřadný?
+@ B21 p450
+- (a)
+```graph
+x 0..16 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,4) (8,0)
+line BC' (0,8) (16,0) dashed
+point A (4,2)
+point B (8,4)
+```
+  > Špatně, spotřeba obou statků roste, takže jsou oba normální.
+* (b)
+```graph
+x 0..16 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,4) (8,0)
+line BC' (0,8) (16,0) dashed
+point A (4,2)
+point B (2,7)
+```
+  > Správně, příjem vzrostl, ale spotřeba X se zmenšila z 4 na 2; takový statek je podřadný.
+- (c)
+```graph
+x 0..16 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,4) (8,0)
+line BC' (0,8) (16,0) dashed
+point A (4,2)
+point B (14,1)
+```
+  > Špatně, tady klesá spotřeba Y, podřadný je tedy statek Y, ne X.
+- (d)
+```graph
+x 0..16 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,4) (8,0)
+line BC' (0,2) (4,0) dashed
+point A (4,2)
+point B (1,1.5)
+```
+  > Špatně, příjem tu neroste (omezení se posunulo dovnitř); pokles spotřeby X při poklesu příjmu je znakem normálního statku.

@@ -7,3 +7,253 @@ decimal: comma
 
 # Otázky ke kapitole 6 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B06 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 6.1 Cenové stropy a minimální ceny
+# -----------------------------------------------------------------------------
+
+[single] Na trhu s ročními permanentkami do posilovny je rovnovážná cena 4 000 Kč. Která z následujících regulací nebude mít na trh žádný vliv?
+@ B06 p132, p137
+- Cenový strop 3 000 Kč.
+  > Špatně, strop pod rovnovážnou cenou je svazující: cena nemůže vzrůst k rovnováze a vzniká nedostatek.
+- Minimální cena 5 000 Kč.
+  > Špatně, minimální cena nad rovnovážnou cenou je svazující: drží cenu nad rovnováhou a vzniká přebytek.
+* Minimální cena 3 000 Kč.
+  > Správně, minimální cena pod rovnovážnou cenou cenu nijak nesvazuje, trh se ustálí v rovnováze 4 000 Kč.
+- Cenový strop 3 500 Kč.
+  > Špatně, i strop jen o něco pod rovnováhou je svazující a vyvolá nedostatek.
+
+[single] Tabulka ukazuje trh s jízdenkami na měsíční dopravní pass. Vláda stanoví svazující cenový strop 20 Kč za kus. Jaký bude nedostatek?
+
+| Cena (Kč) | Poptávané množství | Nabízené množství |
+|-----------|--------------------|-------------------|
+| 10        | 90                 | 10                |
+| 20        | 70                 | 30                |
+| 30        | 50                 | 50                |
+| 40        | 30                 | 70                |
+| 50        | 10                 | 90                |
+@ B06 p132-133
+- 70 kusů
+  > Špatně, 70 je jen poptávané množství při ceně 20 Kč; nedostatek je rozdíl poptávky a nabídky.
+* 40 kusů
+  > Správně, při ceně 20 Kč je Qd = 70 a Qs = 30, nedostatek je 70 − 30 = 40.
+- 30 kusů
+  > Špatně, 30 je nabízené (a tedy skutečně prodané) množství při stropu, ne nedostatek.
+- 20 kusů
+  > Špatně, 20 vznikne odečtením nabízeného množství od rovnovážného množství (50 − 30), ne od poptávaného.
+
+[single] Cenový strop na trhu s polotovary je původně 30 Kč a rovnovážná cena je 24 Kč. Poté zdražení surovin posune nabídku tak, že nová rovnovážná cena bez regulace by byla 36 Kč. Co se stane, pokud strop zůstane 30 Kč?
+@ B06 p133-134
+- Cena vzroste na 36 Kč a strop se zruší.
+  > Špatně, strop je zákonný a cena nemůže nad 30 Kč.
+- Strop zůstane nesvazující, protože byl původně nad rovnováhou.
+  > Špatně, o tom, zda strop svazuje, rozhoduje nová rovnovážná cena; ta je nyní nad stropem.
+- Cena klesne pod 30 Kč, protože se sníží nabízené množství.
+  > Špatně, strop cenu jen shora omezuje; při poklesu nabídky a svazujícím stropu cena zůstane na stropu.
+* Cena bude 30 Kč a vznikne nedostatek.
+  > Správně, strop, dříve nesvazující, se stal svazujícím: poptávané množství převyšuje nabízené při ceně 30 Kč.
+
+[single] Poptávka po bytech je Qd = 120 − 4P a nabídka Qs = 20 + 6P (P je nájem v tisících Kč, Q počet bytů). Vláda zavede maximální nájem 8 tisíc Kč. Kolik činí nedostatek bytů?
+@ B06 p132-133
+* 20 bytů
+  > Správně, rovnováha je P = 10 (Q = 80), strop 8 je svazující; Qd = 120 − 32 = 88, Qs = 20 + 48 = 68, nedostatek 88 − 68 = 20.
+- 12 bytů
+  > Špatně, 12 = 80 − 68 je rovnovážné množství minus nabízené množství, ne poptávka minus nabídka.
+- 88 bytů
+  > Špatně, 88 je jen poptávané množství při ceně 8.
+- 0 bytů
+  > Špatně, rovnovážná cena je 10, takže strop 8 je svazující a nedostatek vzniká.
+
+# -----------------------------------------------------------------------------
+# 6.1 Regulace nájemného a minimální mzda
+# -----------------------------------------------------------------------------
+
+[single] Proč je nedostatek bytů při regulaci nájemného větší v dlouhém než v krátkém období?
+@ B06 p134-135
+- Protože se v dlouhém období zvyšuje daňová zátěž majitelů bytů.
+  > Špatně, vysvětlení nespočívá v daních, ale v pružnosti nabídky a poptávky.
+- Protože v dlouhém období se strop automaticky snižuje.
+  > Špatně, strop zůstává stejný; mění se reakce trhu na něj.
+* Protože nabídka i poptávka po bytech jsou v dlouhém období pružnější.
+  > Správně, v krátkém období jsou obě neelastické, takže vzniká jen malý nedostatek; v dlouhém období se majitelé i nájemníci přizpůsobí a nedostatek se prohloubí.
+- Protože v dlouhém období je poptávka po bytech neelastická.
+  > Špatně, v dlouhém období je poptávka naopak pružnější než v krátkém.
+
+[single] Minimální mzda je stanovena na 150 Kč za hodinu. Na trhu A (nekvalifikované brigády) je rovnovážná mzda 110 Kč, na trhu B (zkušení programátoři) 400 Kč. Které z tvrzení platí?
+
+(i) Na trhu A je minimální mzda svazující.
+(ii) Na trhu B je minimální mzda nesvazující.
+(iii) Na trhu B minimální mzda sníží zaměstnanost.
+@ B06 p138-139
+- Pouze (i).
+  > Špatně, platí i (ii): minimální mzda pod rovnováhou trh B nesvazuje.
+- Pouze (ii) a (iii).
+  > Špatně, (i) také platí a (iii) neplatí: na trhu B minimální mzda nesvazuje a zaměstnanost nemění.
+- (i), (ii) a (iii).
+  > Špatně, (iii) neplatí, minimální mzda 150 Kč leží pod rovnovážnou 400 Kč.
+* Pouze (i) a (ii).
+  > Správně, minimální mzda nad rovnovážnou (trh A) vytváří přebytek práce; pod rovnovážnou (trh B) nemá žádný vliv.
+
+# -----------------------------------------------------------------------------
+# 6.2 Daně a jejich dopad
+# -----------------------------------------------------------------------------
+
+[single] Na trhu s lahvovým pivem je poptávka Qd = 100 − 2P a nabídka Qs = 3P (P v Kč, Q v tisících lahví). Vláda uvalí daň 5 Kč za láhev na prodávající. Kolik po zavedení daně platí kupující za láhev? (Graf ukazuje poptávku D, nabídku S a nabídku po zavedení daně S'.)
+
+```graph
+x 0..100 step 20 "množství (tis.)"
+y 0..50 step 10 "cena (Kč)"
+grid
+line D (0,50) (100,0)
+line S (0,0) (90,30)
+line S' (0,5) (90,35) dashed
+point E (60,20) guides
+point E2 (54,23) guides after
+# check: E on S D
+# check: x(E) = 60
+# check: y(E) = 20
+# check: E2 on D S'
+# check: x(E2) = 54
+# check: y(E2) = 23
+```
+@ B06 p142-143
+- 18 Kč
+  > Špatně, 18 Kč je čistá cena, kterou po zaplacení daně dostanou prodávající (23 − 5).
+- 20 Kč
+  > Špatně, to je rovnovážná cena před zavedením daně.
+* 23 Kč
+  > Správně, 100 − 2(Ps + 5) = 3Ps vede na Ps = 18, kupující platí 18 + 5 = 23 Kč (a prodá se 54 tisíc lahví).
+- 25 Kč
+  > Špatně, 25 = 20 + 5 by platilo, kdyby kupující nesli celou daň; kupující ale nesou jen část.
+
+[single] Vláda zavede daň 10 Kč za kus na kupující zboží, jehož cena před zdaněním byla 50 Kč. Po zavedení daně dostávají prodávající čistě 46 Kč za kus. Kolik platí kupující a kdo nese větší část daňového břemene?
+@ B06 p142-143, p145-146
+- Kupující platí 60 Kč a nesou celou daň.
+  > Špatně, tak by to vypadalo, kdyby se cena pro prodávající nezměnila; ta ale klesla na 46 Kč.
+- Kupující platí 46 Kč a daň nenesou.
+  > Špatně, 46 Kč dostávají prodávající; kupující platí tuto cenu plus daň.
+* Kupující platí 56 Kč a větší část nesou kupující.
+  > Správně, cena pro kupující je 46 + 10 = 56 Kč; kupující ztratí 6 Kč na kus, prodávající 4 Kč.
+- Kupující platí 56 Kč a větší část nesou prodávající.
+  > Špatně, prodávající nesou 50 − 46 = 4 Kč, kupující 56 − 50 = 6 Kč.
+
+[single] Zákon dosud ukládal odvádět daň 2 Kč z každého prodaného kusu prodávajícím. Nově ji mají odvádět kupující ve stejné výši. Co to změní?
+@ B06 p143-144
+* Nic podstatného: cena platená kupujícími, cena přijatá prodávajícími i množství zůstanou stejné.
+  > Správně, daň na kupující a daň na prodávající jsou ekvivalentní, mají stejný daňový klín a stejné rozdělení břemene.
+- Kupující budou platit o 2 Kč víc než dříve a prodávající dostanou stejně.
+  > Špatně, daň má stejný dopad bez ohledu na to, na koho zákon povinnost uvalí.
+- Prodávající ponesou celou daň, protože na ně zákon už nedopadá.
+  > Špatně, rozdělení břemene neurčuje zákon, ale síly nabídky a poptávky.
+- Množství na trhu vzroste, protože platí kupující.
+  > Špatně, množství se sníží stejně v obou případech.
+
+[single] Zboží A má neelastickou poptávku a elastickou nabídku. U zboží B je poptávka elastická a nabídka neelastická. Na obě zboží je uvalena stejná jednotková daň. Kdo nese větší část daně?
+@ B06 p145-146
+- U A prodávající, u B kupující.
+  > Špatně, vztah je opačný: břemeno nese hlavně ta strana, která hůře opustí trh.
+- U obou zboží kupující.
+  > Špatně, u B kupující snadno ustoupí (elastická poptávka) a daň nesou hlavně prodávající.
+- U obou zboží prodávající.
+  > Špatně, u A kupující nemají alternativu a nesou větší část.
+* U A kupující, u B prodávající.
+  > Správně, větší břemeno dopadá na stranu trhu s nižší elasticitou, protože se tato strana hůře přizpůsobí.
+
+# -----------------------------------------------------------------------------
+# Kapitola 6 – interaktivní otázky (cenový strop, minimální cena, daňový klín)
+# -----------------------------------------------------------------------------
+
+# 6.1 Cenový strop
+[click] Na trhu je rovnovážná cena 5 Kč. Stát zavede cenový strop 3 Kč (čárkovaná čára). Klikněte na bod, který ukazuje množství, které se při stropu skutečně prodá.
+@ B06 p132-133
+```graph
+x 0..10 step 1 "množství"
+y 0..10 step 1 "cena"
+grid
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+line Pmax (0,3) (9,3) dashed
+target E (4,5)
+target Qs (2,3)
+target Qd (6,3)
+target Pd (2,7)
+# check: E on S D
+# check: Qs on S
+# check: Qd on D
+# check: Pd on D
+```
+- E Původní rovnováha
+  > Špatně, rovnováha leží nad stropem; při ceně 3 Kč nikdo nenabídne 4 kusy, takže se nedosáhne.
+* Qs Průsečík stropu s nabídkou, 2 kusy
+  > Správně, za 3 Kč nabídnou prodávající jen 2 kusy a prodá se jen tolik; kupující by chtěli 6 kusů, rozdíl 4 kusy je nedostatek.
+- Qd Průsečík stropu s poptávkou, 6 kusů
+  > Špatně, to je množství, které by kupující za 3 Kč chtěli; prodá se však jen tolik, kolik prodávající nabídnou, tedy méně.
+- Pd Bod na poptávce nad prodaným množstvím
+  > Špatně, to je nejvyšší cena, kterou by kupující za 2. kus zaplatili (7 Kč); neukazuje prodané množství, ale cenu, kterou strop zakazuje.
+
+# 6.1 a 6.2 Cenový strop a minimální cena
+[single] Který graf ukazuje trh, na němž kvůli cenové regulaci vzniká nedostatek?
+@ B06 p132-133, p137-138
+- (a)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+line Pmin (0,7) (9,7) dashed
+```
+  > Špatně, minimální cena nad rovnováhou (7 Kč) vyvolává přebytek: nabízí se víc, než se poptává.
+- (b)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+line Pmax (0,7) (9,7) dashed
+```
+  > Špatně, cenový strop nad rovnovážnou cenou (7 Kč) je nesvazující: cena zůstane v rovnováze a nedostatek nevznikne.
+* (c)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+line Pmax (0,3) (9,3) dashed
+```
+  > Správně, strop pod rovnovážnou cenou (3 Kč) svazuje trh: poptávané množství (6) je větší než nabízené (2).
+- (d)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+line Pmin (0,3) (9,3) dashed
+```
+  > Špatně, minimální cena pod rovnováhou (3 Kč) je nesvazující: trh zůstane v rovnováze a nedostatek ani přebytek nevznikne.
+
+# 6.3 Daňový klín
+[click] Na trhu s rovnovážnou cenou 5 Kč a množstvím 4 kusy zavedl stát daň 2 Kč za kus, kterou platí prodávající: nabídka se posune z S na S' (čárkovaně). Klikněte na bod, který ukazuje cenu, kterou po zavedení daně platí kupující.
+@ B06 p142-143
+```graph
+x 0..10 step 1 "množství"
+y 0..10 step 1 "cena"
+grid
+line S (0,1) (8,9)
+line S' (0,3) (6,9) dashed
+line D (0,9) (8,1)
+target E (4,5)
+target Pb (3,6)
+target Ps (3,4)
+target Q (3,0)
+# check: E on S D
+# check: Pb on S' D
+# check: Ps on S
+```
+- E Původní rovnováha
+  > Špatně, po zavedení daně už se za 5 Kč neobchoduje: kupující platí víc a prodávající dostanou méně.
+- Ps Bod na původní nabídce nad novým množstvím
+  > Špatně, 4 Kč je cena, kterou prodávající po odvedení daně skutečně dostanou (6 − 2 = 4 Kč), ne cena kupujících.
+* Pb Průsečík nové nabídky S' s poptávkou
+  > Správně, nové množství je 3 kusy a kupující platí na poptávce 6 Kč, o 1 Kč více než dřív. Prodávající po odvedení daně dostanou 4 Kč, o 1 Kč méně; rozdíl 2 Kč je daňový klín.
+- Q Nové množství na vodorovné ose
+  > Špatně, bod na ose ukazuje jen množství (3 kusy), ne cenu.
