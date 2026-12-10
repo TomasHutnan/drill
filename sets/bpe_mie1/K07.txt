@@ -7,3 +7,262 @@ decimal: comma
 
 # Otázky ke kapitole 7 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B07 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 7.1 Přebytek spotřebitele
+# -----------------------------------------------------------------------------
+
+[single] Na poptávkové křivce po určitém statku odpovídá množství 12 kusů cena 80 Kč. Co tato výška křivky vyjadřuje?
+@ B07 p155-156
+- Průměrnou ochotu platit všech dvanácti kupujících.
+  > Špatně, výška křivky není průměr; udává ochotu platit jediného kupujícího, a to právě mezního.
+- Přebytek spotřebitele dvanáctého kupujícího.
+  > Špatně, přebytek je rozdíl mezi ochotou platit a cenou; výška křivky udává samotnou ochotu platit.
+* Ochotu platit mezního kupujícího, který by při jen o trochu vyšší ceně trh opustil jako první.
+  > Správně, při daném množství ukazuje poptávková křivka ochotu platit mezního kupujícího.
+- Ochotu platit prvního kupujícího, který statek poptává.
+  > Špatně, ochotu prvního kupujícího ukazuje začátek křivky (při množství 1), ne její výška při množství 12.
+
+[single] Na aukci se dražil jeden lístek na koncert. Maximální ceny, které jsou čtyři zájemci ochotni zaplatit, uvádí tabulka. Cena v aukci roste, dokud nezůstane jediný zájemce, takže vítěz zaplatí (zhruba) tolik, kolik je ochoten zaplatit druhý nejvyšší zájemce.
+
+| Zájemce | Ochota platit (Kč) |
+|---|---|
+| Anna | 900 |
+| Boris | 750 |
+| Cyril | 600 |
+| Dana | 400 |
+
+Jaký přebytek spotřebitele z aukce vznikne?
+@ B07 p154
+- 300 Kč
+  > Špatně, to je 900 − 600: jako cenu jste vzali ochotu platit třetího zájemce, ale Boris ochotu 750 ještě nabízí.
+- 500 Kč
+  > Špatně, to je 900 − 400: jako cenu jste vzali nejnižší ochotu platit, ta ale cenu aukce neurčuje.
+- 750 Kč
+  > Špatně, to je cena, kterou vítěz zaplatí, ne jeho přebytek.
+* 150 Kč
+  > Správně, Anna koupí za (zhruba) 750 Kč, přebytek je 900 − 750 = 150 Kč. Ostatní zájemci nic nekoupí, a tedy žádný přebytek nemají.
+
+[single] Prodavač dražbou prodává tři stejné kusy zboží, každý zájemce chce nejvýše jeden kus. Ochotu platit pěti zájemců uvádí tabulka. Všechny kusy se prodají za stejnou cenu, která roste, dokud nezůstanou tři zájemci.
+
+| Zájemce | A | B | C | D | E |
+|---|---|---|---|---|---|
+| Ochota platit (Kč) | 500 | 420 | 350 | 300 | 200 |
+
+Jaký je celkový přebytek spotřebitelů?
+@ B07 p154, p156-157
+- 220 Kč
+  > Špatně, tolik by vyšlo při ceně 350 Kč (150 + 70 + 0), ale 350 Kč je ochota platit zájemce C; cena roste jen do 300 Kč, kdy odpadne D, a tehdy už zbývají tři zájemci.
+- 670 Kč
+  > Špatně, tolik by vyšlo při ceně 200 Kč (300 + 220 + 150); to je ochota platit nejníže postaveného zájemce, který odpadl.
+* 370 Kč
+  > Správně, cena je zhruba 300 Kč (D odpadá), přebytky jsou (500 − 300) + (420 − 300) + (350 − 300) = 200 + 120 + 50 = 370 Kč.
+- 1 270 Kč
+  > Špatně, to je součet ochoty platit tří kupujících (500 + 420 + 350); neodečetli jste, kolik za zboží skutečně zaplatí.
+
+[single] Poptávka po jízdenkách na výletní loď je dána vztahem P = 100 − 2Q (P v Kč, Q v kusech). Cena jízdenky klesne ze 40 Kč na 30 Kč. O kolik vzroste přebytek spotřebitele?
+@ B07 p157-158
+- 25 Kč
+  > Špatně, to je jen trojúhelník, tedy přebytek nových kupujících (½ · 5 · 10); chybí úspora původních kupujících.
+- 300 Kč
+  > Špatně, to je jen obdélník, tedy úspora původních 30 kupujících (30 · 10); chybí přebytek nových kupujících.
+- 1 225 Kč
+  > Špatně, to je celý přebytek spotřebitele při nižší ceně (½ · 35 · 70), ne jeho přírůstek.
+* 325 Kč
+  > Správně, při 40 Kč je Q = 30, při 30 Kč je Q = 35. Přírůstek = obdélník 30 · 10 = 300 plus trojúhelník ½ · 5 · 10 = 25, tedy 325 Kč. (Kontrola: ½ · 30 · 60 = 900 a ½ · 35 · 70 = 1 225, rozdíl 325.)
+> Přírůstek přebytku se skládá ze dvou částí: původní kupující platí méně (obdélník) a vstupují noví kupující (trojúhelník).
+
+[single] Cena statku vzroste v rozmezí, kdy se stále uskuteční jeden obchod: kupující měl ochotu platit 200 Kč, výrobce má náklady 120 Kč a cena se zvýší ze 150 Kč na 170 Kč. Množství zůstává stejné. Co se stane s přebytky?
+@ B07 p163-164
+- Přebytek spotřebitele i přebytek výrobce vzrostou.
+  > Špatně, kupující platí více, takže jeho přebytek klesne ze 50 na 30 Kč.
+* Přebytek spotřebitele klesne a přebytek výrobce vzroste o stejnou částku, celkový přebytek se nezmění.
+  > Správně, přebytek spotřebitele klesne z 50 na 30 Kč a výrobce vzroste z 30 na 50 Kč. Celkový přebytek je 200 − 120 = 80 Kč a cena v něm nefiguruje, protože platba kupujícího je příjmem prodávajícího.
+- Přebytek spotřebitele klesne a přebytek výrobce vzroste, celkový přebytek tím vzroste.
+  > Špatně, přírůstek výrobce je přesně stejný jako úbytek kupujícího (20 Kč), takže celkový přebytek zůstává 80 Kč.
+- Přebytek spotřebitele klesne, přebytek výrobce se nezmění, protože náklady výrobce zůstaly stejné.
+  > Špatně, přebytek výrobce je rozdíl mezi cenou a náklady; vyšší cena při stejných nákladech jej zvyšuje (z 30 na 50 Kč).
+
+[single] Která z následujících situací je důvodem, proč přebytek spotřebitele nemusí být dobrým měřítkem ekonomického blahobytu?
+@ B07 p158-159
+- Poptávková křivka je velmi strmá.
+  > Špatně, sklon křivky na tom, zda ochota platit odráží prospěch kupujících, nic nemění.
+* Ochota kupujících platit neodpovídá jejich skutečnému nejlepšímu zájmu, například u závislosti na drogách.
+  > Správně, přebytek spotřebitele je dobrým měřítkem, jen když jsou preference kupujících respektovány; u závislých to neplatí.
+- Na trhu se pohybuje velký počet kupujících.
+  > Špatně, počet kupujících s tím nesouvisí; na většině trhů kupující rozhodují racionálně a přebytek blahobyt odráží.
+- Cena statku je nižší než ochota platit většiny kupujících.
+  > Špatně, právě rozdíl mezi ochotou platit a cenou je přebytek; není důvod, proč by měřítko selhávalo.
+
+# -----------------------------------------------------------------------------
+# 7.2 Přebytek výrobce
+# -----------------------------------------------------------------------------
+
+[single] Zadavatel zadává tři stejné překlady. Každý překladatel zvládne jen jeden a všechny zakázky budou za stejnou cenu, která klesá, dokud nezbudou tři překladatelé. Náklady pěti překladatelů (včetně hodnoty jejich volného času) jsou v tabulce.
+
+| Překladatel | P | Q | R | S | T |
+|---|---|---|---|---|---|
+| Náklady (Kč) | 300 | 400 | 550 | 700 | 900 |
+
+Jaký je celkový přebytek výrobců?
+@ B07 p159-160
+- 400 Kč
+  > Špatně, tolik by vyšlo při ceně 550 Kč (250 + 150 + 0), to je ale cena nákladů třetího překladatele; cena klesá, dokud nezůstanou tři, a ten okamžik nastane až kolem 700 Kč, kdy odpadne S.
+* 850 Kč
+  > Správně, cena je zhruba 700 Kč (S už nechce), přebytky jsou (700 − 300) + (700 − 400) + (700 − 550) = 400 + 300 + 150 = 850 Kč.
+- 1 250 Kč
+  > Špatně, to je součet nákladů tří úspěšných překladatelů (300 + 400 + 550); přebytek je rozdíl mezi cenou a náklady.
+- 1 450 Kč
+  > Špatně, tolik by vyšlo při ceně 900 Kč (600 + 500 + 350), ale při ní by ještě pracovali čtyři až pět překladatelů; cena klesá dál, dokud nezůstanou tři.
+
+[single] Co všechno patří do nákladů prodávajícího, které určují nejnižší cenu, za kterou je ochoten statek dodat?
+@ B07 p159
+- Jen peněžní výdaje na materiál a práci, které přímo zaplatí.
+  > Špatně, náklady jsou chápány jako náklady příležitosti, tedy širší než přímé výdaje.
+- Jen náklady, které prodávající zaplatí předem, tedy před dodáním statku.
+  > Špatně, rozhodující není načasování platby, ale to, čeho se musí vzdát.
+* Přímé výdaje i hodnota všeho, čeho se vzdá, například jeho volný čas.
+  > Správně, náklady jsou hodnota všeho, čeho se výrobce musí vzdát, aby statek vyrobil.
+- Přímé výdaje zvýšené o očekávaný zisk.
+  > Špatně, zisk je rozdíl mezi výnosem a náklady, do nákladů nepatří; přebytek výrobce je právě rozdíl mezi cenou a náklady.
+
+[single] Cena statku na trhu vzroste a nabídková křivka se nemění. Čím je zvýšení přebytku výrobce způsobeno?
+@ B07 p162-163
+- Pouze tím, že původní výrobci dostávají za stejné množství více.
+  > Špatně, to je jen jedna část (obdélník); při vyšší ceně navíc vstupují noví výrobci.
+- Pouze tím, že na trh vstoupí noví výrobci.
+  > Špatně, to je jen druhá část (trojúhelník); původní výrobci také získají víc, protože dostávají vyšší cenu.
+- Tím, že se zvýší náklady mezního prodávajícího a křivka se posune nahoru.
+  > Špatně, nabídková křivka se nemění; pohybujeme se po ní.
+* Oběma způsoby: původní výrobci dostávají více a vstupují noví výrobci.
+  > Správně, přírůstek přebytku výrobce se skládá z obdélníku (původní výrobci) a trojúhelníku (noví výrobci).
+
+# -----------------------------------------------------------------------------
+# 7.3 Tržní efektivnost
+# -----------------------------------------------------------------------------
+
+[single] Na trhu s jednotkami zboží jsou kupující s ochotou platit 90, 70, 50 a 30 Kč (každý chce jednu jednotku) a prodávající s náklady 20, 40, 60 a 80 Kč (každý může dodat jednu jednotku).
+
+| Kupující (ochota platit, Kč) | 90 | 70 | 50 | 30 |
+|---|---|---|---|---|
+| Prodávající (náklady, Kč) | 20 | 40 | 60 | 80 |
+
+Jaký je největší možný celkový přebytek?
+@ B07 p163-167
+- 60 Kč
+  > Špatně, to je součet nákladů dvou prodávajících (20 + 40), ne přebytek.
+- 90 Kč
+  > Špatně, to by byl celkový přebytek při vyrobených třech jednotkách; třetí jednotka (kupující 50, prodávající 60) má hodnotu pro kupujícího nižší než náklady, a přebytek proto snižuje o 10 Kč.
+- 160 Kč
+  > Špatně, to je součet ochoty platit dvou kupujících (90 + 70); chybí odečtení nákladů prodávajících.
+* 100 Kč
+  > Správně, vyplatí se vyrobit dvě jednotky: (90 − 20) + (70 − 40) = 70 + 30 = 100 Kč. Třetí jednotka by měla hodnotu 50 a náklady 60, tedy −10 Kč.
+
+[single] Benevolentní společenský plánovač zná ochotu platit všech kupujících i náklady všech prodávajících na trhu, který je v rovnováze nabídky a poptávky. Co může pro zvýšení celkového přebytku udělat?
+@ B07 p163, p166-167
+- Nařídit výrobu většího množství, než je rovnovážné.
+  > Špatně, nad rovnovážným množstvím jsou náklady prodávajících vyšší než hodnota pro kupující, takže přebytek klesá.
+- Přesunout spotřebu od kupujících s vysokou ochotou platit ke kupujícím s nízkou.
+  > Špatně, tím by celkový přebytek naopak klesl; neefektivní je právě alokace statku těm, kdo si jej cení méně.
+* Nemůže ho zvýšit ani přesunem spotřeby či výroby, ani změnou množství.
+  > Správně, rovnováha nabídky a poptávky maximalizuje celkový přebytek, takže práce plánovače je jednoduchá: může nechat trh být.
+- Přesunout výrobu od prodávajících s nízkými náklady k prodávajícím s vysokými.
+  > Špatně, to by náklady zvýšilo a celkový přebytek snížilo.
+
+[single] Zakázku na výrobu 100 kusů dostala firma, která je vyrobí za celkem 8 000 Kč, ačkoli by je jiná firma, která zakázku nedostala, zvládla za 6 000 Kč. Co z toho plyne?
+@ B07 p164-165
+- Alokace je efektivní, protože zakázka byla splněna.
+  > Špatně, efektivnost vyžaduje, aby statek vyráběli prodávající s nejnižšími náklady.
+- Alokace je efektivní, pokud cena zakázky kryje náklady dražší firmy.
+  > Špatně, efektivnost nezávisí na ceně; i když dražší firma nevyjde se ztrátou, je alokace neefektivní, protože levnější firma by stejnou hodnotu vyrobila s nižšími náklady.
+- Alokace je neefektivní jen z hlediska rovnosti, z hlediska efektivnosti je v pořádku.
+  > Špatně, jde o efektivnost: celkové náklady nejsou nejnižší možné.
+* Alokace je neefektivní; přesun výroby k levnější firmě sníží náklady a zvýší celkový přebytek.
+  > Správně, úspora 2 000 Kč zvětší celkový přebytek, protože je rozdílem hodnoty pro kupující a nákladů prodávajících.
+
+[single] Který z výroků o efektivnosti a rovnosti trhu je správný?
+@ B07 p165
+- Efektivnost i rovnost jsou objektivní kritéria posuzovaná na čistě pozitivních základech.
+  > Špatně, objektivní je jen efektivnost.
+- Efektivnost se týká spravedlivého rozdělení koláče, rovnost jeho velikosti.
+  > Špatně, je to obráceně: efektivnost se týká velikosti koláče, rovnost jeho rozdělení.
+* Efektivnost se týká velikosti ekonomického koláče a lze ji posoudit pozitivně; rovnost zahrnuje normativní soudy o spravedlivém rozdělení.
+  > Správně, efektivnost se ptá, zda je koláč největší možný, rovnost, zda je spravedlivě rozdělen.
+- Trh, který maximalizuje celkový přebytek, je tím vždy i spravedlivý.
+  > Špatně, maximální celkový přebytek nic neříká o tom, jak je rozdělen mezi kupující a prodávající.
+
+[single] Trh statku je v rovnováze. Vláda nařídí vyrobit o 50 kusů více, než je rovnovážné množství. Co platí o těchto dodatečných kusech?
+@ B07 p166-167
+- Hodnota pro kupující je vyšší než náklady prodávajících, takže celkový přebytek vzroste.
+  > Špatně, to platí pod rovnovážným množstvím, ne nad ním.
+- Hodnota pro kupující se rovná nákladům prodávajících, takže se celkový přebytek nezmění.
+  > Špatně, to platí jen v rovnovážném bodě, u dodatečných kusů nad rovnováhou už ne.
+- Přebytek spotřebitele i výrobce vzrostou, protože se prodává víc.
+  > Špatně, vyšší množství samo o sobě neznamená vyšší přebytek; nad rovnováhou náklady převyšují hodnotu, a celkový přebytek tak klesá.
+* Náklady prodávajících jsou vyšší než hodnota pro kupující, takže celkový přebytek klesne.
+  > Správně, za rovnovážným množstvím je nabídková křivka nad poptávkovou, a každá další jednotka tedy přebytek snižuje.
+
+# -----------------------------------------------------------------------------
+# 7.3 Graf: přebytky v rovnováze
+# -----------------------------------------------------------------------------
+
+[single] Graf ukazuje trh statku. Kolik činí celkový přebytek (přebytek spotřebitele + přebytek výrobce) v rovnováze trhu? Ceny jsou v Kč, množství v kusech.
+
+```graph
+x 0..10 step 2 "množství"
+y 0..20 step 4 "cena"
+line D (0,20) (10,0)
+line S (0,2) (10,12)
+point E (6,8) guides
+area TS "celkový přebytek" (0,20) (6,8) (0,2)
+# check: E on D S
+# check: x(E) = 6
+# check: y(E) = 8
+# check: area(TS) = 54
+```
+@ B07 p165
+- 36 Kč
+  > Špatně, to je jen přebytek spotřebitele (½ · 6 · 12); chybí přebytek výrobce.
+- 18 Kč
+  > Špatně, to je jen přebytek výrobce (½ · 6 · 6); chybí přebytek spotřebitele.
+- 108 Kč
+  > Špatně, plochu trojúhelníku jste spočetli bez poloviny (6 · 18); celková plocha je ½ · 6 · 18.
+* 54 Kč
+  > Správně, rovnováha je v bodě (6; 8). Přebytek spotřebitele je ½ · 6 · (20 − 8) = 36, přebytek výrobce ½ · 6 · (8 − 2) = 18, dohromady 54 Kč.
+
+[single] Na trhu z grafu plánovač omezí množství na 4 kusy místo rovnovážných 6. O kolik klesne celkový přebytek? Ceny jsou v Kč, množství v kusech.
+
+```graph
+x 0..10 step 2 "množství"
+y 0..20 step 4 "cena"
+line D (0,20) (10,0)
+line S (0,2) (10,12)
+point E (6,8) guides
+area L after "ztráta přebytku" (4,12) (6,8) (4,6)
+# check: E on D S
+# check: area(L) = 6
+```
+@ B07 p166-167
+- 3 Kč
+  > Špatně, vzali jste výšku 3 (polovina rozdílu 6) místo celé mezery mezi křivkami při množství 4; ztráta je ½ · 2 · 6.
+- 12 Kč
+  > Špatně, plochu trojúhelníku jste spočetli bez poloviny (2 · 6).
+- 48 Kč
+  > Špatně, to je celkový přebytek, který při množství 4 ještě zbývá, ne jeho pokles.
+* 6 Kč
+  > Správně, při množství 4 je poptávková cena 12 a nabídková 6. Ztráta je trojúhelník o základně 6 (svisle) a výšce 2 (od 4 do 6): ½ · 2 · 6 = 6 Kč. Přebytek klesne z 54 na 48.
+
+# -----------------------------------------------------------------------------
+# 7.4 Tržní selhání
+# -----------------------------------------------------------------------------
+
+[single] Který z následujících případů je příkladem externality?
+@ B07 p169
+- Jediný prodejce na trhu si stanovuje cenu podle libosti.
+  > Špatně, to je tržní síla, druhý příklad tržního selhání, ne externalita.
+- Kupující odmítne koupit statek, protože cena převyšuje jeho ochotu platit.
+  > Špatně, to je běžné chování kupujícího na trhu a žádný vedlejší účinek na třetí osoby se neděje.
+- Cena statku vzroste, protože po něm vzrostla poptávka.
+  > Špatně, to je normální fungování trhu, ne externalita.
+* Továrna znečišťuje řeku a obyvatelé po proudu musejí platit za čištění vody.
+  > Správně, externalita je vedlejší účinek rozhodnutí účastníků trhu dopadající na ty, kdo se trhu neúčastní.
