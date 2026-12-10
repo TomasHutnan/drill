@@ -1,0 +1,134 @@
+title: Graphs demo (not listed)
+decimal: comma
+feedback: immediate
+shuffleAnswers: no
+shuffleQuestions: no
+
+[single] Supply and demand. What is the equilibrium price?
+```graph
+x 0..4 step 1 "množství"
+y 0..12 step 3 "cena"
+grid
+line S (0,2) (4,10)
+line D (0,12) (4,0)
+point E (2,6) guides after
+area after "přebytek spotřebitele" (0,12) (2,6) (0,6)
+area after "přebytek výrobce" (0,6) (2,6) (0,2)
+```
+- 2
+* 6
+- 8
+- 12
+> At E, supply meets demand: quantity 2, price 6.
+> ```graph
+> x 0..4 step 1 "množství"
+> y 0..12 step 3 "cena"
+> line S (0,2) (4,10)
+> line D (0,12) (4,0)
+> line D' (0,14) (4,2) dashed
+> arrow (2.6,4.2) (3.1,4.7)
+> point E' (2.5,7) guides
+> ```
+
+[single] The firm's costs are in the table. At which output is average total cost lowest?
+| Q | TC | ATC |
+|---|---:|---:|
+| 1 | 10 | 10 |
+| 2 | 16 | 8 |
+| 3 | 21 | 7 |
+| 4 | 30 | 7,5 |
+- 1
+- 2
+* 3
+- 4
+  > ATC rises again at Q = 4.
+
+[single] Which panel shows an indifference curve?
+```graph
+panel "(a)"
+x 0..10 step 2 "x"
+y 0..10 step 2 "y"
+curve I1 (1,9) (2.5,4) (5,2) (9,1.1)
+panel "(b)"
+x 0..10 step 2 "Q"
+y 0..10 step 2 "náklady"
+curve ATC (1,9) (3,4.5) (5,3.6) (7,4.2) (9,6.5)
+curve MC (1,6) (3,3) (5,3.6) (7,6.5) (8.5,10)
+point min (5,3.6) guides s
+```
+* (a)
+- (b)
+
+[single] Which graph shows a demand increase (a shift to the right)?
+* (a)
+```graph
+x 0..10 step 2 "Q"
+y 0..10 step 2 "P"
+line D (0,8) (8,0)
+line D' (0,10) (10,0) dashed
+arrow (3,5) (4.5,5)
+```
+  > Both curves slope down and D' lies to the right of D.
+- (b)
+```graph
+x 0..10 step 2 "Q"
+y 0..10 step 2 "P"
+line D (0,10) (10,0)
+line D' (0,8) (8,0) dashed
+arrow (4.5,5) (3,5)
+```
+  > D' lies to the left: demand fell.
+- (c)
+```graph
+x 0..10 step 2 "Q"
+y 0..10 step 2 "P"
+line S (0,2) (8,10)
+line S' (2,2) (10,10) dashed
+arrow (4,6) (5.5,6)
+```
+  > These are supply curves.
+- (d)
+```graph
+x 0..10 step 2 "Q"
+y 0..10 step 2 "P"
+line D (0,8) (8,0)
+point A (2,6)
+point B (5,3)
+arrow (2.4,5.6) (4.6,3.4)
+```
+  > A movement along the demand curve, not a shift.
+
+[click] A per-unit tax is levied. Click the deadweight loss.
+```graph
+x 0..4 step 1 "množství"
+y 0..12 step 3 "cena"
+line S (0,2) (4,10)
+line D (0,12) (4,0)
+point A (1,9) guides
+point B (1,4) guides
+region R1 (0,9) (1,9) (1,4) (0,4)
+region R2 (1,9) (2,6) (1,4)
+region R3 (0,12) (1,9) (0,9)
+# check: area(R2) = 2.5
+# check: area(R1) = 5
+```
+* R2 Ztráta mrtvé váhy
+  > The trades between Q = 1 and Q = 2 that the tax prevents.
+- R1 Daňový příjem
+- R3 Přebytek spotřebitele
+
+[click] Click the equilibrium point and the point where demand meets the vertical axis.
+```graph
+x 0..4 step 1 "Q"
+y 0..12 step 3 "P"
+line S (0,2) (4,10)
+line D (0,12) (4,0)
+target E (2,6)
+target T (0,12)
+target X (3,8)
+# check: E on S D
+# check: X on S
+```
+* E Rovnováha
+* T Průsečík poptávky s osou ceny
+- X Bod na křivce nabídky

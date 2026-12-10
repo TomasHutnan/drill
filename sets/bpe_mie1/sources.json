@@ -1,0 +1,94 @@
+{
+  "B01": {
+    "title": "Mankiw, Zásady ekonomie, kap. 1 – Deset principů ekonomie",
+    "kind": "book"
+  },
+  "B02": {
+    "title": "Mankiw, Zásady ekonomie, kap. 2 – Myslet jako ekonom",
+    "kind": "book"
+  },
+  "B03": {
+    "title": "Mankiw, Zásady ekonomie, kap. 3 – Vzájemná závislost a prospěch z obchodu",
+    "kind": "book"
+  },
+  "B04": {
+    "title": "Mankiw, Zásady ekonomie, kap. 4 – Tržní síly nabídky a poptávky",
+    "kind": "book"
+  },
+  "B05": {
+    "title": "Mankiw, Zásady ekonomie, kap. 5 – Elasticita a její aplikace",
+    "kind": "book"
+  },
+  "B06": {
+    "title": "Mankiw, Zásady ekonomie, kap. 6 – Nabídka, poptávka a vládní politiky",
+    "kind": "book"
+  },
+  "B07": {
+    "title": "Mankiw, Zásady ekonomie, kap. 7 – Spotřebitelé, výrobci a efektivnost trhů",
+    "kind": "book"
+  },
+  "B08": {
+    "title": "Mankiw, Zásady ekonomie, kap. 8 – Aplikace: Náklady zdanění",
+    "kind": "book"
+  },
+  "B09": {
+    "title": "Mankiw, Zásady ekonomie, kap. 9 – Aplikace: Mezinárodní obchod",
+    "kind": "book"
+  },
+  "B10": {
+    "title": "Mankiw, Zásady ekonomie, kap. 10 – Externality",
+    "kind": "book"
+  },
+  "B11": {
+    "title": "Mankiw, Zásady ekonomie, kap. 11 – Veřejné statky a společné zdroje",
+    "kind": "book"
+  },
+  "B12": {
+    "title": "Mankiw, Zásady ekonomie, kap. 12 – Konstrukce daňové soustavy",
+    "kind": "book"
+  },
+  "B13": {
+    "title": "Mankiw, Zásady ekonomie, kap. 13 – Výrobní náklady",
+    "kind": "book"
+  },
+  "B14": {
+    "title": "Mankiw, Zásady ekonomie, kap. 14 – Firmy na dokonale konkurenčních trzích",
+    "kind": "book"
+  },
+  "B15": {
+    "title": "Mankiw, Zásady ekonomie, kap. 15 – Monopol",
+    "kind": "book"
+  },
+  "B16": {
+    "title": "Mankiw, Zásady ekonomie, kap. 16 – Oligopol",
+    "kind": "book"
+  },
+  "B17": {
+    "title": "Mankiw, Zásady ekonomie, kap. 17 – Monopolistická konkurence",
+    "kind": "book"
+  },
+  "B18": {
+    "title": "Mankiw, Zásady ekonomie, kap. 18 – Trhy výrobních faktorů",
+    "kind": "book"
+  },
+  "B19": {
+    "title": "Mankiw, Zásady ekonomie, kap. 19 – Výdělky a diskriminace",
+    "kind": "book"
+  },
+  "B20": {
+    "title": "Mankiw, Zásady ekonomie, kap. 20 – Rozdělování důchodu",
+    "kind": "book"
+  },
+  "B21": {
+    "title": "Mankiw, Zásady ekonomie, kap. 21 – Teorie spotřebitelské volby",
+    "kind": "book"
+  },
+  "V1": {
+    "title": "Vzorový písemný test 1 (oficiální)",
+    "kind": "official"
+  },
+  "V2": {
+    "title": "Vzorový písemný test 2 (oficiální)",
+    "kind": "official"
+  }
+}

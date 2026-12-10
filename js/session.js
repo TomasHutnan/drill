@@ -14,6 +14,7 @@ export const DEFAULTS = {
   penalty: 0,
   floor: false,
   confidence: true,
+  style: 'all',
 };
 
 export function shuffle(list) {
@@ -33,24 +34,38 @@ function scramble(list) {
   return result;
 }
 
-// The questions of the chosen parts (files) of a multi-file set; all of them when none are chosen.
-export const inParts = (set, parts) =>
-  set.parts && parts ? set.questions.filter((q) => parts.includes(q.part)) : set.questions;
+// Interactive questions need the app: a [click] question or one with graphs as options.
+// Everything else could appear on a paper exam ("exam style").
+export const isInteractive = (q) => q.type === 'click' || !!q.optionGraphs;
+
+export const STYLES = ['all', 'exam', 'interactive'];
+
+// True when a set has both styles, so the style filter is worth showing.
+export const hasBothStyles = (questions) => questions.some(isInteractive) && !questions.every(isInteractive);
+
+// The questions of the chosen parts (files) of a multi-file set (all of them when none are chosen),
+// in the chosen style.
+export function inParts(set, parts, style = 'all') {
+  const questions = set.parts && parts ? set.questions.filter((q) => parts.includes(q.part)) : set.questions;
+  if (style === 'exam') return questions.filter((q) => !isInteractive(q));
+  if (style === 'interactive') return questions.filter(isInteractive);
+  return questions;
+}
 
 // Exam dates belong to a course; a set outside a course has its own.
 export const examKey = (set) => set.course?.id ?? set.id;
 
-export function mistakes(set, attempts, parts) {
+export function mistakes(set, attempts, parts, style) {
   const stats = questionStats(attempts);
-  return inParts(set, parts).filter((q) => isMistake(stats.get(q.id)));
+  return inParts(set, parts, style).filter((q) => isMistake(stats.get(q.id)));
 }
 
 // pool: all | wrong (last answer not correct) | due (spaced repetition) | new (never answered).
 // Due questions are taken most urgent first, so a question count keeps the urgent ones.
 export function createSession(set, cfg, attempts, { exam = null, today = dayOf(Date.now()) } = {}) {
-  const questions = inParts(set, cfg.parts);
+  const questions = inParts(set, cfg.parts, cfg.style);
   let pool;
-  if (cfg.pool === 'wrong') pool = mistakes(set, attempts, cfg.parts);
+  if (cfg.pool === 'wrong') pool = mistakes(set, attempts, cfg.parts, cfg.style);
   else if (cfg.pool === 'due') pool = dueQuestions(questions, reviewState(attempts, exam), today);
   else if (cfg.pool === 'new') pool = newQuestions(questions, reviewState(attempts, exam));
   else pool = questions;
@@ -64,7 +79,7 @@ export function createSession(set, cfg, attempts, { exam = null, today = dayOf(D
 
   const items = pool.map((q) => {
     const indices = q.options.map((_, i) => i);
-    const opts = q.type === 'order' ? scramble(indices) : cfg.shuffleAnswers ? shuffle(indices) : indices;
+    const opts = q.type === 'order' ? scramble(indices) : cfg.shuffleAnswers && q.type !== 'click' ? shuffle(indices) : indices;
     return { id: q.id, opts, answer: null, checked: false };
   });
   return { setId: set.id, cfg, items, pos: 0, left: cfg.time || null, paused: false };

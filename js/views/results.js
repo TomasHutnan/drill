@@ -6,11 +6,13 @@ import { createSession, mistakes } from '../session.js';
 import { getSet } from '../sets.js';
 import { attemptsOf } from '../store.js';
 import { exportPanel } from './exportPanel.js';
+import { renderGraph } from './graphView.js';
+import { rich } from './rich.js';
 import { sourceNote } from './sourceNote.js';
 import { startQuiz } from './quiz.js';
 
 // Notes of the options this answer got wrong: wrongly ticked or wrongly left out.
-function missedNotes(q, item) {
+function missedNotes(q, item, set) {
   if (q.type === 'order' || !q.notes?.length) return null;
   const chosen = item.answer ?? [];
   const missed = q.options
@@ -20,7 +22,21 @@ function missedNotes(q, item) {
   return h(
     'ul',
     { class: 'option-notes' },
-    missed.map((i) => h('li', null, h('strong', null, q.options[i]), ' – ', h('span', { class: 'text' }, q.notes[i]))),
+    missed.map((i) => h('li', null, h('strong', null, q.options[i]), ' – ', rich(q.notes[i], { tag: 'span', context: { checked: true, decimal: set.options.decimal } }))),
+  );
+}
+
+// For graph options: the chosen and the correct graphs, captioned, so "(b)" means something here.
+function optionGraphs(q, item, set) {
+  if (!q.optionGraphs) return null;
+  const shown = q.options.map((_, i) => i).filter((i) => q.optionGraphs[i] != null && (q.correct.includes(i) || item.answer?.includes(i)));
+  return h(
+    'div',
+    { class: 'review-graphs' },
+    shown.map((i) => {
+      const role = [q.correct.includes(i) && t('col.correct'), item.answer?.includes(i) && t('col.answer')].filter(Boolean).join(' · ');
+      return renderGraph(q.optionGraphs[i].split('\n'), { checked: true, decimal: set.options.decimal, caption: `${q.options[i]} – ${role}` });
+    }),
   );
 }
 
@@ -35,12 +51,13 @@ function reviewItem(q, item, set) {
       item.confidence && ` · ${t(`conf.${item.confidence}`)}`,
     ),
     isSureWrong(item) && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
-    h('p', { class: 'text' }, h('strong', null, q.text)),
+    h('div', { class: 'review-question' }, rich(q.text, { context: { checked: true, decimal: set.options.decimal } })),
     item.status !== 'correct' &&
       h('p', null, `${t('col.answer')}: ${answerText(q, item.answer) || t('status.skipped')}`),
     item.status !== 'correct' && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
-    item.status !== 'correct' && missedNotes(q, item),
-    q.explanation && h('p', { class: 'muted text' }, q.explanation),
+    item.status !== 'correct' && optionGraphs(q, item, set),
+    item.status !== 'correct' && missedNotes(q, item, set),
+    q.explanation && h('div', { class: 'muted' }, rich(q.explanation, { context: { checked: true, decimal: set.options.decimal } })),
     sourceNote(q, set),
   );
 }
@@ -69,7 +86,7 @@ export function resultsView(setId, attemptId) {
   }
 
   const count = (status) => attempt.items.filter((item) => item.status === status).length;
-  const hasMistakes = mistakes(set, attempts, attempt.cfg.parts).length > 0;
+  const hasMistakes = mistakes(set, attempts, attempt.cfg.parts, attempt.cfg.style).length > 0;
   const known = attempt.items.filter((item) => set.byId.has(item.id));
   const retryMistakes = () => {
     const cfg = { ...attempt.cfg, pool: 'wrong', count: 0 };

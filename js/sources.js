@@ -27,6 +27,8 @@ export function sourceText({ doc, loc }, catalogue, t) {
   return loc ? `${title}, ${locationText(loc, t)}` : title;
 }
 
-// True when every source is a book: such questions are marked, since lectures are the primary source.
-export const bookOnly = (sources, catalogue) =>
-  sources.length > 0 && sources.every(({ doc }) => catalogue?.[doc]?.kind === 'book');
+// True when every source is a book: such questions are marked, since lectures are the primary
+// source. A course whose primary source is the book (`"primary": "book"` in sets/index.json)
+// never marks them.
+export const bookOnly = (sources, catalogue, primary) =>
+  primary !== 'book' && sources.length > 0 && sources.every(({ doc }) => catalogue?.[doc]?.kind === 'book');

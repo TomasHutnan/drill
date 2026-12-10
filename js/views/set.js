@@ -2,7 +2,7 @@ import { check, field, h, select } from '../dom.js';
 import { percent } from '../grading.js';
 import { formatDate, t } from '../i18n.js';
 import { dayOf, daysBetween, formatDay, isDay, reviewState, scheduleSummary } from '../review.js';
-import { DEFAULTS, createSession, examKey, inParts, mistakes } from '../session.js';
+import { DEFAULTS, STYLES, createSession, examKey, hasBothStyles, inParts, mistakes } from '../session.js';
 import { deleteImported, getSet } from '../sets.js';
 import { attemptsOf, clearAttempts, examOf, load, save, setExam } from '../store.js';
 import { exportPanel } from './exportPanel.js';
@@ -17,7 +17,7 @@ function readOptions(form) {
   for (const [key, fallback] of Object.entries(DEFAULTS)) {
     if (typeof fallback === 'boolean') cfg[key] = data.has(key);
     else if (typeof fallback === 'number') cfg[key] = Math.max(0, Number(data.get(key)) || 0);
-    else cfg[key] = data.get(key);
+    else cfg[key] = data.get(key) ?? fallback;
   }
   return cfg;
 }
@@ -63,7 +63,8 @@ const refresh = () => dispatchEvent(new HashChangeEvent('hashchange'));
 function savedOptions(set) {
   const saved = load('options', {})[set.id];
   const chosen = set.parts && saved?.parts?.filter((file) => set.parts.some((part) => part.file === file));
-  return { saved, chosen: chosen?.length ? chosen : null };
+  const style = hasBothStyles(set.questions) && STYLES.includes(saved?.style) ? saved.style : 'all';
+  return { saved, chosen: chosen?.length ? chosen : null, style };
 }
 
 // Exam date, today's spaced-repetition counts and one-click review sessions, for the chosen topics.
@@ -73,8 +74,8 @@ function schedule(set, attempts, summary) {
   const today = dayOf(Date.now());
   const left = exam && daysBetween(today, exam);
   const start = (pool) => {
-    const { saved, chosen } = savedOptions(set);
-    const cfg = { ...DEFAULTS, ...set.options, ...saved, parts: set.parts ? chosen ?? undefined : undefined, pool };
+    const { saved, chosen, style } = savedOptions(set);
+    const cfg = { ...DEFAULTS, ...set.options, ...saved, parts: set.parts ? chosen ?? undefined : undefined, style, pool };
     startQuiz(createSession(set, cfg, attempts, { exam }));
   };
   const date = h('input', {
@@ -123,8 +124,8 @@ const examText = (left) => (left > 0 ? t('sched.daysLeft', { n: left }) : left =
 // summary: for the saved topics (picks the default pool); whole: for the whole set (enables pools,
 // since the topics can still change in the form).
 function optionsForm(set, attempts, summary, whole) {
-  const { saved, chosen } = savedOptions(set);
-  const cfg = { ...DEFAULTS, ...set.options, ...saved, pool: summary.due ? 'due' : 'all' };
+  const { saved, chosen, style } = savedOptions(set);
+  const cfg = { ...DEFAULTS, ...set.options, ...saved, style, pool: summary.due ? 'due' : 'all' };
   const hasMistakes = mistakes(set, attempts).length > 0;
   return h(
     'form',
@@ -150,6 +151,11 @@ function optionsForm(set, attempts, summary, whole) {
     h(
       'div',
       { class: 'fields' },
+      hasBothStyles(set.questions) &&
+        field(
+          t('setup.style'),
+          select('style', cfg.style, STYLES.map((value) => [value, t(`setup.style.${value}`)])),
+        ),
       field(
         t('setup.pool'),
         select('pool', cfg.pool, [
@@ -239,11 +245,11 @@ export function setView(id) {
     return null;
   }
   const attempts = attemptsOf(id);
-  const { chosen } = savedOptions(set);
+  const { chosen, style } = savedOptions(set);
   const state = reviewState(attempts, examOf(examKey(set)));
   const today = dayOf(Date.now());
-  const summary = scheduleSummary(inParts(set, chosen ?? undefined), state, today);
-  const whole = chosen ? scheduleSummary(set.questions, state, today) : summary;
+  const summary = scheduleSummary(inParts(set, chosen ?? undefined, style), state, today);
+  const whole = chosen || style !== 'all' ? scheduleSummary(set.questions, state, today) : summary;
   return h(
     'div',
     { class: 'stack' },

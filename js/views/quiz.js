@@ -1,11 +1,14 @@
 import { cls, h } from '../dom.js';
 import { answerText } from '../export.js';
-import { grade, round } from '../grading.js';
+import { choiceType, grade, round } from '../grading.js';
 import { t } from '../i18n.js';
 import { CONFIDENCE } from '../review.js';
 import { finishSession } from '../session.js';
 import { getSet } from '../sets.js';
 import { addAttempt, load, remove, save } from '../store.js';
+import { clickLayer, clickResults } from './clickGraph.js';
+import { renderGraph } from './graphView.js';
+import { rich } from './rich.js';
 import { sourceNote } from './sourceNote.js';
 
 let justStarted = false;
@@ -27,7 +30,7 @@ export function startQuiz(session) {
 }
 
 // With a note under every option, the highlighted options already show the correct answer.
-const allNoted = (q) => q.type !== 'order' && q.options.every((_, i) => q.notes?.[i]);
+const allNoted = (q) => q.type !== 'order' && (q.type === 'click' || q.options.every((_, i) => q.notes?.[i]));
 
 const clock = (seconds) => {
   const whole = Math.ceil(seconds);
@@ -94,13 +97,28 @@ export function quizView() {
 
   function pick(option, selected) {
     const item = current();
-    if (question().type !== 'single') {
+    if (choiceType(question()) !== 'single') {
       const answer = (item.answer ?? []).filter((other) => other !== option);
       item.answer = selected ? [...answer, option] : answer;
     } else {
       item.answer = [option];
     }
     persist();
+  }
+
+  // [click]: the graph is redrawn to show the choice, and focus returns to the clicked target.
+  function pickTarget(option, selected, target) {
+    pick(option, selected);
+    draw();
+    root.querySelector(`.click-target[data-target="${CSS.escape(target)}"]`)?.focus();
+  }
+
+  function clickPanel() {
+    const item = current();
+    const q = question();
+    const context = { checked: true, decimal: set.options.decimal };
+    if (!item.checked) return h('p', { class: 'click-hint' }, t(q.correct.length > 1 ? 'click.hintMany' : 'click.hintOne', { n: q.correct.length }));
+    return clickResults(q, item, mark, (option) => q.notes?.[option] && h('div', { class: 'option-note' }, rich(q.notes[option], { context })), choiceType(q) === 'multi');
   }
 
   function setOrder(order) {
@@ -151,30 +169,44 @@ export function quizView() {
   function choiceList() {
     const item = current();
     const q = question();
+    const context = { checked: true, decimal: set.options.decimal };
+    const graphs = !!q.optionGraphs;
     return h(
       'div',
-      { class: 'options' },
+      { class: cls('options', graphs && 'graph-options') },
       item.opts.map((option) => {
         const chosen = !!item.answer?.includes(option);
         const right = q.correct.includes(option);
         const missed = item.checked && right && !chosen && q.type !== 'single';
+        const state = cls('option', item.checked && right && 'correct', missed && 'missed', item.checked && chosen && !right && 'wrong');
+        const input = h('input', {
+          type: q.type === 'single' ? 'radio' : 'checkbox',
+          name: 'answer',
+          checked: chosen,
+          disabled: item.checked,
+          onChange: (event) => pick(option, event.target.checked),
+        });
+        const note = item.checked && q.notes?.[option] && h('div', { class: 'option-note' }, rich(q.notes[option], { context }));
+        const verdict = item.checked && (right || chosen) && mark(right, missed);
+        const graph = q.optionGraphs?.[option];
+        if (graphs) {
+          // The graph is outside the label (a figure is not phrasing content); clicking it picks the option.
+          const figure = graph != null && renderGraph(graph.split('\n'), { checked: item.checked, decimal: set.options.decimal });
+          figure?.querySelector('svg')?.addEventListener('click', () => !item.checked && input.click());
+          return h(
+            'div',
+            { class: cls(state, 'graph-option') },
+            h('label', { class: 'graph-option-head' }, input, h('span', { class: 'option-label' }, q.options[option]), verdict),
+            figure,
+            note,
+          );
+        }
         return h(
           'label',
-          { class: cls('option', item.checked && right && 'correct', missed && 'missed', item.checked && chosen && !right && 'wrong') },
-          h('input', {
-            type: q.type === 'single' ? 'radio' : 'checkbox',
-            name: 'answer',
-            checked: chosen,
-            disabled: item.checked,
-            onChange: (event) => pick(option, event.target.checked),
-          }),
-          h(
-            'span',
-            { class: 'option-text' },
-            h('span', { class: 'option-label' }, q.options[option]),
-            item.checked && q.notes?.[option] && h('small', { class: 'option-note text' }, q.notes[option]),
-          ),
-          item.checked && (right || chosen) && mark(right, missed),
+          { class: state },
+          input,
+          h('span', { class: 'option-text' }, h('span', { class: 'option-label' }, q.options[option]), note),
+          verdict,
         );
       }),
     );
@@ -263,7 +295,7 @@ export function quizView() {
       h('strong', null, `${t(`status.${status}`)} (${round(earned)} / ${round(max)})`),
       sureWrong && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
       status !== 'correct' && !allNoted(q) && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
-      q.explanation && h('p', { class: 'text' }, q.explanation),
+      rich(q.explanation, { context: { checked: true, decimal: set.options.decimal } }),
       sourceNote(q, set),
     );
   }
@@ -278,8 +310,18 @@ export function quizView() {
       h(
         'div',
         { class: 'card-body stack' },
-        h('h2', { class: 'text' }, q.text),
-        q.type === 'order' ? orderList() : choiceList(),
+        h(
+          'div',
+          { class: 'question-text' },
+          rich(q.text, {
+            context: {
+              checked: item.checked,
+              decimal: set.options.decimal,
+              extra: q.type === 'click' ? clickLayer(q, item, pickTarget, choiceType(q) === 'multi') : undefined,
+            },
+          }),
+        ),
+        q.type === 'order' ? orderList() : q.type === 'click' ? clickPanel() : choiceList(),
         s.cfg.confidence && !item.checked && confidencePicker(),
         item.checked && feedback(),
       ),

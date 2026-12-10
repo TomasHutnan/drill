@@ -1,5 +1,6 @@
 // Builds exportable tables from results and serializes them to each file format.
 import { isMistake, percent, questionStats, round } from './grading.js';
+import { plainText } from './rich.js';
 
 export const SCOPES = ['wrong', 'all'];
 export const DETAILS = ['numbers', 'questions', 'full'];
@@ -15,7 +16,7 @@ function attemptRows(set, attempt, scope, t) {
       const q = set.byId.get(item.id);
       return {
         number: q.number,
-        question: q.text,
+        question: plainText(q.text, t('rich.graph')),
         result: t(`status.${item.status}`),
         answer: answerText(q, item.answer),
         correct: answerText(q, q.correct),
@@ -32,7 +33,7 @@ function overallRows(set, attempts, scope, t) {
       const { seen = 0, right = 0, last } = stats.get(q.id) ?? {};
       return {
         number: q.number,
-        question: q.text,
+        question: plainText(q.text, t('rich.graph')),
         seen,
         right,
         rate: `${percent(right, seen)}%`,

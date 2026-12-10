@@ -41,6 +41,42 @@
         "pb007/modelling/M07-streaming-subscription.txt",
         "pb007/modelling/M08-washing-machine.txt"
       ]
+    },
+    {
+      "id": "bpe_mie1",
+      "title": "BPE_MIE1 Mikroekonomie 1",
+      "semester": "Podzim 2026",
+      "primary": "book",
+      "draft": true,
+      "sets": [
+        {
+          "id": "bpe_mie1/exam",
+          "title": "BPE_MIE1 Mikroekonomie 1 – procvičování ke zkoušce",
+          "files": [
+            "bpe_mie1/K01.txt",
+            "bpe_mie1/K02.txt",
+            "bpe_mie1/K03.txt",
+            "bpe_mie1/K04.txt",
+            "bpe_mie1/K05.txt",
+            "bpe_mie1/K06.txt",
+            "bpe_mie1/K07.txt",
+            "bpe_mie1/K08.txt",
+            "bpe_mie1/K09.txt",
+            "bpe_mie1/K10.txt",
+            "bpe_mie1/K11.txt",
+            "bpe_mie1/K12.txt",
+            "bpe_mie1/K13.txt",
+            "bpe_mie1/K14.txt",
+            "bpe_mie1/K15.txt",
+            "bpe_mie1/K16.txt",
+            "bpe_mie1/K17.txt",
+            "bpe_mie1/K18.txt",
+            "bpe_mie1/K19.txt",
+            "bpe_mie1/K20.txt",
+            "bpe_mie1/K21.txt"
+          ]
+        }
+      ]
     }
   ]
 }

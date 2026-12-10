@@ -1,0 +1,9 @@
+title: Kap. 2 – Myslet jako ekonom
+tags: Mikroekonomie
+mode: question
+points: 1
+penalty: 0
+decimal: comma
+
+# Otázky ke kapitole 2 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
+# (tištěné číslo), např. `@ B02 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.

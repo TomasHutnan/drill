@@ -1,10 +1,16 @@
 // Parses the plain-text question format documented in README.md.
+import { parseGraph } from './graph.js';
+import { splitRich } from './rich.js';
 
-const HEADER = /^\[(single|multi|order|exact|sum)\]\s*(.*)$/i;
+const HEADER = /^\[(single|multi|order|exact|sum|click)\]\s*(.*)$/i;
 const OPTION = /^([-*])\s+(.+)$/;
 const EXPLANATION = /^>\s*(.*)$/;
 const SOURCE = /^@\s+(\S+)(?:\s+(.+))?$/;
 const METADATA = /^(\w+):\s*(.+)$/;
+// A fenced block (```graph, ```, …): its lines are read as they are, so `- `, `#`, `>` or `@`
+// inside it is not an option, comment, explanation or source.
+const FENCE_OPEN = /^```\s*([\w-]*)\s*$/;
+const FENCE_CLOSE = /^```\s*$/;
 
 // Settings a set file may preset in its metadata: a value type or the allowed values.
 const OPTIONS = {
@@ -18,6 +24,7 @@ const OPTIONS = {
   penalty: 'number',
   feedback: ['end', 'immediate'],
   mode: ['question', 'answer'],
+  decimal: ['dot', 'comma'],
 };
 const BOOLEANS = { __proto__: null, yes: true, true: true, no: false, false: false };
 
@@ -43,16 +50,59 @@ function validate(q) {
   if (q.type === 'single' && q.correct.length !== 1) return 'err.single';
   if (['multi', 'exact', 'sum'].includes(q.type) && !q.correct.length) return 'err.multi';
   if (q.type === 'order' && q.correct.length) return 'err.order';
+  if (q.type === 'click') return validateClick(q);
+}
+
+// A [click] question's options name targets (`region` or `target`) of the graph in its text:
+// `* R2 Deadweight loss` -> option text "Deadweight loss", target "R2".
+function validateClick(q) {
+  if (!q.correct.length) return 'err.multi';
+  const graph = splitRich(q.text).find((block) => block.type === 'block' && block.lang === 'graph');
+  if (!graph) return 'err.clickGraph';
+  const names = new Set(
+    parseGraph(graph.lines).panels.flatMap((panel) => panel.items.filter((i) => i.kind === 'region' || i.kind === 'target').map((i) => i.name)),
+  );
+  if (q.targets.some((name) => !names.has(name))) return 'err.clickTarget';
+  if (new Set(q.targets).size !== q.targets.length) return 'err.clickTarget';
 }
 
 export function parseSet(text) {
   const set = { title: '', tags: [], options: {}, questions: [], errors: [] };
   const fail = (line, code) => set.errors.push({ line, code });
   let q = null;
+  let block = null;
+
+  // A block before the first answer belongs to the question text; a ```graph block right after
+  // an option line (before its notes) is that option's graph.
+  function closeBlock() {
+    const { lang, lines, target } = block;
+    if (target === 'text') q.text = [q.text, ['```' + lang, ...lines, '```'].join('\n')].filter(Boolean).join('\n');
+    else if (typeof target === 'number') {
+      q.optionGraphs ??= [];
+      q.optionGraphs[target] = lines.join('\n');
+      q.noteFor = target;
+    }
+    block = null;
+  }
 
   text.split(/\r?\n/).forEach((raw, index) => {
     const line = raw.trim();
     const no = index + 1;
+    if (block) {
+      if (FENCE_CLOSE.test(line)) closeBlock();
+      else block.lines.push(line);
+      return;
+    }
+    const fence = q && line.match(FENCE_OPEN);
+    if (fence) {
+      const option = q.type !== 'click' && q.noteFor !== undefined && q.notes[q.noteFor] === undefined && fence[1] === 'graph' ? q.noteFor : null;
+      const target = !q.options.length ? 'text' : option ?? 'none';
+      if (target === 'none') fail(no, 'err.unexpected');
+      if (option !== null && q.optionGraphs?.[option] !== undefined) fail(no, 'err.unexpected');
+      block = { lang: fence[1], lines: [], target, line: no };
+      q.noteFor = undefined;
+      return;
+    }
     if (!line || line.startsWith('#')) return;
 
     const header = line.match(HEADER);
@@ -92,7 +142,11 @@ export function parseSet(text) {
     if (option) {
       if (option[1] === '*') q.correct.push(q.options.length);
       q.noteFor = q.options.length;
-      q.options.push(option[2]);
+      if (q.type === 'click') {
+        const [, target, label] = option[2].match(/^(\S+)\s*(.*)$/);
+        q.targets = [...(q.targets ?? []), target];
+        q.options.push(label || target);
+      } else q.options.push(option[2]);
     } else if (explanation && noteFor !== undefined && /^\s/.test(raw)) {
       q.notes[noteFor] = [q.notes[noteFor], explanation[1]].filter(Boolean).join('\n');
       q.noteFor = noteFor;
@@ -105,13 +159,22 @@ export function parseSet(text) {
     }
   });
 
+  if (block) {
+    fail(block.line, 'err.unclosedBlock');
+    block = null;
+  }
+
   set.questions.forEach((question, index) => {
     delete question.noteFor;
     const error = validate(question);
     if (error) fail(question.line, error);
     if (question.type === 'order') question.correct = question.options.map((_, i) => i);
     question.number = index + 1;
-    question.id = hash(JSON.stringify([question.type, question.text, question.options, question.correct]));
+    // Option graphs are part of the question; without them the id stays as it always was.
+    const key = [question.type, question.text, question.options, question.correct];
+    if (question.optionGraphs) key.push(question.options.map((_, i) => question.optionGraphs[i] ?? null));
+    if (question.targets) key.push(question.targets);
+    question.id = hash(JSON.stringify(key));
   });
   if (!set.questions.length) fail(1, 'err.noQuestions');
   set.errors.sort((a, b) => a.line - b.line);
