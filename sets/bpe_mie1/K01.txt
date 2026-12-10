@@ -7,3 +7,129 @@ decimal: comma
 
 # Otázky ke kapitole 1 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B01 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 1.1 Jak se lidé rozhodují
+# -----------------------------------------------------------------------------
+
+[single] Vláda zvažuje výrazné zvýšení daně z příjmu bohatších občanů, z jejíhož výnosu by financovala vyšší sociální dávky. Který z následujících popisů nejlépe odpovídá volbě mezi efektivností a rovností?
+@ B01 p32-33
+- Rovnější rozdělení koláče vždy zvětší i jeho velikost, protože chudší občané začnou více pracovat.
+  > Špatně, přerozdělování obvykle oslabuje pracovní pobídky, takže koláč spíše zmenšuje.
+* Přerozdělování může zlepšit rozdělení ekonomického koláče, ale snížením odměny za práci jej může zároveň zmenšit.
+  > Správně, rovnost (rozdělení koláče) se tu získává na úkor efektivnosti (velikosti koláče), proto jde o volbu mezi dvěma cíli.
+- Efektivnost popisuje spravedlivé rozdělení koláče a rovnost jeho velikost, proto se oba cíle vzájemně nevylučují.
+  > Špatně, pojmy jsou zaměněny: efektivnost je velikost koláče, rovnost je jeho rozdělení.
+- Pokud je ekonomika efektivní, je podle definice i rovná, takže zde žádná volba nevzniká.
+  > Špatně, efektivní ekonomika může mít velmi nerovné rozdělení; oba cíle jsou odlišné a mohou si odporovat.
+
+[single] Studentka se rozhoduje, zda stráví příští rok na jednoletém kurzu. Školné je 30 000 Kč, učebnice 5 000 Kč. Bydlení a stravu by platila ve stejné výši (60 000 Kč za rok) i bez kurzu. Pokud by kurz nestudovala, pracovala by za čistou mzdu 240 000 Kč za rok. Jaké jsou náklady příležitosti studia kurzu?
+@ B01 p33
+* 275 000 Kč
+  > Správně, 30 000 + 5 000 + 240 000. Školné, učebnice a ušlá mzda jsou cena kurzu; bydlení a strava by byly stejné i bez něj.
+- 335 000 Kč
+  > Špatně, chybně se přičetlo i bydlení a strava (60 000 Kč), které by studentka platila v každém případě.
+- 35 000 Kč
+  > Špatně, to jsou jen přímé platby (školné a učebnice); chybí ušlá mzda, tedy největší položka.
+- 240 000 Kč
+  > Špatně, to je jen ušlá mzda; do nákladů příležitosti patří i školné a učebnice.
+
+# -----------------------------------------------------------------------------
+# 1.2 Mezní veličiny a pobídky
+# -----------------------------------------------------------------------------
+
+[single] Autobus odjíždí na linku se 40 místy. Celý jízdní provoz (palivo, řidič) stojí 2 400 Kč bez ohledu na počet cestujících, takže průměrné náklady jsou při plném autobusu 60 Kč na místo. Před odjezdem zůstalo 5 míst volných. Dodatečný cestující by dopravce stál jen 8 Kč (drobné občerstvení) a nabízí za jízdenku 35 Kč. O kolik se změní zisk dopravce, když mu jízdenku prodá?
+@ B01 p34
+- Zisk klesne o 25 Kč.
+  > Špatně, 35 − 60 = −25 porovnává cenu s průměrnými náklady; rozhodují však mezní náklady.
+- Zisk vzroste o 35 Kč.
+  > Špatně, to je celá tržba; nezapočetly se dodatečné náklady 8 Kč na cestujícího.
+- Zisk vzroste o 8 Kč.
+  > Špatně, 8 Kč jsou mezní náklady, nikoli změna zisku.
+* Zisk vzroste o 27 Kč.
+  > Správně, mezní přínos 35 Kč minus mezní náklad 8 Kč = 27 Kč. Náklady jízdy (2 400 Kč) vzniknou tak jako tak.
+
+[single] Obec zavede povinnost nosit při jízdě na kole přilbu, aby se snížil počet smrtelných úrazů cyklistů. Která úvaha vychází z principu, že lidé reagují na pobídky?
+@ B01 p34-35
+- Počet úrazů se jistě sníží, protože přilba snižuje následky pádu a chování cyklistů zůstane stejné.
+  > Špatně, tato úvaha počítá jen s přímým dopadem a ignoruje změnu chování.
+- Cyklisté přestanou jezdit, protože přilba zvýší náklady jízdy, a proto nehod určitě ubude.
+  > Špatně, princip nepředpovídá takový jednoznačný výsledek; v knize jde o to, že opatření mění náklady a přínosy opatrné jízdy.
+* Přilba snižuje náklady nehody pro cyklistu, a ten proto může jezdit méně opatrně, takže výsledný dopad na počet úrazů je nejasný.
+  > Správně, přímý efekt (lepší ochrana) se může částečně vyrušit nepřímým (riskantnější jízda), obdobně jako u bezpečnostních pásů.
+- Cyklisté se rozhodují bez ohledu na náklady a přínosy, proto zákon nemůže jejich chování ovlivnit.
+  > Špatně, princip tvrdí opak: lidé porovnávají náklady a přínosy a mění chování, když se změní.
+
+# -----------------------------------------------------------------------------
+# 1.3 Interakce mezi lidmi
+# -----------------------------------------------------------------------------
+
+[single] Dvě sousední země spolu začnou obchodovat. Která z následujících tvrzení odpovídá pátému principu ekonomie?
+@ B01 p36
+- Obchod prospívá pouze produktivnější zemi, druhá země získává jen to, co ztratí první.
+  > Špatně, obchod není hra, kde jedna strana vyhrává na úkor druhé.
+* Díky specializaci na činnosti, které umějí nejlépe, si mohou polepšit obě země.
+  > Správně, obchod umožňuje specializaci a širší nabídku statků za nižší ceny pro obě strany.
+- Země budou na tom lépe, pokud se obchodu vzdají a každá vyrobí vše, co spotřebuje, sama.
+  > Špatně, soběstačnost zbavuje země výhod specializace; podobně jako rodina v izolaci.
+- Obchod prospívá obou zemím jen tehdy, pokud spolu nesoutěží o stejné zákazníky.
+  > Špatně, soutěžení o zákazníky obchodu neubírá na prospěšnosti; kniha zdůrazňuje, že země jsou partneři i soupeři zároveň.
+
+[single] Vláda přikáže, že nájemné za byty nesmí překročit pevný strop, který leží výrazně pod cenou, jakou by určil trh. Jak tento zásah hodnotí princip o neviditelné ruce trhu?
+@ B01 p37
+- Zásah pomáhá neviditelné ruce, protože ceny stanovené vládou lépe odrážejí společenské náklady bytů.
+  > Špatně, uměle stanovená cena brání cenám odrážet hodnotu statku i náklady jeho výroby.
+- Zásah neovlivní alokaci zdrojů, protože domácnosti a firmy se řídí jen svými zájmy, nikoli cenami.
+  > Špatně, rozhodování domácností a firem na trzích je právě cenami vedeno.
+- Zásah je neutrální, protože neviditelná ruka funguje jen tehdy, když na trhu existuje centrální plánovač.
+  > Špatně, neviditelná ruka je princip decentralizovaného trhu, opakem centrálního plánování.
+* Zásah brání cenám přizpůsobovat se nabídce a poptávce, a tím omezuje schopnost trhu koordinovat rozhodnutí domácností a firem.
+  > Správně, přímá cenová regulace deformuje ceny, které jsou nástrojem neviditelné ruky.
+
+[single] Které z následujících situací jsou podle první kapitoly případem selhání trhu (důvodem k zásahu kvůli efektivnosti)? (i) Cukrovar vypouští prach, který poškozuje zdraví obyvatel okolí, a neplatí za to nic. (ii) V odlehlé vesnici prodává pitnou vodu jediný majitel zdroje, který může cenu výrazně ovlivnit. (iii) Špičkový hráč basketbalu vydělává víc než nejlepší šachista, protože diváci jsou ochotni platit za basketbal více.
+@ B01 p37-38
+- pouze (i)
+  > Špatně, (i) je externalita, ale (ii) je tržní síla, tedy druhá hlavní příčina selhání trhu.
+- pouze (ii) a (iii)
+  > Špatně, (iii) není ani externalita, ani tržní síla; je to výsledek odměňování podle ochoty ostatních platit.
+* pouze (i) a (ii)
+  > Správně, (i) je externalita a (ii) tržní síla; rozdílné příjmy v (iii) odrážejí ochotu platit a týkají se spíše rovnosti než selhání trhu.
+- (i), (ii) i (iii)
+  > Špatně, (iii) je důsledek fungování trhu (odměna podle toho, za co lidé platí), nikoli externalita ani tržní síla.
+
+# -----------------------------------------------------------------------------
+# 1.4 Ekonomika jako celek
+# -----------------------------------------------------------------------------
+
+[single] Za 30 let vzrostl průměrný reálný příjem v zemi X čtyřnásobně, zatímco v sousední zemi Y stagnoval. Co podle Mankiwa nejlépe vysvětluje takový rozdíl v životní úrovni?
+@ B01 p38-39
+* Rozdíl v růstu produktivity, tedy množství statků a služeb vyrobených za hodinu práce.
+  > Správně, téměř všechny rozdíly v životní úrovni mezi zeměmi i v čase pramení z rozdílů v produktivitě.
+- Zahraniční konkurence, která v zemi Y snížila příjmy pracovníků.
+  > Špatně, kniha výslovně odmítá, že by zpomalení růstu příjmů způsobovala zahraniční konkurence.
+- Odbory a zákon o minimální mzdě, které v zemi Y brzdily růst.
+  > Špatně, podle učebnice je hlavním určujícím faktorem životní úrovně produktivita; ostatní vlivy jsou druhořadé.
+- Rozdíl v tom, kolik hodin denně lidé v obou zemích pracují.
+  > Špatně, rozhoduje produktivita, tedy výstup na hodinu práce, nikoli počet odpracovaných hodin.
+
+[single] V zemi se ceny po několik let zvyšují o desítky procent měsíčně. Jaká je podle devátého principu ekonomie nejpravděpodobnější příčina takové dlouhodobé vysoké inflace?
+@ B01 p40
+- Příliš vysoká nezaměstnanost, která zvyšuje mzdy a tím ceny.
+  > Špatně, nezaměstnanost se v krátkém období pohybuje opačně než inflace (Phillipsova křivka) a není příčinou trvalé vysoké inflace.
+- Zahraniční obchod, protože dovoz zvyšuje celkovou cenovou hladinu.
+  > Špatně, obchod rozšiřuje nabídku statků za nižší ceny; neřadí se mezi příčiny trvalé inflace.
+* Vláda vytváří příliš mnoho peněz, takže hodnota měny klesá.
+  > Správně, přetrvávající vysoká inflace je téměř vždy důsledkem nadměrného růstu množství peněz.
+- Růst produktivity, který zvyšuje hodnotu vyrobených statků.
+  > Špatně, růst produktivity zvyšuje životní úroveň, ne celkovou cenovou hladinu.
+
+[single] Centrální banka výrazně sníží množství peněz v oběhu. Ceny a mzdy se přizpůsobují pomalu. Co bude podle desátého principu následovat?
+@ B01 p40-41
+- Okamžitě klesnou všechny ceny a nezaměstnanost se nezmění ani v krátkém období.
+  > Špatně, ceny jsou v krátkém období nepružné, takže se nepřizpůsobí okamžitě.
+* Firmy prodají méně a začnou propouštět, takže nezaměstnanost dočasně vzroste, dokud se ceny plně nepřizpůsobí.
+  > Správně, nižší výdaje při nepružných cenách snižují tržby a zaměstnanost; v dlouhém období se mění jen cenová hladina.
+- Nezaměstnanost trvale vzroste, protože snížení množství peněz trvale ovlivní reálnou produkci.
+  > Špatně, efekt na nezaměstnanost je dočasný; v dlouhém období se sníží jen cenová hladina.
+- Inflace i nezaměstnanost se v krátkém období zvýší, protože tyto veličiny se vždy pohybují stejným směrem.
+  > Špatně, Phillipsova křivka popisuje krátkodobou volbu mezi nimi: nižší inflace přichází spolu s vyšší nezaměstnaností.

@@ -7,3 +7,136 @@ decimal: comma
 
 # Otázky ke kapitole 10 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B10 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 10.1 Externality a tržní neefektivnost
+# -----------------------------------------------------------------------------
+
+[single] Papírna vypouští do řeky odpad a poškozuje tím obec pod proudem, která za to nedostává žádnou náhradu. Co platí o křivce společenských nákladů a o množství papíru?
+@ B10 p215-216
+- Křivka společenských nákladů leží pod nabídkou a trh vyrábí méně papíru, než je společensky žádoucí.
+  > Špatně, to by odpovídalo pozitivní externalitě ve výrobě (technologické přelévání), ne škodám pro obec.
+- Křivka společenských nákladů splývá s nabídkou, protože papírna i kupující se dohodli dobrovolně, a trh je proto efektivní.
+  > Špatně, dobrovolnost obchodu mezi kupujícím a prodávajícím nestačí: třetí strana (obec) nese náklady, které se do nabídky nepromítají.
+* Křivka společenských nákladů leží nad nabídkou o velikost externích nákladů a trh vyrábí více papíru, než je společensky žádoucí.
+  > Správně, společenské náklady = soukromé náklady + externí náklady, takže Q_Optimum je menší než Q_Trh.
+- Křivka společenských nákladů leží nad nabídkou a společensky žádoucí množství je větší než tržní.
+  > Špatně, křivka je určena správně, ale závěr je obrácený: posun nákladů nahoru znamená menší optimální množství.
+
+[single] Výroba jedné jednotky zboží stojí firmu soukromé mezní náklady uvedené v tabulce. Každá vyrobená jednotka navíc způsobí sousedům škodu 25 Kč, kterou firma nenese. Poslední sloupec ukazuje, kolik je jednotka zboží ochoten zaplatit kupující.
+
+| Jednotka | Soukromé mezní náklady (Kč) | Ochota kupujícího platit (Kč) |
+|---|---|---|
+| 1. | 10 | 70 |
+| 2. | 20 | 60 |
+| 3. | 30 | 50 |
+| 4. | 45 | 40 |
+| 5. | 60 | 30 |
+
+Kolik jednotek by se mělo vyrobit, aby byl společenský přebytek největší?
+@ B10 p215-216
+- 3 jednotky
+  > Špatně, to je tržní množství (50 ≥ 30 u 3. jednotky, ale 40 < 45 u 4.), které ignoruje externí škodu 25 Kč.
+* 2 jednotky
+  > Správně, společenské náklady jsou 35, 45, 55, 70, 85 Kč. U 2. jednotky 60 ≥ 45, ale u 3. jednotky 50 < 55, takže ji vyrábět nemá smysl.
+- 1 jednotka
+  > Špatně, i 2. jednotka má hodnotu (60 Kč) vyšší než společenské náklady (20 + 25 = 45 Kč), takže se vyplatí vyrobit.
+- 5 jednotek
+  > Špatně, to vznikne porovnáním ochoty platit jen s externí škodou (25 Kč) a bez soukromých nákladů.
+> Tržní množství je 3 jednotky, společensky optimální 2 jednotky.
+
+[single] Co platí při pozitivní externalitě ve spotřebě (například očkování proti nakažlivé nemoci)?
+@ B10 p218-219
+- Křivka společenské hodnoty leží pod poptávkou, se na trhu spotřebuje příliš mnoho a vláda by měla uvalit daň.
+  > Špatně, to je popis negativní externality ve spotřebě.
+* Křivka společenské hodnoty leží nad poptávkou, se na trhu spotřebuje příliš málo a vláda může použít dotaci rovnou externímu přínosu.
+  > Správně, třetí osoby mají z očkování prospěch, který kupující nezohledňuje, takže Q_Optimum je větší než Q_Trh. Dotace rovná externímu přínosu internalizuje externalitu.
+- Křivka společenské hodnoty leží nad poptávkou, se na trhu spotřebuje příliš málo a vláda by měla uvalit daň rovnou externímu přínosu.
+  > Špatně, situace je popsána správně, ale daň by spotřebu ještě snížila a odchylku od optima zvětšila.
+- Křivka společenské hodnoty splývá s poptávkou, protože očkovaný platí za očkování sám, a trh je tedy efektivní.
+  > Špatně, rozhodující není, kdo platí, ale to, zda jsou do rozhodnutí kupujícího zahrnuty i přínosy pro nezúčastněné osoby.
+
+[single] Firma vyvinula novou technologii a ostatní podniky se od ní bez placení naučily zlepšit své postupy. Co z uvedeného platí pro tento případ?
+@ B10 p217-218
+- Trh bude výzkum financovat více, než je společensky žádoucí, a vhodným nástrojem je Pigouova daň.
+  > Špatně, přelévání znalostí je pozitivní externalita, takže trh obvykle investuje do výzkumu méně, ne více.
+- Křivka společenských nákladů leží nad nabídkou, takže optimální množství je menší než tržní.
+  > Špatně, při pozitivní externalitě ve výrobě leží společenské náklady pod nabídkou a Q_Optimum je větší než Q_Trh.
+- Trh poskytne efektivní množství výzkumu, pokud ostatní podniky platí stejné ceny jako původní firma.
+  > Špatně, ostatní podniky z přelévání těží, aniž by firmě platily, a proto firma jejich přínos při rozhodování nezohledňuje.
+* Patentová ochrana tento vedlejší přínos částečně internalizuje, protože vynálezci dává dočasné výlučné právo využívat objev.
+  > Správně, patent je vlastnické právo, které omezuje přelévání zdarma a dává vynálezci část přínosu.
+
+# -----------------------------------------------------------------------------
+# 10.2 Soukromá řešení a Coaseův teorém
+# -----------------------------------------------------------------------------
+
+[single] Vinař a včelař spolu sousedí. Včely opylují vinnou révu, vinohrad zase poskytuje nektar včelám. Obě strany se rozhodnou, že budou provozovat společný podnik. Proč sloučení pomůže problém externalit vyřešit?
+@ B10 p220
+- Protože stát po sloučení přestane do výroby zasahovat.
+  > Špatně, vláda s tím nesouvisí; jde o soukromé řešení.
+- Protože se sníží tržní cena medu i vína a spotřebitelé budou kupovat více.
+  > Špatně, sloučení nesouvisí s cenou, ale s tím, kdo nese důsledky rozhodnutí.
+* Protože jediný majitel při rozhodování o počtu keřů i úlů zohlední oba účinky a externality se stanou interními.
+  > Správně, to je internalizace externalit, kterou text uvádí jako jedno ze soukromých řešení.
+- Protože včely i réva se stanou veřejným statkem.
+  > Špatně, veřejný statek je jiný pojem (neexkludovatelnost a nekonkurenční spotřeba) a s tímto případem nesouvisí.
+
+[single] Hospoda má zákonné právo hrát živou hudbu. Z provozu hudby má majitel zisk 3 000 Kč měsíčně. Soused trpí hlukem a jeho měsíční škoda odpovídá 4 500 Kč. Transakční náklady jsou nulové a obě strany vyjednávají racionálně. Jaký výsledek je nejpravděpodobnější podle Coaseova teorému?
+@ B10 p221-222
+* Soused nabídne hospodě platbu mezi 3 000 a 4 500 Kč měsíčně a hudba se přestane hrát.
+  > Správně, hospoda přijme každou platbu nad 3 000 Kč, soused ji nabídne, dokud je pod 4 500 Kč. Výsledek je efektivní (škoda 4 500 > zisk 3 000).
+- Hudba se hraje dál a soused nic neplatí, protože právo má hospoda.
+  > Špatně, jednat o právu nic nebrání: soused může právo hospody odkoupit a obě strany si polepší.
+- Hudba se přestane hrát a hospoda ještě zaplatí sousedovi náhradu.
+  > Špatně, platba směřuje od toho, kdo nemá právo, k tomu, kdo právo má, nikoli naopak.
+- Dohoda není možná, protože právo má hospoda a soused nemá s čím vyjednávat.
+  > Špatně, Coaseův teorém říká, že počáteční rozdělení práv efektivnímu výsledku nebrání.
+
+[single] Které tvrzení o Coaseově teorému je správné?
+@ B10 p221-223
+- Efektivního výsledku se dosáhne jen tehdy, když právo na klid mají poškozené osoby.
+  > Špatně, rozdělení práv nemá vliv na efektivnost, ale na to, kdo komu platí.
+- Vyjednávání vede k efektivnímu výsledku vždy, i když jsou transakční náklady vysoké a dotčených stran jsou stovky.
+  > Špatně, teorém platí jen tehdy, když lze dohodu snadno uzavřít a vynutit; transakční náklady a velký počet stran ji často znemožňují.
+* Počáteční rozdělení práv neovlivní efektivnost výsledku, ale ovlivní, kdo komu platí.
+  > Správně, to je smysl teorému za podmínky, že strany mohou vyjednávat bez nákladů.
+- Počáteční rozdělení práv rozhoduje o tom, zda je výsledek efektivní, ale nemá vliv na rozdělení blahobytu.
+  > Špatně, je to obráceně.
+
+# -----------------------------------------------------------------------------
+# 10.3 Hospodářská politika: regulace, Pigouova daň, poukázky
+# -----------------------------------------------------------------------------
+
+[single] Každá domácnost v okolí cementárny nese hlukovou škodu 6 Kč za každou tunu vyrobeného cementu. V okolí žije 50 domácností. Soukromé mezní náklady cementárny jsou 40 Kč za tunu. Jaká sazba Pigouovy daně na tunu cementu přesně internalizuje externalitu?
+@ B10 p217, p224
+- 6 Kč
+  > Špatně, to je škoda jedné domácnosti, nikoli celkový externí náklad.
+- 50 Kč
+  > Špatně, to je počet domácností, ne peněžní částka.
+- 56 Kč
+  > Špatně, bylo sečteno 50 a 6, což nemá ekonomický smysl.
+* 300 Kč
+  > Správně, externí náklad je 50 × 6 = 300 Kč na tunu. Daň rovná externímu nákladu zajistí, že firma zaplatí soukromé náklady 40 Kč i externí náklady 300 Kč. Soukromé náklady do sazby nepatří.
+
+[single] Úřad chce snížit celkové emise dvou podniků. Podnik X může snížit emise levně, podnik Y jen s velkými náklady. Úřad zvažuje stejný limit pro oba podniky, nebo Pigouovu daň nastavenou tak, aby celkové snížení bylo stejné. Co platí?
+@ B10 p223-224
+* Daň přesune větší část snižování na podnik X, a proto stejného celkového snížení dosáhne při nižších celkových nákladech než stejný limit.
+  > Správně, podnik s nízkými náklady raději sníží emise, než by platil daň, kdežto podnik s vysokými náklady daň raději zaplatí.
+- Obě možnosti stojí stejně, protože celkové snížení emisí je stejné.
+  > Špatně, stejné celkové snížení neznamená stejné náklady: záleží na tom, kdo snižuje.
+- Stejný limit je levnější, protože úřad nemusí předem počítat výši daně.
+  > Špatně, úřad s limitem nezná, kdo snižuje levněji, a donutí snižovat i podnik s vysokými náklady; úspora administrativy to nevyváží.
+- Daň na každý podnik působí jako stejné snížení emisí, protože obě firmy platí stejnou sazbu.
+  > Špatně, stejná sazba nevede ke stejnému snížení: každý podnik snižuje emise podle svých mezních nákladů.
+
+[single] Stát bezplatně rozdá firmě 100 poukázek na znečištění. Tržní cena jedné poukázky je 8 000 Kč. Firma může snížit znečištění o jednu jednotku za 5 000 Kč. Jak má firma zareagovat?
+@ B10 p225-226
+- Znečišťovat dál v plné výši, protože poukázky dostala zdarma.
+  > Špatně, i bezplatně získaná poukázka má náklady příležitosti: peníze za její prodej.
+- Koupit další poukázky, protože znečišťování je levnější než snížení emisí.
+  > Špatně, znečištění stojí 8 000 Kč (cena poukázky), snížení 5 000 Kč.
+- Poukázky nepoužít ani neprodat, protože jejich cena nezáleží na majiteli.
+  > Špatně, poukázku je výhodné prodat, pokud jsou náklady snížení nižší než její cena.
+* Sníží znečištění o jednotku a poukázku prodá, protože prodej vynese 8 000 Kč, zatímco snížení stojí jen 5 000 Kč.
+  > Správně, náklady příležitosti znečišťování jsou 8 000 Kč, tedy více než 5 000 Kč nákladů snížení. Čistý přínos je 3 000 Kč.

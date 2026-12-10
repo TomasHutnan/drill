@@ -7,3 +7,97 @@ decimal: comma
 
 # Otázky ke kapitole 12 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B12 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 12.1 Daně a efektivnost
+# -----------------------------------------------------------------------------
+
+[single] Která z následujících tvrzení o nákladech daňového systému jsou správná?
+(i) Ztráta mrtvé váhy vzniká tím, že kvůli dani někteří lidé změní své chování a jinak výhodnou transakci neuskuteční.
+(ii) Administrativní břemeno zahrnuje i čas, který poplatník během roku věnuje vedení daňové evidence, a zdroje, které stát vynakládá na vymáhání daňových zákonů.
+(iii) Částka, kterou poplatník odvede státu, je sama o sobě ztrátou mrtvé váhy.
+@ B12 p255-257
+- Pouze (ii) a (iii)
+  > Špatně, tvrzení (iii) neplatí: odvedená daň je převod peněz od poplatníka státu, který stát dostane. Ztráta mrtvé váhy je naopak ztráta blahobytu, kterou stát nezíská.
+- Pouze (i)
+  > Špatně, (i) platí, ale správné je i (ii): administrativní břemeno není jen vyplnění přiznání, ale i vedení evidence během roku a náklady státního vymáhání.
+- Pouze (iii)
+  > Špatně, (iii) neplatí, protože odvedená daň je transfer a ztrátou mrtvé váhy není. Správná jsou (i) a (ii).
+* (i) a (ii)
+  > Správně, (i) a (ii) odpovídají výkladu: ztrátu mrtvé váhy tvoří změna chování (a ztracené transakce bez vyrovnání v příjmech státu) a administrativní břemeno zahrnuje evidenci i vymáhání. Samotná platba daně (iii) je třetí, nevyhnutelná složka nákladů, ale ne ztráta mrtvé váhy.
+
+# -----------------------------------------------------------------------------
+# 12.2 Průměrná a mezní sazba, paušální daň
+# -----------------------------------------------------------------------------
+
+[single] Daň z příjmu činí 10 % z prvních 30 000 Kč měsíčního příjmu a 30 % z částky přesahující 30 000 Kč. Zaměstnanec vydělává 50 000 Kč měsíčně. Jaká je jeho průměrná a jaká mezní daňová sazba?
+@ B12 p259
+- průměrná 30 %, mezní 18 %
+  > Špatně, sazby jsou zaměněné: průměrná sazba je podíl celkové daně na příjmu, mezní sazba je přírůstek daně z dodatečně vydělané koruny.
+* průměrná 18 %, mezní 30 %
+  > Správně, daň = 0,10 × 30 000 + 0,30 × 20 000 = 3 000 + 6 000 = 9 000 Kč. Průměrná sazba = 9 000 / 50 000 = 18 %. Mezní sazba je 30 %, protože každá další koruna příjmu se zdaňuje touto sazbou.
+- průměrná 12 %, mezní 30 %
+  > Špatně, 12 % vznikne, když se do daně nezapočítá první pásmo (6 000 / 50 000). Daň z prvních 30 000 Kč (3 000 Kč) se do celkové daně počítá.
+- průměrná 18 %, mezní 10 %
+  > Špatně, průměrná sazba je správně, ale 10 % je sazba prvního pásma. Další vydělaná koruna už spadá do pásma se sazbou 30 %.
+
+[single] Stát zavede paušální daň 6 000 Kč měsíčně na každého dospělého bez ohledu na příjem. Petr vydělává 30 000 Kč měsíčně, Jana 80 000 Kč měsíčně. Jaká je u Jany průměrná a jaká mezní daňová sazba?
+@ B12 p259
+* průměrná 7,5 %, mezní 0 %
+  > Správně, průměrná sazba = 6 000 / 80 000 = 7,5 %. Mezní sazba je nulová, protože další vydělaná koruna výši daně vůbec nezmění.
+- průměrná 7,5 %, mezní 7,5 %
+  > Špatně, mezní sazba se nerovná průměrné. U paušální daně se výše daně s příjmem nemění, takže mezní sazba je 0 %.
+- průměrná 20 %, mezní 0 %
+  > Špatně, 20 % (6 000 / 30 000) je průměrná sazba Petra, ne Jany. Mezní sazba 0 % je správně.
+- průměrná 0 %, mezní 7,5 %
+  > Špatně, sazby jsou zaměněné. Daň 6 000 Kč je u Jany kladná, takže průměrná sazba není nulová, a mezní sazba je nulová.
+
+# -----------------------------------------------------------------------------
+# 12.3 Daně a spravedlnost
+# -----------------------------------------------------------------------------
+
+[single] Která z následujících tvrzení o spravedlnosti daní jsou správná?
+(i) Daň z pohonných hmot, jejíž výnos jde na stavbu a údržbu silnic, odpovídá principu užitku, protože ji platí ti, kdo silnice používají.
+(ii) Vertikální spravedlnost žádá, aby poplatníci s vyšší schopností platit platili vyšší daň, horizontální spravedlnost žádá, aby poplatníci s podobnou schopností platit platili daň stejně vysokou.
+(iii) Princip užitku nemůže nikdy ospravedlnit vyšší zdanění bohatých než chudých.
+@ B12 p260-261
+- Pouze (ii) a (iii)
+  > Špatně, (iii) neplatí: bohatí získávají z řady veřejných služeb (např. ochrana majetku policií) větší užitek, takže i princip užitku může vyšší zdanění bohatých ospravedlnit.
+- Pouze (i)
+  > Špatně, (i) platí, ale správné je i (ii): to je přesná definice vertikální a horizontální spravedlnosti v rámci principu schopnosti platit.
+* (i) a (ii)
+  > Správně, (i) je typický příklad principu užitku a (ii) správně vymezuje vertikální a horizontální spravedlnost. Tvrzení (iii) neplatí.
+- (i), (ii) a (iii)
+  > Špatně, (iii) neplatí: princip užitku může obhájit i vyšší daně pro bohaté, protože ti z veřejných služeb často těží víc.
+
+[single] V tabulce jsou tři daňové systémy a daň, kterou v nich platí poplatník při třech úrovních příjmu (v Kč):
+| Příjem | Systém A: daň | Systém B: daň | Systém C: daň |
+|---|---|---|---|
+| 20 000 | 2 000 | 3 000 | 4 000 |
+| 40 000 | 4 000 | 7 000 | 6 000 |
+| 80 000 | 8 000 | 18 000 | 8 000 |
+Který z následujících výroků správně zařazuje tyto systémy?
+@ B12 p261-262
+- A je progresivní, B je progresivní, C je progresivní
+  > Špatně, ve všech třech systémech sice s příjmem roste absolutní částka daně, ale rozhoduje podíl daně na příjmu. U A je stále 10 %, u C klesá z 20 % na 10 %.
+- A je proporcionální, B je regresivní, C je progresivní
+  > Špatně, B a C jsou zaměněné: v B podíl roste (15 %, 17,5 %, 22,5 %), v C klesá (20 %, 15 %, 10 %).
+* A je proporcionální, B je progresivní, C je regresivní
+  > Správně, v A je podíl vždy 10 % (proporcionální), v B roste z 15 % na 17,5 % a 22,5 % (progresivní), v C klesá z 20 % na 15 % a 10 % (regresivní).
+- A je progresivní, B je proporcionální, C je regresivní
+  > Špatně, v A daň roste úměrně příjmu (vždy 10 %), takže jde o proporcionální daň. Neroste-li podíl na příjmu, daň není progresivní, i když roste její absolutní částka. B má rostoucí podíl, a je tedy progresivní.
+
+# -----------------------------------------------------------------------------
+# 12.4 Daňový dopad
+# -----------------------------------------------------------------------------
+
+[single] Stát zavede daň z jachet, kterou při registraci formálně platí kupující. Zájemci o jachtu ji snadno nahradí jiným luxusním zbožím (dovolenou, soukromým letadlem), a proto po zdanění kupují podstatně méně jachet. Kdo ponese větší část daňového břemene?
+@ B12 p264
+- kupující jachet, protože daň formálně platí oni
+  > Špatně, to je „mucholapková“ teorie: břemeno se nepřilepí na toho, kdo daň odvádí. Rozdělení břemene určují tržní ceny a reakce kupujících a prodávajících.
+* výrobci a prodejci jachet a jejich zaměstnanci
+  > Správně, protože kupující umějí zboží snadno nahradit, daň hlavně sníží prodej jachet. Břemeno tak více dopadne na ty, kdo jachty vyrábějí a prodávají, a většina z nich bohatá není.
+- všichni bohatí lidé stejným dílem, protože jachty kupují bohatí
+  > Špatně, to, kdo zboží kupuje, nerozhoduje o dopadu daně. Rozhodují reakce na trhu, a ty tu přesouvají břemeno na výrobce a jejich pracovníky.
+- kupující a prodávající stejným dílem, protože daň rozhoduje jen o výši ceny
+  > Špatně, břemeno se neděli automaticky napůl. Záleží na tom, jak ochotně každá strana trhu na zdanění reaguje.

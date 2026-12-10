@@ -7,3 +7,102 @@ decimal: comma
 
 # Otázky ke kapitole 9 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B09 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 9.1 Determinanty obchodu: vývozce a dovozce
+# -----------------------------------------------------------------------------
+
+[single] Malá země otevře trh s pivem. Před zahájením obchodu stálo pivo doma 30 Kč za láhev, na světovém trhu stojí 45 Kč. Co nastane?
+@ B09 p192-194
+- Spotřebitelé piva získají, výrobci ztratí a celkový blahobyt země vzroste.
+  > Špatně, to by platilo pro dovozce (světová cena pod domácí). Zde je světová cena vyšší, domácí cena roste.
+* Výrobci piva získají, spotřebitelé ztratí a celkový blahobyt země vzroste.
+  > Správně, země se stane vývozcem, domácí cena vzroste na 45 Kč. Výrobci získají více, než spotřebitelé ztratí, a rozdíl je čistý přínos.
+- Výrobci piva získají, spotřebitelé ztratí a celkový blahobyt země klesne.
+  > Špatně, vítězové získají víc než poražení ztratí, takže blahobyt vzroste, i když ke kompenzaci poražených v praxi zpravidla nedojde.
+- Spotřebitelé i výrobci získají, protože obchod rozšíří trh.
+  > Špatně, vyšší domácí cena spotřebitele poškodí, spotřebitelé ztrácejí a celkový přínos plyne z toho, že výhra výrobců je větší než jejich ztráta.
+
+[single] Malá země vyrábí a spotřebovává svetry. Domácí poptávka je Q = 150 − 2P, domácí nabídka Q = 3P (P v Kč, Q v tisících kusů). Země otevře trh při světové ceně 40 Kč. Kolik tisíc kusů bude vyvážet?
+@ B09 p192-193
+- 120 tis. ks
+  > Špatně, to je domácí nabízené množství při ceně 40 Kč (3 · 40), ne vývoz.
+- 70 tis. ks
+  > Špatně, to je domácí poptávané množství při ceně 40 Kč (150 − 80), ne vývoz.
+- 30 tis. ks
+  > Špatně, to je nárůst nabízeného množství proti rovnováze před obchodem (120 − 90), ne rozdíl nabídky a poptávky.
+* 50 tis. ks
+  > Správně, při ceně 40 Kč domácí výrobci nabídnou 3 · 40 = 120 a domácí spotřebitelé poptají 150 − 2 · 40 = 70. Vývoz = 120 − 70 = 50 tis. ks.
+
+# -----------------------------------------------------------------------------
+# 9.2 Dopady obchodních omezení
+# -----------------------------------------------------------------------------
+
+[single] Malá země dováží cukr. Domácí poptávka je Q = 300 − 10P, domácí nabídka Q = 20P (P v Kč za kg, Q v tisících kg). Světová cena je 5 Kč a stát uvalí clo 3 Kč na kilogram. Jak velký je příjem státu z cla (v tisících Kč)?
+@ B09 p196-198
+* 180 tis. Kč
+  > Správně, domácí cena po clu je 5 + 3 = 8 Kč. Poptávané množství je 300 − 80 = 220, nabízené 20 · 8 = 160, dovoz = 60. Příjem = 3 · 60 = 180 tis. Kč.
+- 660 tis. Kč
+  > Špatně, to je clo vynásobené celkovou domácí poptávkou po clu (3 · 220), ne jen dovezeným množstvím.
+- 60 tis. Kč
+  > Špatně, to je množství dovozu po zavedení cla v tisících kg, ne příjem státu.
+- 450 tis. Kč
+  > Špatně, to je clo vynásobené dovozem při volném obchodu (3 · 150), ale clo snižuje dovoz.
+
+[single] Graf ukazuje trh s tkaninami v malé dovážející zemi (cena v Kč za metr, množství v tisících metrů). Světová cena je 4 Kč, stát zavede clo 2 Kč na metr, takže domácí cena je 6 Kč. Jak velká je ztráta mrtvé váhy z cla?
+```graph
+x 0..16 step 2 "množství (tis. m)"
+y 0..16 step 2 "cena (Kč za m)"
+grid
+line S (0,0) (16,16)
+line D (0,16) (16,0)
+line Pw (0,4) (16,4) dashed
+line Pt (0,6) (16,6) dashed
+point A (4,4) guides
+point B (6,6) guides
+point C (10,6) guides
+point E (12,4) guides
+area T1 "ztráta T1" (4,4) (6,6) (6,4) after
+area T2 "ztráta T2" (10,6) (12,4) (10,4) after
+# check: A on S Pw
+# check: B on S Pt
+# check: C on D Pt
+# check: E on D Pw
+# check: area(T1) = 2
+# check: area(T2) = 2
+```
+@ B09 p196-198
+- 2 tis. Kč
+  > Špatně, to je jen jeden trojúhelník, nadměrná výroba (nebo podspotřeba); ztráta mrtvé váhy má dvě části.
+* 4 tis. Kč
+  > Správně, nadměrná výroba: ½ · (6 − 4) · 2 = 2 (domácí produkce roste ze 4 na 6). Podspotřeba: ½ · 2 · (12 − 10) = 2 (spotřeba klesá z 12 na 10). Dohromady 4 tis. Kč.
+- 8 tis. Kč
+  > Špatně, to je příjem státu z cla (obdélník 2 · (10 − 6)), ne ztráta mrtvé váhy; příjem je převod, ne ztráta.
+- 16 tis. Kč
+  > Špatně, to je clo vynásobené dovozem při volném obchodu (2 · 8), to ale není žádná plocha ztráty a navíc dovoz po clu je menší.
+
+[single] Země omezí dovoz oceli kvótou tak, že dovoz klesne na stejné množství, jaké by vyvolalo určité clo. Licence k dovozu dostanou zdarma domácí obchodníci. Kdo získá plochu, která by při clu byla příjmem státu?
+@ B09 p198-199
+- Stát, protože kvóta zvyšuje cenu stejně jako clo.
+  > Špatně, stát licence rozdal zdarma, a tak nic nezíská; příjem by měl, jen kdyby licence prodával za rozdíl mezi cenami.
+- Domácí spotřebitelé, protože kvóta omezuje dovoz.
+  > Špatně, spotřebitelé při kvótě ztrácejí: cena roste a spotřeba klesá.
+* Držitelé dovozních licencí, kteří nakupují za světovou cenu a prodávají za vyšší domácí.
+  > Správně, je to přebytek držitelů licencí. Ztráta mrtvé váhy je stejná jako u cla, ale příjem připadne držitelům licencí.
+- Zahraniční výrobci oceli vždy, bez ohledu na to, komu licence připadnou.
+  > Špatně, zahraniční firmy by ji získaly jen tehdy, kdyby dostaly licence (například při dobrovolném omezení vývozu); zde je mají domácí obchodníci.
+
+# -----------------------------------------------------------------------------
+# 9.3 Argumenty pro omezení obchodu
+# -----------------------------------------------------------------------------
+
+[single] Odbory požadují clo na zahraniční nábytek s argumentem, že dovoz ničí pracovní místa. Jak na to odpovídají ekonomové?
+@ B09 p201-202
+* Volný obchod místa v dovozním odvětví ruší, ale jinde je vytváří, a zvyšuje tak životní úroveň.
+  > Správně, ztráty v dovozním odvětví jsou doprovázeny vznikem míst ve vývozním odvětví a celkový blahobyt roste.
+- Místa zanikají jen v odvětvích, v nichž má země komparativní výhodu.
+  > Špatně, je to obráceně: zanikají v odvětvích s komparativní nevýhodou.
+- Dovoz žádná pracovní místa neruší, protože zboží se jen přesouvá mezi zeměmi.
+  > Špatně, v dovozním odvětví místa zanikají; to tvrzení nepopírají.
+- Ochrana míst je oprávněná vždy, protože ztráty výrobců převyšují zisky spotřebitelů.
+  > Špatně, u dovozce spotřebitelé získají více, než výrobci ztratí; clo vytváří ztrátu mrtvé váhy.

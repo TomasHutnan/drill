@@ -7,3 +7,81 @@ decimal: comma
 
 # Otázky ke kapitole 20 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B20 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 20.2 Problémy měření nerovnosti
+# -----------------------------------------------------------------------------
+
+[single] Statistický úřad vypočítal míru chudoby jen z peněžních příjmů domácností. Poté do příjmů příjemců dávek přičetl i tržní hodnotu potravinových poukázek a bezplatné zdravotní péče od státu. Jak se změní vypočtená míra chudoby?
+@ B20 p423
+* Klesne, protože část domácností se po započtení transferů v naturáliích dostane nad hranici chudoby.
+  > Správně, transfery v naturáliích dostávají hlavně nejchudší, a standardní statistiky je ignorují. Jejich započtení počet chudých domácností snižuje.
+- Vzroste, protože se zvýší průměrný příjem a tím i hranice chudoby, která se k němu vztahuje.
+  > Špatně, hranice chudoby je absolutní úroveň příjmu, nezávisí na průměrném příjmu. Příjem chudých se započtením transferů zvýší, takže počet chudých neroste.
+- Nezmění se, protože hranice chudoby je absolutní a transfery ji neovlivňují.
+  > Špatně, hranice chudoby se sice nemění, ale mění se příjem domácností, které se s ní porovnávají. Domácnosti, které se po započtení transferů dostanou nad hranici, z počtu chudých vypadnou.
+- Změní se jen u domácností důchodců, ostatním příjemcům transfery životní úroveň nezvyšují.
+  > Špatně, transfery v naturáliích dostávají chudí obecně (potravinové poukázky, nájemné, zdravotní péče), ne jen důchodci.
+
+[single] Dva truhláři mají za dlouhé období stejný průměrný roční příjem 400 000 Kč. První vydělává každý rok téměř přesně tuto částku. Druhý vydělává střídavě 200 000 Kč a 600 000 Kč podle toho, jak dopadnou zakázky, a rozdíly vyrovnává spořením a půjčkami. Co lze říci o jejich životní úrovni?
+@ B20 p424-425
+- V letech s příjmem 600 000 Kč má druhý truhlář výrazně vyšší životní úroveň než první, protože své příjmy utratí.
+  > Špatně, rozumná domácnost přechodný nárůst příjmu neutratí, ale část ušetří, protože ví, že dobrý rok nemusí přetrvat.
+- Roční příjem je pro srovnání životní úrovně vhodnější než průměrný příjem, takže první má trvale lepší životní úroveň.
+  > Špatně, roční příjem obsahuje přechodné výkyvy, které domácnost vyhladí spořením a půjčkami. Životní úroveň lépe vystihuje permanentní důchod.
+* Jejich životní úroveň je zhruba stejná, protože závisí především na permanentním důchodu a druhý truhlář výkyvy vyhladí úsporami a půjčkami.
+  > Správně, přechodné změny příjmu životní úroveň málo ovlivňují. Rozdělení permanentního důchodu je proto rovnoměrnější než rozdělení ročních příjmů.
+- Životní úroveň druhého truhláře je nižší, protože jeho roční příjem je nestabilní a ve slabém roce klesne na polovinu.
+  > Špatně, slabý rok vyrovná úsporami nebo půjčkou, takže spotřeba neklesne tolik jako příjem.
+
+# -----------------------------------------------------------------------------
+# 20.3 Politická filozofie přerozdělování důchodu
+# -----------------------------------------------------------------------------
+
+[single] Která z následujících charakteristik politických filozofií přerozdělování důchodu je správná?
+@ B20 p426-429
+- Utilitarista přerozdělování zastaví až při úplné rovnosti příjmů, protože mezní užitek dodatečného dolaru klesá s růstem příjmu.
+  > Špatně, daně a transfery deformují pobídky a zmenšují celkový důchod (děravé vědro), proto utilitarista přestane dřív, než je dosaženo úplné rovnosti.
+* Liberál (Rawls) posuzuje politiku podle postavení nejhůře situovaných členů společnosti a připouští nerovnost, pokud zvyšuje motivaci k práci a tím pomáhá chudým.
+  > Správně, maximinové kritérium vyžaduje maximalizaci blahobytu nejchudších. Rovnostářská společnost bez motivací by však postavení nejchudších zhoršila, proto nerovnost zůstává.
+- Libertarián schvaluje přerozdělování od bohatých k chudým, pokud je výsledné rozdělení příjmů příliš nerovné.
+  > Špatně, libertarián hodnotí spravedlnost procesu, ne výsledku. Při spravedlivém procesu je výsledné rozdělení spravedlivé bez ohledu na nerovnost.
+- Liberál (Rawls) usiluje o maximalizaci součtu užitků všech členů společnosti a závoj nevědomosti slouží jen k jeho výpočtu.
+  > Špatně, maximalizace součtu užitků je cíl utilitarismu. Rawls navrhuje maximalizaci minimálního užitku.
+
+# -----------------------------------------------------------------------------
+# 20.4 Politiky zaměřené na snižování chudoby
+# -----------------------------------------------------------------------------
+
+[single] Vláda zavede systém záporné daně z příjmu, kde dlužná daň = 0,4 × příjem − 12 000 Kč za měsíc. Domácnost má příjem 18 000 Kč za měsíc. Jak dopadne její vztah ke státu?
+@ B20 p432
+- Zaplatí daň 7 200 Kč.
+  > Špatně, to je 0,4 × 18 000 Kč; zapomněla se odečíst částka 12 000 Kč.
+* Dostane od státu 4 800 Kč.
+  > Správně, dlužná daň = 0,4 × 18 000 − 12 000 = 7 200 − 12 000 = −4 800 Kč. Záporná daň znamená, že stát domácnosti vyplatí 4 800 Kč.
+- Zaplatí daň 4 800 Kč.
+  > Špatně, záporné znaménko výsledku znamená transfer od státu, ne platbu.
+- Dostane od státu 12 000 Kč.
+  > Špatně, 12 000 Kč je částka, kterou stát vyplácí domácnosti s nulovým příjmem. Při příjmu 18 000 Kč se od ní odečte 0,4 × 18 000 = 7 200 Kč.
+
+[single] Stát zaručí každé domácnosti příjem 20 000 Kč za měsíc takto: dávka = 20 000 − 0,4 × vlastní výdělek, dokud je výsledek kladný. Jiné daně a dávky neexistují. Jaká je skutečná mezní daňová sazba z dodatečného výdělku a při jakém výdělku dávka zaniká?
+@ B20 p433, p435
+- 100 %, při výdělku 20 000 Kč
+  > Špatně, 100 % by bylo, kdyby stát dorovnával celý rozdíl do 20 000 Kč, tedy snižoval dávku o celou korunu na každou vydělanou korunu. Zde klesá jen o 0,4 Kč.
+- 60 %, při výdělku 33 333 Kč
+  > Špatně, 60 % je podíl vydělané koruny, který si domácnost ponechá (1 − 0,4), ne ztracený podíl.
+- 40 %, při výdělku 8 000 Kč
+  > Špatně, sazba 40 % je správná, ale 8 000 Kč je 0,4 × 20 000. Dávka zanikne při 20 000 / 0,4.
+* 40 %, při výdělku 50 000 Kč
+  > Správně, každá vydělaná koruna sníží dávku o 0,4 Kč, tedy skutečná mezní sazba je 40 %. Dávka je nulová, když 20 000 − 0,4 × výdělek = 0, tj. výdělek = 50 000 Kč.
+
+[single] Podle učebnice existuje nástroj boje proti chudobě, který je vázán jen na pracující chudé domácnosti. Proto neodrazuje příjemce od práce tolik jako ostatní programy, ale také nepomáhá domácnostem chudým kvůli nezaměstnanosti, nemoci nebo neschopnosti pracovat. O jaký nástroj jde?
+@ B20 p430, p432-433
+* Daňový dobropis na vydělaný důchod
+  > Správně, dobropis dostávají jen pracující chudí, proto příjemce od práce neodrazuje tolik jako jiné programy, ale nepomáhá těm, kdo pracovat nemohou.
+- Záporná daň z příjmu
+  > Špatně, ta závisí jen na nízkém příjmu, takže pomáhá i těm, kdo nepracují (včetně těch, kdo nepracují z lenosti).
+- Potravinové poukázky a jiné transfery v naturáliích
+  > Špatně, tyto transfery nejsou vázány na výdělek a dostávají je i nepracující chudí.
+- Programy sociálního zabezpečení pro rodiny s nezaopatřenými dětmi
+  > Špatně, vyžadují prokázání dodatečné potřeby (např. děti nebo invalidita), ne práci. Kritici jim vyčítají, že motivují lidi stát se „potřebnými“.

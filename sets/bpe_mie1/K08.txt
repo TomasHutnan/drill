@@ -7,3 +7,171 @@ decimal: comma
 
 # Otázky ke kapitole 8 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B08 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 8.1 Ztráta mrtvé váhy způsobená zdaněním
+# -----------------------------------------------------------------------------
+
+[single] Proč daň z určitého statku způsobuje ztrátu mrtvé váhy?
+@ B08 p176-177
+- Protože vláda vybraný příjem nutně utratí neefektivně a ten se pak do blahobytu nepočítá.
+  > Špatně, v analýze se prospěch vlády měří právě jejím daňovým příjmem; ztráta mrtvé váhy vzniká na trhu, ne při utrácení příjmu.
+* Protože daň brání některým vzájemně výhodným obchodům, u nichž je prospěch z obchodu menší než daň.
+  > Správně, mezní kupující a prodávající z trhu odejdou, objem trhu klesne pod optimum a část prospěchu z obchodu zanikne, aniž by ji získala vláda.
+- Protože cena pro kupující vzroste o víc, než o kolik klesne cena pro prodávající.
+  > Špatně, rozdělení daňového břemene mezi kupující a prodávající nemá s existencí ztráty mrtvé váhy nic společného; ta vzniká kvůli poklesu množství.
+- Protože kupující i prodávající musí daň odvést a platí ji tedy dvakrát.
+  > Špatně, daň se platí jednou a na tom, kdo ji formálně odvádí, nezáleží; břemeno se rozdělí podle elasticit.
+
+[single] Oprava kola: zákazník by za ni zaplatil nejvýše 900 Kč a opraváři by oprava stála (včetně nákladů příležitosti jeho času) 600 Kč. Stát zavede daň 400 Kč za každou opravu, kterou opravář provede. Jaká je ztráta mrtvé váhy z této jedné potenciální opravy?
+@ B08 p177
+- 0 Kč, protože případný ztracený prospěch nahradí daňový příjem státu.
+  > Špatně, k obchodu vůbec nedojde (zákazník by musel platit nejméně 1 000 Kč, což přesahuje 900 Kč), takže stát nic nevybere a prospěch z obchodu nikdo nezíská.
+- 100 Kč
+  > Špatně, to je rozdíl mezi daní a prospěchem z obchodu (400 − 300); ztráta je celý zanikající prospěch z obchodu.
+* 300 Kč
+  > Správně, prospěch z obchodu byl 900 − 600 = 300 Kč. Je menší než daň, obchod se neuskuteční, vláda nevybere nic a celý prospěch zanikne jako ztráta mrtvé váhy.
+- 400 Kč
+  > Špatně, to je výše daně; stát ji ale nevybere a ztráta je rovna zaniklému prospěchu z obchodu (300 Kč).
+
+# -----------------------------------------------------------------------------
+# 8.2 Daňový příjem, přebytky a ztráta mrtvé váhy na grafu
+# -----------------------------------------------------------------------------
+
+[single] Graf ukazuje trh statku před zavedením daně z kusu (rovnováha E) a po jejím zavedení (kupující platí cenu v bodě na poptávce, prodávající dostanou cenu v bodě na nabídce). Ceny jsou v Kč, množství v kusech. Jaký je příjem státu z této daně?
+
+```graph
+x 0..20 step 4 "množství"
+y 0..20 step 4 "cena"
+line D (0,20) (20,0)
+line S (0,4) (16,20)
+point E (8,12)
+point B (6,14) guides
+point P (6,10) guides
+area R after "daňový příjem" (0,14) (6,14) (6,10) (0,10)
+# check: E on D S
+# check: B on D
+# check: P on S
+# check: area(R) = 24
+```
+@ B08 p174-175
+* 24 Kč
+  > Správně, daň na kus je 14 − 10 = 4 Kč a po zavedení se prodá 6 kusů: 4 · 6 = 24 Kč (obdélník mezi křivkami).
+- 32 Kč
+  > Špatně, násobili jste daň původním množstvím 8 kusů; příjem se počítá z množství po zavedení daně.
+- 28 Kč
+  > Špatně, to je celkový pokles přebytku spotřebitele a výrobce (14 + 14); příjem státu je jen jeho část, zbytek je ztráta mrtvé váhy.
+- 4 Kč
+  > Špatně, to je daň na jeden kus, nebo také ztráta mrtvé váhy (½ · 4 · 2); příjem je daň krát prodané množství.
+
+[single] Graf ukazuje trh statku před zavedením daně z kusu (rovnováha E) a po jejím zavedení (body B a P). Ceny jsou v Kč, množství v kusech. O kolik Kč klesne v důsledku daně celkový přebytek, tj. přebytek spotřebitele + přebytek výrobce + daňový příjem?
+
+```graph
+x 0..12 step 2 "množství"
+y 0..24 step 4 "cena"
+line D (0,24) (12,0)
+line S (0,3) (12,15)
+point E (7,10) guides
+point B (5,14) guides
+point P (5,8) guides
+area L after "ztráta mrtvé váhy" (5,14) (7,10) (5,8)
+# check: E on D S
+# check: B on D
+# check: P on S
+# check: area(L) = 6
+```
+@ B08 p175-177
+- 36 Kč
+  > Špatně, to je součet poklesu přebytku spotřebitele (24) a výrobce (12); část tohoto poklesu (30 Kč) připadla státu jako daňový příjem a do celkového přebytku se započítává.
+- 12 Kč
+  > Špatně, plochu trojúhelníku jste spočetli bez poloviny (6 · 2); ztráta je ½ · 6 · 2.
+* 6 Kč
+  > Správně, ztráta mrtvé váhy je trojúhelník o základně 14 − 8 = 6 (daň na kus) a výšce 7 − 5 = 2 (pokles množství): ½ · 6 · 2 = 6 Kč.
+- 30 Kč
+  > Špatně, to je daňový příjem (6 · 5); ten se do celkového přebytku započítává, takže ho nelze považovat za jeho ztrátu.
+
+[single] Na trhu statku je poptávka P = 14 − Q a nabídka P = 2 + Q (P v Kč, Q v kusech). Vláda uvalí na prodávající daň 4 Kč za kus. O kolik Kč klesne přebytek výrobce?
+@ B08 p175-176
+- 8 Kč
+  > Špatně, to je přebytek výrobce, který po zavedení daně zbývá (½ · 4 · 4), ne jeho pokles.
+- 12 Kč
+  > Špatně, cenu pro prodávající jste snížili o 2 Kč (z 8 na 6) a vynásobili původním množstvím 6 kusů; tím vznikne obdélník, ale pokles přebytku je plocha lichoběžníku (zmenšuje se i množství).
+- 20 Kč
+  > Špatně, to je součet poklesu přebytku výrobce i spotřebitele (10 + 10); ptáme se jen na výrobce.
+* 10 Kč
+  > Správně, před daní je rovnováha Q = 6, P = 8 a přebytek výrobce ½ · 6 · (8 − 2) = 18. Po dani je 14 − Q = 2 + Q + 4, tedy Q = 4 a cena pro prodávající 6 Kč, přebytek výrobce ½ · 4 · (6 − 2) = 8. Pokles je 18 − 8 = 10 Kč.
+
+# -----------------------------------------------------------------------------
+# 8.3 Co rozhoduje o velikosti ztráty mrtvé váhy
+# -----------------------------------------------------------------------------
+
+[single] Na dvou trzích je stejná poptávka a na každém z nich se zavede stejná daň 3 Kč za kus. Na trhu A reaguje nabízené množství na cenu jen velmi málo (elasticita nabídky je 0,2), na trhu B velmi výrazně (elasticita nabídky je 2). Na kterém trhu bude ztráta mrtvé váhy větší?
+@ B08 p178-179
+- Na trhu A, protože prodávající tam ponesou téměř celé břemeno daně.
+  > Špatně, rozdělení břemene se týká toho, kdo daň zaplatí; ztráta mrtvé váhy závisí na tom, jak moc daň sníží množství, a to je na trhu A málo.
+* Na trhu B, protože prodávající tam na pokles ceny zareagují výraznějším snížením množství.
+  > Správně, čím elastičtější nabídka, tím víc daň sníží objem trhu a tím větší je trojúhelník ztráty mrtvé váhy.
+- Na obou stejně, protože daň i poptávka jsou stejné.
+  > Špatně, velikost ztráty závisí na elasticitách nabídky i poptávky; na trhu B se množství sníží mnohem víc.
+- Nelze říci, závisí to jen na elasticitě poptávky.
+  > Špatně, ztrátu ovlivňují obě elasticity; při stejné poptávce a dani rozhoduje rozdíl v elasticitě nabídky.
+
+[single] Na třech trzích je stejná nabídka a vláda uvalí na každý z nich stejnou daň za kus. Trhy se liší jen cenovou elasticitou poptávky:
+
+| Trh | Cenová elasticita poptávky |
+|---|---|
+| Sůl | 0,3 |
+| Knihy | 1,0 |
+| Kino | 1,8 |
+
+Na kterém trhu způsobí daň největší ztrátu mrtvé váhy a proč?
+@ B08 p178-179
+* Na trhu s kiny, protože její poptávka je nejelastičtější a množství se tedy sníží nejvíc.
+  > Správně, kupující na růst ceny reagují nejsilněji, objem trhu klesne nejvíc a trojúhelník ztráty mrtvé váhy je největší.
+- Na trhu se solí, protože její poptávka je nejméně elastická a kupující ponesou největší část daně.
+  > Špatně, to je správná úvaha o rozdělení břemene, ne o ztrátě mrtvé váhy; u neelastické poptávky se množství mění málo, takže ztráta je malá.
+- Na trhu s knihami, protože jejich poptávka je přesně jednotkově elastická.
+  > Špatně, jednotková elasticita nemá mezi elasticitami zvláštní vliv na velikost ztráty; čím vyšší elasticita, tím větší ztráta.
+- Na všech třech stejně, protože nabídka i daň jsou stejné.
+  > Špatně, při stejné nabídce a dani závisí ztráta na elasticitě poptávky.
+
+# -----------------------------------------------------------------------------
+# 8.4 Daň z půdy
+# -----------------------------------------------------------------------------
+
+[single] Na ostrově je pevná rozloha půdy, kterou její majitelé pronajímají a nemohou ji žádným způsobem rozšířit ani zmenšit. Vláda uvalí daň na pronájem této půdy. Co platí podle analýzy z učebnice?
+@ B08 p180-181
+- Vznikne ztráta mrtvé váhy, protože majitelé nabídnou méně půdy.
+  > Špatně, majitelé nemají jinou možnost než nabízet veškerou půdu; nabízené množství se nezmění.
+- Břemeno ponesou převážně nájemci, protože poptávka po půdě roste.
+  > Špatně, břemeno nese více ta strana, která je méně elastická, a tou je nabídka s nulovou elasticitou.
+* Celé břemeno ponesou majitelé půdy a ztráta mrtvé váhy nevznikne.
+  > Správně, při dokonale neelastické nabídce se tržní alokace nezmění, majitelé ponesou celé břemeno a příjem státu se rovná jejich ztrátě. Naproti tomu zdanění kultivace půdy by nabídku deformovalo.
+- Ztráta mrtvé váhy bude rovna příjmu státu, protože cena půdy zůstane stejná.
+  > Špatně, ztráta mrtvé váhy je nulová; příjem státu odpovídá ztrátě majitelů a nikdo další o nic nepřijde.
+
+# -----------------------------------------------------------------------------
+# 8.5 Velikost daně, ztráta mrtvé váhy a Lafferova křivka
+# -----------------------------------------------------------------------------
+
+[single] Na trhu s lineární nabídkou a poptávkou způsobí daň 2 Kč za kus ztrátu mrtvé váhy 5 milionů Kč. Jak velká bude ztráta mrtvé váhy, když se daň zvýší na 6 Kč za kus?
+@ B08 p181-182
+- 15 milionů Kč
+  > Špatně, ztráta by byla úměrná dani (3 · 5); roste však se čtvercem výše daně.
+- 25 milionů Kč
+  > Špatně, umocnili jste původní ztrátu (5²) místo toho, abyste ji vynásobili druhou mocninou poměru daní.
+- 20 milionů Kč
+  > Špatně, to je čtyřnásobek, který odpovídá zdvojnásobení daně; zde se daň ztrojnásobila.
+* 45 milionů Kč
+  > Správně, daň vzrostla třikrát, základna i výška trojúhelníku ztráty se zvětší třikrát, plocha 3² = 9krát: 9 · 5 = 45 milionů Kč.
+
+[single] Vláda postupně zvyšuje daň z kusu u jednoho statku z nuly až k úrovni, při které se přestane obchodovat. Co platí o ztrátě mrtvé váhy a daňovém příjmu?
+@ B08 p182-184
+- Ztráta mrtvé váhy i daňový příjem rostou po celou dobu.
+  > Špatně, při velmi vysoké dani množství klesne tak, že příjem začne klesat a nakonec je nulový.
+* Ztráta mrtvé váhy roste rychleji než daň, příjem nejprve roste a od určité výše daně klesá.
+  > Správně, ztráta roste se čtvercem daně; příjem T · Q roste, dokud vyšší sazba převažuje nad poklesem množství, pak klesá (Lafferova křivka).
+- Ztráta mrtvé váhy roste úměrně dani a příjem je největší při nejvyšší dani.
+  > Špatně, ztráta roste se čtvercem daně, ne úměrně, a při nejvyšší dani se neprodává nic, takže je příjem nulový.
+- Ztráta mrtvé váhy po dosažení určité výše daně klesá, příjem stále roste.
+  > Špatně, je to obráceně: ztráta roste po celou dobu a příjem po dosažení maxima klesá.
