@@ -47,7 +47,6 @@
       "title": "BPE_MIE1 Mikroekonomie 1",
       "semester": "Podzim 2026",
       "primary": "book",
-      "draft": true,
       "sets": [
         {
           "id": "bpe_mie1/exam",
