@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Drill is a static test-drill site (plain HTML, CSS, ES modules, no build step, progress in `localStorage`), public at https://drill.hutnan.dev (GitHub Pages from `main`). The owner is reworking it into an exam-study tool for their university courses, semester **Podzim 2026** (Autumn 2026): PB007 Software Engineering (FI MUNI, live) and BPE_MIE1 Mikroekonomie 1 (ESF MUNI, in preparation, `"draft": true` in `sets/index.json`). More courses will follow.
+Drill is a static test-drill site (plain HTML, CSS, ES modules, no build step, progress in `localStorage`), public at https://drill.hutnan.dev (GitHub Pages from `main`). The owner is reworking it into an exam-study tool for their university courses, semester **Podzim 2026** (Autumn 2026): PB007 Software Engineering (FI MUNI) and BPE_MIE1 Mikroekonomie 1 (ESF MUNI), both live. More courses will follow: a new course starts with `"draft": true` in `sets/index.json` (hidden from the site, still checked by `check-set.js`) until the owner publishes it.
 
 Read `README.md` for the question format, settings and layout. If `CLAUDE.local.md` exists, read it too: it holds private rules and the current plan.
 
