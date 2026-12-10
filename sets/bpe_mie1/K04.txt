@@ -266,3 +266,166 @@ Jaká situace nastala na trhu při ceně 10 Kč za kg?
   > Špatně, cena klesne, ale jde o pohyb po nezměněné nabídkové křivce, ne o její posun.
 * Prodejci cenu sníží, nabízené množství klesá a poptávané roste, až se vyrovnají.
   > Správně, snižování ceny je pohyb po obou křivkách k rovnováze; cena tak funguje jako signál, který usměrňuje chování kupujících i prodávajících.
+
+# -----------------------------------------------------------------------------
+# 4.2 až 4.4 Poptávka, nabídka a rovnováha (interaktivní)
+# -----------------------------------------------------------------------------
+
+[single] Na trhu s chlebem zdraží mouka. Ostatní okolnosti (příjmy, chutě, počet pekáren) se nemění. Který graf ukazuje dopad této změny (čárkovaně nová křivka)?
+@ B04 p94, p96-98
+- (a)
+```graph
+x 0..12 step 2 "množství"
+y 0..12 step 2 "cena"
+line S (0,2) (8,10)
+line D (0,12) (12,0)
+line D' (2,12) (12,2) dashed
+```
+  > Špatně, zdražení mouky mění náklady pekáren, tedy nabídku, ne poptávku. Tady se posunula poptávka doprava.
+- (b)
+```graph
+x 0..12 step 2 "množství"
+y 0..12 step 2 "cena"
+line S (0,2) (8,10)
+line S' (0,0) (10,10) dashed
+line D (0,12) (12,0)
+```
+  > Špatně, nabídka se sice posunula, ale doprava, tedy opačným směrem: to by znamenalo, že pekárny chtějí vyrábět víc při každé ceně. Dražší vstup nabídku snižuje.
+* (c)
+```graph
+x 0..12 step 2 "množství"
+y 0..12 step 2 "cena"
+line S (0,2) (8,10)
+line S' (0,4) (8,12) dashed
+line D (0,12) (12,0)
+```
+  > Správně, vyšší cena vstupu zvyšuje náklady, takže při každé ceně se nabízí méně chleba: nabídková křivka se posune doleva (nahoru). Poptávková křivka se nemění.
+- (d)
+```graph
+x 0..12 step 2 "množství"
+y 0..12 step 2 "cena"
+line S (0,2) (8,10)
+line D (0,12) (12,0)
+line D' (0,10) (10,0) dashed
+```
+  > Špatně, tady se posunula poptávka doleva. Cena mouky ale není determinantou poptávky po chlebu.
+
+[single] Cena kávy vzrostla, čaj je její substitut. Který graf ukazuje dopad této změny na trh s čajem (čárkovaně nová křivka, případně šipka mezi body)?
+@ B04 p88, p91
+* (a)
+```graph
+x 0..12 step 2 "množství čaje"
+y 0..12 step 2 "cena čaje"
+line S (0,2) (8,10)
+line D (0,12) (12,0)
+line D' (2,12) (12,2) dashed
+```
+  > Správně, zdražením kávy lidé přecházejí na čaj, takže se při každé ceně čaje poptává víc: poptávková křivka se posune doprava.
+- (b)
+```graph
+x 0..12 step 2 "množství čaje"
+y 0..12 step 2 "cena čaje"
+line S (0,2) (8,10)
+line D (0,12) (12,0)
+point A (4,8)
+point B (7,5)
+arrow (4.4,7.6) (6.6,5.4)
+```
+  > Špatně, pohyb po poptávkové křivce vyvolává změna ceny samotného čaje. Tady se ale změnila cena jiného statku, takže se křivka posouvá.
+- (c)
+```graph
+x 0..12 step 2 "množství čaje"
+y 0..12 step 2 "cena čaje"
+line S (0,2) (8,10)
+line D (0,12) (12,0)
+line D' (0,10) (10,0) dashed
+```
+  > Špatně, poptávka by se posunula doleva, což platí u komplementů (zdražení jednoho snižuje poptávku po druhém). Káva a čaj jsou substituty.
+- (d)
+```graph
+x 0..12 step 2 "množství čaje"
+y 0..12 step 2 "cena čaje"
+line S (0,2) (8,10)
+line S' (0,0) (10,10) dashed
+line D (0,12) (12,0)
+```
+  > Špatně, cena kávy nepatří mezi determinanty nabídky čaje, nabídka se tedy neposouvá. Mění se poptávka.
+
+[click] Na trhu s knihami je rovnovážná cena 6 Kč. Z nějakého důvodu se cena drží na 4 Kč (pod rovnováhou). Klikněte na bod, který ukazuje, kolik knih kupující při této ceně chtějí koupit.
+@ B04 p99
+```graph
+x 0..5 step 1 "množství (tis. ks)"
+y 0..10 step 2 "cena (Kč)"
+grid
+line S (0,2) (4,10)
+line D (0,10) (5,0)
+line P (0,4) (5,4) dashed
+target QS (1,4)
+target E (2,6)
+target QD (3,4)
+# check: E on S D
+# check: QS on S
+# check: QD on D
+# check: y(QD) = 4
+# check: y(QS) = 4
+```
+- QS Průsečík ceny 4 Kč s nabídkou
+  > Špatně, tento bod ukazuje, kolik knih prodávající při ceně 4 Kč nabízejí (1 tis. ks), ne kolik kupující chtějí.
+- E Rovnováha
+  > Špatně, rovnováha (2 tis. ks při 6 Kč) platí pro rovnovážnou cenu, ne pro cenu 4 Kč.
+* QD Průsečík ceny 4 Kč s poptávkou
+  > Správně, při ceně 4 Kč kupující chtějí 3 tis. ks, nabízí se jen 1 tis. ks. Poptávané množství převyšuje nabízené, vzniká převis poptávky (nedostatek) 2 tis. ks.
+
+[click] Trh s kávovary je v rovnováze v bodě E1 (křivky S a D). Příjem spotřebitelů vzroste (kávovar je normální statek) a současně zdraží součástky. Čárkované křivky ukazují možné posuny poptávky (D') a nabídky (S'). Klikněte na novou rovnováhu.
+@ B04 p87, p100-104
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+grid
+line S (0,2) (4,10)
+line S' (0,4) (3,10) dashed
+line D (0,10) (5,0)
+line D' (0,12) (6,0) dashed
+target E1 (2,6)
+target E4 (2,8)
+target E2 (2.5,7)
+target E3 (1.5,7)
+# check: E1 on S D
+# check: E4 on D' S'
+# check: E2 on D' S
+# check: E3 on D S'
+```
+- E1 Původní rovnováha
+  > Špatně, rovnováha se mění, když se posune některá křivka. Zde se posunuly obě.
+* E4 Průsečík D' a S'
+  > Správně, vyšší příjem posune poptávku doprava (D') a dražší vstupy posunou nabídku doleva (S'). Nová rovnováha je v průsečíku obou nových křivek: cena vzroste na 8, množství zůstane 2.
+- E2 Průsečík D' a původní S
+  > Špatně, tento bod bere v úvahu jen posun poptávky, ale nabídka se také posunula.
+- E3 Průsečík původní D a S'
+  > Špatně, tento bod bere v úvahu jen posun nabídky, ale poptávka se také posunula.
+
+[click] Poptávkou po kávovarech je křivka D. Cena klesne z 6 Kč na 4 Kč a nic jiného se nezmění (příjmy, ceny jiných statků, chutě zůstávají). Čárkovaná D' by platila po zvýšení příjmu, které nenastalo. Trh je původně v bodě A. Klikněte na bod, v němž se poptávané množství po poklesu ceny ocitne.
+@ B04 p89, p102
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+grid
+line D (0,10) (5,0)
+line D' (0,12) (6,0) dashed
+target A (2,6)
+target C (4,4)
+target E (3,6)
+target B (3,4)
+# check: A on D
+# check: B on D
+# check: C on D'
+# check: E on D'
+```
+- A Výchozí bod
+  > Špatně, bod A je výchozí situace při ceně 6 Kč, ale cena klesla.
+- C Bod na D' při ceně 4 Kč
+  > Špatně, bod C leží na čárkované křivce, tedy po zvýšení poptávky. Ta by se posunula jen při změně jiné determinanty než ceny.
+- E Bod na D' při ceně 6 Kč
+  > Špatně, E je bod na čárkované křivce při původní ceně: odpovídá posunu poptávky (rostoucí příjem), ne poklesu ceny.
+* B Bod na D při ceně 4 Kč
+  > Správně, změna ceny samotného statku vyvolá pohyb po nezměněné poptávkové křivce D z bodu A do bodu B: poptávané množství vzroste ze 2 na 3. Poptávka (křivka) se nemění.

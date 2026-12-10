@@ -266,3 +266,161 @@ area L after "ztráta přebytku" (4,12) (6,8) (4,6)
   > Špatně, to je normální fungování trhu, ne externalita.
 * Továrna znečišťuje řeku a obyvatelé po proudu musejí platit za čištění vody.
   > Správně, externalita je vedlejší účinek rozhodnutí účastníků trhu dopadající na ty, kdo se trhu neúčastní.
+
+# -----------------------------------------------------------------------------
+# Kapitola 7 – interaktivní otázky (přebytek spotřebitele a výrobce, efektivnost)
+# -----------------------------------------------------------------------------
+
+# 7.2 Přebytek výrobce
+[click] Na trhu s kancelářskými židlemi je rovnovážná cena 6 Kč za jednotku. Klikněte na plochu, která představuje přebytek výrobce.
+@ B07 p159-162
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+grid
+line S (0,0) (6,12)
+line D (0,12) (6,0)
+point E (3,6) guides
+region R1 (0,12) (3,6) (0,6)
+region R2 (0,6) (3,6) (0,0)
+region R3 (3,6) (4,8) (4,4)
+# check: E on S D
+# check: area(R1) = 9
+# check: area(R2) = 9
+# check: area(R3) = 2
+```
+- R1 Trojúhelník nad rovnovážnou cenou a pod poptávkou
+  > Špatně, plocha pod poptávkou a nad cenou je přebytek spotřebitele (rozdíl mezi ochotou platit a zaplacenou cenou).
+* R2 Trojúhelník pod rovnovážnou cenou a nad nabídkou
+  > Správně, přebytek výrobce je plocha pod cenou a nad nabídkovou křivkou: cena minus náklady mezního prodávajícího, sečtená přes všechny prodané jednotky.
+- R3 Malý trojúhelník vpravo od rovnováhy mezi křivkami
+  > Špatně, tyto jednotky se za rovnovážnou cenu neprodají: náklady (nabídka) jsou u nich vyšší než ochota platit (poptávka), takže nejsou součástí žádného přebytku.
+
+# 7.1 Přebytek spotřebitele
+[click] Cena zboží klesla z 8 Kč na 4 Kč (dvě vodorovné čárkované čáry). Klikněte na plochu, která ukazuje, kolik ušetřili kupující, kteří by zboží koupili i za původní cenu 8 Kč.
+@ B07 p157-158
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+grid
+line D (0,12) (6,0)
+line P1 (0,8) (6.5,8) dashed
+line P2 (0,4) (6.5,4) dashed
+region R1 (0,12) (2,8) (0,8)
+region R2 (0,8) (2,8) (2,4) (0,4)
+region R3 (2,8) (4,4) (2,4)
+# check: area(R1) = 4
+# check: area(R2) = 8
+# check: area(R3) = 4
+```
+- R1 Trojúhelník nad původní cenou
+  > Špatně, to je přebytek spotřebitele, který kupující měli už před poklesem ceny; pokles ceny k němu přidává plochy pod ním.
+* R2 Obdélník mezi oběma cenami do původního množství
+  > Správně, původní kupující koupí stejné množství, ale za každou jednotku platí méně; úspora je obdélník mezi cenami (2 jednotky × 4 Kč = 8 Kč).
+- R3 Trojúhelník mezi poptávkou a novou cenou vpravo od původního množství
+  > Špatně, to je přebytek nových kupujících, kteří při původní ceně nekupovali a nakupují až po poklesu ceny.
+
+# 7.3 Efektivnost a ztráta mrtvé váhy
+[click] Trh s výrobky z obrázku by se vyrovnal na 3 jednotkách, ale z nějakého důvodu se vyrobí jen 2 jednotky (svislá čárkovaná čára). Klikněte na plochu, o kterou kvůli tomu celkový přebytek klesne.
+@ B07 p166-167
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+grid
+line S (0,0) (6,12)
+line D (0,12) (6,0)
+line Q2 (2,0) (2,12) dashed
+point E (3,6) guides
+region R1 (0,12) (2,8) (2,4) (0,0)
+region R2 (2,8) (3,6) (2,4)
+region R3 (3,6) (4,8) (4,4)
+# check: E on S D
+# check: area(R1) = 16
+# check: area(R2) = 2
+# check: area(R3) = 2
+```
+- R3 Plocha mezi křivkami vpravo od rovnováhy
+  > Špatně, tato plocha leží u množství větších než rovnovážné a ukazuje ztrátu při nadměrné výrobě (náklady převyšují hodnotu pro kupující). Zde se ale vyrábí příliš málo.
+* R2 Plocha mezi křivkami mezi 2 a 3 jednotkami
+  > Správně, u těchto jednotek je hodnota pro kupující vyšší než náklady prodávajících, ale neprodají se; o tento nerealizovaný přebytek klesne celkový přebytek (ztráta mrtvé váhy).
+- R1 Plocha mezi křivkami vlevo od 2 jednotek
+  > Špatně, jednotky vlevo od 2 se vyrobí a prodají, takže jejich přebytek (hodnota pro kupující minus náklady) trh dosahuje; nejde o ztrátu.
+
+# 7.3 Efektivnost (grafy jako odpovědi)
+[single] Jedna z ploch označuje celkový přebytek (přebytek spotřebitele + přebytek výrobce) na trhu v rovnováze. Který graf ji vyznačuje správně?
+@ B07 p164-166
+- (a)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line S (0,0) (6,12)
+line D (0,12) (6,0)
+area "přebytek" (0,12) (3,6) (0,6)
+```
+  > Špatně, tato plocha je jen přebytek spotřebitele; chybí přebytek výrobce pod rovnovážnou cenou.
+- (b)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line S (0,0) (6,12)
+line D (0,12) (6,0)
+area "přebytek" (0,12) (3,6) (3,0) (0,0)
+```
+  > Špatně, plocha pod celou poptávkou do rovnovážného množství je celková hodnota pro kupující; nezahrnuje odečtení nákladů prodávajících.
+* (c)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line S (0,0) (6,12)
+line D (0,12) (6,0)
+area "přebytek" (0,12) (3,6) (0,0)
+```
+  > Správně, celkový přebytek je plocha mezi poptávkou (hodnota pro kupující) a nabídkou (náklady prodávajících) od nuly po rovnovážné množství.
+- (d)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line S (0,0) (6,12)
+line D (0,12) (6,0)
+area "přebytek" (3,6) (6,12) (6,0)
+```
+  > Špatně, plocha vpravo od rovnováhy odpovídá jednotkám, jejichž náklady převyšují hodnotu pro kupující; ty celkový přebytek nezvyšují.
+
+[single] Společenský plánovač chce maximalizovat celkový přebytek na trhu. Který graf označuje množství, které zvolí?
+@ B07 p166-167
+- (a)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line S (0,0) (6,12)
+line D (0,12) (6,0)
+point A (2,8) guides
+```
+  > Špatně, při 2 jednotkách je hodnota pro kupující (8) vyšší než náklady (4), takže další jednotky celkový přebytek ještě zvýší.
+- (b)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line S (0,0) (6,12)
+line D (0,12) (6,0)
+point B (4,8) guides
+```
+  > Špatně, při 4 jednotkách jsou náklady (8) vyšší než hodnota pro kupující (4), takže poslední jednotky celkový přebytek snižují.
+- (c)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line S (0,0) (6,12)
+line D (0,12) (6,0)
+point C (1,10) guides
+```
+  > Špatně, při 1 jednotce je hodnota pro kupující (10) mnohem vyšší než náklady (2); produkce je příliš malá a plánovač by ji zvyšoval.
+* (d)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line S (0,0) (6,12)
+line D (0,12) (6,0)
+point E (3,6) guides
+```
+  > Správně, v průsečíku nabídky a poptávky se hodnota pro posledního kupujícího rovná nákladům posledního prodávajícího; celkový přebytek je největší a plánovač by nic nezlepšil.

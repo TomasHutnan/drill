@@ -324,3 +324,163 @@ Jaké výnosy z rozsahu firma vykazuje při zvýšení výroby z 200 na 300 ks?
   > Špatně, rozkládání fixních nákladů vysvětluje pokles průměrných fixních nákladů, ne klesající výnosy z rozsahu.
 - Mezní produkt pracovníků klesá při pevné velikosti továrny.
   > Špatně, to je jev krátkého období; klesající výnosy z rozsahu se týkají dlouhého období, kdy lze přizpůsobit velikost továren.
+
+# -----------------------------------------------------------------------------
+# 13.3 Křivky nákladů: efektivní rozsah (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Graf ukazuje mezní náklady (MC), průměrné celkové náklady (ATC) a průměrné variabilní náklady (AVC) jedné firmy (v Kč na kus, množství v kusech). Klikněte na bod, v němž firma vyrábí v efektivním rozsahu.
+@ B13 p283-284
+```graph
+x 0..6 step 1 "množství (kusy)"
+y 0..40 step 5 "Kč na kus"
+grid
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+target A (2,2)
+target B (3,5)
+target C (4,14)
+target D (5,15.4)
+# check: A on MC
+# check: B on MC AVC
+# check: C on MC ATC
+# check: D on ATC
+```
+- A Minimum křivky MC
+  > Špatně, v tomto bodě jsou mezní náklady nejnižší, ale to ještě neznamená nejnižší průměrné celkové náklady. Efektivní rozsah je minimum ATC, ne minimum MC.
+- B Průsečík MC s křivkou AVC
+  > Špatně, zde MC protíná AVC v jejím minimu (nejnižší průměrné variabilní náklady). Efektivní rozsah se ale měří podle průměrných celkových nákladů, tedy bodu, kde MC protíná ATC.
+* C Průsečík MC s křivkou ATC
+  > Správně, MC protíná ATC v jejím minimu. Při menším výstupu je MC pod ATC a ATC klesají, při větším je MC nad ATC a ATC rostou. Minimum ATC (14 Kč na kus při 4 kusech) je efektivní rozsah.
+- D Bod na křivce ATC při 5 kusech
+  > Špatně, ATC je zde už rostoucí (15,4 Kč) a leží nad svým minimem 14 Kč. Firma by vyráběla dráž, než je nutné.
+
+[single] Který graf správně ukazuje vztah mezních nákladů (MC) a průměrných celkových nákladů (ATC) typické firmy?
+@ B13 p282-284
+- (a)
+```graph
+x 0..7 step 1 "množství"
+y 0..20 step 5 "Kč na kus"
+curve ATC (1,18) (2,11) (3,8) (4,7) (5,8) (6,9) (7,12)
+curve MC (1,3) (2,2.5) (3,3) (4,4) (5,5.5) (6,9) (6.5,12) nw
+```
+  > Špatně, MC protíná ATC až vpravo od minima ATC. Přitom už při 5 kusech je MC pod ATC a ATC rostou, což není možné: rostou jen tehdy, když je MC nad nimi.
+* (b)
+```graph
+x 0..7 step 1 "množství"
+y 0..20 step 5 "Kč na kus"
+curve ATC (1,18) (2,11) (3,8) (4,7) (5,8) (6,9) (7,12)
+curve MC (1,3) (2,2.5) (3,3) (4,7) (5,11) (6,16) (6.4,19)
+```
+  > Správně, MC klesá a pak roste a protíná ATC přesně v jejím minimu. Vlevo od průsečíku je MC pod ATC (ATC klesají), vpravo nad ní (ATC rostou).
+- (c)
+```graph
+x 0..7 step 1 "množství"
+y 0..20 step 5 "Kč na kus"
+curve ATC (1,18) (2,11) (3,8) (4,7) (5,8) (6,9) (7,12)
+curve MC (0.5,1) (1,2) (2,5) (3,8) (4,13) (5,18) (5.3,20)
+```
+  > Špatně, MC protíná ATC vlevo od minima ATC. Za průsečíkem je MC nad ATC, takže by ATC musely hned růst, ale na grafu dál klesají.
+- (d)
+```graph
+x 0..7 step 1 "množství"
+y 0..20 step 5 "Kč na kus"
+curve ATC (1,18) (2,11) (3,8) (4,7) (5,8) (6,9) (7,12)
+curve MC (1,2) (2,2.5) (3,3) (4,3.5) (5,4.5) (6,6) (7,7.5)
+```
+  > Špatně, MC zde leží celou dobu pod ATC. Pak by ATC nemohly od 4 kusů růst, protože ATC rostou jen tehdy, když je MC nad nimi. Křivky se musí protnout v minimu ATC.
+
+# -----------------------------------------------------------------------------
+# 13.1 Produkční funkce a mezní produkt (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Graf ukazuje, kolik kusů za hodinu vyrobí dílna podle počtu pracovníků. Klikněte na úsek, v němž přijetí dalšího pracovníka zvýší výstup přesně o 20 kusů za hodinu.
+@ B13 p276-278
+```graph
+x 0..5 step 1 "počet pracovníků"
+y 0..120 step 20 "výstup (kusy za hodinu)"
+grid
+curve Q (0,0) (1,40) (2,70) (3,90) (4,100) (5,106)
+region R1 (0,0) (1,0) (1,120) (0,120)
+region R2 (1,0) (2,0) (2,120) (1,120)
+region R3 (2,0) (3,0) (3,120) (2,120)
+region R4 (3,0) (4,0) (4,120) (3,120)
+region R5 (4,0) (5,0) (5,120) (4,120)
+# check: area(R3) = 120
+```
+- R1 Od 0 do 1 pracovníka
+  > Špatně, první pracovník zvýší výstup z 0 na 40 kusů, tedy o 40, ne o 20.
+- R2 Od 1 do 2 pracovníků
+  > Špatně, druhý pracovník přidá 70 − 40 = 30 kusů.
+* R3 Od 2 do 3 pracovníků
+  > Správně, třetí pracovník zvýší výstup ze 70 na 90 kusů, mezní produkt je 20. S dalšími pracovníky mezní produkt klesá (klesající mezní produkt), proto se křivka zplošťuje.
+- R4 Od 3 do 4 pracovníků
+  > Špatně, čtvrtý pracovník přidá jen 100 − 90 = 10 kusů.
+- R5 Od 4 do 5 pracovníků
+  > Špatně, pátý pracovník přidá 106 − 100 = 6 kusů.
+
+# -----------------------------------------------------------------------------
+# 13.1 Produkční funkce a celkové náklady (interaktivní)
+# -----------------------------------------------------------------------------
+
+[single] Firma má fixní náklady a každý další pracovník má menší mezní produkt než předchozí. Který graf ukazuje její křivku celkových nákladů (TC)?
+@ B13 p278-280
+- (a)
+```graph
+x 0..5 step 1 "množství"
+y 0..40 step 10 "náklady (Kč)"
+curve TC (0,6) (1,16) (2,24) (3,30) (4,34) (5,36)
+```
+  > Špatně, TC se zplošťuje, tedy mezní náklady klesají. To by odpovídalo rostoucímu meznímu produktu. Při klesajícím mezním produktu je každá další jednotka dražší a křivka se stává strmější.
+- (b)
+```graph
+x 0..5 step 1 "množství"
+y 0..40 step 10 "náklady (Kč)"
+curve TC (0,0) (1,3) (2,7) (3,13) (4,21) (5,32)
+```
+  > Špatně, tvar (stále strmější) je správný, ale křivka začíná v počátku. Fixní náklady existují i při nulové výrobě, takže TC začíná nad nulou.
+* (c)
+```graph
+x 0..5 step 1 "množství"
+y 0..40 step 10 "náklady (Kč)"
+curve TC (0,6) (1,9) (2,13) (3,19) (4,27) (5,38)
+```
+  > Správně, TC začíná ve výši fixních nákladů (6 Kč) a je stále strmější, protože při klesajícím mezním produktu je každá další jednotka dražší.
+- (d)
+```graph
+x 0..5 step 1 "množství"
+y 0..40 step 10 "náklady (Kč)"
+line TC (0,6) (5,36)
+```
+  > Špatně, přímka by znamenala konstantní mezní náklady, tedy konstantní mezní produkt. Při klesajícím mezním produktu se TC zakřivuje nahoru.
+
+# -----------------------------------------------------------------------------
+# 13.5 Krátké a dlouhé období (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Výrobce kol vyrábí 600 kol denně v továrně, která je právě optimální velikosti (průměrné celkové náklady 8 tisíc Kč na kolo). Poptávka vzroste a firma chce vyrábět 900 kol denně. Továrnu v krátkém období rozšířit nemůže. Klikněte na bod, který ukazuje jeho průměrné celkové náklady při 900 kolech v krátkém období. (Plná křivka SR je ATC stávající továrny, LR je ATC v dlouhém období.)
+@ B13 p285-287
+```graph
+x 0..12 step 2 "kola denně (stovky)"
+y 0..16 step 4 "tisíc Kč na kolo"
+grid
+curve LR (2,10) (4,8.5) (6,8) (8,8.5) (9,8.9) (10,9.6) (11,10.5)
+curve SR (3,11) (4.5,9) (6,8) (7.5,9) (9,13)
+target P (6,8)
+target S (9,13)
+target L (9,8.9)
+target T (3,11)
+# check: P on SR LR
+# check: S on SR
+# check: L on LR
+# check: T on SR
+```
+- P Výchozí bod při 600 kolech
+  > Špatně, to je současná situace, výstup 600 kol; otázka se ptá na výstup 900 kol.
+* S Bod na křivce SR při 900 kolech
+  > Správně, v krátkém období zůstává továrna stejná, takže firma se pohybuje po své stávající křivce SR. Nad optimálním výstupem rostou průměrné náklady rychle (zde na 13 tisíc Kč).
+- L Bod na křivce LR při 900 kolech
+  > Špatně, tato křivka platí v dlouhém období, kdy firma může továrnu přizpůsobit. V krátkém období nelze a náklady jsou vyšší (13 oproti 8,9 tisíce Kč).
+- T Bod na křivce SR při 300 kolech
+  > Špatně, jde o jiný výstup (300 kol, menší než dnes), ne o výstup 900 kol.

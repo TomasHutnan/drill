@@ -181,3 +181,99 @@ Která kombinace strategií je Nashova rovnováha?
   > Špatně, nedohoda škodí oběma obcím i ostatním.
 * Tři výrobci cementu nedokážou udržet kartelovou dohodu o omezení výroby.
   > Správně, bez spolupráce se vyrábí víc a cena je nižší, tedy blíž konkurenční úrovni, což prospívá spotřebitelům i celkovému přebytku.
+
+# -----------------------------------------------------------------------------
+# 16.1 Oligopol: duopol, kartel a Nashova rovnováha (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Na trhu s identickým zbožím působí dva stejné duopolisté s nulovými mezními náklady. Graf ukazuje tržní poptávku D. Při dokonalé konkurenci by se vyrobilo 18 kusů, kdyby oba vytvořili kartel (jednali jako monopol), vyrobilo by se 9 kusů. Klikněte na bod, který odpovídá výsledku, když každý duopolista rozhoduje o výrobě samostatně a žádný z nich nechce jednostranně změnit své množství.
+@ B16 p344-346
+```graph
+x 0..20 step 2 "celkové množství (kusy)"
+y 0..18 step 3 "cena (Kč)"
+grid
+line D (0,18) (18,0)
+target X (6,12)
+target M (9,9)
+target N (12,6)
+target C (18,0)
+# check: X on D
+# check: M on D
+# check: N on D
+# check: C on D
+```
+- X Bod při celkovém množství 6
+  > Špatně, 6 kusů je celková výroba menší než kartelová (9). Samostatně rozhodující oligopolisté vyrábějí víc než monopol.
+- M Monopolní (kartelové) množství a cena
+  > Špatně, to je výsledek úspěšné koluze. Při samostatném rozhodování má každý duopolista motiv výrobu rozšířit, protože přidaná jednotka mu přinese zisk (P > MC), i když sníží cenu.
+* N Mezi kartelem a dokonalou konkurencí
+  > Správně, v Nashově rovnováze je výroba větší než při monopolu a menší než při dokonalé konkurenci, cena je mezi nulovými MC a monopolní cenou. Zde vychází 6 kusů na firmu, tedy celkem 12 a cena 6 Kč: kdyby jeden zvýšil výrobu na 7, získal by 7 × 5 = 35 Kč, tedy méně než 6 × 6 = 36 Kč.
+- C Dokonalá konkurence (P = MC)
+  > Špatně, tento výsledek nastane až při velkém počtu firem. Dva duopolisté stále mají tržní sílu a cena zůstává nad MC.
+
+[single] Počet firem na oligopolním trhu s identickým zbožím vzroste (například po otevření trhu zahraničním výrobcům). Bod A je původní rovnováha na tržní poptávce D, bod B nová rovnováha. Který graf správně ukazuje důsledek?
+@ B16 p346-348
+- (a)
+```graph
+x 0..18 step 6 "množství"
+y 0..18 step 6 "cena"
+line D (0,18) (18,0)
+point A (14,4)
+point B (9,9)
+arrow (13.4,4.6) (9.6,8.4)
+```
+  > Špatně, tento pohyb po křivce D vede k menšímu množství a vyšší ceně, tedy k monopolu. S více firmami se výsledek posouvá opačně.
+- (b)
+```graph
+x 0..18 step 6 "množství"
+y 0..18 step 6 "cena"
+line D (0,18) (18,0)
+line D' (3,18) (18,3) dashed
+point A (9,9)
+point B (12,9)
+arrow (9.6,9) (11.4,9)
+```
+  > Špatně, počet prodávajících neposouvá křivku poptávky. Změna je pohyb po stejné poptávce D.
+* (c)
+```graph
+x 0..18 step 6 "množství"
+y 0..18 step 6 "cena"
+line D (0,18) (18,0)
+point A (9,9)
+point B (14,4)
+arrow (9.6,8.4) (13.4,4.6)
+```
+  > Správně, s více firmami slábne cenový efekt, výroba roste a cena klesá po křivce poptávky směrem k mezním nákladům.
+- (d)
+```graph
+x 0..18 step 6 "množství"
+y 0..18 step 6 "cena"
+line D (0,18) (18,0)
+line D' (0,15) (15,0) dashed
+point A (9,9)
+point B (7.5,7.5)
+arrow (8.7,8.7) (7.8,7.8)
+```
+  > Špatně, cena sice klesá, ale množství také, protože by se poptávka posunula doleva. Poptávka se kvůli většímu počtu firem nemění; výroba roste.
+
+[click] Dvě firmy vytvořily kartel a vyrábějí monopolní množství 9 kusů za cenu 9 Kč (mezní náklady jsou nulové, poptávka D je v grafu). Klikněte na plochu, která ukazuje ztrátu mrtvé váhy způsobenou kartelem.
+@ B16 p344
+@ B15 p323-324
+```graph
+x 0..20 step 2 "množství (kusy)"
+y 0..18 step 3 "cena (Kč)"
+grid
+line D (0,18) (18,0)
+region R1 (0,0) (9,0) (9,9) (0,9)
+region R2 (9,9) (18,0) (9,0)
+region R3 (0,9) (9,9) (0,18)
+# check: area(R1) = 81
+# check: area(R2) = 40.5
+# check: area(R3) = 40.5
+```
+- R1 Obdélník pod kartelovou cenou
+  > Špatně, to je společný zisk kartelu (9 × 9 = 81 Kč při nulových nákladech). Jde o převod od spotřebitelů k firmám, ne o ztrátu celkového přebytku.
+* R2 Trojúhelník vpravo od kartelového množství
+  > Správně, kupující by za jednotky mezi 9 a 18 kusy platili víc než nulové mezní náklady, ale kartel je nevyrobí. Ztracený přebytek je 9 × 9 / 2 = 40,5 Kč.
+- R3 Trojúhelník nad kartelovou cenou
+  > Špatně, to je přebytek spotřebitelů, který jim při kartelové ceně zůstává (40,5 Kč). Není ztrátou.

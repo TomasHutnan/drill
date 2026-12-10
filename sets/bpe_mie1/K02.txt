@@ -168,3 +168,90 @@ Kolik tisíc židlí ekonomika obětuje za každý tisíc stolů navíc?
   > Správně, ve studii 1 je příčina a následek prohozen (nemoc přitahuje lékaře); ve studii 2 působí třetí nezanesená proměnná, počasí.
 - Obě studie: obrácená kauzalita.
   > Špatně, obrácená kauzalita platí jen pro studii 1; ve studii 2 nepůsobí zmrzlina na utonutí ani utonutí na zmrzlinu, oba jevy způsobuje počasí.
+
+# -----------------------------------------------------------------------------
+# 2.3 Hranice produkčních možností (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Pekárna vyrábí chléb (vodorovná osa) a koláče (svislá osa) a omezují ji dané pracovní síly, pece a technologie. Křivka je její hranice produkčních možností. Klikněte na bod, který ukazuje, že pekárna nevyužívá všechny své zdroje.
+@ B02 p49-50
+```graph
+x 0..8 step 1 "chléb (kusy)"
+y 0..9 step 1 "koláče (kusy)"
+grid
+curve HPM (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+target A (2,7.5)
+target B (3,4)
+target C (5,6)
+target D (6,3.5)
+# check: A on HPM
+# check: D on HPM
+```
+- A Bod na hranici, vlevo nahoře
+  > Špatně, bod A leží přímo na hranici: při daných zdrojích je to efektivní kombinace, víc chleba by stálo část koláčů.
+* B Bod pod hranicí
+  > Správně, bod B leží uvnitř hranice. Pekárna by mohla vyrábět víc chleba i víc koláčů současně, takže část zdrojů nevyužívá (nebo je používá neefektivně).
+- C Bod nad hranicí
+  > Špatně, bod C leží vně hranice, takže je při daných zdrojích a technologii nedosažitelný. Nejde o nevyužití zdrojů, ale o nemožnou kombinaci.
+- D Bod na hranici, vpravo dole
+  > Špatně, bod D leží na hranici, tedy zdroje jsou využity plně. Pekárna vyrábí hodně chleba a málo koláčů, ale efektivně.
+
+[single] Pekárna vyrábí chléb (vodorovná osa) a koláče (svislá osa). Plná křivka je její hranice produkčních možností. Pak nová technologie zrychlí pečení chleba, zatímco výroba koláčů zůstane úplně stejná. Který graf ukazuje novou hranici (čárkovaně)?
+@ B02 p51
+- (a)
+```graph
+x 0..10 step 2 "chléb"
+y 0..10 step 2 "koláče"
+curve H (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+curve H' (0,10) (2.5,9.5) (5,7.5) (7.5,4.5) (8.75,0) dashed
+```
+  > Špatně, hranice se posunula ven u obou statků. Zlepšení v pečení chleba ale nezvýší maximum koláčů, když se všechny zdroje věnují koláčům.
+- (b)
+```graph
+x 0..10 step 2 "chléb"
+y 0..10 step 2 "koláče"
+curve H (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+curve H' (0,6) (1.5,5.5) (3,4.5) (4.5,2.5) (5.5,0) dashed
+```
+  > Špatně, hranice se posunula dovnitř, tedy pekárna by dokázala vyrobit méně. Technologické zlepšení tohle nezpůsobí.
+- (c)
+```graph
+x 0..10 step 2 "chléb"
+y 0..10 step 2 "koláče"
+curve H (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+curve H' (0,10) (2,9.5) (4,7.5) (6,4.5) (7,0) dashed
+```
+  > Špatně, tady se zvýšilo jen maximum koláčů (svislý průsečík), ale technologie se zlepšila u chleba, ne u koláčů.
+* (d)
+```graph
+x 0..10 step 2 "chléb"
+y 0..10 step 2 "koláče"
+curve H (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+curve H' (0,8) (2.5,7.5) (5,6) (7.5,3.5) (9,0) dashed
+```
+  > Správně, maximum koláčů zůstává 8, maximum chleba roste ze 7 na 9. Hranice se posune ven jen podél osy chleba, a při každém počtu koláčů tak lze vyrobit víc chleba (srov. posun hranice při pokroku v jednom odvětví).
+
+[click] Graf ukazuje hranici produkčních možností země. Hranice je vypuklá směrem ven, takže náklad příležitosti dalšího kusu chleba (v koláčích) se mění podle toho, kolik chleba země už vyrábí. Klikněte na bod, v němž je tento náklad příležitosti nejvyšší.
+@ B02 p50
+```graph
+x 0..8 step 1 "chléb (kusy)"
+y 0..9 step 1 "koláče (kusy)"
+grid
+curve HPM (0,8) (2,7.5) (4,6) (6,3.5) (7,0)
+target P1 (0,8)
+target P2 (2,7.5)
+target P3 (4,6)
+target P4 (6,3.5)
+# check: P1 on HPM
+# check: P2 on HPM
+# check: P3 on HPM
+# check: P4 on HPM
+```
+- P1 Bod na svislé ose
+  > Špatně, tady hranice klesá nejpozvolněji: zde se pro další chléb vzdáme jen velmi málo koláčů, protože zdroje nejvhodnější pro chléb jsou ještě volné.
+- P2 Bod vlevo nahoře
+  > Špatně, v tomto bodě je hranice ještě plochá, takže další chléb stojí málo koláčů.
+- P3 Bod uprostřed
+  > Špatně, hranice je tu už strmější než vlevo, ale ne nejstrmější. Náklad příležitosti chleba ještě roste dál.
+* P4 Bod vpravo dole
+  > Správně, vpravo je hranice nejstrmější. Země už vyrábí hodně chleba, takže další chléb odčerpává i zdroje vhodné spíš na koláče a stojí hodně koláčů. Proto je hranice vypuklá a náklad příležitosti roste s objemem výroby.

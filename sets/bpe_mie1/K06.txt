@@ -158,3 +158,102 @@ point E2 (54,23) guides after
   > Špatně, u A kupující nemají alternativu a nesou větší část.
 * U A kupující, u B prodávající.
   > Správně, větší břemeno dopadá na stranu trhu s nižší elasticitou, protože se tato strana hůře přizpůsobí.
+
+# -----------------------------------------------------------------------------
+# Kapitola 6 – interaktivní otázky (cenový strop, minimální cena, daňový klín)
+# -----------------------------------------------------------------------------
+
+# 6.1 Cenový strop
+[click] Na trhu je rovnovážná cena 5 Kč. Stát zavede cenový strop 3 Kč (čárkovaná čára). Klikněte na bod, který ukazuje množství, které se při stropu skutečně prodá.
+@ B06 p132-133
+```graph
+x 0..10 step 1 "množství"
+y 0..10 step 1 "cena"
+grid
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+line Pmax (0,3) (9,3) dashed
+target E (4,5)
+target Qs (2,3)
+target Qd (6,3)
+target Pd (2,7)
+# check: E on S D
+# check: Qs on S
+# check: Qd on D
+# check: Pd on D
+```
+- E Původní rovnováha
+  > Špatně, rovnováha leží nad stropem; při ceně 3 Kč nikdo nenabídne 4 kusy, takže se nedosáhne.
+* Qs Průsečík stropu s nabídkou, 2 kusy
+  > Správně, za 3 Kč nabídnou prodávající jen 2 kusy a prodá se jen tolik; kupující by chtěli 6 kusů, rozdíl 4 kusy je nedostatek.
+- Qd Průsečík stropu s poptávkou, 6 kusů
+  > Špatně, to je množství, které by kupující za 3 Kč chtěli; prodá se však jen tolik, kolik prodávající nabídnou, tedy méně.
+- Pd Bod na poptávce nad prodaným množstvím
+  > Špatně, to je nejvyšší cena, kterou by kupující za 2. kus zaplatili (7 Kč); neukazuje prodané množství, ale cenu, kterou strop zakazuje.
+
+# 6.1 a 6.2 Cenový strop a minimální cena
+[single] Který graf ukazuje trh, na němž kvůli cenové regulaci vzniká nedostatek?
+@ B06 p132-133, p137-138
+- (a)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+line Pmin (0,7) (9,7) dashed
+```
+  > Špatně, minimální cena nad rovnováhou (7 Kč) vyvolává přebytek: nabízí se víc, než se poptává.
+- (b)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+line Pmax (0,7) (9,7) dashed
+```
+  > Špatně, cenový strop nad rovnovážnou cenou (7 Kč) je nesvazující: cena zůstane v rovnováze a nedostatek nevznikne.
+* (c)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+line Pmax (0,3) (9,3) dashed
+```
+  > Správně, strop pod rovnovážnou cenou (3 Kč) svazuje trh: poptávané množství (6) je větší než nabízené (2).
+- (d)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+line Pmin (0,3) (9,3) dashed
+```
+  > Špatně, minimální cena pod rovnováhou (3 Kč) je nesvazující: trh zůstane v rovnováze a nedostatek ani přebytek nevznikne.
+
+# 6.3 Daňový klín
+[click] Na trhu s rovnovážnou cenou 5 Kč a množstvím 4 kusy zavedl stát daň 2 Kč za kus, kterou platí prodávající: nabídka se posune z S na S' (čárkovaně). Klikněte na bod, který ukazuje cenu, kterou po zavedení daně platí kupující.
+@ B06 p142-143
+```graph
+x 0..10 step 1 "množství"
+y 0..10 step 1 "cena"
+grid
+line S (0,1) (8,9)
+line S' (0,3) (6,9) dashed
+line D (0,9) (8,1)
+target E (4,5)
+target Pb (3,6)
+target Ps (3,4)
+target Q (3,0)
+# check: E on S D
+# check: Pb on S' D
+# check: Ps on S
+```
+- E Původní rovnováha
+  > Špatně, po zavedení daně už se za 5 Kč neobchoduje: kupující platí víc a prodávající dostanou méně.
+- Ps Bod na původní nabídce nad novým množstvím
+  > Špatně, 4 Kč je cena, kterou prodávající po odvedení daně skutečně dostanou (6 − 2 = 4 Kč), ne cena kupujících.
+* Pb Průsečík nové nabídky S' s poptávkou
+  > Správně, nové množství je 3 kusy a kupující platí na poptávce 6 Kč, o 1 Kč více než dřív. Prodávající po odvedení daně dostanou 4 Kč, o 1 Kč méně; rozdíl 2 Kč je daňový klín.
+- Q Nové množství na vodorovné ose
+  > Špatně, bod na ose ukazuje jen množství (3 kusy), ne cenu.

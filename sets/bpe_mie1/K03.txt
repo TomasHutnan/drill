@@ -168,3 +168,87 @@ Obchodovat budou tak, že Mia dodává mikiny a Lukáš trika. Při jaké ceně 
   > Špatně, specializace zvětšuje celkovou produkci, takže si mohou polepšit všechny zúčastněné země.
 - Každý obyvatel zapojených zemí si obchodem polepší, protože obchod zvětšuje celkovou produkci.
   > Špatně, země si jako celek polepší, ale konkrétním skupinám obyvatel (například výrobcům konkurujícím dovozu) obchod prospět nemusí.
+
+# -----------------------------------------------------------------------------
+# 3.1 a 3.2 Prospěch z obchodu a komparativní výhoda (interaktivní)
+# -----------------------------------------------------------------------------
+
+[single] Producenti A a B vyrábějí kávu (vodorovná osa) a čaj (svislá osa). Každý má lineární hranici produkčních možností, na grafech jsou křivky A a B. Který graf ukazuje případ, kdy má producent A komparativní výhodu ve výrobě kávy?
+@ B03 p76-77
+- (a)
+```graph
+x 0..15 step 3 "káva"
+y 0..12 step 3 "čaj"
+line B (0,6) (6,0)
+line A (0,12) (12,0)
+```
+  > Špatně, A zvládne vyrobit víc obou statků (vyšší výrobní možnosti v obou), ale hranice jsou rovnoběžné: náklad příležitosti kávy je u obou 1 čaj. Bez rozdílu nákladů příležitosti není komparativní výhoda ani prospěch z obchodu.
+* (b)
+```graph
+x 0..15 step 3 "káva"
+y 0..12 step 3 "čaj"
+line B (0,6) (6,0)
+line A (0,6) (9,0)
+```
+  > Správně, hranice A je plošší: za 1 kg kávy se A vzdá jen 2/3 kg čaje, kdežto B celého 1 kg. Nižší náklad příležitosti kávy znamená komparativní výhodu v kávě.
+- (c)
+```graph
+x 0..15 step 3 "káva"
+y 0..12 step 3 "čaj"
+line B (0,6) (6,0)
+line A (0,9) (4.5,0)
+```
+  > Špatně, hranice A je strmější než hranice B. Káva stojí A 2 čaje, B jen 1, takže komparativní výhodu v kávě má B (A by ji měl v čaji).
+- (d)
+```graph
+x 0..15 step 3 "káva"
+y 0..12 step 3 "čaj"
+line B (0,6) (6,0)
+line A (0,12) (8,0)
+```
+  > Špatně, A má sice vyšší průsečík s osou čaje i kávy než B, ale jeho hranice je strmější (1,5 čaje za 1 kg kávy proti 1 u B). Vyšší maxima ještě neznamenají nižší náklad příležitosti.
+
+[click] Farmář vyrábí čaj (vodorovná osa) a rýži (svislá osa). Přímka je jeho hranice produkčních možností. Bez obchodu může spotřebovat jen to, co sám vyrobí. Klikněte na kombinaci, kterou si může dovolit spotřebovat až díky obchodu.
+@ B03 p73-75
+```graph
+x 0..5 step 1 "čaj (kg)"
+y 0..9 step 1 "rýže (kg)"
+grid
+line HPM (0,8) (4,0)
+target A (2,4)
+target B (1,2)
+target C (3,5)
+target D (4,0)
+# check: A on HPM
+# check: D on HPM
+```
+- A Bod na hranici uprostřed
+  > Špatně, tuto kombinaci lze vyrobit (a tedy spotřebovat) i bez obchodu, protože leží na hranici.
+- B Bod pod hranicí
+  > Špatně, bod uvnitř hranice je dosažitelný i bez obchodu, farmář by jen nevyužil všechny své zdroje.
+* C Bod nad hranicí
+  > Správně, bod C leží vně hranice produkčních možností. Farmář ho sám nevyrobí, spotřebovat ho může jen díky obchodu a specializaci.
+- D Bod na vodorovné ose
+  > Špatně, bod D je průsečík hranice s osou: farmář by vyráběl jen čaj a nic jiného, ale to je ještě v rámci jeho produkčních možností.
+
+[click] Dva producenti vyrábějí kávu (vodorovná osa) a čaj (svislá osa). Hranice produkčních možností producenta A je přímka A, producenta B přímka B. Klikněte na oblast kombinací, které zvládne vyrobit producent A, ale producent B ne.
+@ B03 p72-73
+```graph
+x 0..7 step 1 "káva (kg)"
+y 0..7 step 1 "čaj (kg)"
+grid
+line A (0,6) (6,0)
+line B (0,6) (3,0)
+region R1 (0,0) (3,0) (0,6)
+region R2 (3,0) (6,0) (0,6)
+region R3 (0,6) (0,7) (7,7) (7,0) (6,0)
+# check: area(R1) = 9
+# check: area(R2) = 9
+# check: area(R3) = 31
+```
+- R1 Oblast pod hranicí B
+  > Špatně, tyto kombinace zvládne vyrobit i producent B, takže nejsou specifické pro A.
+* R2 Oblast mezi oběma hranicemi
+  > Správně, leží pod hranicí A, ale nad hranicí B. A vyrobí víc kávy (až 6 kg proti 3 kg), v čaji mají oba stejné maximum 6 kg.
+- R3 Oblast nad hranicí A
+  > Špatně, tato oblast leží vně obou hranic, takže ji nedosáhne ani A, ani B.

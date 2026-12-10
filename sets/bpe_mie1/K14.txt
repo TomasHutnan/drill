@@ -186,3 +186,113 @@ Jaká je ztráta té firmy, která v krátkém období vyrábí dál, ale v dlou
   > Špatně, cena se vrátí, ale poptávka je vyšší, takže při stejné ceně se prodá větší množství.
 - Cena je nižší než původně a firmy mají kladný zisk.
   > Špatně, cena nemůže klesnout pod minimum ATC, protože firmy by byly ztrátové a odcházely by.
+
+# -----------------------------------------------------------------------------
+# 14.2 Maximalizace zisku konkurenční firmy (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Konkurenční firma je příjemcem ceny 29 Kč za kus (vodorovná přerušovaná čára P). Graf ukazuje její křivky MC, ATC a AVC. Klikněte na bod, v němž firma maximalizuje zisk.
+@ B14 p295-296
+```graph
+x 0..6 step 1 "množství (kusy)"
+y 0..40 step 5 "Kč na kus"
+grid
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+line P (0,29) (6,29) dashed
+target A (3,5)
+target B (4,14)
+target C (5,29)
+target D (5,15.4)
+# check: A on MC AVC
+# check: B on MC ATC
+# check: C on MC P
+# check: D on ATC
+```
+- A Minimum křivky AVC
+  > Špatně, při 3 kusech je MC jen 5 Kč, tedy mnohem pod cenou 29 Kč. Každý další kus přinese víc, než stojí (MR > MC), takže firma by měla výrobu zvyšovat.
+- B Minimum křivky ATC
+  > Špatně, při 4 kusech jsou náklady na kus nejnižší, ale to není cíl. MC je 14 Kč a cena 29 Kč, takže ještě stojí za to vyrábět dál.
+* C Průsečík ceny s křivkou MC
+  > Správně, zisk je největší tam, kde se mezní příjem (u konkurenční firmy rovný ceně) rovná mezním nákladům: P = MC = 29 Kč při 5 kusech. Při větším výstupu by MC převýšily cenu.
+- D Bod na křivce ATC při 5 kusech
+  > Špatně, leží na stejném množství (5 kusů), ale ukazuje průměrné celkové náklady 15,4 Kč. Správný bod rozhodnutí leží na MC, ne na ATC. Zisk na kus (29 − 15,4 = 13,6 Kč) se čte z rozdílu mezi cenou a ATC, ne z polohy tohoto bodu.
+
+# -----------------------------------------------------------------------------
+# 14.3 Uzavření firmy a odchod z trhu (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Konkurenční firma s křivkami MC, ATC a AVC na obrázku (náklady v Kč na kus) v krátkém období stále platí fixní náklady. Klikněte na bod, který určuje cenu, pod kterou firma v krátkém období přestane vyrábět úplně.
+@ B14 p297-298
+```graph
+x 0..6 step 1 "množství (kusy)"
+y 0..40 step 5 "Kč na kus"
+grid
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+target A (2,2)
+target B (3,5)
+target C (4,14)
+target D (5,29)
+# check: A on MC
+# check: B on MC AVC
+# check: C on MC ATC
+# check: D on MC
+```
+- A Minimum křivky MC
+  > Špatně, MC má nejnižší hodnotu 2 Kč, ale rozhodnutí o uzavření se neřídí minimem MC. Rozhoduje, zda cena pokryje průměrné variabilní náklady.
+* B Minimum křivky AVC
+  > Správně, pod cenou 5 Kč (minimum AVC) by příjem nepokryl ani variabilní náklady (P < AVC), takže se firmě vyplatí dočasně nevyrábět a ztratit jen fixní náklady. Od této ceny výš začíná krátkodobá nabídková křivka (část MC nad minimem AVC).
+- C Minimum křivky ATC
+  > Špatně, to je hranice pro trvalý odchod z trhu v dlouhém období (14 Kč): pod ní firma nepokryje všechny náklady, včetně fixních. V krátkém období jsou fixní náklady utopené a o výrobě nerozhodují.
+- D Bod na křivce MC při 5 kusech
+  > Špatně, MC je zde 29 Kč. To je cena, při které firma nabízí 5 kusů, ne hranice, pod kterou přestává vyrábět.
+
+# -----------------------------------------------------------------------------
+# 14.3 Zisk a ztráta v grafu (interaktivní)
+# -----------------------------------------------------------------------------
+
+[single] Všechny čtyři grafy ukazují stejnou firmu a její křivky MC, ATC a AVC, liší se jen cenou na trhu (přerušovaná čára P). Ve kterém grafu firma vykazuje ztrátu, ale přesto v krátkém období vyrábí?
+@ B14 p297-301
+- (a)
+```graph
+x 0..7 step 1 "množství"
+y 0..40 step 10 "Kč na kus"
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+line P (0,3.5) (7,3.5) dashed
+```
+  > Špatně, cena 3,5 Kč je pod minimem AVC (5 Kč). Firma nepokryje ani variabilní náklady, proto v krátkém období přestane vyrábět.
+- (b)
+```graph
+x 0..7 step 1 "množství"
+y 0..40 step 10 "Kč na kus"
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+line P (0,20) (7,20) dashed
+```
+  > Špatně, cena 20 Kč je nad minimem ATC (14 Kč), takže firma při P = MC vykazuje zisk (P > ATC).
+- (c)
+```graph
+x 0..7 step 1 "množství"
+y 0..40 step 10 "Kč na kus"
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+line P (0,14) (7,14) dashed
+```
+  > Špatně, cena 14 Kč je rovna minimu ATC: firma vyrábí a má nulový ekonomický zisk, ne ztrátu.
+* (d)
+```graph
+x 0..7 step 1 "množství"
+y 0..40 step 10 "Kč na kus"
+curve MC (0,14) (0.5,8.75) (1,5) (1.5,2.75) (2,2) (2.5,2.75) (3,5) (3.5,8.75) (4,14) (4.5,20.75) (5,29) (5.5,38.75)
+curve ATC (2,22) (3,15.67) (3.5,14.39) (4,14) (4.5,14.36) (5,15.4) (6,19.33)
+curve AVC (1,9) (1.5,7.25) (2,6) (2.5,5.25) (3,5) (3.5,5.25) (4,6) (4.5,7.25) (5,9) (6,14)
+line P (0,9) (7,9) dashed
+```
+  > Správně, cena 9 Kč je pod minimem ATC (14 Kč), takže firma má ztrátu (P < ATC), ale nad minimem AVC (5 Kč): příjem pokryje variabilní náklady a část fixních, a proto je v krátkém období lepší vyrábět než zavřít.

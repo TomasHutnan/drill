@@ -181,3 +181,93 @@ decimal: comma
   > Špatně, to je argument kritiků značek. Obránci mluví o informaci a pověsti.
 * Případná zkažená jídla by poškodila pověst značky budované dlouhou reklamou a snížila tržby v mnoha provozovnách, kdežto u místního podniku by se ztráta omezila na jedno místo.
   > Správně, značka je pro firmu finanční motiv kvalitu udržet a informuje zákazníky o kvalitě, kterou nelze před nákupem snadno posoudit.
+
+# -----------------------------------------------------------------------------
+# 17.1 Monopolisticky konkurenční firma: krátké a dlouhé období (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Firma v monopolistické konkurenci v krátkém období maximalizuje zisk (minimalizuje ztrátu) při MR = MC. Graf ukazuje její poptávku D, mezní příjmy MR, mezní náklady MC a průměrné celkové náklady ATC. Klikněte na plochu, která představuje její ztrátu.
+@ B17 p366-367
+```graph
+x 0..9 step 1 "množství (kusy)"
+y 0..16 step 4 "cena a náklady (Kč)"
+grid
+line D (0,12) (6,0)
+line MR (0,12) (3,0)
+line MC (0,2) (8,10)
+curve ATC (1.5,14.75) (2,12) (3,9.5) (4,8.5) (6,8) (8,8.25)
+region R1 (0,0) (2,0) (2,8) (0,8)
+region R2 (0,8) (2,8) (2,12) (0,12)
+region R3 (2,8) (3.333,5.333) (2,4)
+# check: area(R1) = 16
+# check: area(R2) = 8
+```
+- R1 Obdélník pod cenou (celkové příjmy)
+  > Špatně, to jsou celkové příjmy P × Q = 8 × 2 = 16 Kč, nikoli ztráta. Ztráta je rozdíl mezi celkovými příjmy a celkovými náklady.
+* R2 Obdélník mezi cenou a ATC
+  > Správně, firma vyrábí 2 kusy (MR = MC = 4 Kč), cenu 8 Kč čte z poptávky, ale ATC jsou 12 Kč. Ztráta = (ATC − P) × Q = (12 − 8) × 2 = 8 Kč.
+- R3 Trojúhelník mezi poptávkou a MC
+  > Špatně, to je plocha mezi D a MC vpravo od vyráběného množství. Nemá s ekonomickou ztrátou firmy nic společného, ztráta se čte z obdélníku mezi cenou a ATC.
+
+[click] Graf ukazuje firmu v monopolistické konkurenci v dlouhodobé rovnováze (poptávka D, mezní příjmy MR, mezní náklady MC, průměrné celkové náklady ATC). Klikněte na bod, v němž by firma vyráběla v efektivním rozsahu.
+@ B17 p367-369
+```graph
+x 0..8 step 1 "množství (kusy)"
+y 0..12 step 2 "cena a náklady (Kč)"
+grid
+line D (0,10) (6,1)
+line MR (0,10) (3,1)
+line MC (0,2) (6,8)
+curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
+target E (2,7)
+target A (2,4)
+target M (4,6)
+target X (3,5.5)
+# check: E on D ATC
+# check: A on MR MC
+# check: M on ATC MC
+# check: X on D
+```
+- E Bod, v němž se D dotýká ATC
+  > Špatně, tento bod ukazuje, co firma skutečně vyrábí (2 kusy za 7 Kč, P = ATC). Je to produkce v klesající části ATC, tedy méně než efektivní rozsah.
+- A Průsečík MR a MC
+  > Špatně, to určuje množství maximalizující zisk (2 kusy) a leží na úrovni MC = 4 Kč. S efektivním rozsahem nesouvisí.
+* M Minimum ATC
+  > Správně, efektivní rozsah je množství, kde jsou ATC nejnižší (4 kusy, ATC = 6 Kč); tam MC protíná ATC. Firma vyrábí v dlouhém období méně (2 kusy), má tedy nadbytek kapacit: vyšší výrobou by snížila ATC. Cena 7 Kč je přitom nad MC 4 Kč (přirážka 3 Kč).
+- X Bod na poptávce při 3 kusech
+  > Špatně, při 3 kusech leží poptávka (5,5 Kč) pod ATC (asi 6,2 Kč): firma by byla ve ztrátě. Navíc nejde o minimum ATC.
+
+[single] Firma v monopolistické konkurenci (mnoho prodávajících diferencovaného zboží, volný vstup a odchod) je v dlouhodobé rovnováze. Který graf s její poptávkou D a průměrnými celkovými náklady ATC to ukazuje?
+@ B17 p367-368
+- (a)
+```graph
+x 0..8 step 2 "množství"
+y 0..12 step 2 "cena a náklady"
+line D (0,12) (8,0)
+curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
+```
+  > Špatně, poptávka leží nad ATC, takže firma má kladný ekonomický zisk. To láká nové firmy; vstup posune poptávku doleva a zisk zanikne.
+* (b)
+```graph
+x 0..8 step 2 "množství"
+y 0..12 step 2 "cena a náklady"
+line D (0,10) (6,1)
+curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
+```
+  > Správně, D se dotýká ATC v jediném bodě na její klesající části: P = ATC, ekonomický zisk je nulový, a tak nikdo nechce vstoupit ani odejít.
+- (c)
+```graph
+x 0..8 step 2 "množství"
+y 0..12 step 2 "cena a náklady"
+line D (0,8) (4,2)
+curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
+```
+  > Špatně, poptávka je celá pod ATC, firma je ve ztrátě. Firmy by z trhu odcházely a poptávka zbylých by se posouvala doprava.
+- (d)
+```graph
+x 0..8 step 2 "množství"
+y 0..12 step 2 "cena a náklady"
+line D (0,6) (8,6)
+curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
+```
+  > Špatně, vodorovná poptávka (cenu bere firma jako danou) a dotyk v minimu ATC je dlouhodobá rovnováha dokonalé konkurence. Monopolisticky konkurenční firma má klesající poptávku a dotýká se ATC vlevo od minima.

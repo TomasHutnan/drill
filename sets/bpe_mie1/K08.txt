@@ -175,3 +175,106 @@ Na kterém trhu způsobí daň největší ztrátu mrtvé váhy a proč?
   > Špatně, ztráta roste se čtvercem daně, ne úměrně, a při nejvyšší dani se neprodává nic, takže je příjem nulový.
 - Ztráta mrtvé váhy po dosažení určité výše daně klesá, příjem stále roste.
   > Špatně, je to obráceně: ztráta roste po celou dobu a příjem po dosažení maxima klesá.
+
+# -----------------------------------------------------------------------------
+# Kapitola 8 – interaktivní otázky (daňový příjem, ztráta mrtvé váhy, elasticita)
+# -----------------------------------------------------------------------------
+
+# 8.1 Daňový příjem a přebytky po zavedení daně
+[click] Na trhu je zavedena daň 3 Kč za kus. Po jejím zavedení se prodávají 4 kusy, kupující platí 6 Kč a prodávající dostanou 3 Kč. Klikněte na plochu, která ukazuje příjem státu z daně.
+@ B08 p174-175
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+grid
+line S (0,1) (10,6)
+line D (0,10) (10,0)
+point E (6,4)
+region R1 (0,10) (4,6) (0,6)
+region R2 (4,6) (6,4) (4,3)
+region R3 (0,3) (4,3) (0,1)
+region R4 (0,6) (4,6) (4,3) (0,3)
+# check: E on S D
+# check: area(R1) = 8
+# check: area(R2) = 3
+# check: area(R3) = 4
+# check: area(R4) = 12
+```
+- R1 Trojúhelník pod poptávkou a nad cenou kupujících
+  > Špatně, to je přebytek spotřebitele po zavedení daně: kupující ho mají, stát ne.
+- R2 Trojúhelník vpravo od nového množství
+  > Špatně, to je ztráta mrtvé váhy: přebytek, který po zavedení daně nikdo nezíská, tedy ani stát.
+* R4 Obdélník mezi cenou kupujících a cenou prodávajících
+  > Správně, příjem státu je daň krát prodané množství: 3 Kč × 4 kusy = 12 Kč, tedy obdélník výšky rovné dani (daňovému klínu) a šířky rovné novému množství.
+- R3 Trojúhelník nad nabídkou a pod cenou prodávajících
+  > Špatně, to je přebytek výrobce po zavedení daně; patří prodávajícím.
+
+# 8.2 Elasticita a ztráta mrtvé váhy
+[single] Na čtyřech trzích se stejnou rovnovážnou cenou i množstvím je zavedena stejná daň 2 Kč za kus. Na kterém trhu je ztráta mrtvé váhy největší?
+@ B08 p178-179
+- (a)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line D (3,9) (7,1)
+line S (3,1) (7,9)
+area after "ZMV" (4.5,6) (5,5) (4.5,4)
+```
+  > Špatně, při strmých křivkách se množství daní změní jen málo (z 5 na 4,5), takže ztráta mrtvé váhy je nejmenší ze všech čtyř.
+* (b)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line D (1,7) (9,3)
+line S (1,3) (9,7)
+area after "ZMV" (3,6) (5,5) (3,4)
+```
+  > Správně, při plochých křivkách kupující i prodávající na daň silně reagují a množství klesne z 5 na 3; ztráta mrtvé váhy je největší (trojúhelník s plochou 2 oproti 0,5 až 0,8 u ostatních).
+- (c)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line D (3,9) (7,1)
+line S (1,3) (9,7)
+area after "ZMV" (4.2,6.6) (5,5) (4.2,4.6)
+```
+  > Špatně, jedna strmá křivka omezuje pokles množství (jen na 4,2), takže ztráta mrtvé váhy je menší než když jsou elastické obě strany.
+- (d)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line D (1,7) (9,3)
+line S (3,1) (7,9)
+area after "ZMV" (4.2,5.4) (5,5) (4.2,3.4)
+```
+  > Špatně, i zde jedna strmá křivka omezuje pokles množství (jen na 4,2), takže ztráta mrtvé váhy je menší než když jsou elastické obě strany.
+> Čím elastičtější jsou poptávka a nabídka, tím víc daň sníží množství a tím větší je ztráta mrtvé váhy.
+
+# 8.1 Ztráta mrtvé váhy
+[click] Zavedením daně 2 Kč za kus klesne množství z 4 na 3 kusy; kupující platí 6 Kč a prodávající dostanou 4 Kč. Klikněte na plochu, která ukazuje prospěch z obchodů, které kvůli dani vůbec nevzniknou.
+@ B08 p176-178
+```graph
+x 0..10 step 1 "množství"
+y 0..10 step 1 "cena"
+grid
+line S (0,1) (8,9)
+line D (0,9) (8,1)
+point E (4,5) guides
+region R1 (0,6) (3,6) (3,4) (0,4)
+region R2 (3,6) (4,5) (3,4)
+region R3 (0,9) (3,6) (0,6)
+region R4 (0,4) (3,4) (0,1)
+# check: E on S D
+# check: area(R1) = 6
+# check: area(R2) = 1
+# check: area(R3) = 4.5
+# check: area(R4) = 4.5
+```
+- R1 Obdélník mezi cenami kupujících a prodávajících
+  > Špatně, to je příjem státu (2 Kč × 3 kusy = 6 Kč); je to prospěch z obchodů, které se uskutečnily, jen se přesunul ke státu.
+* R2 Trojúhelník mezi 3 a 4 kusy
+  > Správně, u 4. kusu by kupující zaplatili víc, než stojí prodávající, ale rozdíl je menší než daň (2 Kč), takže se obchod nekoná. Ztráta mrtvé váhy je ½ × 2 Kč (daň) × 1 kus (pokles množství) = 1 Kč.
+- R3 Trojúhelník nad cenou kupujících
+  > Špatně, to je přebytek spotřebitele, který kupujícím po zavedení daně zbývá.
+- R4 Trojúhelník pod cenou prodávajících
+  > Špatně, to je přebytek výrobce, který prodávajícím po zavedení daně zbývá.

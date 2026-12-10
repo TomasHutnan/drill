@@ -162,3 +162,96 @@ Příjem pěstitelů je cena krát množství. Co platí o změně příjmu a o 
   > Špatně, vyrušení by nastalo jen při jednotkové elasticitě; zde je poptávka neelastická.
 - Vzrostou, protože poptávka je elastická.
   > Špatně, při elastické poptávce by zdražení výdaje snížilo. Předpoklad v zadání je neelastická poptávka.
+
+# -----------------------------------------------------------------------------
+# Kapitola 5 – interaktivní otázky (elasticita poptávky, celkový příjem)
+# -----------------------------------------------------------------------------
+
+# 5.1 Cenová elasticita poptávky: tvar křivky
+[single] Který graf ukazuje dokonale neelastickou poptávku?
+@ B05 p112-113
+- (a)
+```graph
+x 0..12 step 2 "množství"
+y 0..10 step 2 "cena"
+line D (0,5) (10,5)
+```
+  > Špatně, vodorovná poptávková křivka je dokonale elastická: při jediné ceně kupující koupí libovolné množství a při sebemenším zvýšení ceny nekoupí nic.
+* (b)
+```graph
+x 0..12 step 2 "množství"
+y 0..10 step 2 "cena"
+line D (5,0) (5,10)
+```
+  > Správně, svislá křivka znamená, že poptávané množství se s cenou vůbec nemění: elasticita je nulová.
+- (c)
+```graph
+x 0..12 step 2 "množství"
+y 0..10 step 2 "cena"
+line D (4,10) (6,0)
+```
+  > Špatně, i velmi strmá šikmá křivka je jen neelastická (elasticita je menší než 1, ale ne nulová): množství na změnu ceny trochu reaguje.
+- (d)
+```graph
+x 0..12 step 2 "množství"
+y 0..10 step 2 "cena"
+curve D (1,10) (2,5) (4,2.5) (8,1.25) (10,1)
+```
+  > Špatně, tato křivka (konstantní příjem P × Q) má jednotkovou elasticitu: množství se mění ve stejném procentu jako cena, ne vůbec.
+
+# 5.2 Elasticita a celkový příjem
+[click] Poptávka po zboží je na grafu. Prodejce zvýšil cenu ze 4 Kč na 6 Kč a prodává místo 4 jen 3 kusy. Klikněte na plochu, která ukazuje příjem, o který prodejce přišel kvůli poklesu prodaného množství.
+@ B05 p114-115
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+grid
+line D (0,12) (6,0)
+point A (4,4) guides
+point B (3,6) guides
+region R1 (0,0) (3,0) (3,4) (0,4)
+region R2 (0,4) (3,4) (3,6) (0,6)
+region R3 (3,0) (4,0) (4,4) (3,4)
+region R4 (3,4) (4,4) (3,6)
+# check: A on D
+# check: B on D
+# check: area(R1) = 12
+# check: area(R2) = 6
+# check: area(R3) = 4
+# check: area(R4) = 1
+```
+- R1 Obdélník pod původní cenou, ke třem prodaným kusům
+  > Špatně, tento příjem (4 Kč × 3 kusy = 12 Kč) prodejce má před zdražením i po něm; nic se na něm nemění.
+- R2 Obdélník mezi cenami, ke třem prodaným kusům
+  > Špatně, to je příjem navíc: za 3 kusy, které se prodají i po zdražení, dostane prodejce o 2 Kč více (3 × 2 = 6 Kč).
+* R3 Obdélník pod původní cenou, mezi 3 a 4 kusy
+  > Správně, čtvrtý kus se už neprodá a prodejce přichází o jeho příjem při původní ceně: 4 Kč × 1 kus = 4 Kč.
+- R4 Trojúhelník pod poptávkou mezi oběma body
+  > Špatně, trojúhelník není součástí žádného z obdélníků celkového příjmu P × Q (před: 4 × 4 = 16, po: 6 × 3 = 18), takže neznázorňuje ani zisk, ani ztrátu příjmu.
+> Příjem vzrostl z 16 Kč na 18 Kč: zisk 6 Kč převýšil ztrátu 4 Kč. Přesně to platí u neelastické poptávky (elasticita středním bodem je zde 28,6 % / 40 % = přibližně 0,7).
+
+# 5.2 Elasticita podél přímkové poptávky
+[click] Lineární poptávková křivka je na grafu. Klikněte na bod, ve kterém je celkový příjem prodejce (P × Q) největší.
+@ B05 p116
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+grid
+line D (0,12) (6,0)
+target A (1,10)
+target B (3,6)
+target C (5,2)
+target X (2,8)
+# check: A on D
+# check: B on D
+# check: C on D
+# check: X on D
+```
+- A Bod (1; 10), vysoká cena a malé množství
+  > Špatně, celkový příjem je jen 10 × 1 = 10 Kč; v horní části přímky je poptávka elastická, takže snížení ceny by příjem zvýšilo.
+* B Bod (3; 6), střed přímky
+  > Správně, příjem je 6 × 3 = 18 Kč, nejvíc ze všech bodů; ve středu přímkové poptávky je elasticita rovna 1. Nad ním je poptávka elastická, pod ním neelastická.
+- X Bod (2; 8)
+  > Špatně, příjem je 8 × 2 = 16 Kč, ještě menší než ve středu; poptávka je tu elastická, tedy snížení ceny by příjem ještě zvýšilo.
+- C Bod (5; 2), nízká cena a velké množství
+  > Špatně, příjem je jen 2 × 5 = 10 Kč; v dolní části přímky je poptávka neelastická, takže další snížení ceny by příjem snížilo.

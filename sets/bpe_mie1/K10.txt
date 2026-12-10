@@ -140,3 +140,103 @@ Kolik jednotek by se mělo vyrobit, aby byl společenský přebytek největší?
   > Špatně, poukázku je výhodné prodat, pokud jsou náklady snížení nižší než její cena.
 * Sníží znečištění o jednotku a poukázku prodá, protože prodej vynese 8 000 Kč, zatímco snížení stojí jen 5 000 Kč.
   > Správně, náklady příležitosti znečišťování jsou 8 000 Kč, tedy více než 5 000 Kč nákladů snížení. Čistý přínos je 3 000 Kč.
+
+# -----------------------------------------------------------------------------
+# Kapitola 10 – interaktivní otázky (externality)
+# -----------------------------------------------------------------------------
+
+# 10.1 Negativní externalita
+[click] Papírna znečišťuje řeku a škoda dopadá na třetí osoby. Křivka SC (společenské náklady) leží nad nabídkou S o externí náklady 4 na kus. Trh se vyrovná v bodě E. Klikněte na plochu, která ukazuje ztrátu mrtvé váhy z této externality.
+@ B10 p215-216
+```graph
+x 0..10 step 1 "množství"
+y 0..14 step 2 "cena"
+grid
+line S (0,0) (10,10)
+line SC (0,4) (6,10)
+line D (0,10) (10,0)
+point E (5,5) guides
+point O (3,7) guides
+region R1 (0,10) (3,7) (0,4)
+region R2 (3,7) (5,5) (3,3)
+region R3 (3,7) (5,9) (5,5)
+# check: E on S D
+# check: O on SC D
+# check: area(R1) = 9
+# check: area(R2) = 4
+# check: area(R3) = 4
+```
+- R1 Trojúhelník mezi poptávkou a SC vlevo od optima
+  > Špatně, to je společenský přínos jednotek, které stojí za to vyrobit (hodnota pro kupující převyšuje společenské náklady). Ztrátu představují jednotky za optimem.
+- R2 Trojúhelník mezi poptávkou a nabídkou mezi optimem a rovnováhou
+  > Špatně, to je soukromý přebytek kupujících a výrobců z jednotek navíc (4), ale ne celkový dopad: externí náklady těchto 2 jednotek činí 2 × 4 = 8, takže společnost je na nich ve ztrátě.
+* R3 Trojúhelník mezi SC a poptávkou mezi optimem a rovnováhou
+  > Správně, u jednotek mezi optimem a tržním množstvím převyšují společenské náklady (SC) hodnotu pro kupující (D); trh je přesto vyrobí, protože externí náklad nenese nikdo z nich. Společnost přijde o plochu mezi SC a D.
+
+# 10.1 Společenské náklady (grafy jako odpovědi)
+[single] Papírna vypouští odpad do řeky a škodí obyvatelům pod proudem. Který graf správně ukazuje vliv této externality na křivky trhu s papírem?
+@ B10 p215-216
+- (a)
+```graph
+x 0..10 step 2 "množství"
+y 0..14 step 2 "cena"
+line S (0,2) (8,10)
+line D (0,10) (10,0)
+line SV (0,12) (10,2) dashed
+```
+  > Špatně, křivka nad poptávkou by byla společenská hodnota, což odpovídá pozitivní externalitě ve spotřebě, ne škodě při výrobě.
+- (b)
+```graph
+x 0..10 step 2 "množství"
+y 0..14 step 2 "cena"
+line S (0,4) (8,12)
+line D (0,10) (10,0)
+line SC (0,2) (8,10) dashed
+```
+  > Špatně, společenské náklady pod nabídkou by znamenaly, že výroba společnosti něco dává navíc (pozitivní externalita ve výrobě), ne bere.
+* (c)
+```graph
+x 0..10 step 2 "množství"
+y 0..14 step 2 "cena"
+line S (0,2) (8,10)
+line D (0,10) (10,0)
+line SC (0,4) (8,12) dashed
+```
+  > Správně, ke svým soukromým nákladům papírna přidává externí náklady na třetí osoby, takže společenské náklady leží nad nabídkou a optimální množství je menší než tržní.
+- (d)
+```graph
+x 0..10 step 2 "množství"
+y 0..14 step 2 "cena"
+line S (0,4) (8,12)
+line D (0,10) (10,0)
+line SV (0,6) (8,0) dashed
+```
+  > Špatně, křivka pod poptávkou je společenská hodnota při negativní externalitě ve spotřebě; papírna škodí při výrobě, což se projeví na straně nákladů.
+
+# 10.2 Pozitivní externalita
+[click] Očkování chrání i neočkované okolí (pozitivní externalita ve spotřebě). SV je společenská hodnota (poptávka plus externí přínos 4 na dávku). Klikněte na bod společenského optima.
+@ B10 p217-219
+```graph
+x 0..10 step 1 "množství"
+y 0..14 step 2 "cena"
+grid
+line S (0,0) (10,10)
+line D (0,10) (10,0)
+line SV (0,14) (10,4)
+target E (5,5)
+target O (7,7)
+target T (5,9)
+target X (7,3)
+# check: E on S D
+# check: O on S SV
+# check: T on SV
+# check: X on D
+```
+- E Průsečík nabídky a poptávky
+  > Špatně, to je tržní rovnováha; trh nezohledňuje přínos pro třetí osoby, a proto se očkuje méně, než je společensky žádoucí.
+- T Bod na SV nad tržním množstvím
+  > Špatně, bod leží na SV, ale u 5. dávky je společenská hodnota (9) stále vyšší než náklady (5), takže produkci je ještě výhodné zvyšovat; optimum je až tam, kde se obě rovnají.
+* O Průsečík SV s nabídkou
+  > Správně, optimum je tam, kde se společenská hodnota rovná nákladům (průsečík SV a S); je větší než tržní množství.
+- X Bod na poptávce při optimálním množství
+  > Špatně, při 7 dávkách je soukromá hodnota pro kupujícího (3) nižší než náklady (7), takže na trhu se tolik nekoupí; leží na D, ale společenské optimum určuje SV.

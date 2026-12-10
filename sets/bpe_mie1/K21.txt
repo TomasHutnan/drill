@@ -254,3 +254,208 @@ point P (4,16)
   > Špatně, Eva by potraviny koupila i tak.
 - Poukázky ji posunou na nižší indiferenční křivku.
   > Špatně, to by platilo při aktivním omezení.
+
+# -----------------------------------------------------------------------------
+# 21.1 Rozpočtové omezení (interaktivní)
+# -----------------------------------------------------------------------------
+
+[single] Spotřebitel utrácí příjem za dva statky, ceny se nemění. Jeho příjem vzroste. Který graf ukazuje, jak se změní jeho rozpočtové omezení (původní je plná čára BC, nové je čárkovaná BC')?
+@ B21 p449-450
+- (a)
+```graph
+x 0..14 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,6) (8,0)
+line BC' (0,6) (12,0) dashed
+```
+  > Špatně, takto se rozpočtové omezení otočí při poklesu ceny statku X: průsečík se svislou osou (příjem / cena Y) zůstává, mění se sklon.
+- (b)
+```graph
+x 0..14 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,6) (8,0)
+line BC' (0,3) (4,0) dashed
+```
+  > Špatně, rovnoběžný posun dovnitř znamená pokles příjmu při stejných cenách.
+* (c)
+```graph
+x 0..14 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,6) (8,0)
+line BC' (0,9) (12,0) dashed
+```
+  > Správně, při stejných cenách se sklon (relativní cena) nemění; vyšší příjem zvětší oba průsečíky s osami stejným poměrem, takže se omezení posune rovnoběžně ven.
+- (d)
+```graph
+x 0..14 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,6) (8,0)
+line BC' (0,9) (8,0) dashed
+```
+  > Špatně, tak se omezení otočí při poklesu ceny statku Y; změna příjmu při stálých cenách sklon nemění.
+
+# -----------------------------------------------------------------------------
+# 21.2 Preference a optimum (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Spotřebitel má rozpočtové omezení BC a indiferenční křivky I1, I2 a I3 (vyšší křivka znamená vyšší užitek). Klikněte na koš, který si spotřebitel zvolí.
+```graph
+x 0..12 step 2 "statek X"
+y 0..12 step 2 "statek Y"
+grid
+line BC (0,10) (10,0)
+curve I1 (1,9) (1.8,5) (3,3) (5,1.8) (9,1)
+curve I2 (2.5,10) (4,6.25) (5,5) (6.25,4) (10,2.5)
+curve I3 (3,12) (4,9) (6,6) (9,4) (12,3)
+target A (5,5)
+target B (3,3)
+target C (6,6)
+target D (2.5,10)
+# check: A on BC I2
+# check: B on I1
+# check: C on I3
+# check: D on I2
+```
+@ B21 p448-449
+* A Bod A
+  > Správně, A leží na rozpočtovém omezení a zároveň na nejvyšší křivce, kterou si lze dovolit; křivka I2 se tam rozpočtového omezení dotýká.
+- B Bod B
+  > Špatně, B je dosažitelný (leží uvnitř omezení, 3 + 3 = 6 < 10), ale leží na nižší křivce I1; spotřebitel by si mohl dovolit lepší koš.
+- C Bod C
+  > Špatně, C leží na vyšší křivce I3, ale mimo rozpočtové omezení: nedosažitelný koš.
+- D Bod D
+  > Špatně, D leží na téže křivce I2 jako optimum, ale mimo rozpočtové omezení (2,5 + 10 = 12,5 > 10), takže si ho spotřebitel dovolit nemůže.
+
+[click] Spotřebitel má rozpočet 12 a koupí statky X a Y. Cena Y je 1. Cena statku X klesne ze 2 na 1. Původní optimum je v bodě A (na I1 a na omezení BC1), nové optimum v C (na I2 a na omezení BC2). Klikněte na koš, který zachycuje čistý substituční efekt poklesu ceny, tedy bod na původní indiferenční křivce I1, v němž má omezení nový sklon.
+```graph
+x 0..14 step 2 "statek X"
+y 0..14 step 2 "statek Y"
+grid
+line BC1 (0,12) (6,0)
+line BC2 (0,12) (12,0)
+curve I1 (1.5,12) (2,9) (3,6) (4.25,4.25) (6,3) (9,2)
+curve I2 (3,12) (4,9) (6,6) (9,4) (12,3)
+target A (3,6)
+target B (4.25,4.25)
+target C (6,6)
+target D (6,3)
+# check: A on BC1 I1
+# check: B on I1
+# check: C on BC2 I2
+# check: D on I1
+```
+@ B21 p452-453
+- A Bod A
+  > Špatně, A je původní optimum před změnou ceny; změna v něm ještě nic nezměnila.
+* B Bod B
+  > Správně, při nové relativní ceně (sklon -1) je nejlepším košem na stejné křivce I1 bod B; přesun A → B je substituční efekt (užitek se nemění), přesun B → C důchodový efekt.
+- C Bod C
+  > Špatně, C je nové optimum na vyšší křivce I2; celý přesun A → C je součet substitučního a důchodového efektu.
+- D Bod D
+  > Špatně, D leží na téže křivce I1, ale v něm je křivka plošší (sklon 0,5), zatímco nová relativní cena má sklon 1; při nové relativní ceně by spotřebitel z D přešel k jinému koši.
+
+[click] Spotřebitel kupuje levé a pravé boty a používá je vždy jen v párech. Jeho indiferenční křivky jsou na obrázku, rozpočtové omezení je BC. Klikněte na koš, který si zvolí.
+```graph
+x 0..12 step 2 "levé boty"
+y 0..12 step 2 "pravé boty"
+grid
+line BC (0,8) (8,0)
+line I1 (2,12) (2,2) (12,2)
+line I2 (4,12) (4,4) (12,4)
+line I3 (6,12) (6,6) (12,6)
+target A (4,4)
+target B (6,2)
+target C (2,6)
+target D (6,6)
+# check: A on BC I2
+# check: B on BC I1
+# check: C on BC I1
+# check: D on I3
+```
+@ B21 p447-448
+- B Koš (6 levých, 2 pravé)
+  > Špatně, koš leží na omezení, ale jen na I1: pravých bot jsou jen 2, takže použitelné jsou 2 páry; čtyři přebytečné levé boty užitek nezvyšují.
+- D Koš (6, 6)
+  > Špatně, koš leží na I3 s vyšším užitkem, ale stojí víc, než dovoluje příjem (leží vně omezení).
+- C Koš (2 levé, 6 pravých)
+  > Špatně, přebytečné pravé boty užitek nezvyšují; koš je na I1, tedy stejně dobrý jako 2 páry.
+* A Koš (4, 4)
+  > Správně, u dokonalých komplementů je optimum v rohu křivky, kde je počet levých a pravých bot stejný; I2 je nejvyšší křivka, kterou si lze dovolit.
+
+[single] Který panel ukazuje indiferenční křivky dvou dokonalých substitutů (například dvou značek balené vody, z nichž jedna se dá vždy vyměnit za dvě druhé)?
+@ B21 p446-448
+- (a)
+```graph
+x 0..10 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line I1 (2,10) (2,2) (10,2)
+line I2 (4,10) (4,4) (10,4)
+```
+  > Špatně, pravoúhlé křivky patří dokonalým komplementům (levé a pravé boty), které se spotřebovávají v pevném poměru.
+- (b)
+```graph
+x 0..10 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+curve I1 (1,9) (2.5,4) (5,2) (9,1.1)
+curve I2 (2,9) (4,6) (6,4.5) (9,3.5)
+```
+  > Špatně, takto vypadají běžné křivky, kde MMS postupně klesá; u dokonalých substitutů je MMS stále stejná.
+* (c)
+```graph
+x 0..10 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line I1 (0,4) (2,0)
+line I2 (0,8) (4,0)
+```
+  > Správně, při konstantní mezní míře substituce (zde 2 : 1) jsou indiferenční křivky klesající přímky.
+- (d)
+```graph
+x 0..10 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line I1 (0,1) (4,5)
+line I2 (0,3) (6,9)
+```
+  > Špatně, indiferenční křivky u dvou žádoucích statků klesají: víc jednoho statku musí být vyváženo méně druhého.
+
+[single] Příjem spotřebitele vzroste při nezměněných cenách. Plná čára je původní omezení, čárkovaná nové; A je původní optimum, B nové. Který graf ukazuje, že statek X je podřadný?
+@ B21 p450
+- (a)
+```graph
+x 0..16 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,4) (8,0)
+line BC' (0,8) (16,0) dashed
+point A (4,2)
+point B (8,4)
+```
+  > Špatně, spotřeba obou statků roste, takže jsou oba normální.
+* (b)
+```graph
+x 0..16 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,4) (8,0)
+line BC' (0,8) (16,0) dashed
+point A (4,2)
+point B (2,7)
+```
+  > Správně, příjem vzrostl, ale spotřeba X se zmenšila z 4 na 2; takový statek je podřadný.
+- (c)
+```graph
+x 0..16 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,4) (8,0)
+line BC' (0,8) (16,0) dashed
+point A (4,2)
+point B (14,1)
+```
+  > Špatně, tady klesá spotřeba Y, podřadný je tedy statek Y, ne X.
+- (d)
+```graph
+x 0..16 step 2 "statek X"
+y 0..10 step 2 "statek Y"
+line BC (0,4) (8,0)
+line BC' (0,2) (4,0) dashed
+point A (4,2)
+point B (1,1.5)
+```
+  > Špatně, příjem tu neroste (omezení se posunulo dovnitř); pokles spotřeby X při poklesu příjmu je znakem normálního statku.

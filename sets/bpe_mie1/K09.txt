@@ -106,3 +106,76 @@ area T2 "ztráta T2" (10,6) (12,4) (10,4) after
   > Špatně, v dovozním odvětví místa zanikají; to tvrzení nepopírají.
 - Ochrana míst je oprávněná vždy, protože ztráty výrobců převyšují zisky spotřebitelů.
   > Špatně, u dovozce spotřebitelé získají více, než výrobci ztratí; clo vytváří ztrátu mrtvé váhy.
+
+# -----------------------------------------------------------------------------
+# Kapitola 9 – interaktivní otázky (mezinárodní obchod, clo)
+# -----------------------------------------------------------------------------
+
+# 9.1 Vzorec obchodu
+[single] Malá země otevře trh s látkou pro světový obchod. Světová cena je na obrázcích vyznačena čárkovanou čarou Pw. Který graf zachycuje zemi, která bude látku dovážet?
+@ B09 p191-196
+- (a)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,0) (9,9)
+line D (0,10) (10,0)
+line Pw (0,8) (9.5,8) dashed
+```
+  > Špatně, světová cena je vyšší než domácí rovnovážná (5), takže domácí výrobci rádi vyvážejí a země se stane vývozcem.
+* (b)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,0) (9,9)
+line D (0,10) (10,0)
+line Pw (0,2) (9.5,2) dashed
+```
+  > Správně, světová cena je nižší než domácí rovnovážná cena; při ní domácí poptávka (8) převýší domácí nabídku (2) a rozdíl se doveze.
+- (c)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,0) (9,9)
+line D (0,10) (10,0)
+line Pw (0,5) (9.5,5) dashed
+```
+  > Špatně, světová cena se rovná domácí rovnovážné ceně (5), takže se nemá z čeho obchodovat: nabídka se rovná poptávce a země nedováží ani nevyváží.
+- (d)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+line S (0,2) (8,10)
+line D (0,8) (8,0)
+line Pw (0,9) (9,9) dashed
+```
+  > Špatně, světová cena (9) je vyšší než domácí rovnovážná (5); domácí nabídka převýší poptávku a země by vyvážela.
+
+# 9.3 Clo
+[click] Malá země dováží tričko za světovou cenu 2 (spodní čárkovaná čára). Vláda zavede clo 2 na kus, takže domácí cena stoupne na 4. Klikněte na plochu, která představuje příjem vlády z cla.
+@ B09 p196-198
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena"
+grid
+line S (0,0) (9,9)
+line D (0,10) (10,0)
+line Pc (0,4) (9.5,4) dashed
+line Pw (0,2) (9.5,2) dashed
+region R1 (0,2) (2,2) (4,4) (0,4)
+region R2 (2,2) (4,4) (4,2)
+region R3 (4,2) (4,4) (6,4) (6,2)
+region R4 (6,4) (8,2) (6,2)
+# check: area(R1) = 6
+# check: area(R2) = 2
+# check: area(R3) = 4
+# check: area(R4) = 2
+```
+- R1 Plocha vlevo nad světovou cenou mezi cenami a nabídkou
+  > Špatně, to je dodatečný přebytek domácích výrobců, kteří díky clu prodávají dráž a víc; vláda z něj nic nemá.
+- R2 Malý trojúhelník pod domácí cenou mezi nabídkou a světovou cenou
+  > Špatně, to je ztráta mrtvé váhy z nadměrné výroby: domácí firmy vyrábějí jednotky dráž, než by je dovezly za světovou cenu.
+* R3 Obdélník mezi cenami nad dovozem po clu
+  > Správně, clo 2 na kus × dovoz po zavedení cla (6 − 4 = 2 kusy) = 4. Dovoz je rozdíl mezi domácím poptávaným a nabízeným množstvím při domácí ceně.
+- R4 Malý trojúhelník pod poptávkou vpravo od obdélníku
+  > Špatně, to je ztráta mrtvé váhy z podspotřeby: spotřebitelé se vzdají jednotek, jejichž hodnota je vyšší než světová cena.

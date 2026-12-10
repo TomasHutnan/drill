@@ -202,3 +202,148 @@ point E (6,40) guides after
   > Správně, méně pracovníků znamená vyšší mezní produkt práce a vyšší mzdu, ale nižší mezní produkt půdy, a tedy nižší rentu.
 - Mzda i renta klesnou.
   > Špatně, mzda roste, protože pracovníků ubylo a mezní produkt práce stoupl.
+
+# -----------------------------------------------------------------------------
+# 18.1 Poptávka po práci (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Konkurenční pěstitel jahod platí každému pracovníkovi týdenní mzdu 6 tis. Kč. Křivka VMPL (hodnota mezního produktu práce) je na obrázku. Klikněte na bod, který ukazuje, kolik pracovníků firma najme, aby maximalizovala zisk.
+```graph
+x 0..8 step 1 "počet pracovníků"
+y 0..12 step 2 "mzda, VMPL (tis. Kč)"
+grid
+line VMPL (0,12) (6,0)
+line W (0,6) (8,6)
+target A (1,10)
+target B (3,6)
+target C (5,2)
+target D (4,4)
+# check: A on VMPL
+# check: B on VMPL W
+# check: C on VMPL
+# check: D on VMPL
+```
+@ B18 p387-388
+- A Jeden pracovník
+  > Špatně, při 1 pracovníkovi je VMPL = 10 tis. Kč, tedy víc než mzda 6 tis. Kč; další pracovník by zisk ještě zvýšil, takže firma nemá zastavit.
+- D Čtyři pracovníci
+  > Špatně, čtvrtý pracovník přidá hodnotu jen 4 tis. Kč, ale stojí 6 tis. Kč; firma by na něm ztratila 2 tis. Kč.
+* B Tři pracovníci
+  > Správně, v bodě B se VMPL = 6 tis. Kč rovná mzdě; každý dřívější pracovník vydělává víc, než stojí, každý další by byl ztrátový.
+- C Pět pracovníků
+  > Špatně, pátý pracovník přidá jen 2 tis. Kč a stojí 6 tis. Kč; firma by na něm ztratila 4 tis. Kč.
+
+[single] Na trhu práce konkurenčního odvětví roste cena, za niž firmy prodávají svou produkci, ale nabídka práce se nemění. Který graf správně ukazuje důsledek?
+@ B18 p390-391
+- (a)
+```graph
+x 0..10 step 2 "pracovníci"
+y 0..10 step 2 "mzda"
+line S (0,1) (8,9)
+line S' (0,3) (6,9) dashed
+line D (0,10) (9,1)
+arrow (5,6) (3.5,6)
+```
+  > Špatně, vyšší cena výstupu nemění nabídku práce; pracovníci nemají důvod nabízet méně práce.
+* (b)
+```graph
+x 0..10 step 2 "pracovníci"
+y 0..10 step 2 "mzda"
+line S (0,1) (8,9)
+line D (0,10) (9,1)
+line D' (2,10) (10,2) dashed
+arrow (4,6) (6,6)
+```
+  > Správně, vyšší cena výstupu zvyšuje VMPL při každém počtu pracovníků, poptávka po práci se posune doprava; mzda i zaměstnanost vzrostou.
+- (c)
+```graph
+x 0..10 step 2 "pracovníci"
+y 0..10 step 2 "mzda"
+line S (0,1) (8,9)
+line S' (2,1) (10,9) dashed
+line D (0,10) (9,1)
+arrow (3,4) (5,4)
+```
+  > Špatně, posun nabídky doprava by mzdu snížil (typicky imigrace); vyšší cena výstupu působí na poptávku po práci, ne na nabídku.
+- (d)
+```graph
+x 0..10 step 2 "pracovníci"
+y 0..10 step 2 "mzda"
+line S (0,1) (8,9)
+line D (0,10) (9,1)
+line D' (0,8) (7,1) dashed
+arrow (4,6) (2.5,6)
+```
+  > Špatně, posun doleva by znamenal pokles VMPL, tedy pokles ceny výstupu nebo mezního produktu; zde cena výstupu roste.
+
+[single] Do země přijde velká vlna přistěhovalců, kteří hledají práci ve stejných odvětvích jako domácí pracovníci. Který graf správně ukazuje důsledek pro trh práce?
+@ B18 p389-390
+- (a)
+```graph
+x 0..10 step 2 "pracovníci"
+y 0..10 step 2 "mzda"
+line S (0,1) (8,9)
+line D (0,10) (9,1)
+line D' (2,10) (10,2) dashed
+arrow (4,6) (6,6)
+```
+  > Špatně, imigranti sami o sobě nezvyšují VMPL; zvyšují počet lidí, kteří nabízejí práci.
+- (b)
+```graph
+x 0..10 step 2 "pracovníci"
+y 0..10 step 2 "mzda"
+line S (0,1) (8,9)
+line D (0,10) (9,1)
+line D' (0,8) (7,1) dashed
+arrow (4,6) (2.5,6)
+```
+  > Špatně, poptávka po práci závisí na ceně výstupu a mezním produktu, které se příchodem imigrantů nemění.
+* (c)
+```graph
+x 0..10 step 2 "pracovníci"
+y 0..10 step 2 "mzda"
+line S (0,1) (8,9)
+line S' (2,1) (10,9) dashed
+line D (0,10) (9,1)
+arrow (3,4) (5,4)
+```
+  > Správně, při každé mzdě je ochotno pracovat víc lidí, nabídka se posune doprava; rovnovážná mzda klesne a zaměstnanost vzroste.
+- (d)
+```graph
+x 0..10 step 2 "pracovníci"
+y 0..10 step 2 "mzda"
+line S (0,1) (8,9)
+line S' (0,3) (6,9) dashed
+line D (0,10) (9,1)
+arrow (5,6) (3.5,6)
+```
+  > Špatně, posun doleva by znamenal, že nabídka práce klesla (např. při propuknutí epidemie), ne že vzrostla.
+
+# -----------------------------------------------------------------------------
+# 18.1 Produkční funkce a klesající mezní produkt (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Obrázek ukazuje, kolik kg jahod vyprodukuje farma s různým počtem pracovníků, pokud ostatní vstupy zůstávají stejné. Klikněte na úsek křivky, v němž je mezní produkt práce nejnižší. Každý bod je střed úseku mezi dvěma sousedními počty pracovníků.
+```graph
+x 0..7 step 1 "pracovníci"
+y 0..32 step 4 "výstup (kg)"
+grid
+line Q (0,0) (1,10) (2,18) (3,24) (4,28) (5,30)
+target S1 (0.5,5)
+target S3 (2.5,21)
+target S4 (3.5,26)
+target S5 (4.5,29)
+# check: S1 on Q
+# check: S3 on Q
+# check: S4 on Q
+# check: S5 on Q
+```
+@ B18 p385-386
+- S1 První pracovník
+  > Špatně, první pracovník zvýší výstup o 10 kg, což je nejvíc ze všech úseků; křivka je tam nejstrmější.
+- S3 Třetí pracovník
+  > Špatně, přírůstek je 6 kg (z 18 na 24), vyšší než u pozdějších pracovníků.
+- S4 Čtvrtý pracovník
+  > Špatně, přírůstek je 4 kg (z 24 na 28); křivka je plošší, ale ještě ne nejplošší.
+* S5 Pátý pracovník
+  > Správně, pátý pracovník přidá jen 2 kg (z 28 na 30); díky klesajícímu mezním produktu se křivka postupně zplošťuje a nejplošší je vpravo.

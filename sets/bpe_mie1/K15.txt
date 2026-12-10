@@ -318,3 +318,163 @@ area T "trojúhelník T" (4,8) (8,4) (4,4)
   > Správně, jednotná cena 150 Kč dá 200 × 140 = 28 000 Kč, jednotná cena 50 Kč dá 800 × 40 = 32 000 Kč; lepší je 32 000 Kč. Při diskriminaci 28 000 + 24 000 = 52 000 Kč, rozdíl 52 000 − 32 000 = 20 000 Kč.
 - 4 000 Kč
   > Špatně, to je rozdíl zisků obou jednotných cen (32 000 − 28 000), nikoli přínos diskriminace.
+
+# -----------------------------------------------------------------------------
+# 15.2 Rozhodování monopolu o výrobě a ceně (interaktivní)
+# -----------------------------------------------------------------------------
+
+[click] Monopol čelí tržní poptávce D, jeho mezní příjmy jsou MR a mezní náklady MC (cena v Kč, množství v kusech). Firma maximalizuje zisk. Klikněte na bod, který ukazuje cenu a množství, jež monopol skutečně zvolí.
+@ B15 p318-319
+```graph
+x 0..7 step 1 "množství (kusy)"
+y 0..12 step 2 "cena (Kč)"
+grid
+line D (0,12) (6,0)
+line MR (0,12) (3,0)
+line MC (0,4) (6,4)
+target A (2,4)
+target C (4,4)
+target M (2,8)
+target Z (3,0)
+# check: A on MR MC
+# check: C on D MC
+# check: M on D
+# check: Z on MR
+```
+- A Průsečík MR a MC
+  > Špatně, v tomto bodě platí MR = MC, takže určuje množství (2 kusy). Leží ale na úrovni mezních nákladů; cenu monopol neúčtuje podle MC, nýbrž podle poptávky při tomto množství.
+- C Průsečík poptávky a MC
+  > Špatně, to je výsledek dokonalé konkurence (P = MC) a společensky efektivní množství (4 kusy). Monopol vyrábí méně a účtuje vyšší cenu.
+* M Bod na poptávce nad průsečíkem MR a MC
+  > Správně, monopol zvolí množství, kde MR = MC (2 kusy), a cenu přečte z křivky poptávky při tomto množství: 8 Kč. Platí P > MR = MC.
+- Z Průsečík MR s osou množství
+  > Špatně, tam jsou mezní příjmy nulové (3 kusy). Monopol by zde prodával za 6 Kč, ale MC (4 Kč) je vyšší než MR, takže by výrobou tolika kusů zisk snižoval.
+
+[click] Monopol vyrábí s konstantními mezními náklady MC; jeho průměrné celkové náklady ATC jsou zakresleny v grafu. Firma maximalizuje zisk. Klikněte na plochu, která představuje jeho zisk.
+@ B15 p319-321
+```graph
+x 0..7 step 1 "množství (kusy)"
+y 0..12 step 2 "cena a náklady (Kč)"
+grid
+line D (0,12) (6,0)
+line MR (0,12) (3,0)
+line MC (0,4) (6,4)
+curve ATC (1,8) (2,6) (4,5) (5,4.8)
+region R1 (0,8) (2,8) (0,12)
+region R2 (2,8) (4,4) (2,4)
+region R3 (0,0) (2,0) (2,6) (0,6)
+region R4 (0,6) (2,6) (2,8) (0,8)
+# check: area(R1) = 4
+# check: area(R2) = 4
+# check: area(R3) = 12
+# check: area(R4) = 4
+```
+- R1 Přebytek spotřebitelů při monopolní ceně
+  > Špatně, to je trojúhelník pod poptávkou nad cenou 8 Kč. Je to přebytek kupujících, ne zisk firmy.
+- R2 Ztráta mrtvé váhy
+  > Špatně, to je trojúhelník mezi poptávkou a MC mezi množstvím 2 a 4 kusy: ztracený přebytek obchodů, které monopol nerealizuje. Nikdo ho nezíská, tedy není ziskem firmy.
+- R3 Celkové náklady
+  > Špatně, obdélník ATC × Q = 6 × 2 = 12 Kč jsou celkové náklady. Zisk je jen to, o co celkové příjmy (8 × 2 = 16 Kč) tyto náklady převyšují.
+* R4 Obdélník mezi cenou a ATC
+  > Správně, při množství 2 kusy (MR = MC) je cena 8 Kč a ATC 6 Kč. Zisk = (P − ATC) × Q = (8 − 6) × 2 = 4 Kč, tedy obdélník s výškou P − ATC a šířkou Q.
+
+[click] Monopol s konstantními mezními náklady MC = 4 Kč a nulovými fixními náklady zvolil množství, kde MR = MC. Klikněte na plochu, která ukazuje ztrátu mrtvé váhy monopolu.
+@ B15 p323-324
+```graph
+x 0..7 step 1 "množství (kusy)"
+y 0..12 step 2 "cena (Kč)"
+grid
+line D (0,12) (6,0)
+line MR (0,12) (3,0)
+line MC (0,4) (6,4)
+region R1 (0,4) (2,4) (2,8) (0,8)
+region R2 (2,8) (4,4) (2,4)
+region R3 (0,8) (2,8) (0,12)
+region R4 (0,0) (2,0) (2,4) (0,4)
+# check: area(R1) = 8
+# check: area(R2) = 4
+# check: area(R3) = 4
+# check: area(R4) = 8
+```
+- R1 Obdélník nad MC pod cenou
+  > Špatně, to je zisk monopolu (při nulových fixních nákladech): (8 − 4) × 2 = 8 Kč. Je to převod od spotřebitelů k firmě, který celkový přebytek nesnižuje.
+* R2 Trojúhelník mezi poptávkou a MC vpravo od monopolního množství
+  > Správně, při množstvích mezi 2 a 4 kusy by kupující platili víc, než stojí výroba (poptávka leží nad MC), ale obchod se neuskuteční. Ztracený přebytek je (8 − 4) × (4 − 2) / 2 = 4 Kč.
+- R3 Trojúhelník pod poptávkou nad cenou
+  > Špatně, to je přebytek spotřebitelů při monopolní ceně. Nejde o ztrátu: kupující ho dostanou.
+- R4 Obdélník pod MC
+  > Špatně, to jsou variabilní náklady výroby 2 kusů (4 × 2 = 8 Kč). Náklady nejsou ztrátou blahobytu.
+
+[single] Na trhu je tržní poptávka D (stejná v každé z variant) a křivka průměrných celkových nákladů ATC jedné firmy. Který graf ukazuje situaci, v níž vzniká přirozený monopol?
+@ B15 p314-315
+- (a)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena, náklady"
+curve ATC (1,6) (2,3.5) (3,3) (5,4) (7,6) (8,8)
+line D (0,10) (10,0)
+```
+  > Špatně, ATC sice nejprve klesají, ale poptávka protíná ATC až daleko za jejich minimem, na rostoucí části. Trh pojme víc firem, aniž by se náklady zvýšily, přirozený monopol nevzniká.
+* (b)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena, náklady"
+curve ATC (1,9) (2,6) (4,3.5) (7,2.4) (9,2)
+line D (0,10) (10,0)
+```
+  > Správně, ATC klesají v celém rozsahu, který trh poptává. Jedna firma vyrobí celé množství levněji než dvě nebo více firem, to je přirozený monopol (rostoucí výnosy z rozsahu).
+- (c)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena, náklady"
+curve ATC (0.5,1) (3,2) (6,3.5) (9,6)
+line D (0,10) (10,0)
+```
+  > Špatně, ATC s výrobou rostou: větší firma by byla dražší, takže trh si rozdělí mnoho malých firem.
+- (d)
+```graph
+x 0..10 step 2 "množství"
+y 0..10 step 2 "cena, náklady"
+line ATC (0,3) (10,3)
+line D (0,10) (10,0)
+```
+  > Špatně, při konstantních ATC nemá velká firma žádnou nákladovou výhodu, takže žádná překážka vstupu z nákladů nevzniká.
+
+[single] Monopol s konstantními mezními náklady a nulovými fixními náklady může každému zákazníkovi účtovat právě jeho maximální ochotu platit (dokonalá cenová diskriminace). Který graf vyznačuje jeho zisk?
+@ B15 p332-333
+- (a)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line D (0,12) (6,0)
+line MC (0,4) (6,4)
+area "plocha" (0,4) (2,4) (2,8) (0,8)
+```
+  > Špatně, tento obdélník je zisk monopolu, který účtuje jednotnou cenu 8 Kč všem. Při dokonalé diskriminaci je zisk větší.
+- (b)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line D (0,12) (6,0)
+line MC (0,4) (6,4)
+area "plocha" (0,8) (2,8) (0,12)
+```
+  > Špatně, to je přebytek spotřebitelů při jednotné ceně. Při dokonalé cenové diskriminaci klesá přebytek spotřebitelů na nulu.
+- (c)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line D (0,12) (6,0)
+line MC (0,4) (6,4)
+area "plocha" (2,8) (4,4) (2,4)
+```
+  > Špatně, to je ztráta mrtvé váhy při jednotné ceně. Dokonalá cenová diskriminace ji odstraní, ale ona sama zisk netvoří.
+* (d)
+```graph
+x 0..7 step 1 "množství"
+y 0..12 step 2 "cena"
+line D (0,12) (6,0)
+line MC (0,4) (6,4)
+area "plocha" (0,12) (4,4) (0,4)
+```
+  > Správně, každou jednotku do množství 4 kusů (kde D = MC) prodá za cenu z poptávky, takže zisk je celý trojúhelník mezi poptávkou a MC: (12 − 4) × 4 / 2 = 16 Kč. Celkový přebytek je maximální a celý připadá firmě.
