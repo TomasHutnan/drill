@@ -1,6 +1,7 @@
 references/
 corpus/
 CLAUDE.local.md
+PLAN.local.md
 __pycache__/
 .worktrees/
 .review-*
