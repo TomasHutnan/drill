@@ -7,3 +7,177 @@ decimal: comma
 
 # Otázky ke kapitole 16 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B16 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 16.1 Mezi monopolem a dokonalou konkurencí
+# -----------------------------------------------------------------------------
+
+[single] Zařaďte tři trhy: (i) cement vyrábějí tři podniky a jejich výrobky jsou nerozeznatelné, (ii) ve městě působí stovky restaurací a každá nabízí jiný jídelníček, (iii) brambory prodávají tisíce pěstitelů a brambory od různých pěstitelů jsou stejné. Které přiřazení tržní struktury je správné?
+@ B16 p342
+- (i) monopol, (ii) monopolistická konkurence, (iii) dokonalá konkurence
+  > Špatně, monopol znamená jedinou firmu; tři výrobci cementu tvoří oligopol.
+* (i) oligopol, (ii) monopolistická konkurence, (iii) dokonalá konkurence
+  > Správně, málo prodávajících = oligopol; mnoho firem s diferencovanými výrobky = monopolistická konkurence; mnoho firem s identickým výrobkem = dokonalá konkurence.
+- (i) oligopol, (ii) dokonalá konkurence, (iii) monopolistická konkurence
+  > Špatně, tady jsou zaměněné (ii) a (iii): restaurace s odlišným jídelníčkem prodávají diferencovaný produkt, brambory jsou identické.
+- (i) monopolistická konkurence, (ii) oligopol, (iii) dokonalá konkurence
+  > Špatně, tady jsou zaměněné (i) a (ii): oligopol se pozná podle malého počtu firem, ne podle diferenciace výrobku.
+
+# -----------------------------------------------------------------------------
+# 16.2 Trhy s malým počtem prodávajících
+# -----------------------------------------------------------------------------
+
+[single] Několik firem prodává stejný statek a každá rozhoduje o svém množství samostatně, bez jakékoli dohody. Jak dopadne trh ve srovnání s monopolem a s dokonalou konkurencí?
+@ B16 p346
+* Vyrobí se více než při monopolu a méně než při dokonalé konkurenci; cena bude nižší než monopolní a vyšší než konkurenční.
+  > Správně, každá firma chce větší podíl na trhu, a proto je výroba větší než monopolní, ale firmy se stále bojí poklesu ceny, a proto nedosáhnou konkurenčního množství.
+- Vyrobí se méně než při monopolu a cena bude vyšší než monopolní.
+  > Špatně, monopol je výsledek, který by firmám přinesl nejvyšší společný zisk; samostatně rozhodující firmy vyrábějí víc, ne méně.
+- Vyrobí se více než při dokonalé konkurenci a cena bude nižší než konkurenční.
+  > Špatně, při dokonalé konkurenci se cena rovná mezním nákladům, což je nejnižší cena, kterou trh udrží; oligopolisté se řídí také cenovým efektem, a proto nevyrábějí tolik.
+- Vyrobí se stejné množství jako při monopolu, protože každá firma sleduje svůj zisk.
+  > Špatně, sledování vlastního zisku vede každou firmu k rozšiřování výroby, takže celkové množství monopolní úroveň převýší.
+
+[single] Dva lomy na štěrk, Sever a Jih, mají nulové fixní i mezní náklady. Poptávku po štěrku popisuje tabulka (množství v tunách, cena v Kč za tunu).
+
+| Množství (t) | Cena (Kč/t) | Celkový příjem (Kč) |
+|---|---|---|
+| 0 | 60 | 0 |
+| 10 | 50 | 500 |
+| 20 | 40 | 800 |
+| 30 | 30 | 900 |
+| 40 | 20 | 800 |
+| 50 | 10 | 500 |
+| 60 | 0 | 0 |
+
+Lomy se dohodnou a budou se chovat jako kartel, který maximalizuje jejich společný zisk. Jaké množství prodají, za jakou cenu a jaký bude jejich celkový zisk?
+@ B16 p343-345
+- 20 t, cena 40 Kč, zisk 800 Kč
+  > Špatně, při 20 t je příjem pouze 800 Kč, což je méně než maximum; kartel by omezil výrobu příliš.
+- 40 t, cena 20 Kč, zisk 800 Kč
+  > Špatně, tohle je výsledek, kdy lomy rozhodují samostatně (každý 20 t); společný zisk je tu nižší než monopolní.
+* 30 t, cena 30 Kč, zisk 900 Kč
+  > Správně, při nulových nákladech se zisk rovná příjmu a ten je největší při 30 t (30 × 30 = 900 Kč), tedy při monopolním množství.
+- 60 t, cena 0 Kč, zisk 0 Kč
+  > Špatně, to je výsledek dokonalé konkurence, kde se cena rovná nulovým mezním nákladům.
+
+[single] Poptávka po štěrku má tvar P = 60 − Q (Q v tunách, P v Kč za tunu), fixní i mezní náklady dvou lomů jsou nulové. Lomy se dohodly, že společně vyrobí monopolní množství a rozdělí si je napůl, tedy každý 15 t. Lom Jih však tajně vyrobí 20 t, zatímco Sever dodrží dohodu. Jaký zisk má Jih?
+@ B16 p345
+* 500 Kč
+  > Správně, Q = 15 + 20 = 35 t, P = 60 − 35 = 25 Kč, zisk Jihu = 20 × 25 = 500 Kč (při dodržení dohody by měl 15 × 30 = 450 Kč).
+- 450 Kč
+  > Špatně, to je zisk Jihu, kdyby dohodu dodržel (15 t při ceně 30 Kč); podvod ale cenu sníží.
+- 375 Kč
+  > Špatně, to je zisk Severu (15 × 25), ne Jihu.
+- 700 Kč
+  > Špatně, tady je vynásobeno vlastní množství (20) celkovým množstvím (35) místo ceny (25).
+
+[single] Poptávka po štěrku má tvar P = 60 − Q (Q v tunách, P v Kč za tunu), fixní i mezní náklady dvou lomů jsou nulové. Oba lomy rozhodují samostatně a každý vyrábí 20 t. Sever zvažuje, že zvýší výrobu na 25 t, zatímco Jih zůstane na 20 t. Jak se změní zisk Severu?
+@ B16 p345-346
+- Vzroste o 100 Kč.
+  > Špatně, to by platilo, kdyby cena zůstala 20 Kč (25 × 20 = 500 Kč); ve skutečnosti vyšší nabídka cenu sníží.
+* Klesne o 25 Kč.
+  > Správně, dnes P = 60 − 40 = 20 Kč a zisk je 20 × 20 = 400 Kč; po zvýšení Q = 45 t, P = 15 Kč a zisk 25 × 15 = 375 Kč. Cenový efekt převáží, takže se zvyšovat výrobu nevyplatí a (20 t; 20 t) je Nashova rovnováha.
+- Klesne o 100 Kč.
+  > Špatně, 300 Kč vznikne, když se dosavadní množství 20 t vynásobí novou cenou 15 Kč; Sever ale prodává 25 t.
+- Nezmění se.
+  > Špatně, zisk po změně je 375 Kč místo 400 Kč.
+
+[single] Jaký je hlavní důvod, proč je udržení kartelu méně pravděpodobné, když se počet jeho potenciálních členů zvětší (poptávka po statku zůstane stejná)?
+@ B16 p346
+- S větším počtem členů se zvětšuje monopolní množství, takže kartel nemůže cenu udržet.
+  > Špatně, monopolní množství závisí na poptávce a nákladech, ne na počtu členů.
+- S větším počtem členů se cenový efekt zesiluje, takže každý člen musí vyrábět méně, než byl jeho kvótový podíl.
+  > Špatně, opak je pravdou: čím víc firem, tím menší vliv má každá z nich na cenu, takže cenový efekt slábne a podvádět je výhodnější.
+- S větším počtem členů klesá poptávka po statku, a proto kartel dobrovolně zaniká.
+  > Špatně, poptávka je v zadání stejná; obtíž je v dohodě a jejím vynucení, ne v poptávce.
+* Ve větší skupině je těžší dosáhnout dohody o množství každého člena a vynutit její dodržování.
+  > Správně, s rostoucí skupinou se dohoda stává obtížnější, a každý člen má navíc tendenci rozšiřovat výrobu, aby získal větší podíl.
+
+[single] Na oligopolním trhu se při nezměněné poptávce připojí k samostatně rozhodujícím firmám další prodejci. Jak se změní situace jednotlivé firmy při rozhodování o rozšíření výroby a jak dopadne trh?
+@ B16 p346-347
+- Slábne efekt rozsahu výroby a cena se blíží monopolní.
+  > Špatně, slábne cenový efekt, ne efekt rozsahu výroby; cena se vzdaluje od monopolní.
+* Slábne cenový efekt a cena se blíží mezním nákladům.
+  > Správně, každá firma má menší vliv na tržní cenu, a proto se jí rozšiřování výroby vyplatí déle; v limitu připomíná trh dokonalou konkurenci.
+- Celkové množství klesá, protože se každá firma bojí poklesu ceny.
+  > Špatně, strach z poklesu ceny (cenový efekt) s počtem firem slábne, takže množství roste.
+- Cena se nezmění, protože se nezměnila poptávka.
+  > Špatně, při stejné poptávce, ale s větším počtem prodávajících, se cena snižuje směrem k mezním nákladům.
+
+# -----------------------------------------------------------------------------
+# 16.3 Teorie her a vězňovo dilema
+# -----------------------------------------------------------------------------
+
+[single] Dvě pekárny, Alfa a Beta, rozhodují o ceně rohlíků. V tabulce jsou měsíční zisky v tisících Kč ve tvaru (zisk Alfy ; zisk Bety).
+
+| Alfa \ Beta | Beta drží cenu | Beta snižuje cenu |
+|---|---|---|
+| **Alfa drží cenu** | 60 ; 60 | 30 ; 80 |
+| **Alfa snižuje cenu** | 80 ; 30 | 45 ; 45 |
+
+Které z následujících tvrzení je správné?
+@ B16 p349-351
+- Držet cenu je dominantní strategie obou pekáren, protože společný zisk 120 je nejvyšší.
+  > Špatně, dominantní strategie se určuje podle vlastní výplaty bez ohledu na tah druhého: pro Alfu je snížení ceny lepší při obou tazích Bety (80 > 60 a 45 > 30).
+- Alfa nemá dominantní strategii, protože její nejlepší tah závisí na tom, co udělá Beta.
+  > Špatně, Alfa si polepší snížením ceny, ať Beta udělá cokoli (80 > 60 i 45 > 30).
+- Obě pekárny budou držet cenu, protože (60 ; 60) je pro obě lepší než (45 ; 45), a proto je to rovnováha.
+  > Špatně, ve (60 ; 60) by si každá snížením ceny polepšila z 60 na 80, takže to není Nashova rovnováha.
+* Snižování ceny je dominantní strategie obou pekáren; výsledkem bude (45 ; 45), tedy horší výsledek než při spolupráci.
+  > Správně, pro každou je snížení ceny lepší bez ohledu na tah druhé; oba skončí s 45 místo 60, jako ve vězňově dilematu.
+
+[single] Firmy D (řádky) a E (sloupce) volí mezi vysokou a nízkou produkcí. V tabulce jsou zisky v mil. Kč ve tvaru (zisk D ; zisk E).
+
+| D \ E | E: vysoká | E: nízká |
+|---|---|---|
+| **D: vysoká** | 40 ; 20 | 70 ; 30 |
+| **D: nízká** | 30 ; 50 | 60 ; 40 |
+
+Která kombinace strategií je Nashova rovnováha?
+@ B16 p345, p350
+- D vysoká, E vysoká
+  > Špatně, E by si při vysoké produkci D polepšila přechodem na nízkou (z 20 na 30).
+- D nízká, E nízká
+  > Špatně, D by si při nízké produkci E polepšila přechodem na vysokou (z 60 na 70).
+* D vysoká, E nízká
+  > Správně, D má dominantní strategii vysokou produkci (40 > 30 i 70 > 60); E na to reaguje nejlépe nízkou (30 > 20). Žádná firma si jednostrannou změnou nepolepší.
+- D nízká, E vysoká
+  > Špatně, D by si při vysoké produkci E polepšila přechodem na vysokou (z 30 na 40).
+
+[single] Dvě firmy hrají stejnou hru o objemu výroby každý týden donekonečna. Dohoda o nízké výrobě by každé přinesla vyšší zisk než samostatné rozhodování, ale jednorázové porušení dohody by tomu, kdo ji poruší, týden přineslo ještě víc. Co může vést firmy k tomu, aby dohodu dodržely?
+@ B16 p355-356
+- Před první hrou se dohodnou na výrobě a protože je dohoda pro obě lepší, bude se dodržovat sama od sebe.
+  > Špatně, bez možnosti dohodu vynutit je pro každého jednotlivě výhodnější ji porušit; samotná dohoda nestačí.
+- Každá začne hned od první hry vyrábět víc, aby předešla podvodu druhé.
+  > Špatně, tím by se spolupráce vůbec nevytvořila; strategie „jak ty ke mně, tak já k tobě“ začíná spoluprací.
+* Ví, že po porušení dohody se druhá firma vrátí k vysoké výrobě, takže jednorázový zisk z podvodu nevyváží budoucí ztráty.
+  > Správně, ve hře, která se opakuje, může hrozba trestu převážit nad jednorázovým ziskem z podvodu.
+- Zvětší počet firem, protože ve větší skupině je podvod hůře odhalitelný.
+  > Špatně, větší skupina spolupráci ztěžuje, ne usnadňuje.
+
+# -----------------------------------------------------------------------------
+# 16.4 Politika proti oligopolům
+# -----------------------------------------------------------------------------
+
+[single] Ředitelé dvou výrobců cementu se na konferenci domluví, že příští měsíc zvýší ceny o 10 %, ale ve skutečnosti ceny nezvýší. Co platí podle antitrustových zákonů, jak je popisuje kapitola?
+@ B16 p357-358
+* Jednání je zakázané, protože zákon zakazuje konkurentům i samotnou domluvu o cenách.
+  > Správně, i bez skutečného zvýšení cen je snaha o dohodu mezi konkurenty zakázána.
+- Jednání je dovolené, protože ceny se nezměnily a nikomu nevznikla škoda.
+  > Špatně, zákaz se vztahuje i na samotnou domluvu, nikoli až na její účinky.
+- Jednání je dovolené, protože nebyla uzavřena písemná smlouva.
+  > Špatně, forma dohody nehraje roli; zakázán je i samotný rozhovor o stanovování cen.
+- Jednání je zakázané jen tehdy, pokud by výsledná cena přesáhla monopolní cenu.
+  > Špatně, zákon se řídí tím, zda firmy omezují konkurenci, a nestanoví žádnou takovou hranici.
+
+[single] V kterém z následujících případů je neschopnost spolupráce výhodná z pohledu společnosti jako celku?
+@ B16 p355
+- Dva státy se nedohodnou na společném omezení vyzbrojování.
+  > Špatně, obě strany jsou ohroženy a společnost jako celek trpí.
+- Dva rybáři se nedohodnou na omezení lovu v malém rybníku, který nakonec vylovují.
+  > Špatně, jde o plýtvání společným zdrojem, které škodí i společnosti.
+- Dvě sousední obce se nedohodnou na společném čištění řeky, která je obě znečišťuje.
+  > Špatně, nedohoda škodí oběma obcím i ostatním.
+* Tři výrobci cementu nedokážou udržet kartelovou dohodu o omezení výroby.
+  > Správně, bez spolupráce se vyrábí víc a cena je nižší, tedy blíž konkurenční úrovni, což prospívá spotřebitelům i celkovému přebytku.

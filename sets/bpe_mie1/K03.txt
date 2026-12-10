@@ -7,3 +7,164 @@ decimal: comma
 
 # Otázky ke kapitole 3 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B03 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 3.1 Produkční možnosti a hranice produkčních možností
+# -----------------------------------------------------------------------------
+
+[single] Hranice produkčních možností řemeslnice je přímka. Na vodorovné ose jsou svetry, na svislé ose košíky a sklon přímky je −4. Co sklon znamená?
+@ B03 p72, p76
+- Jeden košík stojí řemeslnici 4 svetry.
+  > Špatně, to je obrácený vztah. Náklady příležitosti statku na vodorovné ose (svetru) se měří v jednotkách statku na svislé ose (košíků), takže 1 košík stojí 1/4 svetru.
+* Jeden svetr stojí řemeslnici 4 košíky.
+  > Správně, absolutní hodnota sklonu přímé hranice udává náklady příležitosti statku na vodorovné ose (svetru) v jednotkách statku na svislé ose (košíků).
+- Řemeslnice potřebuje na svetr 4 hodiny.
+  > Špatně, sklon hranice vypovídá o poměru, v jakém se statky směňují ve výrobě, nikoli o počtu hodin. Stejný sklon může mít při 4 hodinách na svetr i při 8 hodinách na svetr (a 2 na košík).
+- Řemeslnice má absolutní výhodu ve výrobě svetrů.
+  > Špatně, absolutní výhodu lze určit až porovnáním vstupů dvou výrobců. Sklon jedné hranice neříká nic o druhém výrobci.
+
+[single] Hana a Ivo mají každý týdně stejný počet pracovních hodin a mohou je libovolně dělit mezi výrobu košíků a svetrů. Čas potřebný na jednu jednotku udává tabulka.
+
+| | Hodin na 1 košík | Hodin na 1 svetr |
+|---|---|---|
+| Hana | 2 | 6 |
+| Ivo | 3 | 12 |
+
+Jaké jsou Ivovy náklady příležitosti výroby jednoho svetru?
+@ B03 p76-77
+- 12 košíků
+  > Špatně, 12 je počet hodin na svetr, ne množství obětovaných košíků.
+- 0,25 košíku
+  > Špatně, 0,25 (3/12) je převrácená hodnota, tedy množství svetrů obětované za jeden košík.
+* 4 košíky
+  > Správně, za 12 hodin, které Ivo stráví jedním svetrem, by upletl 12 / 3 = 4 košíky.
+- 3 košíky
+  > Špatně, to jsou náklady příležitosti svetru u Hany (6 / 2 = 3), ne u Iva.
+
+# -----------------------------------------------------------------------------
+# 3.2 Absolutní a komparativní výhoda
+# -----------------------------------------------------------------------------
+
+[single] Které z následujících tvrzení o absolutní a komparativní výhodě je pravdivé? (i) Absolutní výhodu má ten, kdo na stejné množství statku potřebuje méně vstupů. (ii) Komparativní výhodu má ten, kdo má nižší náklady příležitosti výroby statku. (iii) Prospěch z obchodu vzniká jen tehdy, má-li každá strana absolutní výhodu alespoň v jednom statku. (iv) Pokud mají dva výrobci různé náklady příležitosti, nemůže mít týž výrobce komparativní výhodu v obou statcích.
+@ B03 p76-77, p80
+- pouze (i) a (ii)
+  > Špatně, tvrzení (iv) je také pravdivé: náklady příležitosti jednoho statku jsou převrácenou hodnotou nákladů příležitosti druhého, takže výhoda v obou statcích současně není možná.
+- (i), (ii) a (iii)
+  > Špatně, tvrzení (iii) je nepravdivé: prospěch z obchodu je založen na komparativní výhodě, tedy na rozdílech v nákladech příležitosti, nikoli na absolutní výhodě.
+- (ii), (iii) a (iv)
+  > Špatně, tvrzení (iii) je nepravdivé a tvrzení (i) je pravdivé, ale v této možnosti chybí.
+* (i), (ii) a (iv)
+  > Správně, (i) a (ii) jsou definice obou pojmů a (iv) vyplývá z inverzního vztahu nákladů příležitosti. Tvrzení (iii) je nepravdivé.
+
+[single] Tom a Eva vyrábějí šálky a talíře. Tabulka ukazuje, kolik kusů každý za hodinu vyrobí.
+
+| | Šálků za hodinu | Talířů za hodinu |
+|---|---|---|
+| Tom | 12 | 3 |
+| Eva | 6 | 2 |
+
+Které tvrzení je správné?
+@ B03 p76-77
+- Tom má absolutní výhodu v obou statcích a komparativní výhodu ve výrobě talířů.
+  > Špatně, náklady příležitosti talíře jsou u Toma 12 / 3 = 4 šálky, u Evy 6 / 2 = 3 šálky. Komparativní výhodu v talířích má Eva.
+* Tom má absolutní výhodu v obou statcích a komparativní výhodu ve výrobě šálků.
+  > Správně, Tom vyrobí za hodinu víc obojího. Náklad příležitosti šálku je ale u Toma 3 / 12 = 0,25 talíře, u Evy 2 / 6 = 1/3 talíře, takže komparativní výhodu v šálcích má Tom.
+- Tom má komparativní výhodu v obou statcích, protože je produktivnější.
+  > Špatně, komparativní výhodu v obou statcích mít nelze. Produktivita určuje absolutní výhodu, nikoli komparativní.
+- Eva má absolutní i komparativní výhodu ve výrobě talířů.
+  > Špatně, absolutní výhodu v talířích má Tom (3 proti 2 za hodinu). Komparativní výhodu v talířích má Eva, absolutní ne.
+
+# -----------------------------------------------------------------------------
+# 3.3 Specializace a obchod
+# -----------------------------------------------------------------------------
+
+[single] Jana a Karel pracují každý 8 hodin denně. Tabulka ukazuje hodiny potřebné na jednu jednotku.
+
+| | Hodin na 1 džbán | Hodin na 1 hrnek |
+|---|---|---|
+| Jana | 2 | 1 |
+| Karel | 4 | 1 |
+
+Bez obchodu každý z nich věnuje polovinu času džbánům a polovinu hrnkům. Jak se změní celková denní produkce obou dohromady, když se každý specializuje na statek, v němž má komparativní výhodu?
+@ B03 p74-75, p77
+- Zvýší se o 1 džbán a o 4 hrnky.
+  > Špatně, hrnků se celkem nevyrobí víc. Karel sice vyrobí o 4 hrnky víc, ale Jana jich přestane vyrábět 4.
+- Zůstane stejná, protože Jana je lepší v obou činnostech.
+  > Špatně, Jana má absolutní výhodu jen u džbánů (u hrnků jsou obě doby stejné) a prospěch plyne z rozdílných nákladů příležitosti, ne z absolutní výhody.
+- Sníží se o 1 džbán, hrnků bude stejně.
+  > Špatně, to by vyšlo při opačné specializaci (Jana hrnky, Karel džbány): 2 džbány a 8 hrnků místo 3 a 8.
+* Zvýší se o 1 džbán, hrnků bude stejně.
+  > Správně, bez obchodu: Jana 2 džbány a 4 hrnky, Karel 1 džbán a 4 hrnky, celkem 3 džbány a 8 hrnků. Se specializací: Jana 8 / 2 = 4 džbány, Karel 8 / 1 = 8 hrnků, celkem 4 a 8. Komparativní výhodu v džbánech má Jana (2 hrnky proti 4 u Karla), v hrncích Karel (1/4 džbánu proti 1/2 u Jany).
+
+[single] Dvě země vyrábějí ryby a dřevo. Tabulka ukazuje roční výstup jednoho pracovníka v tunách.
+
+| | Ryby | Dřevo |
+|---|---|---|
+| Norsko | 20 | 10 |
+| Finsko | 12 | 8 |
+
+Co se stane, začnou-li spolu země obchodovat?
+@ B03 p77, p78-79
+* Norsko bude ryby vyvážet a dřevo dovážet.
+  > Správně, náklady příležitosti tuny ryb jsou v Norsku 10 / 20 = 0,5 tuny dřeva, ve Finsku 8 / 12 ≈ 0,67 tuny dřeva. Komparativní výhodu v rybách má Norsko, ve dřevě Finsko (1,5 tuny ryb proti 2).
+- Norsko bude vyvážet ryby i dřevo, protože je produktivnější v obou.
+  > Špatně, absolutní výhoda v obou statcích neznamená, že se vyplatí vyvážet oba. Každá země vyváží statek, v němž má komparativní výhodu.
+- Finsko bude ryby vyvážet a dřevo dovážet.
+  > Špatně, to je obrácený směr. Ve Finsku je dřevo relativně levnější (1,5 tuny ryb za tunu dřeva proti 2 v Norsku), takže Finsko dřevo vyváží.
+- K obchodu nedojde, protože Norsko nepotřebuje nic dovážet.
+  > Špatně, prospěch z obchodu plyne z rozdílných nákladů příležitosti. Ty se liší, takže obchod prospěje oběma zemím, i když má Norsko absolutní výhodu v obou statcích.
+
+[single] Lukáš a Mia vyrábějí trika a mikiny. Za hodinu vyrobí:
+
+| | Trik | Mikin |
+|---|---|---|
+| Lukáš | 6 | 2 |
+| Mia | 4 | 2 |
+
+Obchodovat budou tak, že Mia dodává mikiny a Lukáš trika. Při jaké ceně jedné mikiny vyjádřené v tricích bude obchod výhodný pro oba?
+@ B03 p77-78
+- 1,5 trika
+  > Špatně, Mia vyrábí mikinu za cenu 2 triček, takže by za 1,5 trika prodávala pod svými náklady příležitosti.
+* 2,5 trika
+  > Správně, náklady příležitosti mikiny jsou u Mii 4 / 2 = 2 trika, u Lukáše 6 / 2 = 3 trika. Cena mezi 2 a 3 tričky je pro Miu vyšší než vlastní náklad a pro Lukáše nižší než vlastní náklad.
+- 3,5 trika
+  > Špatně, Lukáš by za mikinu platil víc, než kolik ho stojí vyrobit si ji sám (3 trika), takže by ho obchod nezlepšil.
+- 0,5 trika
+  > Špatně, 0,5 mikiny (2 / 4) je Miin náklad příležitosti trika, tedy převrácená hodnota. Cena mikiny vyjádřená v tricích musí ležet mezi 2 a 3.
+
+# -----------------------------------------------------------------------------
+# 3.4 Aplikace komparativní výhody
+# -----------------------------------------------------------------------------
+
+[single] Zubař Ota si byt uklidí za 3 hodiny, přičemž za hodinu v ordinaci vydělá 1 200 Kč. Uklízečka Eva stejný byt uklidí za 5 hodin a za hodinu jinde vydělá 150 Kč. Jakou částku za úklid celého bytu může Ota Evě zaplatit, aby si polepšili oba?
+@ B03 p78
+- 450 Kč
+  > Špatně, 450 Kč (3 × 150) vznikne, když se Otův čas ohodnotí Evinou sazbou. Eva by za 5 hodin práce, kterými si jinde vydělá 750 Kč, nepracovala.
+* 2 000 Kč
+  > Správně, Otovy náklady příležitosti úklidu jsou 3 × 1 200 = 3 600 Kč, Evy 5 × 150 = 750 Kč. Platba mezi 750 a 3 600 Kč zlepší postavení obou.
+- 6 000 Kč
+  > Špatně, 6 000 Kč (5 × 1 200) vznikne, když se Evin čas ohodnotí Otovou sazbou. Ota by platil víc, než kolik ho stojí vlastní úklid (3 600 Kč).
+- 700 Kč
+  > Špatně, Evě by se neoplatilo úklid přijmout, protože její náklady příležitosti jsou 750 Kč.
+
+[single] Programátorka Lída je nejrychlejší účetní ve firmě i nejlepší programátorka, přesto si najme účetního, který je při účetnictví pomalejší. Proč je to rozumné?
+@ B03 p78
+- Účetní má absolutní výhodu v účetnictví, protože je jeho povoláním.
+  > Špatně, v zadání je účetní pomalejší, takže absolutní výhodu nemá. Rozhodující je ale komparativní, ne absolutní výhoda.
+- Absolutní výhoda v obou činnostech stačí k tomu, aby si Lída vše dělala sama.
+  > Špatně, absolutní výhoda o rozdělení práce nerozhoduje. Rozhoduje, čeho se Lída vzdává, když čas věnuje účetnictví.
+* Čas strávený účetnictvím by Lídu stál víc než účetního, protože by přišla o výdělek z programování.
+  > Správně, účetní má nižší náklady příležitosti účetní práce, tedy komparativní výhodu, i když je pomalejší. Lída má komparativní výhodu v programování.
+- Nikdo nemůže mít absolutní výhodu v obou činnostech, takže musí práci rozdělit.
+  > Špatně, absolutní výhodu v obou činnostech mít lze (Lída ji má). Práci se přesto vyplatí rozdělit podle komparativní výhody.
+
+[single] Která z následujících úvah o mezinárodním obchodu odpovídá principu komparativní výhody?
+@ B03 p79
+* Obchod může zlepšit postavení země jako celku, i když někteří lidé v odvětvích konkurujících dovozu na něm ztratí.
+  > Správně, země mohou obchodem získat, ale uvnitř země se dopady rozloží nerovnoměrně, takže někdo si může pohoršit.
+- Obchod prospívá zemi jen tehdy, když ve všech statcích dosahuje vyšší produktivity než partner.
+  > Špatně, prospěch plyne z rozdílných nákladů příležitosti, ne z absolutní výhody. Obchod prospěje i zemi, která je ve všem méně produktivní.
+- Obchod funguje jako válka: co jedna země získá, to druhá ztratí.
+  > Špatně, specializace zvětšuje celkovou produkci, takže si mohou polepšit všechny zúčastněné země.
+- Každý obyvatel zapojených zemí si obchodem polepší, protože obchod zvětšuje celkovou produkci.
+  > Špatně, země si jako celek polepší, ale konkrétním skupinám obyvatel (například výrobcům konkurujícím dovozu) obchod prospět nemusí.
