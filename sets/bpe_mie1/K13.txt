@@ -7,3 +7,320 @@ decimal: comma
 
 # Otázky ke kapitole 13 učebnice Mankiw, Zásady ekonomie. Každá otázka cituje stranu
 # (tištěné číslo), např. `@ B13 p123`. Jedna správná odpověď ze čtyř, jako u zkoušky.
+
+# -----------------------------------------------------------------------------
+# 13.1 Co jsou náklady
+# -----------------------------------------------------------------------------
+
+[single] Jana opustila zaměstnání s měsíčním platem 55 000 Kč a otevřela vlastní cykloservis. Za měsíc utrží 150 000 Kč. Platí asistentovi 50 000 Kč, nájem 20 000 Kč a za díly a materiál 35 000 Kč. Jaký je její měsíční ekonomický zisk?
+@ B13 p274-275
+- 45 000 Kč
+  > Špatně, to je účetní zisk (150 000 − 105 000): účetní nezapočítá ušlý plat, protože z firmy žádné peníze neodcházejí.
+* −10 000 Kč
+  > Správně, explicitní náklady jsou 50 000 + 20 000 + 35 000 = 105 000 Kč, implicitní (ušlý plat) 55 000 Kč. Ekonomický zisk = 150 000 − 105 000 − 55 000 = −10 000 Kč.
+- 95 000 Kč
+  > Špatně, tak vyjde odečtení pouze ušlého platu od příjmů (150 000 − 55 000); explicitní náklady se zapomněly.
+- 10 000 Kč
+  > Špatně, to je správná velikost, ale chybí znaménko: příjmy nepokrývají všechny náklady příležitosti, jde o ztrátu.
+
+[single] Truhlář koupil dílnu za 400 000 Kč: 250 000 Kč zaplatil z vlastních úspor a 150 000 Kč si půjčil v bance při úroku 4 % ročně. Úspory by jinak uložil na účet s úrokem 4 % ročně. Jak vysoký je roční implicitní náklad, který se k financování dílny váže?
+@ B13 p275
+* 10 000 Kč
+  > Správně, implicitní je jen ušlý úrok z vlastních úspor: 250 000 · 0,04 = 10 000 Kč.
+- 6 000 Kč
+  > Špatně, to je úrok z úvěru (150 000 · 0,04), tedy explicitní náklad, který účetní vykáže.
+- 16 000 Kč
+  > Špatně, to je celkový náklad příležitosti kapitálu (400 000 · 0,04), tedy explicitní i implicitní část dohromady.
+- 0 Kč
+  > Špatně, nula je pohled účetního na vlastní úspory; ekonom ušlý úrok počítá jako náklad.
+
+[single] Proč je účetní zisk firmy zpravidla vyšší než její ekonomický zisk?
+@ B13 p275-276
+- Ekonom od příjmů odečítá navíc daně, které účetní vynechává.
+  > Špatně, rozdíl nevzniká z daní, ale z toho, které náklady se do výpočtu berou.
+- Účetní k příjmům přičítá i implicitní příjmy, například hodnotu volného času majitele.
+  > Špatně, implicitní jsou náklady, ne příjmy; účetní je prostě ignoruje.
+* Účetní odečítá jen explicitní náklady, zatímco ekonom všechny náklady příležitosti včetně implicitních.
+  > Správně, účetní zisk = příjmy − explicitní náklady, ekonomický zisk = příjmy − explicitní i implicitní náklady.
+- Ekonom počítá do nákladů jen fixní náklady, kdežto účetní i variabilní.
+  > Špatně, dělení na fixní a variabilní s rozdílem mezi účetním a ekonomickým pojetím nesouvisí.
+
+[single] Majitelka veterinární ambulance má ročně účetní zisk 300 000 Kč. Jinde by mohla být zaměstnána za 250 000 Kč ročně. Nabídka z konkurenční kliniky se zvýší na 450 000 Kč ročně, ambulance se přitom nezmění. Co z toho plyne?
+@ B13 p274-275
+- Účetní zisk ambulance klesne, protože alternativní příjem roste.
+  > Špatně, účetní sleduje jen peníze, které odcházejí z firmy, a ty se nezměnily.
+- Nic se nemění, protože majitelce z firmy neodchází žádné další peníze.
+  > Špatně, jde o ušlý příjem, který je implicitním nákladem a ovlivní její rozhodování.
+- Explicitní náklady ambulance vzrostou o 200 000 Kč.
+  > Špatně, ušlý výdělek není explicitní náklad, žádná platba z firmy neodchází.
+* Účetní zisk se nezmění, ale ekonomický zisk klesne na −150 000 Kč, takže může být racionální ambulanci zavřít.
+  > Správně, ekonomický zisk byl 300 000 − 250 000 = 50 000 Kč, nově 300 000 − 450 000 = −150 000 Kč. Ušlý příjem je implicitní náklad.
+
+# -----------------------------------------------------------------------------
+# 13.2 Výroba a náklady
+# -----------------------------------------------------------------------------
+
+[single] Tabulka ukazuje, kolik kusů zboží za hodinu vyrobí dílna podle počtu najatých pracovníků.
+
+| Počet pracovníků | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Výstup (ks za hodinu) | 0 | 60 | 100 | 130 | 150 | 160 |
+
+Jaký je mezní produkt čtvrtého pracovníka?
+@ B13 p276-277
+- 150 ks
+  > Špatně, to je celkový výstup se čtyřmi pracovníky, ne přírůstek.
+- 37,5 ks
+  > Špatně, to je průměrný produkt na pracovníka (150 / 4).
+* 20 ks
+  > Správně, mezní produkt je přírůstek výstupu: 150 − 130 = 20 ks.
+- 30 ks
+  > Špatně, to je mezní produkt třetího pracovníka (130 − 100); posun o sloupec.
+
+[single] Produkční funkce firmy se s rostoucím počtem pracovníků zplošťuje. Co to znamená?
+@ B13 p277-278
+- Celková produkce firmy s každým dalším pracovníkem klesá.
+  > Špatně, plošší funkce stále roste, jen pomaleji; klesá přírůstek, ne výstup.
+* Každý další pracovník přidá k produkci méně než předchozí, tedy mezní produkt klesá.
+  > Správně, sklon produkční funkce měří mezní produkt pracovníka.
+- Mzda každého dalšího pracovníka je nižší než mzda předchozího.
+  > Špatně, tvar produkční funkce se týká výstupu, ne cen vstupů.
+- Firma přestane potřebovat fixní náklady.
+  > Špatně, fixní náklady s tvarem produkční funkce nesouvisejí.
+
+[single] Proč se křivka celkových nákladů firmy stává s rostoucí produkcí strmější?
+@ B13 p278-279
+* Klesající mezní produkt: pro každou další jednotku výstupu je třeba stále více pracovníků, takže výroba navíc je dražší.
+  > Správně, strmější křivka TC je důsledkem plošší produkční funkce.
+- Fixní náklady s rostoucí produkcí stoupají.
+  > Špatně, fixní náklady se s množstvím nemění.
+- Ceny vstupů se zvyšují s množstvím, které firma nakupuje.
+  > Špatně, v modelu jsou ceny vstupů dané; strmost plyne z klesajícího mezního produktu.
+- Průměrné fixní náklady rostou s produkcí.
+  > Špatně, průměrné fixní náklady s produkcí klesají.
+
+[single] Dílna má pevné vybavení s náklady 120 Kč za hodinu, každý pracovník stojí 30 Kč za hodinu. Výstup za hodinu podle počtu pracovníků ukazuje tabulka.
+
+| Počet pracovníků | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Výstup (ks za hodinu) | 0 | 20 | 36 | 48 | 56 |
+
+Jaké jsou celkové náklady na výrobu 48 ks za hodinu?
+@ B13 p277-278
+- 90 Kč
+  > Špatně, to jsou jen náklady na tři pracovníky (3 · 30); zapomnělo se na náklady vybavení.
+- 180 Kč
+  > Špatně, to jsou náklady při dvou pracovnících (120 + 2 · 30); ti vyrobí jen 36 ks.
+- 240 Kč
+  > Špatně, to jsou náklady při čtyřech pracovnících (120 + 4 · 30), kteří vyrobí 56 ks.
+* 210 Kč
+  > Správně, 48 ks vyrobí tři pracovníci: 120 + 3 · 30 = 210 Kč.
+
+# -----------------------------------------------------------------------------
+# 13.3 Různé druhy nákladů
+# -----------------------------------------------------------------------------
+
+[single] Tiskárna vyrábí letáky. Který z těchto nákladů je variabilní, tedy mění se s počtem vytištěných letáků?
+@ B13 p280
+* Papír a barva spotřebované při tisku
+  > Správně, čím víc letáků, tím víc papíru a barvy.
+- Měsíční nájem tiskárny
+  > Špatně, nájem se platí stejně bez ohledu na množství, je fixní.
+- Plat účetní zaměstnané na plný úvazek
+  > Špatně, plat účetní je fixní náklad při jakémkoli rozsahu výroby.
+- Roční pojištění budovy
+  > Špatně, pojištění se s počtem letáků nemění, je fixní.
+
+[single] Hrnčířská dílna si v krátkém období platí nájem a dočasně nevyrábí nic. Co platí o jejích nákladech?
+@ B13 p280
+- Celkové náklady jsou nulové.
+  > Špatně, nájem se platí i při nulové výrobě.
+- Celkové náklady se rovnají variabilním nákladům.
+  > Špatně, při nulové výrobě jsou variabilní náklady nulové.
+- Variabilní náklady se rovnají fixním nákladům.
+  > Špatně, při nulové výrobě jsou variabilní náklady nulové, fixní zůstávají.
+* Celkové náklady se rovnají fixním nákladům, variabilní náklady jsou nulové.
+  > Správně, TC = FC + VC a při Q = 0 je VC = 0.
+
+[single] Celkové náklady dílny na výrobu Q kusů ukazuje tabulka.
+
+| Q (ks) | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| TC (Kč) | 60 | 100 | 130 | 170 | 230 | 310 |
+
+Jaké jsou průměrné variabilní náklady při výrobě 4 ks?
+@ B13 p280-281
+- 57,5 Kč
+  > Špatně, to jsou průměrné celkové náklady (230 / 4).
+* 42,5 Kč
+  > Správně, FC = 60 Kč (TC při Q = 0), VC = 230 − 60 = 170 Kč, AVC = 170 / 4 = 42,5 Kč.
+- 15 Kč
+  > Špatně, to jsou průměrné fixní náklady (60 / 4).
+- 170 Kč
+  > Špatně, to jsou celkové variabilní náklady, ne průměrné.
+
+[single] Firma vyrábí 10 ks a její průměrné celkové náklady jsou 50 Kč. Vyrobení jedenáctého kusu zvýší celkové náklady o 28 Kč. Jaké budou nové průměrné celkové náklady?
+@ B13 p281, p283
+- 39 Kč
+  > Špatně, to je prostý průměr 50 a 28; ATC se počítá z celkových nákladů, ne průměrováním.
+- 28 Kč
+  > Špatně, to jsou mezní náklady jedenáctého kusu, ne průměrné celkové náklady.
+* 48 Kč
+  > Správně, TC = 10 · 50 = 500 Kč, nové TC = 528 Kč, ATC = 528 / 11 = 48 Kč. MC (28) je pod ATC (50), proto ATC klesly.
+- 52,8 Kč
+  > Špatně, nové celkové náklady 528 Kč se dělily starým množstvím (10), ne novým (11).
+
+[single] Tabulka ukazuje celkové náklady výroby.
+
+| Q (ks) | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| TC (Kč) | 50 | 90 | 118 | 150 | 190 | 250 | 330 |
+
+Při jakém množství firma minimalizuje průměrné celkové náklady (efektivní rozsah)?
+@ B13 p281, p283
+* 4 ks
+  > Správně, ATC = 90; 59; 50; 47,5; 50; 55 pro Q = 1 až 6, minimum 47,5 Kč je při 4 ks.
+- 2 ks
+  > Špatně, při 2 ks jsou nejnižší mezní náklady (28 Kč), ale ATC jsou tam 59 Kč; minimum ATC je tam, kde je MC protíná.
+- 3 ks
+  > Špatně, ATC jsou zde 50 Kč, tedy víc než 47,5 Kč při 4 ks.
+- 5 ks
+  > Špatně, ATC jsou zde 50 Kč; mezní náklady 5. kusu (60 Kč) leží nad ATC, takže ATC už rostou.
+
+[single] Graf ukazuje křivky průměrných celkových nákladů (ATC) a mezních nákladů (MC) firmy.
+
+```graph
+x 0..9 step 1 "množství (ks)"
+y 0..18 step 2 "Kč"
+grid
+line MC (0,0) (9,18)
+curve ATC (1,17) (2,10) (4,8) (6,8.67) (8,10)
+point E (4,8) guides after
+# check: E on ATC MC
+# check: x(E) = 4
+# check: y(E) = 8
+```
+
+Při jakém množství firma minimalizuje ATC a jak vysoké jsou v tomto množství mezní náklady?
+@ B13 p282-283
+- 2 ks, MC = 4 Kč
+  > Špatně, MC = 4 Kč je sice na křivce MC při 2 ks, ale tam jsou ATC (10 Kč) ještě vysoko a klesají.
+- 6 ks, MC = 12 Kč
+  > Špatně, při 6 ks leží MC (12 Kč) nad ATC (asi 8,7 Kč), takže ATC už rostou.
+* 4 ks, MC = 8 Kč
+  > Správně, MC protíná ATC v jejím minimu: při 4 ks mají obě křivky hodnotu 8 Kč.
+- 8 ks, MC = 16 Kč
+  > Špatně, při 8 ks je MC (16 Kč) hluboko nad ATC (10 Kč), které už rostou.
+
+[single] Proč má křivka průměrných celkových nákladů typické firmy tvar U?
+@ B13 p282-283
+- Fixní náklady s produkcí klesají a variabilní náklady rostou stejným tempem.
+  > Špatně, fixní náklady jsou konstantní; klesají jejich průměrné hodnoty a variabilní náklady nerostou stejným tempem.
+- Mezní náklady s rostoucí produkcí trvale klesají.
+  > Špatně, mezní náklady typické firmy s produkcí rostou.
+- Při vyšší výrobě začnou růst celkové fixní náklady.
+  > Špatně, fixní náklady se s množstvím nemění.
+* Průměrné fixní náklady se rozkládají na víc kusů a klesají, ale průměrné variabilní náklady kvůli klesajícímu meznímu produktu rostou.
+  > Správně, ATC = AFC + AVC: nejprve převažuje pokles AFC, později růst AVC.
+
+[single] Které z následujících tvrzení o nákladových křivkách typické firmy jsou pravdivá?
+
+(i) Průměrné fixní náklady s rostoucí produkcí klesají.
+(ii) Průměrné celkové náklady jsou součtem průměrných fixních a průměrných variabilních nákladů.
+(iii) Křivka mezních nákladů protíná křivku průměrných celkových nákladů v jejím minimu.
+(iv) Průměrné variabilní náklady jsou vždy vyšší než průměrné celkové náklady.
+@ B13 p281-283
+- pouze (i) a (ii)
+  > Špatně, tvrzení (iii) je také pravdivé.
+- pouze (ii) a (iii)
+  > Špatně, i (i) je pravdivé: fixní náklady se rozkládají na víc kusů.
+* (i), (ii) a (iii)
+  > Správně, (iv) je nepravdivé, protože ATC = AVC + AFC, takže AVC jsou vždy nižší než ATC.
+- (i), (iii) a (iv)
+  > Špatně, (iv) je nepravdivé: AVC jsou vždy nižší než ATC o hodnotu AFC.
+
+# -----------------------------------------------------------------------------
+# 13.4 Typické nákladové křivky
+# -----------------------------------------------------------------------------
+
+[single] U firmy se zpočátku vlivem specializace a týmové práce mezní produkt pracovníků roste a teprve později klesá. Jak se to projeví v jejích nákladových křivkách?
+@ B13 p283-285
+- Mezní náklady rostou od první vyrobené jednotky, ale průměrné variabilní náklady klesají.
+  > Špatně, při rostoucím mezním produktu mezní náklady nejprve klesají.
+* Mezní náklady i průměrné variabilní náklady nejprve klesají a pak rostou, ATC má stále tvar U.
+  > Správně, rostoucí a poté klesající mezní produkt dává křivkám MC a AVC tvar U; MC protíná ATC v jejím minimu.
+- Mezní náklady klesají při všech objemech výroby.
+  > Špatně, při klesajícím meznímu produktu mezní náklady nakonec rostou.
+- Průměrné celkové náklady nemají minimum, protože klesají trvale.
+  > Špatně, ATC mají i zde tvar U a minimum, kde je protíná MC.
+
+[single] Dílna má fixní náklady 330 Kč za hodinu, každý pracovník stojí 100 Kč za hodinu. Výstup podle počtu pracovníků ukazuje tabulka.
+
+| Počet pracovníků | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Výstup (ks za hodinu) | 0 | 20 | 50 | 90 | 120 | 140 |
+
+Jaké jsou mezní náklady na jeden kus při zvýšení počtu pracovníků ze 2 na 3?
+@ B13 p277-278, p281
+* 2,5 Kč
+  > Správně, ΔTC = 100 Kč (třetí pracovník), ΔQ = 90 − 50 = 40 ks, MC = 100 / 40 = 2,5 Kč.
+- 100 Kč
+  > Špatně, to je přírůstek celkových nákladů (mzda), který se musí vydělit přírůstkem výstupu.
+- 7 Kč
+  > Špatně, to jsou průměrné celkové náklady při 3 pracovnících: (330 + 300) / 90.
+- 0,4 Kč
+  > Špatně, zlomek je převrácený (40 / 100); MC = ΔTC / ΔQ.
+
+# -----------------------------------------------------------------------------
+# 13.5 Náklady v krátkém a dlouhém období
+# -----------------------------------------------------------------------------
+
+[single] Automobilka zvýší výrobu z 500 na 600 aut denně. V krátkém období vzrostou průměrné celkové náklady ze 40 na 46 tisíc Kč, v dlouhém období zůstanou na 40 tisících Kč. Čím se tento rozdíl vysvětluje?
+@ B13 p284-286
+- V dlouhém období už neplatí, že součet fixních a variabilních nákladů tvoří celkové náklady.
+  > Špatně, TC = FC + VC platí vždy; mění se jen to, které náklady jsou fixní.
+* V krátkém období nelze měnit velikost továren, jen najímat další pracovníky; v dlouhém období se mohou přizpůsobit i továrny.
+  > Správně, v dlouhém období jsou i náklady na továrny variabilní, a tak ATC nemusí růst.
+- V dlouhém období firma nemá žádné implicitní náklady.
+  > Špatně, implicitní náklady s délkou období nezmizí a rozdíl nevysvětlují.
+- V dlouhém období se mzdy pracovníků snižují s rostoucím objemem výroby.
+  > Špatně, vysvětlení je v přizpůsobení kapacity, ne v cenách práce.
+
+[single] Jak leží křivka průměrných celkových nákladů dlouhého období vzhledem ke křivkám ATC krátkého období a jaký má tvar?
+@ B13 p286
+- Leží nad všemi krátkodobými křivkami a má strmější tvar U.
+  > Špatně, firma se v dlouhém období může přizpůsobit, takže náklady nejsou vyšší.
+* Leží pod všemi krátkodobými křivkami a má rozevřenější (plošší) tvar U.
+  > Správně, v dlouhém období je firma pružnější, ale tvar U zůstává.
+- Leží pod všemi krátkodobými křivkami a je vodorovná přímka.
+  > Špatně, křivka dlouhého období si zachovává tvar U (rostoucí, konstantní i klesající výnosy z rozsahu).
+- Protíná krátkodobé křivky v jejich minimech a má stejně strmý tvar U.
+  > Špatně, je plošší než krátkodobé křivky a leží pod nimi.
+
+[single] Dlouhodobé celkové náklady firmy při různých objemech výroby ukazuje tabulka.
+
+| Množství (ks) | 100 | 200 | 300 |
+|---|---|---|---|
+| Dlouhodobé celkové náklady (tis. Kč) | 500 | 900 | 1 500 |
+
+Jaké výnosy z rozsahu firma vykazuje při zvýšení výroby z 200 na 300 ks?
+@ B13 p286-287
+- Rostoucí výnosy z rozsahu
+  > Špatně, rostoucí výnosy by znamenaly pokles dlouhodobých ATC; ty však rostou z 4,5 na 5 tis. Kč.
+- Konstantní výnosy z rozsahu
+  > Špatně, konstantní by byly, kdyby se ATC nezměnily; ty se změnily (4,5 → 5).
+* Klesající výnosy z rozsahu
+  > Správně, dlouhodobé ATC jsou 900 / 200 = 4,5 a 1 500 / 300 = 5 tis. Kč, tedy rostou.
+- Nelze určit bez křivek krátkého období
+  > Špatně, výnosy z rozsahu se poznají z dlouhodobých ATC, která z tabulky vypočteme.
+
+[single] Která z následujících příčin vysvětluje klesající výnosy z rozsahu?
+@ B13 p286
+* Management velké organizace hůř dohlíží na všechny části firmy, a tak se mu hůř drží náklady nízko.
+  > Správně, tak kniha vysvětluje růst dlouhodobých ATC při velkém rozsahu výroby.
+- Pracovníci ve velkém podniku se specializují na úzké úkoly.
+  > Špatně, specializace vysvětluje rostoucí výnosy z rozsahu.
+- Fixní náklady se rozkládají na větší počet jednotek.
+  > Špatně, rozkládání fixních nákladů vysvětluje pokles průměrných fixních nákladů, ne klesající výnosy z rozsahu.
+- Mezní produkt pracovníků klesá při pevné velikosti továrny.
+  > Špatně, to je jev krátkého období; klesající výnosy z rozsahu se týkají dlouhého období, kdy lze přizpůsobit velikost továren.
