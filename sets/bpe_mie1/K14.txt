@@ -74,7 +74,7 @@ y 0..16 step 2 "Kč"
 grid
 line MC (0,4) (60,16)
 curve ATC (10,13) (20,10) (30,9.67) (40,10) (50,10.6) (60,11.33)
-line P (0,12) (60,12)
+line P (0,12) (60,12) n
 point E (40,12) guides
 point F (40,10) guides
 area after "zisk" (0,10) (40,10) (40,12) (0,12)
