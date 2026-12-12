@@ -54,7 +54,7 @@ function reviewItem(q, item, set) {
     isSureWrong(item) && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
     h('div', { class: 'review-question' }, rich(questionText(q), { context: { checked: true, decimal: set.options.decimal } })),
     item.status !== 'correct' &&
-      h('p', null, `${t('col.answer')}: `, math(answerText(q, item.answer) || t('status.skipped'))),
+      h('p', null, `${t('col.answer')}: `, math(answerText(q, item.answer) || (item.status === 'skipped' ? t('status.skipped') : '—'))),
     item.status !== 'correct' && h('p', null, `${t('col.correct')}: `, math(answerText(q, q.correct))),
     item.status !== 'correct' && optionGraphs(q, item, set),
     item.status !== 'correct' && missedNotes(q, item, set),

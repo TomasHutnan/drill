@@ -96,7 +96,7 @@ export function quizView() {
     draw();
   }
 
-  const needsModel = () => question().type === 'recall' && !Array.isArray(current().answer);
+  const needsModel = () => question().type === 'recall' && !current().checked && !Array.isArray(current().answer);
 
   function primaryAction() {
     if (needsModel()) showModel();
@@ -393,13 +393,14 @@ export function quizView() {
       rows: 4,
       placeholder: t('recall.notes'),
       value: item.draft ?? '',
-      disabled: Array.isArray(item.answer),
+      disabled: Array.isArray(item.answer) || item.checked,
       onInput: (event) => {
         item.draft = event.target.value;
         persist();
       },
     });
-    if (!Array.isArray(item.answer)) {
+    // Shown once the model answer was asked for, or when time ran out before that.
+    if (!Array.isArray(item.answer) && !item.checked) {
       return h(
         'div',
         { class: 'recall stack' },
@@ -417,7 +418,7 @@ export function quizView() {
         { class: 'options key-points' },
         h('legend', null, t('recall.points')),
         q.options.map((point, i) => {
-          const ticked = item.answer.includes(i);
+          const ticked = (item.answer ?? []).includes(i);
           return h(
             'label',
             { class: cls('option', item.checked && (ticked ? 'correct' : 'correct missed')) },
