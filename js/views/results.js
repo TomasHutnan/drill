@@ -53,9 +53,11 @@ function clozeReview(q, item) {
     const chip = h(
       'span',
       { class: cls('blank-review', right ? 'right' : 'wrong') },
-      h('span', { class: 'chosen' }, chosen === null ? '—' : math(options[chosen])),
+      chosen === null
+        ? h('span', { class: 'empty' }, h('span', { 'aria-hidden': 'true' }, '—'), h('span', { class: 'sr-only' }, t('quiz.unanswered')))
+        : h('span', { class: 'chosen' }, math(options[chosen])),
       h('span', { class: 'verdict', 'aria-hidden': 'true' }, right ? '✓' : '✗'),
-      h('span', { class: 'sr-only' }, t(right ? 'quiz.right' : 'quiz.wrong')),
+      h('span', { class: 'sr-only' }, ` ${t(right ? 'quiz.right' : 'quiz.wrong')}`),
     );
     if (right) return chip;
     const fix = h(
