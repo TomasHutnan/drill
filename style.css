@@ -285,7 +285,7 @@ input[type='checkbox'], input[type='radio'] { width: 1.15rem; height: 1.15rem; f
   cursor: pointer;
 }
 .strip-item.answered { background: var(--accent); border: 1px solid var(--accent); color: var(--on-accent); }
-.strip-item.flagged { outline: 2px solid var(--warn); outline-offset: 1px; }
+.strip-item.flagged { box-shadow: 0 0 0 1px var(--desk), 0 0 0 3px var(--warn); }
 .strip-item span { margin-left: 0.15rem; }
 .strip-item:hover { border-color: var(--accent); }
 /* On a phone the strip is one row that scrolls sideways, so it covers less of the screen. */

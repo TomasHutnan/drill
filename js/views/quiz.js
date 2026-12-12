@@ -68,6 +68,8 @@ export function quizView() {
     if (page) refreshStatus();
   };
   const current = () => s.items[s.pos];
+  // Where to look for an element of the current question (on the page layout: its card only).
+  const scope = () => (page && root.querySelector(`.question[data-pos="${s.pos}"]`)) || root;
   const question = () => set.byId.get(current().id);
   const isLast = () => s.pos === s.items.length - 1;
 
@@ -133,7 +135,7 @@ export function quizView() {
   function pickTarget(option, selected, target) {
     pick(option, selected);
     draw();
-    root.querySelector(`.click-target[data-target="${CSS.escape(target)}"]`)?.focus();
+    scope().querySelector(`.click-target[data-target="${CSS.escape(target)}"]`)?.focus();
   }
 
   function clickPanel() {
@@ -156,7 +158,7 @@ export function quizView() {
     const key = `${order[index]}:${delta}`;
     [order[index], order[index + delta]] = [order[index + delta], order[index]];
     setOrder(order);
-    root.querySelector(`[data-move="${key}"]`)?.focus();
+    scope().querySelector(`[data-move="${key}"]`)?.focus();
   }
 
   function drag(event) {
