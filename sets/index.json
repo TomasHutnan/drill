@@ -88,6 +88,27 @@
           "files": [
             "iv111/misconceptions.txt"
           ]
+        },
+        {
+          "id": "iv111/mock-A",
+          "title": "IV111 – mock test A",
+          "files": [
+            "iv111/mock-A.txt"
+          ]
+        },
+        {
+          "id": "iv111/mock-B",
+          "title": "IV111 – mock test B",
+          "files": [
+            "iv111/mock-B.txt"
+          ]
+        },
+        {
+          "id": "iv111/mock-C",
+          "title": "IV111 – mock test C",
+          "files": [
+            "iv111/mock-C.txt"
+          ]
         }
       ]
     },
