@@ -1,53 +1,60 @@
-import { splitMath } from './math.js';
+import { maskMath } from './math.js';
 
 // Helpers for the typed question kinds: [cloze] blanks, [number] answers and their evaluation.
 
 // A cloze blank is `{option|*correct|option}`: at least one `|`, exactly one `*`.
-// `\{` is a literal brace (e.g. a set `\{1, 2\}`), never a blank. Braces inside `$…$`
-// formulas are TeX, never blanks.
+// `\{` is a literal brace (e.g. a set `\{1, 2\}`), never a blank. Options may contain `$…$`
+// formulas; braces and `|` inside a formula are TeX, never blank markup. Blanks are found in
+// the text with its formulas masked, then cut from the original text at the same positions.
 const BLANK = /(?<!\\)\{([^{}]*\|[^{}]*)\}/g;
 
-// Text parts (where blanks may be) and formula parts (kept as their `$…$` source). A literal
-// dollar in a text part is escaped again, so the joined text renders the same.
-const pieces = (text) =>
-  splitMath(text).map((part) => (part.type === 'text' ? { text: part.text.replaceAll('$', '\\$') } : { source: part.source }));
+function blankMatches(text) {
+  const masked = maskMath(text);
+  return { masked, matches: [...masked.matchAll(BLANK)] };
+}
 
 export function parseBlanks(text) {
-  const blanks = [];
-  for (const { text: plain } of pieces(text).filter((piece) => piece.text != null)) {
-    for (const match of plain.matchAll(BLANK)) {
-      const raw = match[1].split('|').map((option) => option.trim());
-      const correct = raw.flatMap((option, i) => (option.startsWith('*') ? [i] : []));
-      blanks.push({ options: raw.map((option) => option.replace(/^\*\s*/, '')), correct: correct.length === 1 ? correct[0] : -1 });
+  const { matches } = blankMatches(text);
+  return matches.map((match) => {
+    // Split the original option text at the `|` of the masked text.
+    const raw = [];
+    let from = match.index + 1;
+    for (let i = from; i <= match.index + match[0].length - 1; i++) {
+      if (i === match.index + match[0].length - 1 || match.input[i] === '|') {
+        raw.push(text.slice(from, i).trim());
+        from = i + 1;
+      }
     }
-  }
-  return blanks;
+    const correct = raw.flatMap((option, i) => (option.startsWith('*') ? [i] : []));
+    return { options: raw.map((option) => option.replace(/^\*\s*/, '')), correct: correct.length === 1 ? correct[0] : -1 };
+  });
 }
 
 // Splits cloze text into strings and blank indices: "a {x|*y} b" -> ["a ", 0, " b"].
-// Strings keep their formulas as `$…$` source, for rendering.
+// Strings keep their formulas as `$…$` source, for rendering; `\{`, `\}` outside formulas
+// become plain braces.
 export function clozeSegments(text) {
+  const { masked, matches } = blankMatches(text);
+  const piece = (from, to) => unescape(text.slice(from, to), masked.slice(from, to));
   const segments = [];
-  let index = 0;
-  let pending = '';
-  for (const piece of pieces(text)) {
-    if (piece.source != null) {
-      pending += piece.source;
-      continue;
-    }
-    let last = 0;
-    for (const match of piece.text.matchAll(BLANK)) {
-      segments.push(pending + unescape(piece.text.slice(last, match.index)), index++);
-      pending = '';
-      last = match.index + match[0].length;
-    }
-    pending += unescape(piece.text.slice(last));
-  }
-  segments.push(pending);
+  let last = 0;
+  matches.forEach((match, index) => {
+    segments.push(piece(last, match.index), index);
+    last = match.index + match[0].length;
+  });
+  segments.push(piece(last, text.length));
   return segments.filter((segment) => segment !== '');
 }
 
-const unescape = (text) => text.replace(/\\([{}])/g, '$1');
+// Drops the backslash of `\{` and `\}` where the masked text still has it (outside formulas).
+const unescape = (text, masked) => {
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    if (masked[i] === '\\' && (masked[i + 1] === '{' || masked[i + 1] === '}')) continue;
+    out += text[i];
+  }
+  return out;
+};
 
 // The text with every blank shown as its correct option (or `___` without one): for exports.
 export const clozeText = (text, choose = (blank) => blank.options[blank.correct]) => {

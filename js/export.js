@@ -12,6 +12,9 @@ function expectedText({ source, value, tol }) {
   return `${source}${plain ? '' : ` (≈ ${+value.toPrecision(4)})`}${tol != null ? ` ± ${tol}` : ''}`;
 }
 
+// The question text for review and export: [cloze] blanks shown as `[___]`.
+export const questionText = (q) => (q.type === 'cloze' ? clozeText(q.text, () => null) : q.text);
+
 // `answer` may be q.correct: for [cloze] that means the correct option of every blank, for
 // [number] the expected answers.
 export function answerText(q, answer) {
@@ -31,7 +34,7 @@ function attemptRows(set, attempt, scope, t) {
       const q = set.byId.get(item.id);
       return {
         number: q.number,
-        question: plainText(q.text, t('rich.graph')),
+        question: plainText(questionText(q), t('rich.graph')),
         result: t(`status.${item.status}`),
         answer: answerText(q, item.answer),
         correct: answerText(q, q.correct),
@@ -48,7 +51,7 @@ function overallRows(set, attempts, scope, t) {
       const { seen = 0, right = 0, last } = stats.get(q.id) ?? {};
       return {
         number: q.number,
-        question: plainText(q.text, t('rich.graph')),
+        question: plainText(questionText(q), t('rich.graph')),
         seen,
         right,
         rate: `${percent(right, seen)}%`,

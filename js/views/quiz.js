@@ -314,7 +314,7 @@ export function quizView() {
           );
         }),
       );
-    // Paragraphs are separated by blank lines; a blank never spans lines.
+    // Every line is a paragraph; a blank never spans lines.
     const paragraphs = [];
     let current_ = [];
     for (const segment of clozeSegments(q.text)) {
@@ -420,7 +420,7 @@ export function quizView() {
           const ticked = item.answer.includes(i);
           return h(
             'label',
-            { class: cls('option', item.checked && (ticked ? 'correct' : 'missed')) },
+            { class: cls('option', item.checked && (ticked ? 'correct' : 'correct missed')) },
             h('input', { type: 'checkbox', checked: ticked, disabled: item.checked, onChange: (event) => tickPoint(i, event.target.checked) }),
             h('span', { class: 'option-text' }, h('span', { class: 'option-label' }, math(point)), item.checked && q.notes?.[i] && h('div', { class: 'option-note' }, rich(q.notes[i], { context }))),
             item.checked && mark(ticked, !ticked),

@@ -101,3 +101,14 @@ test('grading: number and recall', () => {
   assert.deepEqual(grade(recall, [0, 2], cfg), { status: 'partial', earned: 0.5, max: 1 });
   assert.equal(grade(recall, [0, 1, 2, 3], cfg).status, 'correct');
 });
+
+test('cloze blanks may contain formulas; braces inside formulas are not blanks', async () => {
+  const { parseBlanks, clozeSegments, clozeText } = await import('../js/answers.js');
+  const text = 'Let $F$ be {exactly $x$|*at most $|x|$} and $\\{a|b\\}$ with \\{1\\} {*p|q}.';
+  assert.deepEqual(parseBlanks(text), [
+    { options: ['exactly $x$', 'at most $|x|$'], correct: 1 },
+    { options: ['p', 'q'], correct: 0 },
+  ]);
+  assert.deepEqual(clozeSegments(text), ['Let $F$ be ', 0, ' and $\\{a|b\\}$ with {1} ', 1, '.']);
+  assert.equal(clozeText(text, () => null), 'Let $F$ be [___] and $\\{a|b\\}$ with {1} [___].');
+});

@@ -1,5 +1,5 @@
 import { cls, h } from '../dom.js';
-import { answerText } from '../export.js';
+import { answerText, questionText } from '../export.js';
 import { percent, round } from '../grading.js';
 import { formatDate, t } from '../i18n.js';
 import { createSession, mistakes } from '../session.js';
@@ -52,7 +52,7 @@ function reviewItem(q, item, set) {
       item.confidence && ` · ${t(`conf.${item.confidence}`)}`,
     ),
     isSureWrong(item) && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
-    h('div', { class: 'review-question' }, rich(q.text, { context: { checked: true, decimal: set.options.decimal } })),
+    h('div', { class: 'review-question' }, rich(questionText(q), { context: { checked: true, decimal: set.options.decimal } })),
     item.status !== 'correct' &&
       h('p', null, `${t('col.answer')}: `, math(answerText(q, item.answer) || t('status.skipped'))),
     item.status !== 'correct' && h('p', null, `${t('col.correct')}: `, math(answerText(q, q.correct))),
