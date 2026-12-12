@@ -1,0 +1,279 @@
+title: PV021 – common misconceptions
+tags: Misconceptions
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+# Unofficial study notes for PV021 Neural Networks, based on the Podzim 2026 (Autumn 2026)
+# lecture slides. Not affiliated with the course or its teachers. Written from the slides;
+# no question comes from a real exam.
+
+# --- Neurons, networks, expressive power (slides 16-54)
+
+[multi] Which statements about a single formal neuron with the unit step activation are true?
+@ SL s17-18, s23
+* The set of inputs with inner potential $\xi = 0$ is a hyperplane (a line in the plane) that separates the input space into two half-spaces.
+  > True. $\xi = w_0 + \sum_{i=1}^n w_i x_i$ determines a separating hyperplane in the $n$-dimensional input space.
+- Changing only the bias $w_0$ (with $w_1,\dots,w_n$ fixed) rotates the separating line.
+  > False. The direction of the line is given by $w_1,\dots,w_n$; the bias only shifts the line parallel to itself.
+- With suitable weights and bias, a single neuron can compute XOR on $\{0{,}1\}^2$.
+  > False. No line separates the ones from the zeros of XOR (slide 23); a hidden layer is needed.
+* The bias is the threshold with the opposite sign: $w_0 = -h$, attached to a constant input $x_0 = 1$.
+  > True. The threshold $h$ is replaced by a weight on a formal input that is always 1.
+
+[multi] Which statements about the expressive power of neural networks are true?
+@ SL s43, s49-50
+* Every function $F:\{0{,}1\}^n \to \{0{,}1\}$ can be computed by a network with one hidden layer of unit step neurons: one hidden neuron per input vector $\vec v$ with $F(\vec v)=1$, and an OR neuron on top.
+  > True. This is the construction in the proof of the theorem on Boolean functions. It may need up to $2^n$ hidden neurons.
+- Cybenko's theorem shows that a reasonably small two-layer network is enough to approximate any continuous function.
+  > False. The theorems say nothing about size; the hidden layer may need to be astronomically large.
+* The approximation of continuous functions on $[0{,}1]^n$ by two-layer networks is not limited to sigmoidal activations: it holds for every continuous activation function that is not a polynomial, including ReLU.
+  > True. Cybenko's original statement is for sigmoidal functions; the extension to non-polynomial continuous activations (Leshno et al.) covers ReLU.
+- Because such a network exists, gradient descent is guaranteed to find its weights.
+  > False. Expressivity is not learnability: whether gradient descent actually finds such weights is a different question.
+
+[multi] Which statements about neural networks and computability are true?
+@ SL s51-53
+* Recurrent networks with rational weights are equivalent in power to Turing machines.
+  > True (Siegelmann and Sontag 1995): every recursively enumerable language is recognized by such a network.
+- Recurrent networks with real weights cannot be stronger than Turing machines, because a network is a finite object.
+  > False. With real weights they are super-Turing: every language $L \subseteq \{0{,}1\}^+$ is recognized by some network with fewer than 1000 neurons.
+* These results assume unbounded precision, so they say little about real hardware that computes with 4 to 32 bits.
+  > True. A whole Turing machine tape is stored in the digits of a single neuron's value.
+- The halting problem is decidable for recurrent networks with rational weights, because such a network has only finitely many neurons.
+  > False. Small networks with rational weights already simulate Turing machines, so their halting problem is undecidable.
+
+# --- MLP, gradient descent, backpropagation (slides 82-101 except 99)
+
+[multi] Which statements about computing the gradient of the MLP error with backpropagation are true?
+@ SL s86, s89, s91-93
+* The forward pass must store the values $\xi_j$ and $y_j$ of all neurons, because the backward pass and the formula for $\partial E_k/\partial w_{ji}$ need them.
+  > True. Steps 2 and 3 use $\xi_j$, $y_j$ of every neuron.
+- Backpropagation changes the weights layer by layer while it moves from the output layer down to the input layer.
+  > False. Backpropagation only computes the derivatives. The weights are changed afterwards, by the gradient descent step $\vec w^{(t+1)} = \vec w^{(t)} - \varepsilon^{(t)} \nabla E(\vec w^{(t)})$.
+* For a hidden neuron $j$, $\dfrac{\partial E_k}{\partial y_j} = \sum_{r \in j\rightarrow} \dfrac{\partial E_k}{\partial y_r} \cdot \sigma_r'(\xi_r) \cdot w_{rj}$, so the derivatives of the layer above must be known first.
+  > True. That is why the computation runs from the output layer downwards.
+- For an output neuron, $\partial E_k/\partial y_j = y_j - d_{kj}$ holds for every error function.
+  > False. It holds for the squared error $E_k = \frac12\sum_{j\in Y}(y_j-d_{kj})^2$. Other error functions give other derivatives with respect to the outputs.
+* The time to compute $\partial E/\partial w_{ji}$ for all weights is linear in the size of the network times the size of the training set (unit cost operations).
+  > True. For each of the $p$ examples one forward pass, one backward pass and one constant-time update per weight are needed, each linear in the number of weights.
+
+[multi] Which statements about the output layer and the error function for classification are true?
+@ SL s98, s101, s312
+* In the GPT output layer (softmax with cross-entropy), the derivative with respect to the inner potentials at position $\ell$ is simply $\partial E/\partial \vec\xi_\ell = \vec y_\ell - \vec u_{\ell+1}$, where $\vec u_{\ell+1}$ is the one-hot vector of the next token.
+  > True, as stated on slide 312; the rest is ordinary backpropagation.
+- The softmax output $y_i$ depends only on its own inner potential $\xi_i$.
+  > False. $y_i = e^{\xi_i}/\sum_{j\in Y} e^{\xi_j}$ depends on the potentials of all output neurons, and the outputs sum to 1.
+* For a sigmoid neuron trained with the squared error, the gradient is close to 0 when the output is confidently wrong ($d=1$, $y \approx 0$).
+  > True. The derivative contains the factor $y(1-y) \approx 0$.
+- For a sigmoid neuron the squared error and the cross-entropy give the same gradient $(y-d)\cdot x$.
+  > False. Only the cross-entropy does. The squared error gives $(y-d)\cdot y(1-y)\cdot x$, which vanishes for saturated outputs.
+* With a one-hot desired output, $E_k = -\log y_c$ where $c$ is the correct class: the other outputs enter only through the softmax normalization.
+  > True. Terms with $d_{ki}=0$ vanish in $-\sum_i d_{ki}\log y_i$.
+
+[number] A single neuron $y = 1/(1+e^{-wx})$ is trained with the binary cross-entropy $E = -d\log y - (1-d)\log(1-y)$. For the example $x = 3$, $d = 1$ the current output is $y = 0.1$. What is $\partial E/\partial w$?
+@ SL s100-101
+= -2.7
+> $\partial E/\partial w = (y-d)\,x = (0.1-1)\cdot 3 = -2.7$. The trap is to use the squared-error gradient $(y-d)\,y(1-y)\,x = -0.243$, which is tiny although the neuron is badly wrong.
+
+# --- Practical issues of gradient descent (slides 103-153)
+
+[multi] Which statements about momentum and gradient clipping are true?
+@ SL s111, s113-115
+* With momentum, the update is $\Delta\vec w^{(t)} = -\varepsilon^{(t)}\cdot\frac{1}{|T|}\sum_{k\in T}\nabla E_k(\vec w^{(t)}) + \alpha\,\Delta\vec w^{(t-1)}$ with $0<\alpha<1$.
+  > True: the change from the previous step is added, weighted by $\alpha$.
+- In the momentum update, the term $\alpha\,\Delta\vec w^{(t-1)}$ is multiplied by the learning rate $\varepsilon^{(t)}$ as well.
+  > False. Only the gradient is multiplied by $\varepsilon^{(t)}$; the previous change enters with the factor $\alpha$ only.
+* Clipping by norm rescales the gradient to $\min\{1, c/\|\vec g\|\}\cdot\vec g$, so a gradient whose norm is already at most $c$ stays unchanged.
+  > True. Only longer gradients are shortened, to length $c$.
+- Clipping every component of the gradient separately to $[-c, c]$ keeps the direction of the gradient.
+  > False. Clipping by value can change the direction; clipping by norm keeps it and is the standard.
+
+[multi] Which statements about AdaGrad, RMSProp and Adam are true?
+@ SL s119-124
+* AdaGrad divides the step of a weight by $\sqrt{r_{ji}+\delta}$, where $r_{ji}$ is the sum of the squared gradients of that weight so far, so the rates can only decrease.
+  > True: the accumulated sum never decreases.
+- AdaGrad gives larger learning rates to weights whose gradients have been large so far.
+  > False, the opposite. Weights with large accumulated squared gradients get smaller rates, weights with small gradients larger ones.
+* RMSProp replaces the sum by an exponentially decaying average, $r_{ji}^{(t)} = \rho\, r_{ji}^{(t-1)} + (1-\rho)\, g_{ji}^2$, so that the distant past is forgotten.
+  > True. This fixes AdaGrad's problem that the updates become far too small after crossing several hills.
+* Adam keeps two averages starting at 0 (gradients and squared gradients) and divides them by $1-\beta_1^{t+1}$ and $1-\beta_2^{t+1}$, because otherwise they are biased towards 0.
+  > True. Without the correction the first updates would be too large: with $1-\beta_2=0.001$ the second average alone would make them about 30 times too large.
+- In Adam, $m_{ji}$ is the average of the squared gradients and $r_{ji}$ the average of the gradients.
+  > False. $m_{ji}$ (first moment, momentum) averages the gradients; $r_{ji}$ (second moment, as in RMSProp) averages the squared gradients.
+
+[multi] Which statements about weight initialization are true?
+@ SL s128-132
+* The derivation of the normal LeCun initialization assumes independent weights $w_i\sim N(0,w^2)$ and independent inputs with $E x_i = 0$, $\mathrm{Var}[x_i]=1$; then $\mathrm{Var}[\xi] = n\cdot w^2$.
+  > True. Independence is used to turn the variance of the sum into a sum of variances, and mean 0 gives $E[w_i x_i]=0$.
+- Small weights make the inner potentials in a deep network explode, large weights make them vanish.
+  > False, reversed. Small weights make the potentials vanish, large weights make them explode.
+* Normal Glorot initialization uses $N\left(0, \frac{2}{m+n}\right)$, where $n$ is the number of inputs of the layer and $m$ the number of neurons in the layer above; it compromises between equal activation variance and equal gradient variance.
+  > True. LeCun looks only at the forward pass.
+- Normal LeCun initialization draws the weights from a distribution with standard deviation $1/n$, where $n$ is the number of inputs.
+  > False. The variance is $1/n$, so the standard deviation is $1/\sqrt{n}$. Then $\mathrm{Var}[\xi] = n\cdot\frac1n = 1$.
+* He initialization for ReLU doubles the variance to $2/n$, because ReLU zeroes the negative inner potentials.
+  > True.
+
+[multi] Which statements about the gradient flow and the choice of activation functions are true?
+@ SL s90, s106, s109, s114, s126
+* A network with only linear activations is equivalent to a single layer, so hidden activations must be non-linear.
+  > True: the requirement of non-linearity.
+- Gradient descent does not need differentiable activation functions.
+  > False. Differentiability is the first requirement: the backpropagation formulas contain $\sigma'$.
+* The backpropagated derivatives are repeatedly multiplied by factors $\sigma_r'(\xi_r)\cdot w_{rj}$ layer after layer, which is why gradients can vanish or explode in deep networks.
+  > True. See the recursion for $\partial E_k/\partial y_j$.
+* For the logistic sigmoid, $\sigma' = y(1-y)\le \frac14$, so with small weights the backpropagated signal shrinks quickly.
+  > True. A factor of at most $1/4$ per layer is one cause of vanishing gradients.
+- Exploding gradients ("steep cliffs") are best treated by increasing the learning rate.
+  > False. A huge gradient already throws the weights far away. Gradient clipping caps its length instead.
+
+[cloze] Dropout with drop probability $p$: during training every neuron is dropped independently, so it is kept with probability {p|*1 - p|always 1/2}. The values of the kept neurons are multiplied by {1 - p|p|*1/(1 - p)}, so that the expected inner potential stays the same as at inference. At inference {*nothing is dropped and nothing is scaled|the same neurons as in the last training step are dropped|every value is divided by p}.
+@ SL s149-150
+> Slide 150: $r_i \sim \mathrm{Bernoulli}(1-p)$ and $\xi_j = \sum_i w_{ji}\,\frac{r_i}{1-p}\,y_i$ (inverted dropout). The bias is never masked. Beware: $p$ is the probability of dropping, not of keeping.
+
+[multi] Which statements about batch normalization are true?
+@ SL s133-135
+* For every neuron of the layer, the inner potentials are standardized across the examples of the minibatch: $\hat z_{ki} = (z_{ki}-\mu_i)/s_i$.
+  > True. Mean and variance are computed per neuron over the $p$ examples.
+- It standardizes the inner potentials of one example across all the neurons of the layer.
+  > False. That is layer normalization (used in transformers). Batch normalization works per neuron across the batch.
+- At inference, a single input is normalized with its own mean and variance.
+  > False. One value has no useful statistics. The running averages of $\mu_i$ and $s_i$ collected during training are used.
+* The new weights $\gamma_i,\beta_i$ are trained with the network (initially $\gamma_i=1$, $\beta_i=0$), so the network can even undo the normalization.
+  > True: $\gamma_i = s_i$, $\beta_i=\mu_i$ gives back $z_{ki}$.
+
+[multi] Which statements about weight decay and regularization are true?
+@ SL s139, s151-152
+* Weight decay $w_{ji}^{(t+1)} = (1-\zeta)w_{ji}^{(t)} - \varepsilon\,\partial E/\partial w_{ji}$ is equivalent to gradient descent with a constant learning rate on $E'(\vec w) = E(\vec w) + \frac{\zeta}{2\varepsilon}\,\vec w\cdot\vec w$ (L2 regularization).
+  > True, for plain gradient descent with a constant learning rate.
+- L2 regularization and weight decay are equivalent for every optimizer, including Adam.
+  > False. With adaptive rates, the L2 term added to the gradient is divided by $\sqrt{\hat r_{ji}+\delta}$.
+* AdamW applies the decay directly to the weights instead of adding it to the gradient, so weights with large gradients are regularized as much as the others (with L2 inside Adam they would hardly be regularized at all).
+  > True. This is why AdamW is the weight decay used with Adam.
+- The purpose of regularization is to decrease the error on the training set.
+  > False. It improves generalization, i.e. the model should fit the underlying function, not the noise; the training error may even grow.
+
+# --- Convolutional networks (slides 161-184)
+
+[multi] Which statements about convolutional networks are true?
+@ SL s162-164, s177, s182-183
+* All neurons of a feature map share the same weights and bias, but each has its own receptive field as input.
+  > True. That is the weight sharing.
+- Pooling neurons have trainable weights shared across the pooling map.
+  > False. Pooling neurons only apply a fixed function (max, mean, ...) to their inputs; they have no weights.
+* The derivative with respect to a shared weight is the sum of the contributions of all connections that share it.
+  > True: $\partial E_k/\partial w_{ji} = \sum_{r\ell\in[ji]} \frac{\partial E_k}{\partial y_r}\sigma_r'(\xi_r)\, y_\ell$.
+* In backpropagation through max-pooling, only the input that attained the maximum receives the derivative; all other inputs get 0.
+  > True: $\partial E_k/\partial y_j = \partial E_k/\partial y_i$ if $j = \arg\max_{r\in i^\leftarrow} y_r$, otherwise 0.
+- Pooling is applied across all feature maps of the layer together, so one pooling map follows the whole convolutional layer.
+  > False. Pooling is usually applied to each feature map separately: one pooling map after each feature map.
+
+[number] A $28\times 28$ grayscale image goes into a convolutional layer with 3 feature maps, receptive fields $5\times 5$ and stride 1. How many trainable parameters (weights and biases) does the layer have?
+@ SL s162, s167
+= 78
+> Each feature map shares one $5\times5$ weight kernel and one bias: $25+1=26$, so $3\cdot 26 = 78$. The trap is to count the weights of every neuron: the maps have $24\times24$ neurons each, but they all reuse the same 26 numbers.
+
+# --- Computational graphs (slides 202-217)
+
+[multi] Which statements about backpropagation in a computational graph are true?
+@ SL s202, s205-206, s210, s213-214
+* If node $n$ has several successors, $\partial y^o/\partial y^n$ is the sum over the successors of the product $\frac{\partial y^o}{\partial y^m}\frac{\partial y^m}{\partial y^n}$.
+  > True: the chain rule sums over all paths from $n$ to $o$.
+- It works only for graphs with the layered structure of an MLP.
+  > False. The graph is any directed acyclic graph with arbitrary differentiable node functions.
+* The Jacobians $\partial y^m/\partial y^n$ are evaluated at the values from the forward pass, so the forward pass must be done first.
+  > True.
+- Backpropagation starts at the input nodes, with $\partial y^n/\partial y^n = I$, and moves towards the output node.
+  > False. It starts at the chosen node $o$ with $\partial y^o/\partial y^o = I$ and processes nodes after all their successors.
+* When $y^o$ is a single number, every $\partial y^o/\partial y^n$ is a row vector, and each backpropagation step is a row vector times a matrix.
+  > True.
+
+# --- Explainability (slides 219-245)
+
+[multi] Which statements about explaining a trained network are true?
+@ SL s224-225, s227, s231, s233
+* Input maximization runs gradient ascent in the input space, with fixed weights, on $\xi_i(\vec x)-\lambda\|\vec x\|^2$; it finds a local maximum, not necessarily a representative member of the class.
+  > True. Inputs with a very high score may even look like noise.
+- Gradient saliency $\partial\xi_i/\partial y_k(\vec x)$ is a global explanation that holds for all inputs of the class.
+  > False. It is a local linear surrogate at the particular input vector $\vec x$.
+* Occlusion needs only inputs and outputs of the network (any model), but costs one forward pass for every position of the covering square.
+  > True. It also depends on the choices of the square size and the replacement colour.
+- GradCAM can be applied to any network, including a plain MLP without convolutional layers.
+  > False. It averages the gradients over the feature maps of a convolutional layer.
+* GradCAM computes $M^L_i = \mathrm{ReLU}\left(\sum_\ell \alpha^\ell_i F^\ell(I)\right)$, where $\alpha_i^\ell$ is the gradient of $\xi_i$ averaged over the feature map $F^\ell$.
+  > True. ReLU keeps only the places speaking for the class $i$.
+
+[multi] Which statements about LIME, TCAV and the faithfulness of explanations are true?
+@ SL s236-238, s243-245
+- LIME fits its linear model on the original training images of the network.
+  > False. The training set is created for the explained image $I$: random binary vectors $\vec z_h$ and the outputs of the network on the subimages $I[\vec z_h]$.
+* In LIME, every superpixel is removed independently with probability $1/2$, and the linear model has one weight per superpixel; superpixels with a large weight are the important ones.
+  > True. Typically about a thousand forward passes are needed.
+* An explanation always belongs to a particular output neuron: one image can have different LIME explanations for different classes.
+  > True. The targets of the linear model are $\xi_i(I[\vec z])$ for the fixed $i$.
+- A TCAV score near 0.5 means that the class depends strongly on the concept.
+  > False. The score is the fraction of inputs of the class with positive sensitivity; the concept counts only if its scores differ significantly from 0.5 over many sets of random images.
+* A map that really describes the network must change when the trained weights are replaced by random ones; maps that hardly change fail this randomization test.
+  > True. Plausible (looks right to us) is not the same as faithful (reflects what the network computes).
+
+# --- Recurrent networks (slides 252-262)
+
+[multi] Which statements about the RNN with weights $U$, $V$, $W$ and backpropagation through time are true?
+@ SL s255-257, s261-262
+* The same matrices $U$, $V$, $W$ are used at every time step, so the number of weights does not depend on the length of the sequence.
+  > True. This is weight sharing in time, similar to convolutional networks sharing weights in space.
+- A longer input sequence needs more weights, because every time step has its own copy of $W$.
+  > False. There are copies of neurons in the unrolled picture, but only one set of weights.
+* Backpropagation through time only computes the derivatives of $E$; the weights are changed by the separate gradient descent step.
+  > True. The slide stresses that no weights are modified by BPTT.
+- The derivative $\partial E/\partial W_{kk'}$ uses only the last time step $T$, since the hidden state $\vec h_T$ summarizes the whole sequence.
+  > False. It is the sum over all $t = 1,\dots,T$ of $\frac{\partial E}{\partial h_{tk}}\,\sigma'\,h_{(t-1)k'}$.
+* For $t=T$ the derivative $\partial E/\partial h_{tk}$ has no term coming from the next time step.
+  > True: the second sum, over $h_{(t+1)k'}$, is missing for $t=T$.
+
+[single] Why does the gradient vanish in a recurrent network trained by backpropagation through time?
+@ SL s262, s309
+- Because the weights $U$, $V$, $W$ are shared, so their gradients cancel across time steps.
+  > False. Sharing gives sums of contributions over time steps, not cancellation.
+* Because $\partial E/\partial h_{tk}$ is computed from $\partial E/\partial h_{(t+1)k'}$ multiplied by factors $\sigma'\cdot W_{k'k}$ at every step back, so for distant time steps it is a long product that can shrink to 0 (or blow up).
+  > Correct. The same type of product of matrices ($W^\top D_t$) is mentioned on the residual-connection slide as the contrast.
+- Because the output $\vec y_t$ depends only on the input $\vec x_t$, so earlier inputs have no influence.
+  > False. $\vec h_t$ depends on $\vec h_{t-1}$, so earlier inputs do influence $\vec y_t$ (that is the point of memory), just with decaying quality.
+- Because the weights are changed during backpropagation, so the derivatives become obsolete.
+  > False. No weights are modified during BPTT.
+
+# --- Attention, transformers, GPT (slides 286-313 except 290)
+
+[multi] Which statements about (masked) self-attention are true?
+@ SL s287-288, s296-297
+* The scores are divided by $\sqrt{d_k}$ because if the components of $\vec q_i$ and $\vec k_j$ are independent with mean 0 and variance 1, then $\vec q_i\cdot\vec k_j$ has variance $d_k$; without scaling the softmax saturates for large $d_k$.
+  > True.
+- The division by $\sqrt{d_k}$ is what makes the weights $\alpha_{ij}$ sum to 1.
+  > False. The softmax does that; the scaling only controls the size of the scores before it.
+* With the mask ($e_{ij}=-\infty$ for $j>i$), $\vec y_i$ depends only on $\vec x_1,\dots,\vec x_i$, so appending a new token does not change the earlier outputs.
+  > True. Training also gets $T-1$ predictions from one pass, each from its own prefix.
+- The number of operations in a self-attention layer is linear in the sequence length $T$.
+  > False. There are $T^2$ scores, so the cost is proportional to $T^2\cdot d$; that is why the length is bounded.
+
+[multi] Which statements about the other parts of the GPT network are true?
+@ SL s301-303, s305, s309
+* Without positional information, permuting the input vectors of an unmasked self-attention layer only permutes the output vectors.
+  > True. Attention does not know the order, so position information must be added to $\vec x_k$.
+- The positional encoding of the original Transformer, $P_{k,2i}=\sin(k/n^{2i/d})$, consists of trainable parameters.
+  > False. It is a fixed formula. GPT-2 instead uses a learned matrix $W_p\in\mathbb{R}^{d\times n_{ctx}}$.
+- Layer normalization computes the mean and variance over the examples of the minibatch, like batch normalization.
+  > False. They are computed over the components of one vector, so there is no minibatch and training and inference behave alike.
+* In a transformer block the sub-layers add a correction to their input ($\vec x + F(\vec x)$), so the Jacobian is $I+F'(\vec x)$ and the gradient also reaches the lower blocks directly.
+  > True. Hence all vectors must have the same dimension $d$.
+* Layer normalization is applied to every position separately, with the same $\vec\gamma$, $\vec\beta$ for all positions.
+  > True. GPT-2 places it before each sub-layer.
+
+[number] A multi-head self-attention layer has model dimension $d=512$ and $H=8$ heads with $d_k=d_v=d/H$. Each head has its own $W_q^h, W_k^h, W_v^h$, and there is one output matrix $W_o\in\mathbb{R}^{d\times(H d_v)}$. How many weights does the layer have (without biases)?
+@ SL s298
+= 1048576
+> $3\cdot H\cdot d_k\cdot d = 3d^2$ for the queries, keys and values, plus $d\cdot H d_v = d^2$ for $W_o$: $4d^2 = 4\cdot 512^2 = 1\,048\,576$, whatever the number of heads. The traps are forgetting $W_o$ ($3d^2=786\,432$) or multiplying by $H$ again.
+
+[cloze] A GPT language model is trained to predict {*the next token|a masked token in the middle|the class of the whole sequence} from {*the prefix of the sequence before it|the whole sequence including later tokens}. The error is the {*cross-entropy|squared error} of the predicted distribution on the vocabulary, and the desired outputs {*come from the text itself, so no labels are needed|must be labelled by humans}. At inference, the next token is {*sampled from the output distribution|the token whose embedding is closest to the output vector} and appended to the sequence.
+@ SL s292, s312-313
+> $E = -\sum_{\ell=1}^{T-1}\log \vec y_\ell[a_{\ell+1}]$: the desired output at position $\ell$ is the one-hot vector of $a_{\ell+1}$. Thanks to the mask, position $\ell$ never sees its target. At inference, $a_{\ell+1}\sim\vec y_\ell$ is sampled and the sequence extended, until an end token or the length $n_{ctx}$.

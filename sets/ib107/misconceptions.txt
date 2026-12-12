@@ -1,0 +1,371 @@
+title: IB107 – časté omyly
+tags: Misconceptions
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+# Neoficiálne študijné poznámky k predmetu IB107 Vyčíslitelnost a složitost, spracované podľa
+# prednášok zo semestra Podzim 2026 (jeseň 2026). Nie sú spojené s predmetom ani s jeho
+# učiteľmi. Písané podľa slajdov; žiadna otázka nepochádza zo skutočnej skúšky.
+# Každá otázka mieri na typický omyl: ak ju zodpovieš zle, vieš, ktorú oblasť si prejsť.
+# Slajdy sú v češtine, otázky v slovenčine. $\overline{A}$ je doplnok množiny $A$.
+
+# --- L02: štandardná numerácia, problém zastavenia
+
+[multi] Ktoré tvrdenia o indexoch programov a vyčísliteľných funkcií sú pravdivé?
+@ L02 s6-9
+- Každá vyčísliteľná funkcia má práve jeden index.
+  > Nepravda. Každá vyčísliteľná funkcia má nekonečne veľa rôznych indexov (Lemma 5.6): rovnakú funkciu počíta nekonečne veľa rôznych programov.
+- Pre $i \ne j$ vždy platí $\varphi_i \ne \varphi_j$.
+  > Nepravda. Rôzne indexy môžu patriť tej istej funkcii, napríklad pridaním zbytočného príkazu do programu dostaneme program s iným indexom a rovnakou funkciou.
+* Funkcia $\mathrm{code}$ je injektívna, ale nie surjektívna (napríklad 12 nie je kódom žiadneho programu).
+  > Pravda. Preto štandardná numerácia musí povedať, čo je $P_n$ pre čísla mimo $\mathrm{range}(\mathrm{code})$.
+* Ak $n \notin \mathrm{range}(\mathrm{code})$, tak $P_n$ je $P_{empty}$ (program, ktorý necháva stroj zacykliť).
+  > Pravda, tak je definovaná štandardná numerácia programov: $P_n = \mathrm{code}^{-1}(n)$ alebo $P_{empty}$. Každému číslu $n$ je teda priradený program $P_n$, a teda aj vyčísliteľná funkcia $\varphi_n$.
+* Všetkých vyčísliteľných funkcií je iba spočetne veľa.
+  > Pravda. Programov je spočetne veľa, preto aj vyčísliteľných funkcií. Všetkých funkcií $\mathbb N \to \mathbb N$ je nespočetne veľa, takže existujú nevyčísliteľné funkcie.
+
+[multi] Ktoré tvrdenia o problému zastavenia $K = \{ i \mid \varphi_i(i) \text{ je definované} \}$ sú pravdivé?
+@ L02 s10-11
+@ L04 s9-11
+* $K$ je rekurzívne vyčísliteľná (r.e.).
+  > Pravda (Veta 7.10): program generuje $K$ tak, že simuluje $P_x$ na vstupe $x$ postupne pre $y$ krokov a vypíše $x$, keď $P_x$ zastaví.
+- $\overline{K}$ je r.e.
+  > Nepravda (Veta 7.11). Keby aj $\overline{K}$ bola r.e., bola by $K$ podľa Postovej vety rekurzívna, a to nie je.
+- Nerozhodnuteľnosť $K$ znamená, že pre žiadny konkrétny program nevieme povedať, či zastaví.
+  > Nepravda. Pre jeden konkrétny program je odpoveď jednoducho konštanta (áno alebo nie) a taký algoritmus existuje. Nevyčísliteľná je až charakteristická funkcia $\chi_K$, teda jeden algoritmus pre všetky programy naraz.
+* Keby bola $\chi_K$ vyčísliteľná, program confuse by počítal funkciu $\psi$, ktorá sa líši od každého $\varphi_i$ na vstupe $i$; to je spor.
+  > Pravda, je to diagonalizácia: pre index $e$ programu confuse by platilo $\psi(e) = \varphi_e(e)$, ale $\psi(e)$ je definované práve vtedy, keď je $\varphi_e(e)$ nedefinované.
+- $K$ nie je rekurzívna, pretože vyčísliteľných funkcií je nespočetne veľa.
+  > Nepravda. Vyčísliteľných funkcií je iba spočetne veľa. Nerekurzívnosť $K$ sa dokazuje diagonalizáciou, nie počítaním mohutností (hoci mohutnosťou sa dá ukázať, že nerekurzívne množiny existujú).
+
+# --- L03: parametrizácia, numerácia totálnych funkcií
+
+[multi] Ktoré tvrdenia o vete o parametrizácii ($s^m_n$) a translačnom lemme sú pravdivé?
+@ L03 s3-6
+* Funkcia $s^m_n$ je totálne vyčísliteľná, aj keď $\varphi_e$ je iba čiastočná funkcia.
+  > Pravda. Funkcia $s^m_n(e, y_1, \dots, y_m)$ iba skonštruuje (zakóduje) nový program s zafixovanými argumentmi, a to vždy zastaví.
+- Výpočet $s^m_n(e, y_1, \dots, y_m)$ spúšťa program $P_e$, takže nemusí zastaviť.
+  > Nepravda. Program $P_e$ sa nespúšťa, iba sa dopíše pred ním pár priradení $x_i := y_i$. Index nového programu sa spočíta vždy.
+- Parametrizácia fixuje posledných $m$ argumentov funkcie $\varphi_e^{(m+n)}$.
+  > Nepravda. Fixujú sa prvé $m$ argumentov: $\varphi^{(n)}_{s^m_n(e, y_1, \dots, y_m)}(y_{m+1}, \dots, y_{m+n}) = \varphi^{(m+n)}_e(y_1, \dots, y_{m+n})$.
+* Ku každej vyčísliteľnej funkcii $f : \mathbb N^2 \to \mathbb N$ existuje totálne vyčísliteľná $r$ s $f(x, y) = \varphi_{r(x)}(y)$.
+  > Pravda, je to translačné lemma. Je to „neefektívna“ podoba vety o parametrizácii: $r(x) = s^1_1(e, x)$, kde $e$ je index $f$.
+- Ak je $f$ iba čiastočná, nemôže byť funkcia $r$ z translačného lemmy totálna.
+  > Nepravda. Funkcia $r$ je totálna vždy: čiastočnosť $f$ sa prenáša do funkcií $\varphi_{r(x)}$, nie do $r$.
+
+[multi] Ktoré tvrdenia o numerácii totálnych funkcií a o rozšíreniach funkcií sú pravdivé?
+@ L03 s12-14
+* Existuje vyčísliteľná funkcia $f(i) = \varphi_i(i) + 1$.
+  > Pravda (Veta 6.7): $f(i) = \Phi(i, i) + 1$, vyčísliteľné pomocou univerzálnej funkcie. Je definovaná práve tam, kde je $\varphi_i(i)$ definované.
+- Každá vyčísliteľná funkcia má totálne vyčísliteľné rozšírenie.
+  > Nepravda. Funkcia $f(i) = \varphi_i(i) + 1$ ho nemá: totálne rozšírenie $g = \varphi_e$ by dávalo $g(e) = \varphi_e(e)$, ale keďže $g = \varphi_e$ je totálna, je $\varphi_e(e)$ definované, takže musí platiť aj $g(e) = f(e) = \varphi_e(e) + 1$.
+* Rozšírenie $f$ funkcie $g$ musí mať $\mathrm{dom}(g) \subseteq \mathrm{dom}(f)$ a zhodovať sa s $g$ na $\mathrm{dom}(g)$.
+  > Pravda, tak je rozšírenie definované: $f$ môže byť definovaná aj tam, kde $g$ nie je, ale tam, kde je definovaná $g$, musí mať rovnakú hodnotu.
+- Existuje totálna numerácia všetkých unárnych totálne vyčísliteľných funkcií, ktorá spĺňa vetu o numerácii.
+  > Nepravda (Dôsledok 6.6). Univerzálna funkcia takej numerácie by sa dala diagonalizovať. Nemôže existovať programovací systém, v ktorom sa dajú naprogramovať presne všetky totálne vyčísliteľné funkcie vrátane interpretera.
+
+# --- L04: r.e. množiny
+
+[multi] Ktoré tvrdenia o rekurzívne vyčísliteľných (r.e.) množinách sú pravdivé?
+@ L04 s2
+@ L04 s12-15
+* Množina $B$ je r.e. práve vtedy, keď $B = \emptyset$ alebo $B = \mathrm{range}(f)$ pre nejakú totálne vyčísliteľnú $f$.
+  > Pravda, je to definícia. Slovo „totálne“ je dôležité: pre prázdnu množinu sa preto berie samostatný prípad.
+* $B$ je r.e. práve vtedy, keď $B = \mathrm{dom}(g)$ pre nejakú vyčísliteľnú funkciu $g$.
+  > Pravda (Veta 7.15). Preto $W_i = \mathrm{dom}(\varphi_i)$ je štandardná numerácia r.e. množín: $W_i$ je množina vstupov, na ktorých $P_i$ zastaví.
+* $B$ je r.e. práve vtedy, keď $B = \mathrm{range}(g)$ pre nejakú vyčísliteľnú (nie nutne totálnu) funkciu $g$.
+  > Pravda (Veta 7.15 bod 2). Totálnosť sa vyžaduje iba v pôvodnej definícii s numerujúcou funkciou.
+- Každá nekonečná r.e. množina má rastúcu totálne vyčísliteľnú numerujúcu funkciu.
+  > Nepravda. Množina je r.e. v rastúcom poradí práve vtedy, keď je rekurzívna (Lemma 7.13, pre nekonečné množiny). Už $K$ je nekonečná r.e. množina a nie je rekurzívna.
+* Každá nekonečná r.e. množina obsahuje nekonečnú rekurzívnu podmnožinu.
+  > Pravda (Dôsledok 7.14): z numerujúcej funkcie sa vyberú iba prvky väčšie než doterajšie maximum, čo dá rastúcu postupnosť.
+
+[multi] Ktoré tvrdenia o vzťahu rekurzívnych a r.e. množín sú pravdivé?
+@ L04 s3-5
+@ L04 s11
+* $A$ je rekurzívna práve vtedy, keď $A$ aj $\overline{A}$ sú r.e.
+  > Pravda (Veta 7.8, Postova veta): rekurzívnosť je „r.e. aj co-r.e.“. Dôkaz striedavo generuje prvky $A$ a $\overline{A}$ a čaká, kým sa objaví vstup $x$.
+- Ak $A$ nie je rekurzívna, tak ani $A$, ani $\overline{A}$ nie je r.e.
+  > Nepravda. $K$ nie je rekurzívna, ale je r.e. (jej doplnok r.e. nie je).
+* Ak je $A$ r.e. a nie je rekurzívna, tak $\overline{A}$ nie je r.e.
+  > Pravda, je to priamy dôsledok Postovej vety: keby $\overline{A}$ bola r.e., bola by $A$ rekurzívna.
+- Ak $A$ nie je r.e., tak $\overline{A}$ je r.e.
+  > Nepravda. R.e. množín aj množín s r.e. doplnkom je iba spočetne veľa, no všetkých podmnožín $\mathbb N$ je nespočetne veľa. Existujú teda množiny, kde nie je r.e. ani $A$, ani $\overline{A}$.
+- Ak $A$ a $B$ sú r.e. a $A \cup B = \mathbb N$, tak $A$ je rekurzívna.
+  > Nepravda. Doplnok $\overline{A}$ musí byť r.e., nestačí nejaká r.e. množina $B$, ktorá ho pokrýva. Protipríklad: $A = K$ a $B = \mathbb N$.
+
+[cloze] Postova veta: množina $A \subseteq \mathbb N$ je {*rekurzívna|rekurzívne vyčísliteľná|konečná} práve vtedy, keď {*sú $A$ aj jej doplnok rekurzívne vyčísliteľné|je $A$ rekurzívne vyčísliteľná|je aspoň jedna z $A$ a jej doplnku rekurzívne vyčísliteľná}.
+@ L04 s5
+> Rekurzívne vyčísliteľná sama o sebe nestačí (to spĺňa $K$), a „aspoň jedna z $A$, $\overline{A}$“ je ešte slabšie. Rozhodnúť sa dá, ak vieme potvrdiť aj členstvo, aj nečlenstvo.
+
+# --- L02: štandardná numerácia (párovacia funkcia)
+
+[number] Párovacia funkcia je $\tau(i, j) = \frac{(i + j)(i + j + 1)}{2} + i$. Čomu sa rovná $\tau(2, 1)$?
+@ L02 s15-16
+= 8
+> $\frac{3 \cdot 4}{2} + 2 = 6 + 2 = 8$. Pozor na poradie: prvý argument sa pričítava na konci, takže $\tau(1, 2) = 6 + 1 = 7$ sa líši. Funkcia $\tau$ je bijekcia $\mathbb N^2 \to \mathbb N$, nie symetrická funkcia.
+
+# --- L05: uzáverové vlastnosti, veta o projekcii
+
+[multi] Ktoré tvrdenia o uzáverových vlastnostiach sú pravdivé?
+@ L05 s2
+@ L05 s10-12
+@ L05 s15
+* Trieda r.e. množín je uzavretá na zjednotenie a prienik (relácií rovnakej arity).
+  > Pravda (Veta 8.4): existujú totálne vyčísliteľné $h_1, h_2$ s $W_i \cup W_j = W_{h_1(i,j)}$ a $W_i \cap W_j = W_{h_2(i,j)}$.
+- Trieda r.e. množín je uzavretá na doplnok.
+  > Nepravda. $K$ je r.e., ale $\overline{K}$ nie je. Uzavretosť na doplnok má trieda rekurzívnych množín.
+- Trieda rekurzívnych množín je uzavretá na projekciu.
+  > Nepravda. Rekurzívne množiny sú uzavreté na rez, no nie na projekciu: projekcia rekurzívnej relácie môže byť nerekurzívna (podľa vety o projekcii je takto každá r.e. množina).
+* Projekcia ľubovoľnej rekurzívnej množiny je r.e. množina.
+  > Pravda: rekurzívna množina je r.e. a trieda r.e. množín je uzavretá na projekciu. Výsledok však nemusí byť rekurzívny.
+- Vzor rekurzívnej množiny pri ľubovoľnej vyčísliteľnej (nie nutne totálnej) funkcii $g$ je vždy rekurzívna množina.
+  > Nepravda. Pre totálne vyčísliteľné $f$ je $f^{-1}(B)$ rekurzívna, ale pri čiastočnej $g$ je $g^{-1}(B)$ iba r.e. Príklad: $\{ i \mid \varphi_i(i) = 1 \}$ je vzor rekurzívnej množiny $\{1\}$ pri čiastočnej funkcii $i \mapsto \Phi(i, i)$ a nie je rekurzívna.
+
+[single] Čo hovorí veta o projekcii (veta o existenčnom kvantifikátore)?
+@ L05 s13
+- Projekcia ľubovoľnej r.e. množiny je rekurzívna.
+  > Nepravda. Naopak: projekcie rekurzívnych množín zahŕňajú všetky r.e. množiny, vrátane nerekurzívnych, ako $K$.
+- Každá projekcia rekurzívnej množiny je rekurzívna.
+  > Nepravda. Trieda rekurzívnych množín nie je na projekciu uzavretá, práve to veta o projekcii využíva.
+* Množina $A$ je r.e. práve vtedy, keď je projekciou nejakej rekurzívnej relácie.
+  > Pravda (Dôsledok 8.8): $A = \{ x \mid \exists y\, R(x, y) \}$ pre rekurzívnu $R$; $y$ je „svedok“ ukončeného výpočtu, a ten sa dá overiť (napr. pomocou Step counter funkcie).
+- Každá r.e. množina je rezom nejakej rekurzívnej množiny.
+  > Nepravda. Rez rekurzívnej množiny je vždy rekurzívna, takže rezom by sme nezískali nerekurzívnu r.e. množinu ako $K$.
+
+# --- L06: Riceove vety
+
+[multi] Ktoré z nasledujúcich množín respektujú funkcie (t. j. $i \in A$ a $\varphi_i = \varphi_j$ implikuje $j \in A$)?
+@ L06 s2-4
+* $\{ i \mid \varphi_i \text{ je prostá} \}$
+  > Respektuje: to, či je funkcia prostá, závisí iba od funkcie, nie od programu, ktorý ju počíta.
+* $\{ i \mid \varphi_i(3) = 7 \}$
+  > Respektuje: ak $\varphi_i = \varphi_j$, tak $\varphi_j(3) = 7$ tiež.
+* $\{ i \mid W_i = \{42\} \}$
+  > Respektuje: $W_i = \mathrm{dom}(\varphi_i)$ závisí iba od funkcie $\varphi_i$.
+- $\{ i \mid P_i \text{ má aspoň 10 príkazov} \}$
+  > Nerespektuje. Dĺžka programu je syntaktická vlastnosť: funkcia má programy rôznej dĺžky (stačí pridať zbytočné príkazy). Riceova veta sa naň nevzťahuje a množina je mimochodom rekurzívna.
+- $\{ i \mid i \text{ je párne} \}$
+  > Nerespektuje. Každá vyčísliteľná funkcia má indexy párne aj nepárne. Množina je rekurzívna, takže Riceova veta sa nepoužije.
+
+[multi] Ktoré tvrdenia o 1. Riceovej vete sú pravdivé?
+@ L06 s3-5
+* Množina $\{ i \mid \varphi_i \text{ je prostá} \}$ nie je rekurzívna.
+  > Pravda: je neprázdna, nie je celá $\mathbb N$ a respektuje funkcie, takže platí 1. Riceova veta.
+- Každá netriviálna vlastnosť programov (aj syntaktická, napr. dĺžka programu) je nerozhodnuteľná.
+  > Nepravda. Veta platí iba pre množiny, ktoré respektujú funkcie (vlastnosti funkcie, nie zápisu programu). Množina indexov programov s aspoň 10 príkazmi je rekurzívna.
+- Z 1. Riceovej vety vyplýva, že $K$ nie je rekurzívna.
+  > Nepravda. $K = \{ i \mid \varphi_i(i) \text{ je definované} \}$ nerespektuje funkcie (závisí od samotného indexu $i$). Nerekurzívnosť $K$ sa dokazuje diagonalizáciou, nie Riceovou vetou.
+* Nie je rozhodnuteľné, či dva programy počítajú rovnakú funkciu.
+  > Pravda: relácia $\{ (i, j) \mid \varphi_i = \varphi_j \}$ respektuje funkcie a nie je ani prázdna, ani celá $\mathbb N^2$ (Riceova veta pre relácie).
+- Každá nerekurzívna množina respektuje funkcie.
+  > Nepravda. Existujú nerekurzívne množiny, ktoré funkcie nerespektujú, napr. $K$. Ich nerekurzívnosť nie je dôsledkom 1. Riceovej vety.
+
+[multi] Ktoré tvrdenia o 2. Riceovej vete sú pravdivé?
+@ L06 s7-8
+* Veta vyžaduje, aby $A$ respektovala funkcie, a aby nejaká funkcia $\theta$ mala indexy v $A$ a jej rozšírenie $\theta'$ mala indexy v $\overline{A}$.
+  > Pravda, tak znejú podmienky $\theta \le \theta'$, $\{ i \mid \varphi_i = \theta \} \subseteq A$ a $\{ i \mid \varphi_i = \theta' \} \subseteq \overline{A}$. Záver: $A$ nie je r.e.
+* Množina $\{ i \mid \varphi_i \text{ nie je totálna} \}$ nie je r.e. (použi $\theta$ = prázdnu funkciu a $\theta'$ = nejakú totálne vyčísliteľnú funkciu).
+  > Pravda, je to typické použitie vety: prázdna funkcia nie je totálna a patrí do $A$, totálne rozšírenie patrí do $\overline{A}$.
+- Veta hovorí, že každá nerekurzívna množina, ktorá respektuje funkcie, nie je r.e.
+  > Nepravda. Netriviálna množina respektujúca funkcie je nerekurzívna (1. Riceova veta), ale môže byť r.e.: napríklad $\{ i \mid 7 \in \mathrm{range}(\varphi_i) \}$. 2. Riceova veta potrebuje navyše dvojicu funkcií $\theta \le \theta'$ „cez hranicu“ $A$ a $\overline{A}$.
+- 2. Riceova veta dokazuje, že $K$ nie je r.e.
+  > Nepravda, $K$ je r.e. Navyše $K$ nerespektuje funkcie, takže predpoklad vety nie je splnený.
+- Rozšírenie $\theta \le \theta'$ znamená, že $\theta'$ je len podfunkcia $\theta$.
+  > Nepravda. Je to naopak: $\theta \le \theta'$ znamená, že $\theta'$ je rozšírením $\theta$ (rovnaké hodnoty na $\mathrm{dom}(\theta)$, definovaná môže byť aj inde).
+
+[single] Množina $\{ i \mid \varphi_i(x) = 1 \text{ pre všetky } x \}$ nie je r.e. Ktorý z nasledujúcich nástrojov to dokazuje priamo podľa slajdov?
+@ L06 s3
+@ L06 s8-10
+- 1. Riceova veta.
+  > Nie. 1. Riceova veta dokazuje iba nerekurzívnosť, nie to, že množina nie je r.e. (napr. množina $\{ i \mid 7 \in \mathrm{range}(\varphi_i) \}$ je nerekurzívna, ale r.e.).
+- 2. Riceova veta.
+  > Nie. Slajdy výslovne uvádzajú, že túto množinu 2. Riceovou vetou dokázať nejde: indexy konštantnej funkcie 1 by museli ležať v $A$ aj v jej doplnku, keďže každé rozšírenie $\theta'$ totálnej funkcie je ňou samou.
+* 3. Riceova veta s $\theta$ = konštantnou funkciou 1.
+  > Áno. Všetky indexy $\theta$ patria do $A$, a všetky funkcie $\le \theta$ s konečným definičným oborom nepatria do $A$. Podľa slajdu 10 tak nie je r.e. ani množina indexov nijakej pevnej totálnej funkcie.
+- K dôkazu sa nedá použiť žiadna Riceova veta, treba redukciu z $K$.
+  > Nie. 3. Riceova veta sa použiť dá. Redukcia z $K$ by navyše nestačila: $K$ je r.e., takže $K \le_m A$ ukáže iba nerekurzívnosť $A$. Na dôkaz, že $A$ nie je r.e., treba redukciu z $\overline{K}$.
+
+# --- L06: redukcie
+
+[multi] Nech $A \le_m B$. Ktoré závery sú správne?
+@ L06 s13-18
+* Ak je $B$ rekurzívna, je $A$ rekurzívna.
+  > Pravda (Veta 10.3): $\chi_A(x) = \chi_B(f(x))$.
+- Ak je $A$ rekurzívna, je $B$ rekurzívna.
+  > Nepravda. Smer redukcie sa nedá otočiť: každá rekurzívna množina sa m-redukuje na $K$ ($K$ je úplná v triede r.e.), no $K$ rekurzívna nie je.
+* Ak $A$ nie je r.e., tak ani $B$ nie je r.e.
+  > Pravda (Dôsledok 10.4): prenášanie „ťažkosti“ ide z $A$ do $B$.
+* Nerozhodnuteľnosť množiny $B$ dokážeme zredukovaním známej nerozhodnuteľnej množiny (napr. $K$) na $B$.
+  > Pravda: $K \le_m B$ a $K$ nerekurzívna implikuje $B$ nerekurzívna. Redukuje sa NA množinu, o ktorej niečo dokazujeme.
+- Nerozhodnuteľnosť množiny $B$ dokážeme zredukovaním $B$ na $K$.
+  > Nepravda. $B \le_m K$ by ukázalo najviac to, že $B$ je „aspoň tak ľahká ako $K$“ (napr. r.e.). Takto sa dokazujú kladné vlastnosti $B$, nie nerozhodnuteľnosť.
+
+[multi] Ktoré tvrdenia o úplnosti v triede r.e. sú pravdivé?
+@ L06 s19-20
+* Každá r.e. množina sa m-redukuje na $K$.
+  > Pravda (Veta 10.5): ak $A = \mathrm{dom}(g)$, redukcia je $i \mapsto$ program, ktorý vypočíta $g(i)$ a potom vráti 1.
+* $K$ je r.e.-úplná (patrí do r.e. a je r.e.-ťažká).
+  > Pravda (Veta 10.7): obe podmienky úplnosti, príslušnosť do triedy aj ťažkosť, sú splnené.
+- Každá r.e. množina je m-ekvivalentná s $K$.
+  > Nepravda. Napríklad $\mathbb N$ je r.e., ale nie je m-ekvivalentná s $K$: bola by potom $K$ rekurzívna (m-ekvivalentné množiny sú buď obe rekurzívne, alebo ani jedna).
+* Ak je množina $A$ r.e. a $K \le_m A$, tak $A$ nie je rekurzívna.
+  > Pravda: z $K \le_m A$ a rekurzívnosti $A$ by plynula rekurzívnosť $K$.
+- $\overline{K}$ je r.e.-úplná.
+  > Nepravda. $\overline{K}$ nie je r.e., takže nepatrí do triedy r.e. a úplnosť v tejto triede vyžaduje členstvo v nej.
+
+# --- L07: Turingove stroje, PCP
+
+[multi] Ktoré tvrdenia o Turingových strojoch a akceptovaní sú pravdivé?
+@ L07 s12-16
+* Jazyk akceptovaný nejakým Turingovým strojom je r.e.
+  > Pravda (Veta 4.20), a naopak. Jazyk je rekurzívny, ak ho akceptuje úplný TM.
+- Ak M neakceptuje slovo $w$, tak ho zamieta.
+  > Nepravda. Výpočet môže byť nekonečný: M na $w$ cyklí. Zamietnutie vyžaduje konečný výpočet končiaci v $q_{rej}$. Iba úplný stroj (všetky výpočty konečné) vždy buď akceptuje, alebo zamietne.
+- Nedeterministický TM akceptuje $w$, ak všetky jeho výpočty na $w$ akceptujú.
+  > Nepravda. Stačí, aby existoval akceptujúci výpočet.
+- Nedeterministické Turingove stroje akceptujú viac jazykov než deterministické.
+  > Nepravda (Veta 4.9): každý nedeterministický TM sa dá nahradiť deterministickým, ktorý akceptuje ten istý jazyk. Nedeterminizmus mení zložitosť (možno), nie vyčísliteľnosť.
+- Ak je jazyk $L$ akceptovaný TM $M$, tak ho $M$ aj rozhoduje.
+  > Nepravda. Rozhodovať ho môže iba úplný TM. Stroj, ktorý akceptuje $L = L(M)$, môže na slovách mimo $L$ cyklovať. Napr. $K$ (resp. HALT) je akceptovaná, ale nie rozhodovaná.
+
+[multi] Ktoré tvrdenia o problémoch HALT, ACC a PCP sú pravdivé?
+@ L07 s18-25
+* $\mathrm{HALT} \le_m \mathrm{ACC}$, a tiež $\mathrm{ACC} \le_m \mathrm{HALT}$.
+  > Pravda: sú m-ekvivalentné (slajd 22).
+* ACC je čiastočne rozhodnuteľný (r.e.).
+  > Pravda: univerzálny TM simuluje $M$ na $w$ a akceptuje, ak $M$ akceptuje. Je to ekvivalentné s HALT, ktorý je tiež čiastočne rozhodnuteľný.
+- Nerozhodnuteľnosť ACC sa zo známej nerozhodnuteľnosti HALT dokáže redukciou $\mathrm{ACC} \le_m \mathrm{HALT}$.
+  > Nepravda. Na dôkaz nerozhodnuteľnosti ACC treba redukciu známeho nerozhodnuteľného problému na ACC, teda $\mathrm{HALT} \le_m \mathrm{ACC}$ (Veta 5.3).
+- PCP je rozhodnuteľný, lebo ide iba o hľadanie konečnej postupnosti dominových kociek.
+  > Nepravda (Veta 5.21): PCP je nerozhodnuteľný. Dôkaz: $\mathrm{ACC} \le_m \mathrm{inPCP} \le_m \mathrm{PCP}$. Postupnosť je konečná, ale jej dĺžku zhora nevieme obmedziť.
+
+# --- L08–L09: časová zložitosť, P a NP
+
+[multi] Ktoré tvrdenia o triedach P a NP sú pravdivé?
+@ L08 s20-21
+@ L09 s2
+@ L09 s11-14
+@ L09 s5
+* $\mathrm{P} \subseteq \mathrm{NP}$.
+  > Pravda: deterministický stroj je špeciálny prípad nedeterministického.
+- NP je trieda problémov, ktoré sa nedajú riešiť v polynomiálnom čase.
+  > Nepravda. NP je „nedeterministicky polynomiálny čas“, nie „not polynomial“. Platí $\mathrm{P} \subseteq \mathrm{NP}$. Či $\mathrm{P} = \mathrm{NP}$, je otvorený problém.
+* $L \in \mathrm{NP}$ práve vtedy, keď existuje polynomiálny verifikátor pre $L$ (deterministický TM, ktorý overí certifikát v polynomiálnom čase).
+  > Pravda. Certifikát (svedok) dostane verifikátor ako súčasť vstupu a iba ho overí, nemusí ho nájsť.
+- Je dokázané, že NP je uzavretá na doplnok.
+  > Nepravda. Nie je známe, či je NP uzavretá na doplnok (verí sa, že nie, $\mathrm{NP} \ne \mathrm{co}\text{-}\mathrm{NP}$). Uzavretosť na zjednotenie, prienik a zreťazenie platí.
+* Trieda P je uzavretá na doplnok.
+  > Pravda: deterministický úplný stroj stačí prehodiť $q_{acc}$ a $q_{rej}$. U NP sa tak urobiť nedá (nedeterminizmus), preto je to tam otvorené.
+
+[multi] Ktoré tvrdenia o triede coNP a o paritných hrách sú pravdivé?
+@ L09 s14-18
+* $\mathrm{coNP} = \{ L \mid \overline{L} \in \mathrm{NP} \}$ a nie je to doplnok triedy NP.
+  > Pravda. coNP obsahuje doplnky jazykov z NP; nie je to „všetko mimo NP“, napríklad $\mathrm{P} \subseteq \mathrm{NP} \cap \mathrm{coNP}$.
+* Problém paritných hier patrí do $\mathrm{NP} \cap \mathrm{coNP}$.
+  > Pravda: certifikátom je bezpamäťová víťazná stratégia hráča 0 (resp. 1), ktorú treba overiť.
+- Z $\mathrm{PG} \in \mathrm{NP} \cap \mathrm{coNP}$ plynie $\mathrm{PG} \in \mathrm{P}$.
+  > Nepravda. Nie je známe, či je PG v P. Je to príklad problému v $\mathrm{NP} \cap \mathrm{coNP}$, o ktorom nevieme, či leží v P.
+* Ak $\mathrm{NP} \ne \mathrm{coNP}$, tak $\mathrm{P} \ne \mathrm{NP}$.
+  > Pravda: P je uzavretá na doplnok, takže $\mathrm{P} = \mathrm{NP}$ by znamenalo, že aj NP je uzavretá na doplnok.
+- NP-úplný problém musí patriť aj do coNP, lebo NP je uzavretá na doplnok.
+  > Nepravda. Predpoklad je nepodložený: nie je známe, či je NP uzavretá na doplnok, a verí sa, že NP-úplné problémy do coNP nepatria.
+
+# --- L10: polynomiálne redukcie, NP-úplnosť
+
+[cloze] Jazyk $L$ je NP-ťažký, ak {*každý jazyk z NP sa polynomiálne redukuje na L|L sa polynomiálne redukuje na každý jazyk z NP|niektorý jazyk z NP sa polynomiálne redukuje na L}. NP-úplný je, ak je navyše {*prvkom NP|prvkom P|rozhodnuteľný v exponenciálnom čase}.
+@ L10 s4
+> Smer redukcie je kľúčový: na $L$ sa redukujú ostatné. NP-úplnosť si vyžaduje obe podmienky, a to ťažkosť aj príslušnosť do NP.
+
+[cloze] Redukcia $A \le_m B$ znamená, že existuje {*totálne vyčísliteľná|čiastočne vyčísliteľná|ľubovoľná} funkcia $f$ taká, že $x \in A$ {*práve vtedy, keď|iba v smere A do B (ak x patrí do A, tak f(x) patrí do B)|iba v smere B do A (ak f(x) patrí do B, tak x patrí do A)} $f(x) \in B$.
+@ L06 s13
+> Redukčná funkcia musí byť totálna (inak by sa dalo nevyčísliteľnosť ukryť do nedefinovaných hodnôt) a ekvivalencia musí platiť oboma smermi, nielen v jednom: slabšia implikácia nezachová ani rozhodnuteľnosť.
+
+[cloze] 1. Riceova veta: ak $A \subseteq \mathbb N$ spĺňa $\emptyset \ne A \ne \mathbb N$ a {*respektuje funkcie|je konečná|je rekurzívne vyčísliteľná}, tak $A$ {*nie je rekurzívna|nie je r.e.|je r.e. a nie je rekurzívna}.
+@ L06 s3
+> Záver je iba „nie je rekurzívna“. Či je r.e., veta nerozhoduje (napr. $\{ i \mid 7 \in \mathrm{range}(\varphi_i) \}$ je r.e., kým $\{ i \mid \varphi_i \text{ nie je totálna} \}$ nie je). Podmienka „respektuje funkcie“ je nevyhnutná.
+
+[multi] Ktoré tvrdenia o NP-úplnosti sú pravdivé?
+@ L10 s4
+@ L10 s17
+@ L11 s8
+* Ak je NP-úplný problém v P, tak $\mathrm{P} = \mathrm{NP}$.
+  > Pravda: každý jazyk z NP sa naň polynomiálne redukuje, takže padne do P.
+- Na NP-úplnosť stačí, aby bol problém NP-ťažký.
+  > Nepravda. Treba aj príslušnosť do NP. NP-ťažký problém nemusí patriť do NP (v definícii ťažkosti sa členstvo nevyžaduje).
+- Ak $L \in \mathrm{NP}$ a $L \le_p \mathrm{SAT}$, tak $L$ je NP-úplný.
+  > Nepravda, smer redukcie je opačný. $L \le_p \mathrm{SAT}$ hovorí, že $L$ nie je ťažší než SAT, čo je pre každý jazyk z NP pravda. Pre ťažkosť treba $\mathrm{SAT} \le_p L$ (alebo iný NP-úplný problém na $L$).
+* Ak $A$ je NP-úplný, $A \le_p B$ a $B \in \mathrm{NP}$, tak $B$ je NP-úplný.
+  > Pravda (Veta 1.28): ťažkosť sa „prenáša“ po redukcii (a $B \in \mathrm{NP}$ dodá druhú podmienku).
+* Pre NP-úplný problém $L$ platí $L \in \mathrm{P}$ práve vtedy, keď $\mathrm{P} = \mathrm{NP}$.
+  > Pravda. Smer „$\Leftarrow$“: ak $\mathrm{P} = \mathrm{NP}$, tak $L \in \mathrm{NP} = \mathrm{P}$. Smer „$\Rightarrow$“ je prvý bod.
+
+[single] Chceme dokázať, že problém $X$ je NP-úplný. Ktorý postup je úplný a správny?
+@ L10 s2
+@ L10 s14
+@ L10 s17
+- Ukážeme $X \in \mathrm{NP}$ a $X \le_p \mathrm{3SAT}$.
+  > Nesprávny smer redukcie. Takto sa ukáže iba to, že $X$ nie je ťažší než 3SAT, čo vyplýva už z $X \in \mathrm{NP}$. Ťažkosť $X$ neplynie.
+- Ukážeme $\mathrm{3SAT} \le_p X$ funkciou $f$ vyčísliteľnou v polynomiálnom čase a to, že splniteľná formula sa zobrazí na áno-inštanciu $X$.
+  > Nedostatočné: chýba členstvo $X \in \mathrm{NP}$ aj druhý smer ekvivalencie (ak $f(\varphi) \in X$, tak $\varphi$ je splniteľná), bez ktorého redukcia nič nedokazuje.
+* Ukážeme $X \in \mathrm{NP}$ (verifikátor alebo nedeterministický polynomiálny stroj) a $\mathrm{3SAT} \le_p X$ funkciou $f$ vyčísliteľnou v polynomiálnom čase, s $\varphi \in \mathrm{3SAT} \iff f(\varphi) \in X$.
+  > Správne. Treba všetky tri veci: $X \in \mathrm{NP}$, redukciu v polynomiálnom čase zo známeho NP-úplného problému (na $X$) a ekvivalenciu v oboch smeroch.
+- Ukážeme $\mathrm{3SAT} \le_p X$ a $\mathrm{SAT} \in \mathrm{NP}$, a teda $X$ je NP-úplný.
+  > Nesprávne. Príslušnosť do NP treba ukázať pre $X$, nie pre SAT.
+
+[multi] Ktoré tvrdenia o polynomiálnych redukciách $A \le_p B$ sú pravdivé?
+@ L10 s2-3
+* Redukčná funkcia $f$ musí byť vyčísliteľná v polynomiálnom čase deterministickým TM a platiť musí $w \in A \iff f(w) \in B$.
+  > Pravda, tak znie definícia (Definícia 1.22). Z časového obmedzenia plynie aj polynomiálna veľkosť $f(w)$.
+- Ak $B \in \mathrm{P}$, tak $A \in \mathrm{P}$; a ak $A \in \mathrm{P}$, tak aj $B \in \mathrm{P}$.
+  > Nepravda. Platí iba prvý smer: z $B \in \mathrm{P}$ plynie $A \in \mathrm{P}$. Z ľahkého $A$ o $B$ nič nevieme (napríklad každý jazyk z P sa redukuje na NP-úplný problém).
+* Ak $B \in \mathrm{NP}$, tak $A \in \mathrm{NP}$.
+  > Pravda (Veta 1.24): stroj pre $A$ spočíta $f(w)$ a spustí stroj pre $B$ na $f(w)$.
+- Redukcia musí byť bijekcia, aby sa zachovali ano a nie inštancie.
+  > Nepravda. $f$ nemusí byť prostá ani na: stačí $w \in A \iff f(w) \in B$.
+
+[single] V redukcii $\mathrm{3SAT} \le_p \mathrm{CLIQUE}$ pre formulu $\varphi$ s $k$ klauzulami sú vrcholmi výskyty literálov. Ktoré hrany sa pridávajú a akú kliku hľadáme?
+@ L10 s18-20
+- Hrany spájajú literály v tej istej klauzule; hľadáme kliku veľkosti 3.
+  > Nesprávne. Literály z tej istej klauzule sa nesmú spájať: z každej klauzuly možno vybrať iba jeden literál, ktorý má byť pravdivý.
+- Hrany spájajú iba rovnaké literály; hľadáme kliku veľkosti $k$.
+  > Nesprávne. Hrany majú spájať kompatibilné literály z rôznych klauzúl; „rovnaký literál“ nie je jediná kompatibilná možnosť.
+- Hrany spájajú literály z rôznych klauzúl, ktoré si navzájom nie sú negáciami; hľadáme kliku veľkosti 3.
+  > Nesprávne. Hrany sú správne, no veľkosť kliky je $k$ (počet klauzúl), nie 3 (3 je počet literálov v klauzule).
+* Hrany spájajú literály z rôznych klauzúl, ktoré si navzájom nie sú negáciami; hľadáme kliku veľkosti $k$.
+  > Správne. Klika veľkosti $k$ vyberie po jednom literáli z každej klauzuly bez konfliktu, a to je splňujúce ohodnotenie.
+
+# --- L11–L12: priestorová zložitosť, TQBF
+
+[multi] Ktoré tvrdenia o priestorovej zložitosti a Savitchovej vete sú pravdivé?
+@ L11 s15-16
+@ L11 s19-20
+* $\mathrm{TIME}(f(n)) \subseteq \mathrm{SPACE}(f(n))$.
+  > Pravda: za $f(n)$ krokov stroj navštívi najviac $f(n)$ políčok pásky.
+* Pre $f(n) \ge n$ platí $\mathrm{NSPACE}(f(n)) \subseteq \mathrm{SPACE}(f^2(n))$.
+  > Pravda (Savitchova veta, Veta 2.6).
+- Savitchova veta dokazuje $\mathrm{NSPACE}(f(n)) \subseteq \mathrm{SPACE}(f(n))$.
+  > Nepravda. Determinizácia stojí štvorec priestoru, nie nič. Preto je $\mathrm{PSPACE} = \mathrm{NPSPACE}$ (polynóm na druhú je stále polynóm), no stále nevieme, či je $\mathrm{SPACE}(f) = \mathrm{NSPACE}(f)$.
+- Zo Savitchovej vety plynie $\mathrm{P} = \mathrm{NP}$.
+  > Nepravda. Veta sa týka priestoru, nie času. Štandardný prevod nedeterministického času na deterministický dáva exponenciálny nárast ($2^{O(f(n))}$) a $\mathrm{P} \overset{?}{=} \mathrm{NP}$ ostáva otvorené.
+- Dôkaz Savitchovej vety používa štandardný prevod nedeterministického stroja na deterministický prehľadávaním stromu výpočtov.
+  > Nepravda. Slajd výslovne uvádza, že štandardný prevod tu nefunguje: výpočet môže mať až $2^{O(f(n))}$ krokov, takže pamätať si celú vetvu výpočtu by stálo priveľa priestoru. Dôkaz používa rekurzívnu procedúru $\mathrm{comp}(c_1, c_2, t)$, ktorá rozdelí $t$ na polovice.
+
+[number] Jazyk je rozhodovaný nedeterministickým Turingovým strojom s priestorovou zložitosťou $O(n^3)$. Aký najmenší exponent $k$ zo Savitchovej vety zaručí, že ho rozhodne deterministický stroj v priestore $O(n^k)$?
+@ L11 s16
+= 6
+> $\mathrm{NSPACE}(f(n)) \subseteq \mathrm{SPACE}(f^2(n))$ pre $f(n) = n^3$ dáva $f^2(n) = n^6$. Častá chyba je 9 (umocnenie exponentu) alebo 3 (veta zachová priestor).
+
+[multi] Ktoré tvrdenia o TQBF sú pravdivé?
+@ L12 s6-9
+* TQBF je PSPACE-úplný.
+  > Pravda (Veta 2.9).
+- TQBF je NP-úplný, lebo je to SAT s kvantifikátormi.
+  > Nepravda. Slajdy ukazujú PSPACE-úplnosť (SAT má iba existenčné kvantifikátory a je v NP; alternácia $\exists$ a $\forall$ zvyšuje zložitosť). TQBF je NP-úplný iba v prípade, že $\mathrm{NP} = \mathrm{PSPACE}$, čo nie je známe.
+* TQBF sa dá rozhodnúť rekurzívnym vyhodnocovaním: kvantifikátor $\exists x$ nahradíme volaniami s $x \mapsto 0$ a $x \mapsto 1$ a berieme „alebo“, kvantifikátor $\forall x$ rovnako, ale berieme „a“.
+  > Pravda. Hĺbka rekurzie je počet premenných, takže stačí polynomiálny priestor (hoci čas je exponenciálny).
+- Pri $\forall x\, \varphi'$ stačí, aby aspoň jedno z volaní $t(\varphi'[x \mapsto 0])$, $t(\varphi'[x \mapsto 1])$ akceptovalo.
+  > Nepravda. Pre $\forall$ musia akceptovať obe volania; „aspoň jedno“ platí pre $\exists$.
+* Dôkaz PSPACE-ťažkosti kombinuje myšlienky dôkazu NP-ťažkosti SAT (formula opisujúca výpočet) a Savitchovej vety (rozpolenie výpočtu).
+  > Pravda: $\Phi'_{c_1, c_2, t} = \exists m\, \forall (c_3, c_4) \dots$ opisuje výpočet dĺžky $t$ cez stred $m$ a formula zostáva polynomiálne veľká.
