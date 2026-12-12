@@ -1,3 +1,4 @@
+import { clozeSegments } from '../answers.js';
 import { cls, h } from '../dom.js';
 import { answerText, questionText } from '../export.js';
 import { percent, round } from '../grading.js';
@@ -41,7 +42,45 @@ function optionGraphs(q, item, set) {
   );
 }
 
+// [cloze]: the text once, every blank showing the chosen option with ✓ or ✗ (and struck through
+// when wrong), followed by the correct option for a wrong or empty blank.
+function clozeReview(q, item) {
+  const answer = item.answer ?? [];
+  const blank = (index) => {
+    const { options, correct } = q.blanks[index];
+    const chosen = answer[index] ?? null;
+    const right = chosen === correct;
+    const chip = h(
+      'span',
+      { class: cls('blank-review', right ? 'right' : 'wrong') },
+      h('span', { class: 'chosen' }, chosen === null ? '—' : math(options[chosen])),
+      h('span', { class: 'verdict', 'aria-hidden': 'true' }, right ? '✓' : '✗'),
+      h('span', { class: 'sr-only' }, t(right ? 'quiz.right' : 'quiz.wrong')),
+    );
+    if (right) return chip;
+    const fix = h(
+      'span',
+      { class: 'blank-review right fix' },
+      h('span', { 'aria-hidden': 'true' }, '→\u00a0'),
+      h('span', { class: 'sr-only' }, `${t('col.correct')}: `),
+      math(options[correct]),
+    );
+    return [chip, ' ', fix];
+  };
+  const paragraphs = [[]];
+  for (const segment of clozeSegments(q.text)) {
+    if (typeof segment !== 'string') paragraphs.at(-1).push(blank(segment));
+    else
+      segment.split(/\n/).forEach((part, i) => {
+        if (i) paragraphs.push([]);
+        if (part) paragraphs.at(-1).push(math(part));
+      });
+  }
+  return h('div', { class: 'review-question' }, paragraphs.filter((p) => p.length).map((p) => h('p', { class: 'cloze-review' }, p)));
+}
+
 function reviewItem(q, item, set) {
+  const cloze = q.type === 'cloze';
   return h(
     'li',
     { class: cls('review', item.status) },
@@ -52,10 +91,13 @@ function reviewItem(q, item, set) {
       item.confidence && ` · ${t(`conf.${item.confidence}`)}`,
     ),
     isSureWrong(item) && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
-    h('div', { class: 'review-question' }, rich(questionText(q), { context: { checked: true, decimal: set.options.decimal } })),
+    cloze
+      ? clozeReview(q, item)
+      : h('div', { class: 'review-question' }, rich(questionText(q), { context: { checked: true, decimal: set.options.decimal } })),
     item.status !== 'correct' &&
+      !cloze &&
       h('p', null, `${t('col.answer')}: `, math(answerText(q, item.answer) || (item.status === 'skipped' ? t('status.skipped') : '—'))),
-    item.status !== 'correct' && h('p', null, `${t('col.correct')}: `, math(answerText(q, q.correct))),
+    item.status !== 'correct' && !cloze && h('p', null, `${t('col.correct')}: `, math(answerText(q, q.correct))),
     item.status !== 'correct' && optionGraphs(q, item, set),
     item.status !== 'correct' && missedNotes(q, item, set),
     q.explanation && h('div', { class: 'muted' }, rich(q.explanation, { context: { checked: true, decimal: set.options.decimal } })),
