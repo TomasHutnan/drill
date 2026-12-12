@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parseSet } from '../js/parser.js';
-import { DEFAULTS, createSession, finishSession, mistakes } from '../js/session.js';
+import { DEFAULTS, createSession, finishSession, isAnswered, mistakes } from '../js/session.js';
 
 const parsed = parseSet(`
 [single] One
@@ -67,4 +67,32 @@ test('the question style filter picks exam-style or interactive questions', asyn
   assert.equal(session.items.length, 1);
   const click = createSession(set, { pool: 'all', style: 'interactive', shuffleQuestions: false, shuffleAnswers: true, count: 0 }, []);
   assert.deepEqual(click.items[0].opts, [0, 1]); // [click] answers are never shuffled
+});
+
+test('the page layout has one time limit for the whole test', () => {
+  assert.equal(createSession(set, { ...cfg, time: 30 }, []).left, 30);
+  assert.equal(createSession(set, { ...cfg, layout: 'all', time: 30, testTime: 100 }, []).left, 6000);
+  assert.equal(createSession(set, { ...cfg, layout: 'all', time: 30 }, []).left, null);
+});
+
+test('a question counts as answered once any answer is given', () => {
+  const q = (type) => ({ type });
+  assert.equal(isAnswered(q('single'), { answer: null }), false);
+  assert.equal(isAnswered(q('multi'), { answer: [] }), false);
+  assert.equal(isAnswered(q('multi'), { answer: [1] }), true);
+  assert.equal(isAnswered(q('number'), { answer: ['  '] }), false);
+  assert.equal(isAnswered(q('number'), { answer: ['3/8'] }), true);
+  assert.equal(isAnswered(q('cloze'), { answer: [null, null] }), false);
+  assert.equal(isAnswered(q('cloze'), { answer: [null, 2] }), true);
+  assert.equal(isAnswered(q('order'), { answer: null }), false);
+  assert.equal(isAnswered(q('order'), { answer: [1, 0] }), true);
+  assert.equal(isAnswered(q('recall'), { answer: null, draft: '' }), false);
+  assert.equal(isAnswered(q('recall'), { answer: null, draft: 'idea' }), true);
+});
+
+test('set files can preset the layout and the test time', () => {
+  const preset = parseSet('layout: all\ntestTime: 100\n\n[single] Q\n* a\n- b\n');
+  assert.equal(preset.options.layout, 'all');
+  assert.equal(preset.options.testTime, 100);
+  assert.equal(parseSet('layout: grid\n\n[single] Q\n* a\n- b\n').options.layout, undefined);
 });

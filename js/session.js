@@ -15,7 +15,26 @@ export const DEFAULTS = {
   floor: false,
   confidence: true,
   style: 'all',
+  layout: 'one',
+  testTime: 0,
 };
+
+// layout: one (a question at a time) | all (the whole test on one page, like a paper exam).
+// The page layout always shows answers at the end, and its time limit (testTime, in minutes) is
+// for the whole test instead of per question.
+export const pageMode = (cfg) => cfg.layout === 'all';
+
+export const timeLimit = (cfg) => (pageMode(cfg) ? cfg.testTime * 60 : cfg.time) || null;
+
+// Whether the learner gave any answer yet (a typed note counts for [recall]).
+export function isAnswered(q, item) {
+  const answer = item.answer;
+  if (q.type === 'recall') return !!item.draft?.trim() || Array.isArray(answer);
+  if (q.type === 'number') return !!answer?.[0]?.trim();
+  if (q.type === 'cloze') return !!answer?.some((choice) => choice != null);
+  if (q.type === 'order') return answer != null;
+  return !!answer?.length;
+}
 
 export function shuffle(list) {
   const result = [...list];
@@ -82,7 +101,7 @@ export function createSession(set, cfg, attempts, { exam = null, today = dayOf(D
     const opts = q.type === 'order' ? scramble(indices) : cfg.shuffleAnswers && q.type !== 'click' ? shuffle(indices) : indices;
     return { id: q.id, opts, answer: null, checked: false };
   });
-  return { setId: set.id, cfg, items, pos: 0, left: cfg.time || null, paused: false };
+  return { setId: set.id, cfg, items, pos: 0, left: timeLimit(cfg), paused: false };
 }
 
 export function finishSession(session, set) {

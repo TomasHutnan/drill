@@ -4,7 +4,7 @@ import { answerText } from '../export.js';
 import { choiceType, grade, round } from '../grading.js';
 import { t } from '../i18n.js';
 import { CONFIDENCE } from '../review.js';
-import { finishSession } from '../session.js';
+import { finishSession, isAnswered, pageMode } from '../session.js';
 import { getSet } from '../sets.js';
 import { addAttempt, load, remove, save } from '../store.js';
 import { clickLayer, clickResults } from './clickGraph.js';
@@ -57,9 +57,16 @@ export function quizView() {
   justStarted = false;
 
   const root = h('section', { class: 'quiz stack' });
-  const immediate = s.cfg.feedback === 'immediate';
+  // page: the whole test on one page (answers shown at the end, one time limit for the test).
+  // Event listeners on each card set s.pos first, so everything below can work on current().
+  const page = pageMode(s.cfg);
+  const immediate = !page && s.cfg.feedback === 'immediate';
   const canGoBack = !s.cfg.time && !immediate;
-  const persist = () => save('session', s);
+  const urgentAt = page ? 60 : 5;
+  const persist = () => {
+    save('session', s);
+    if (page) refreshStatus();
+  };
   const current = () => s.items[s.pos];
   const question = () => set.byId.get(current().id);
   const isLast = () => s.pos === s.items.length - 1;
@@ -99,6 +106,7 @@ export function quizView() {
   const needsModel = () => question().type === 'recall' && !current().checked && !Array.isArray(current().answer);
 
   function primaryAction() {
+    if (page) return;
     if (needsModel()) showModel();
     else if (immediate && !current().checked) reveal();
     else advance();
@@ -196,7 +204,7 @@ export function quizView() {
         const state = cls('option', item.checked && right && 'correct', missed && 'missed', item.checked && chosen && !right && 'wrong');
         const input = h('input', {
           type: q.type === 'single' ? 'radio' : 'checkbox',
-          name: 'answer',
+          name: `answer-${s.pos}`,
           checked: chosen,
           disabled: item.checked,
           onChange: (event) => pick(option, event.target.checked),
@@ -366,7 +374,7 @@ export function quizView() {
             persist();
             showPreview(event.target.value);
           },
-          onKeyDown: (event) => event.key === 'Enter' && primaryAction(),
+          onKeyDown: (event) => event.key === 'Enter' && !page && primaryAction(),
         }),
         preview,
         item.checked && typed.trim() && mark(right, false),
@@ -404,7 +412,7 @@ export function quizView() {
       return h(
         'div',
         { class: 'recall stack' },
-        h('p', { class: 'click-hint' }, t('recall.hint')),
+        h('p', { class: 'click-hint' }, t(page ? 'recall.hintPage' : 'recall.hint')),
         notes,
       );
     }
@@ -445,7 +453,7 @@ export function quizView() {
           null,
           h('input', {
             type: 'radio',
-            name: 'confidence',
+            name: `confidence-${s.pos}`,
             value: level,
             checked: item.confidence === level,
             onChange: () => {
@@ -475,13 +483,32 @@ export function quizView() {
     );
   }
 
+  function toggleFlag() {
+    const item = current();
+    item.flagged = !item.flagged;
+    persist();
+    draw();
+  }
+
   function questionCard() {
     const item = current();
     const q = question();
-    return h(
+    const grading = s.phase === 'grade';
+    const card = h(
       'article',
       { class: 'card question' },
-      h('header', { class: 'card-head' }, h('span', null, t(`type.${q.type}`))),
+      h(
+        'header',
+        { class: 'card-head' },
+        h('span', null, page ? `${t('quiz.questionN', { n: s.pos + 1 })} · ${t(`type.${q.type}`)}` : t(`type.${q.type}`)),
+        page &&
+          !grading &&
+          h(
+            'button',
+            { class: cls('flag', item.flagged && 'on'), type: 'button', ariaPressed: String(!!item.flagged), onClick: toggleFlag },
+            item.flagged ? `⚑ ${t('quiz.flagged')}` : `⚐ ${t('quiz.flag')}`,
+          ),
+      ),
       h(
         'div',
         { class: 'card-body stack' },
@@ -509,10 +536,19 @@ export function quizView() {
                 : q.type === 'cloze'
                   ? null
                   : choiceList(),
-        s.cfg.confidence && !item.checked && confidencePicker(),
+        s.cfg.confidence && !item.checked && !grading && confidencePicker(),
         item.checked && feedback(),
       ),
     );
+    if (page) {
+      const pos = s.pos;
+      card.dataset.pos = pos;
+      card.tabIndex = -1;
+      for (const type of ['pointerdown', 'focusin', 'click', 'change', 'input', 'keydown']) {
+        card.addEventListener(type, () => (s.pos = pos), true);
+      }
+    }
+    return card;
   }
 
   const pausedCard = () =>
@@ -523,21 +559,103 @@ export function quizView() {
       h('button', { class: 'button primary', type: 'button', onClick: () => setPaused(false) }, t('quiz.resume')),
     );
 
+  const answeredCount = () => s.items.filter((item) => isAnswered(set.byId.get(item.id), item)).length;
+
   function header() {
     const showTimer = s.left != null;
+    const progress = page
+      ? s.phase === 'grade'
+        ? t('quiz.gradeTitle')
+        : t('quiz.answeredOf', { n: answeredCount(), total: s.items.length })
+      : t('quiz.progress', { n: s.pos + 1, total: s.items.length });
     return h(
       'header',
       { class: 'quiz-header' },
-      h('span', null, t('quiz.progress', { n: s.pos + 1, total: s.items.length })),
-      showTimer && h('span', { class: cls('timer', s.left <= 5 && 'urgent'), role: 'timer' }, clock(s.left)),
+      h('span', null, progress),
+      showTimer && h('span', { class: cls('timer', s.left <= urgentAt && 'urgent'), role: 'timer' }, clock(s.left)),
       showTimer &&
         !s.paused &&
         h('button', { class: 'button', type: 'button', onClick: () => setPaused(true) }, t('quiz.pause')),
-      h('progress', { max: s.items.length, value: s.pos + 1 }),
+      h('progress', { max: s.items.length, value: page ? answeredCount() : s.pos + 1 }),
+    );
+  }
+
+  // Page layout: a numbered button per question (filled when answered, ⚑ when flagged) that
+  // jumps to it.
+  function strip() {
+    return h(
+      'nav',
+      { class: 'question-strip', ariaLabel: t('quiz.jump') },
+      s.items.map((item, i) => {
+        const done = isAnswered(set.byId.get(item.id), item);
+        const state = [t(done ? 'quiz.answered' : 'quiz.unanswered'), item.flagged && t('quiz.flagged')].filter(Boolean).join(', ');
+        return h(
+          'button',
+          {
+            class: cls('strip-item', done && 'answered', item.flagged && 'flagged'),
+            type: 'button',
+            title: state,
+            ariaLabel: `${i + 1}: ${state}`,
+            onClick: () => {
+              const card = root.querySelector(`.question[data-pos="${i}"]`);
+              if (!card) return;
+              // Both sticky bars (the site's and the test's) cover the top of the window.
+              const covered = (document.querySelector('.navbar')?.offsetHeight ?? 0) + (root.querySelector('.page-top')?.offsetHeight ?? 0);
+              scrollTo({ top: card.getBoundingClientRect().top + scrollY - covered - 8 });
+              card.focus({ preventScroll: true });
+            },
+          },
+          String(i + 1),
+          item.flagged && h('span', { 'aria-hidden': 'true' }, '⚑'),
+        );
+      }),
+    );
+  }
+
+  const top = () => h('div', { class: 'page-top' }, header(), s.phase !== 'grade' && !s.paused && strip());
+
+  function refreshStatus() {
+    root.querySelector('.page-top')?.replaceWith(top());
+  }
+
+  // Page layout: submitting stops the clock; [recall] questions then show their model answers
+  // so the learner can tick the key points before the results.
+  function submit(ask) {
+    if (ask) {
+      const open = s.items.length - answeredCount();
+      if (!confirm(open ? t('quiz.submitOpen', { n: open }) : t('quiz.submitConfirm'))) return;
+    }
+    s.left = null;
+    s.paused = false;
+    const recall = s.items.filter((item) => set.byId.get(item.id).type === 'recall');
+    if (!recall.length) {
+      finish();
+      return;
+    }
+    for (const item of recall) if (!Array.isArray(item.answer)) item.answer = [];
+    s.phase = 'grade';
+    persist();
+    drawAll();
+    scrollTo(0, 0);
+  }
+
+  function pageFooter() {
+    const grading = s.phase === 'grade';
+    return h(
+      'footer',
+      { class: 'quiz-footer' },
+      h('span', { class: 'spacer' }),
+      !s.paused &&
+        h(
+          'button',
+          { class: 'button primary', type: 'button', onClick: () => (grading ? finish() : submit(true)) },
+          t(grading ? 'quiz.finish' : 'quiz.submit'),
+        ),
     );
   }
 
   function footer() {
+    if (page) return pageFooter();
     const label = needsModel() ? 'recall.show' : immediate && !current().checked ? 'quiz.check' : isLast() ? 'quiz.finish' : 'quiz.next';
     return h(
       'footer',
@@ -559,12 +677,42 @@ export function quizView() {
     );
   }
 
+  // Page layout: a change redraws only the card it happened in, so the scroll position stays.
   function draw() {
-    root.replaceChildren(header(), s.paused ? pausedCard() : questionCard(), footer());
+    if (page && !s.paused) {
+      const old = root.querySelector(`.question[data-pos="${s.pos}"]`);
+      if (old) {
+        old.replaceWith(questionCard());
+        refreshStatus();
+        return;
+      }
+    }
+    drawAll();
+  }
+
+  function drawAll() {
+    if (!page) {
+      root.replaceChildren(header(), s.paused ? pausedCard() : questionCard(), footer());
+      return;
+    }
+    const grading = s.phase === 'grade';
+    const active = s.pos;
+    // The test's bar sticks right below the site's bar, whatever height that has.
+    document.documentElement.style.setProperty('--nav-h', `${document.querySelector('.navbar')?.offsetHeight ?? 0}px`);
+    const shown = s.items.map((item, i) => i).filter((i) => !grading || set.byId.get(s.items[i].id).type === 'recall');
+    const cards = s.paused
+      ? [pausedCard()]
+      : shown.map((i) => {
+          s.pos = i;
+          return questionCard();
+        });
+    s.pos = active;
+    root.replaceChildren(...[top(), grading && h('p', { class: 'muted' }, t('quiz.gradeHint')), ...cards, pageFooter()].filter(Boolean));
   }
 
   function timeUp() {
-    if (immediate) reveal();
+    if (page) submit(false);
+    else if (immediate) reveal();
     else advance();
   }
 
@@ -583,12 +731,12 @@ export function quizView() {
       timeUp();
       return;
     }
-    persist();
+    save('session', s);
     const timer = root.querySelector('.timer');
     timer.textContent = clock(s.left);
-    timer.classList.toggle('urgent', s.left <= 5);
+    timer.classList.toggle('urgent', s.left <= urgentAt);
   }, 1000);
 
-  draw();
+  drawAll();
   return root;
 }
