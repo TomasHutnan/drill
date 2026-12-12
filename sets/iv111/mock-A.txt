@@ -13,7 +13,7 @@ shuffleAnswers: yes
 
 # --- Question 1 (2 points): conditional probability
 
-[cloze] Let $A$ and $B$ be {numbers|*events|random variables} of the same {*probability space|sample point|random variable}, and let the probability of B be {zero|*non-zero|one}. Then the conditional probability of A given B is the probability of the {union|*intersection|difference} of A and B divided by the probability of {A|*B|A times B}. If the probability of B is zero, it is {*undefined|equal to zero|equal to one}.
+[cloze] Let $A$ and $B$ be {numbers|*events|random variables} of the same {*probability space|sample point|random variable}, and let the probability of B be {zero|*non-zero|irrelevant}. Then the conditional probability of A given B is the probability of the {union|*intersection|difference} of A and B divided by the probability of {A|*B|A times B}. If the probability of B is zero, it is {*undefined|equal to zero|equal to one}.
 @ L01 s51
 > $P(A \mid B) = P(A \cap B) / P(B)$ for $P(B) \neq 0$. It is the probability function $P$ with all outcomes outside $B$ erased and the rest renormalised by $P(B)$. For $P(B) = 0$ it is undefined, not $0$.
 
@@ -47,7 +47,7 @@ shuffleAnswers: yes
 
 # --- Question 3 (2 points): Markov inequality
 
-[cloze] Let $X$ be a {*nonnegative|bounded|symmetric} random {*variable|value|function} with a finite {*expectation|variance|support}. Then for every {*positive|nonnegative|real} number $t$ the probability that $X$ is at least $t$ is {*at most|at least|exactly} the expectation of $X$ divided by {*t|the square of t|the variance of X}.
+[cloze] Let $X$ be a {*nonnegative|bounded|symmetric} random {*variable|value|function} with a finite {*expectation|median|mode}. Then for every {*positive|nonnegative|real} number $t$ the probability that $X$ is at least $t$ is {*at most|at least|exactly} the expectation of $X$ divided by {*t|the square of t|the variance of X}.
 @ L03 s45
 > Markov inequality: $P(X \ge t) \le E(X)/t$ for $X \ge 0$ with finite mean and $t > 0$. Nonnegativity is essential, $t$ must be positive to divide by it, and no variance is needed.
 
@@ -64,8 +64,8 @@ shuffleAnswers: yes
 
 # --- Question 4 (2 points): stationary distribution
 
-[cloze] Let $P$ be the transition matrix of a discrete-time {*Markov chain|probability space|random variable} and $\vec\lambda$ a {*probability distribution|probability|transition} on its states. If multiplying the {*row vector $\vec\lambda$ by P from the left|column vector $\vec\lambda$ by P from the right|matrix P by itself} gives $\vec\lambda$ back, then $\vec\lambda$ is a stationary (invariant) distribution: after one step the distribution {*does not change|becomes uniform|is reversed}. Such a distribution is {always unique|*not necessarily unique|never unique}.
-@ L07 s18
+[cloze] Let $P$ be the transition matrix of a discrete-time {*Markov chain|probability space|random variable} and $\vec\lambda$ a {*probability distribution|probability|transition} on its states. If multiplying the {*row vector lambda by P from the right (lambda times P)|matrix P by the column vector lambda (P times lambda)|matrix P by itself} gives $\vec\lambda$ back, then $\vec\lambda$ is a stationary (invariant) distribution: after one step the distribution {*does not change|becomes uniform|is reversed}. Such a distribution is {always unique|*not necessarily unique|never unique}.
+@ L07 s18-20
 > $\vec\lambda P = \vec\lambda$. A chain with two absorbing states has a whole family of stationary distributions, so uniqueness needs extra assumptions (irreducibility).
 
 [single] A probability distribution $\vec\lambda$ (a row vector) is a stationary distribution of a chain with transition matrix $P$ if and only if
@@ -104,7 +104,7 @@ shuffleAnswers: yes
 x 0..6 step 1 "x"
 y 0..0.6 step 0.1 "height"
 grid
-line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
+line (0,0) (1,0) (3,0.5) (5,0) (6,0)
 ```
 
 This is a picture of {a distribution function|*a density function|a probability mass function} for {a discrete|*a continuous|a (neither discrete nor continuous)} random variable $X$.
@@ -117,7 +117,7 @@ This is a picture of {a distribution function|*a density function|a probability 
 x 0..6 step 1 "x"
 y 0..0.6 step 0.1 "height"
 grid
-line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
+line (0,0) (1,0) (3,0.5) (5,0) (6,0)
 ```
 
 @ L02 s62
@@ -130,7 +130,7 @@ line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
 x 0..6 step 1 "x"
 y 0..0.6 step 0.1 "height"
 grid
-line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
+line (0,0) (1,0) (3,0.5) (5,0) (6,0)
 ```
 
 @ L02 s62
@@ -143,7 +143,7 @@ line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
 x 0..6 step 1 "x"
 y 0..0.6 step 0.1 "height"
 grid
-line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
+line (0,0) (1,0) (3,0.5) (5,0) (6,0)
 ```
 
 @ L02 s62
@@ -156,7 +156,7 @@ line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
 x 0..6 step 1 "x"
 y 0..0.6 step 0.1 "height"
 grid
-line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
+line (0,0) (1,0) (3,0.5) (5,0) (6,0)
 ```
 
 On the interval $(3, 5)$ the distribution function of $X$ is {zero|decreasing|*increasing|non-zero constant|undefined}, while the density on that interval is {*decreasing|increasing|constant}.
@@ -168,7 +168,7 @@ On the interval $(3, 5)$ the distribution function of $X$ is {zero|decreasing|*i
 [multi] Consider a Markov chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
 $$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}.$$
 Which states are transient?
-@ L06 s20
+@ L07 s10-14
 - 1
   > Not transient: $p_{11} = 1$, so the chain never leaves state $1$.
 * 2
@@ -185,7 +185,7 @@ Which states are transient?
 [multi] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
 $$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}.$$
 Which states are recurrent?
-@ L06 s20
+@ L07 s10-14
 * 1
   > Recurrent: $\{1\}$ is a bottom strongly connected component.
 - 2
@@ -202,7 +202,7 @@ Which states are recurrent?
 [multi] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
 $$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}.$$
 Which states are absorbing?
-@ L06 s20
+@ L07 s10-14
 * 1
   > Absorbing: $p_{11} = 1$.
 - 2
@@ -247,14 +247,14 @@ what is the probability of ever reaching state $1$ when starting from state $3$?
 [number] In the chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
 $$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}$$
 given $X_0 = 2$, what is the probability that $X_2 = 1$?
-@ L06 s10
+@ L06 s20
 = 3/8
 > Two-step paths from $2$ to $1$: $2 \to 1 \to 1$ with probability $\frac14 \cdot 1$ and $2 \to 3 \to 1$ with probability $\frac12 \cdot \frac14 = \frac18$. Total $\frac14 + \frac18 = \frac38$ (the entry $(P^2)_{21}$).
 
 [number] In the chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
 $$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}$$
 given $X_0 = 2$, what is the probability that $X_2 = 2$?
-@ L06 s10
+@ L06 s20
 = 1/8
 > The only two-step path from $2$ back to $2$ is $2 \to 3 \to 2$ with probability $\frac12 \cdot \frac14 = \frac18$ (the entry $(P^2)_{22}$).
 
@@ -292,7 +292,7 @@ You can give an expression or a numerical value rounded to 3 decimal places; $\l
 | $Y=2$ | $\frac{1}{16}$ | $\frac{1}{8}$ | $\frac{3}{8}$ |
 
 (c) $H(Y) =$ ? (log is base 2)
-@ L09 s9
+@ L09 s8-9
 = -(7/16)*log(7/16) - (9/16)*log(9/16)
 > The marginal of $Y$ is $P(Y=1) = \frac4{16} + \frac2{16} + \frac1{16} = \frac7{16}$ and $P(Y=2) = \frac9{16}$. So $H(Y) = -\frac7{16}\log\frac7{16} - \frac9{16}\log\frac9{16} \approx 0.989$.
 
@@ -328,7 +328,7 @@ You can give an expression or a numerical value rounded to 3 decimal places; $\l
 - The events as subsets
 - The questions as mathematical expressions
 - The computation
-> Sample space: $S = \{A, B, C\} \times \{\mathrm{ok}, \mathrm{def}\}$, i.e. a component is described by its supplier and by whether it is defective. The probability function is given on the sample points by $P(s, d) = P(\text{supplier } s) \cdot P(d \mid s)$, with $P(A) = 0.5$, $P(B) = 0.3$, $P(C) = 0.2$ and $P(\mathrm{def} \mid A) = 0.01$, $P(\mathrm{def} \mid B) = 0.02$, $P(\mathrm{def} \mid C) = 0.05$ (the probabilities of the sample points sum to $1$).
+> Sample space: $S = \{A, B, C\} \times \{\mathrm{ok}, \mathrm{def}\}$, i.e. a component is described by its supplier and by whether it is defective. The probability function is given on the sample points by $P(s, d) = P(\text{supplier } s) \cdot P(d \mid s)$, with $P(A) = 0.5$, $P(B) = 0.3$, $P(C) = 0.2$ and $P(\mathrm{def} \mid A) = 0.01$, $P(\mathrm{def} \mid B) = 0.02$, $P(\mathrm{def} \mid C) = 0.05$ and $P(\mathrm{ok} \mid s) = 1 - P(\mathrm{def} \mid s)$ (the six sample points have probabilities $0.495, 0.005, 0.294, 0.006, 0.19, 0.01$, which sum to $1$).
 > Events: $S_A = \{(A, \mathrm{ok}), (A, \mathrm{def})\}$, similarly $S_B$ and $S_C$ (they partition $S$), and $D = \{(A, \mathrm{def}), (B, \mathrm{def}), (C, \mathrm{def})\}$ the defective components.
 > (a) is $P(D)$, (b) is $P(S_C \mid D)$ and (c) is $P(S_A \mid \overline{D})$.
 > (a) Total probability: $P(D) = \sum_{X \in \{A,B,C\}} P(D \mid S_X) P(S_X) = 0.01 \cdot 0.5 + 0.02 \cdot 0.3 + 0.05 \cdot 0.2 = 0.005 + 0.006 + 0.010 = 0.021$.

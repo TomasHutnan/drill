@@ -33,3 +33,12 @@ test('# id: pins a question id', async () => {
   assert.equal(pinned.pinnedId, undefined);
   assert.equal(pinned.text, '$Q = 120 - 4P$');
 });
+
+test('dropdown text: common TeX commands become symbols', async () => {
+  const { texToText } = await import('../js/views/math.js');
+  assert.equal(texToText('P(X \\le x)'), 'P(X ≤ x)');
+  assert.equal(texToText('\\sigma'), 'σ');
+  assert.equal(texToText('\\frac{1}{2} \\cdot t^2'), '1/2 · t²');
+  assert.equal(texToText('\\mathrm{Var}(X)'), 'Var(X)');
+  assert.equal(texToText('12\\,000'), '12 000');
+});

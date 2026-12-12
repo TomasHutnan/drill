@@ -21,7 +21,32 @@ export function math(text) {
   return splitMath(value).map((part) => (part.type === 'text' ? part.text : formula(part)));
 }
 
-// For places that cannot hold markup (the options of a native <select>): the formula's TeX
-// source without its dollar signs.
+// For places that cannot hold markup (the options of a native <select>): the formula as plain
+// text, with common TeX commands turned into symbols ($P(X \le x)$ -> "P(X ≤ x)").
+const SYMBOLS = {
+  le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', cdot: '·', times: '×', mid: '|',
+  in: '∈', notin: '∉', subseteq: '⊆', subset: '⊂', cup: '∪', cap: '∩', emptyset: '∅', infty: '∞',
+  to: '→', rightarrow: '→', leftarrow: '←', iff: '⇔', implies: '⇒', sum: 'Σ', prod: 'Π', sqrt: '√',
+  log: 'log', ln: 'ln', exp: 'exp', min: 'min', max: 'max', lim: 'lim',
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', epsilon: 'ε', theta: 'θ', lambda: 'λ',
+  mu: 'μ', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', varphi: 'φ', phi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+  Delta: 'Δ', Gamma: 'Γ', Lambda: 'Λ', Sigma: 'Σ', Phi: 'Φ', Omega: 'Ω', ldots: '…', dots: '…',
+};
+const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', n: 'ⁿ', '-': '⁻' };
+
+export function texToText(tex) {
+  return tex
+    .replace(/\\(?:mathrm|mathit|mathbf|text|operatorname)\{([^{}]*)\}/g, '$1')
+    .replace(/\\(?:t|d)?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
+    .replace(/\\([A-Za-z]+)/g, (match, name) => SYMBOLS[name] ?? name)
+    .replace(/\\([{}%$&#_,;! ])/g, (match, c) => (/[,;! ]/.test(c) ? ' ' : c))
+    .replace(/\^\{?([0-9n-])\}?/g, (match, c) => SUP[c] ?? `^${c}`)
+    .replace(/[{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export const plainMath = (text) =>
-  String(text ?? '').includes('$') ? splitMath(String(text)).map((part) => (part.type === 'text' ? part.text : part.tex)).join('') : String(text ?? '');
+  String(text ?? '').includes('$')
+    ? splitMath(String(text)).map((part) => (part.type === 'text' ? part.text : texToText(part.tex))).join('')
+    : String(text ?? '');

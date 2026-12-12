@@ -69,7 +69,7 @@ shuffleAnswers: yes
 
 # --- Question 4 (2 points)
 
-[cloze] Let $X$ and $Y$ be discrete random variables. The Shannon entropy $H(X)$ is the {*expected|maximal|minimal} {*information content $-\log P(X)$|value of $X$|probability of $X$} of an outcome of $X$. For a given outcome $y$ of $Y$, the entropy $H(X \mid Y = y)$ is the entropy of the {*conditional|marginal|joint} distribution of $X$ given $Y = y$. The conditional entropy $H(X \mid Y)$ is the {*average|sum|maximum} of these values {*weighted by $P(Y = y)$|weighted by $P(X = x)$|without weights}.
+[cloze] Let $X$ and $Y$ be discrete random variables. The Shannon entropy $H(X)$ is the {*expected|maximal|minimal} {*information content (minus the logarithm of the probability)|value of $X$|probability of $X$} of an outcome of $X$. For a given outcome $y$ of $Y$, the entropy $H(X \mid Y = y)$ is the entropy of the {*conditional|marginal|joint} distribution of $X$ given $Y = y$. The conditional entropy $H(X \mid Y)$ is the {*average|minimum|maximum} of these values {*weighted by $P(Y = y)$|weighted by $P(X = x)$|without weights}.
 @ L09 s8-9
 @ L09 s17-18
 > $H(X) = E(-\log P(X))$. $H(X \mid Y = y)$ uses the conditional distribution $P(X = x \mid Y = y)$, and $H(X \mid Y) = \sum_y P(Y = y)\, H(X \mid Y = y)$ averages over the outcomes of $Y$.
@@ -89,7 +89,7 @@ shuffleAnswers: yes
 # --- Question 5 (2 points)
 
 [cloze] A discrete channel is given by an input alphabet, an output alphabet and a {*transition|joint|marginal} probability matrix $p(y \mid x)$; it is memoryless when each use is {*independent of|the same as|a function of} the previous ones. The channel capacity is the {*maximum|minimum|average} of the {*mutual information|entropy|relative entropy} $I(X; Y)$ between the {*input and output|two inputs|two outputs} taken over all {*input|output|joint} distributions.
-@ L12 s4
+@ L12 s4-5
 @ L12 s19
 > $C = \max_{p_X} I(X; Y)$. The channel matrix $p(y \mid x)$ is fixed; only the input distribution $p_X$ can be chosen, and the output distribution follows from it.
 
@@ -113,16 +113,17 @@ shuffleAnswers: yes
 x 0..5 step 1 "x"
 y 0..1 step 0.25 "F(x)"
 grid
-line F (0,0) (1,0)
-line F (1,0.25) (4,1)
-line F (4,1) (5,1)
-line J (1,0) (1,0.25) dashed
-point A (1,0.25)
+line (0,0) (1,0)
+line (1,0.25) (4,1)
+line (4,1) (5,1)
+line (1,0) (1,0.25) dashed
+point (1,0.25)
 ```
 
 This is a picture of the {*distribution function|density function|probability mass function} for {the discrete|the continuous|*the (neither discrete, nor continuous)} random variable $X$.
 @ L02 s39-40
 @ L02 s61-62
+@ L02 s65
 > It is a distribution function: it is non-decreasing with limits $0$ and $1$. It has a jump (an atom at $x = 1$), so $X$ is not continuous, and it also increases continuously on $(1, 4)$, so $X$ is not discrete either.
 
 [number] Same $X$ as in the picture: $F(x) = 0$ for $x < 1$, $F(x) = x/4$ for $1 \le x \le 4$ and $F(x) = 1$ for $x > 4$.
@@ -131,11 +132,11 @@ This is a picture of the {*distribution function|density function|probability ma
 x 0..5 step 1 "x"
 y 0..1 step 0.25 "F(x)"
 grid
-line F (0,0) (1,0)
-line F (1,0.25) (4,1)
-line F (4,1) (5,1)
-line J (1,0) (1,0.25) dashed
-point A (1,0.25)
+line (0,0) (1,0)
+line (1,0.25) (4,1)
+line (4,1) (5,1)
+line (1,0) (1,0.25) dashed
+point (1,0.25)
 ```
 
 What is $P(X = 1)$?
@@ -149,11 +150,11 @@ What is $P(X = 1)$?
 x 0..5 step 1 "x"
 y 0..1 step 0.25 "F(x)"
 grid
-line F (0,0) (1,0)
-line F (1,0.25) (4,1)
-line F (4,1) (5,1)
-line J (1,0) (1,0.25) dashed
-point A (1,0.25)
+line (0,0) (1,0)
+line (1,0.25) (4,1)
+line (4,1) (5,1)
+line (1,0) (1,0.25) dashed
+point (1,0.25)
 ```
 
 What is $P(X = 2)$?
@@ -167,11 +168,11 @@ What is $P(X = 2)$?
 x 0..5 step 1 "x"
 y 0..1 step 0.25 "F(x)"
 grid
-line F (0,0) (1,0)
-line F (1,0.25) (4,1)
-line F (4,1) (5,1)
-line J (1,0) (1,0.25) dashed
-point A (1,0.25)
+line (0,0) (1,0)
+line (1,0.25) (4,1)
+line (4,1) (5,1)
+line (1,0) (1,0.25) dashed
+point (1,0.25)
 ```
 
 What is $P(X \le 3 \mid X \ge 2)$?
@@ -185,11 +186,11 @@ What is $P(X \le 3 \mid X \ge 2)$?
 x 0..5 step 1 "x"
 y 0..1 step 0.25 "F(x)"
 grid
-line F (0,0) (1,0)
-line F (1,0.25) (4,1)
-line F (4,1) (5,1)
-line J (1,0) (1,0.25) dashed
-point A (1,0.25)
+line (0,0) (1,0)
+line (1,0.25) (4,1)
+line (4,1) (5,1)
+line (1,0) (1,0.25) dashed
+point (1,0.25)
 ```
 
 On the interval $(1, 4)$, the distribution function of $X$ is {zero|decreasing|*increasing|non-zero constant|undefined}, and it is {*continuous|discontinuous} there, so every single point of the interval has probability {*zero|positive}.
@@ -202,7 +203,7 @@ On the interval $(1, 4)$, the distribution function of $X$ is {zero|decreasing|*
 [multi] Consider a Markov chain with states $\{1, 2, 3, 4, 5\}$ and transition matrix
 $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
 Which states are transient?
-@ L07 s10-14
+@ L07 s10-15
 - State 1
   > No. From every state state 1 can be reached again with probability $1$, because the chain is irreducible.
 - State 2
@@ -220,7 +221,7 @@ Which states are transient?
 [multi] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and transition matrix
 $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
 Which states are recurrent?
-@ L07 s10-14
+@ L07 s10-15
 * State 1
   > Yes. The chain is irreducible and finite, so it returns to every state with probability $1$.
 * State 2
@@ -294,7 +295,7 @@ Let $X_0 = 2$. What is $P(X_2 = 4)$?
 
 [number] This chain is irreducible and aperiodic (it has the self-loop $p_{11} = \frac14$), so it has a unique stationary distribution $\pi$ with $\pi P = \pi$. What is $\pi_5$ for the Markov chain with transition matrix
 $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
-@ L07 s16-19
+@ L07 s16-21
 @ L07 s34
 = 4/19
 > Solving $\pi P = \pi$ with $\sum_i \pi_i = 1$ gives $\pi = \left(\frac{4}{19}, \frac{4}{19}, \frac{3}{19}, \frac{4}{19}, \frac{4}{19}\right)$. Check, e.g. the component for state 2: $\pi_2 = \frac12 \pi_1 + \frac12 \pi_4 = \frac{2}{19} + \frac{2}{19} = \frac{4}{19}$. Consistency: the mean return time to state $5$ is $m_5 = 1 + \frac12 k_1 + \frac12 k_4 = 1 + \frac{75}{32} + \frac{45}{32} = \frac{19}{4} = \frac{1}{\pi_5}$.
@@ -385,12 +386,12 @@ Write down a formal solution.
 > Probability space: $S = \{0, 1\}^4$ with $|S| = 16$, $\mathcal{F} = 2^S$ and $P(E) = |E| / 16$ (all outcomes are equally likely).
 > Events: $A = \{s \in S : \text{the number of ones in } s \text{ is even}\}$ with $|A| = 1 + 6 + 1 = 8$; $B = \{s : b_1 = b_2\}$ with $|B| = 2 \cdot 4 = 8$; $D = \{s : \text{at least three ones}\} = \{1111, 1110, 1101, 1011, 0111\}$ with $|D| = 5$.
 > (a) Independence means $P(A \cap B) = P(A) P(B)$. $P(A) = \frac{8}{16} = \frac12$ and $P(B) = \frac{8}{16} = \frac12$. $A \cap B$ consists of the strings whose first two bits are equal, so they contain an even number of ones, and whose last two bits also contain an even number of ones: $b_1 b_2 \in \{00, 11\}$ and $b_3 b_4 \in \{00, 11\}$, so $|A \cap B| = 4$ and $P(A \cap B) = \frac{4}{16} = \frac14 = \frac12 \cdot \frac12$. Hence $A$ and $B$ are independent.
-> (b) $B \cap D = \{1111, 1110, 1101\}$ (the strings $1011$ and $0111$ have different first two bits), so $P(B \cap D) = \frac{3}{16}$ and $P(D) = \frac{5}{16}$. Therefore $P(B \mid D) = \frac{3/16}{5/16} = \frac35$. As $\frac35 \ne \frac12 = P(B)$, the events $B$ and $D$ are not independent.
+> (b) $B \cap D = \{1111, 1110, 1101\}$ (the strings $1011$ and $0111$ have different first two bits), so $P(B \cap D) = \frac{3}{16}$ and $P(D) = \frac{5}{16}$. Therefore $P(B \mid D) = \frac{P(B \cap D)}{P(D)} = \frac{3/16}{5/16} = \frac35$. As $\frac35 \ne \frac12 = P(B)$, the events $B$ and $D$ are not independent.
 
 [number] (a) In the $4$-bit string experiment ($16$ equally likely strings; $A$: even number of ones, $B$: first two bits equal), compute $P(A \cap B) - P(A)\,P(B)$. (The events are independent exactly when this number is $0$.)
 @ L01 s53
 = 0
-> $P(A \cap B) = \frac{4}{16} = \frac14$ and $P(A)P(B) = \frac12 \cdot \frac12 = \frac14$, so the difference is $0$ and $A$, $B$ are independent. Note that the independence holds because the parity of the first two bits is $0$ whenever $B$ occurs; this is a property of the probability space, not of the picture.
+> $P(A \cap B) = \frac{4}{16} = \frac14$ and $P(A)P(B) = \frac12 \cdot \frac12 = \frac14$, so the difference is $0$ and $A$, $B$ are independent. Why: given the first two bits, the last two bits are still uniform, so their parity (and hence the parity of the whole string) is even with probability $\frac12$, whatever happened in the first two bits.
 
 [number] (b) In the same experiment, with $D$ = "at least three ones", what is $P(B \mid D)$?
 @ L01 s49-51

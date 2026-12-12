@@ -191,7 +191,7 @@ Question text, options, explanations, notes and table cells may contain TeX form
 - `$…$` inline, `$$…$$` on its own (display). A formula ends at a blank line.
 - Like Pandoc, `$` opens a formula only when a non-space follows, and closes it only when a non-space precedes and no digit follows, so "$440M in 30 minutes" stays text. Write `\$` for a literal dollar sign.
 - Czech decimal commas need braces in TeX: `$0{,}4$` (otherwise KaTeX adds a space after the comma); thousands are separated with `\,`: `$12\,000$`.
-- Options of a `[cloze]` dropdown cannot hold markup: a formula there is shown as its TeX source.
+- Options of a `[cloze]` dropdown cannot hold markup: a formula there is shown as plain text, with common commands turned into symbols (`$P(X \le x)$` → P(X ≤ x), `\frac{1}{2}` → 1/2). Keep such formulas simple.
 - KaTeX runs with `trust` off, so imported sets cannot add links or HTML through TeX commands.
 
 Rewriting a question's text or options with formulas makes it a new question (see above). To keep its statistics, add `# id: <old id>` under the question line: the question keeps that id. Older versions of the app read the line as a comment.

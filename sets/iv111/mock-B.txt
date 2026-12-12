@@ -1,0 +1,453 @@
+title: IV111 – mock test B
+tags: Mock test
+feedback: end
+shuffleQuestions: no
+shuffleAnswers: yes
+
+# Unofficial practice test for IV111 Probability in Computer Science (FI MUNI), modelled on
+# the structure of the Podzim 2026 (Autumn 2026) written exam. Not affiliated with the course
+# or its teachers. All problems are new; none comes from a real exam or the course's
+# exercise collection. In answers, log means log base 2; answers rounded to 3 decimal places
+# are accepted.
+# Exam points: 1–5 2 each, 6 15, 7 20, 8 15, 9 20, 10 20 (total 100).
+
+# --- Question 1 (2 points): independence of two events and of n events
+
+[cloze] Two events $A$ and $B$ are independent if and only if the probability of their {union|*intersection|difference} equals the {sum|*product|ratio} of their probabilities. Events $A_1, \dots, A_n$ are (mutually) independent if and only if this product rule holds for {only the intersection of all of them|only every pair|*every subset of at least two of them}. Pairwise independence is {*weaker than|stronger than|the same as} mutual independence, and disjoint events with positive probabilities are {*never|always|sometimes} independent.
+@ L01 s53-57
+> $P(A \cap B) = P(A)P(B)$ defines independence of two events. For $n$ events the product rule must hold for every subset $\{i_1, \dots, i_k\}$ with $2 \le k \le n$, not only for pairs; mutual independence therefore implies pairwise independence, but not conversely. Disjoint events with positive probabilities have $P(A \cap B) = 0 \ne P(A)P(B)$, so they are never independent.
+
+[single] Which of the following is the definition of mutual independence of the events $A_1, \dots, A_n$?
+@ L01 s56
+- $P(A_1 \cap \dots \cap A_n) = P(A_1) \cdots P(A_n)$ and nothing else.
+  > Wrong. This is only the product rule for the full set of indices; it does not force the rule for sub-collections.
+* For every set of distinct indices $\{i_1, \dots, i_k\} \subseteq \{1, \dots, n\}$, $2 \le k \le n$: $P(A_{i_1} \cap \dots \cap A_{i_k}) = P(A_{i_1}) \cdots P(A_{i_k})$.
+  > Right. The product rule is required for every sub-collection of at least two events.
+- $P(A_i \cap A_j) = P(A_i)P(A_j)$ for all $i \ne j$.
+  > Wrong. That is pairwise independence, which is strictly weaker.
+- $P(A_1 \cup \dots \cup A_n) = P(A_1) + \dots + P(A_n)$.
+  > Wrong. This is additivity, which holds for pairwise disjoint events and has nothing to do with independence.
+
+# --- Question 2 (2 points): variance and covariance
+
+[cloze] The variance of a random variable $X$ is the {first|*second central|second} moment, that is, the expectation of the {*squared deviation of $X$ from its mean|deviation of $X$ from its mean|square of the mean of $X$}. The covariance $\mathrm{Cov}(X, Y)$ is the expectation of the {*product|sum|ratio} of the deviations of $X$ and $Y$ from their means. If $X$ and $Y$ are independent, the covariance is {*zero|positive|undefined}, but zero covariance {*does not imply|implies} independence. For any $X$, $\mathrm{Cov}(X, X)$ is the {*variance of $X$|expectation of $X$|constant zero}.
+@ L04 s7-8
+@ L04 s14
+@ L04 s17-20
+> $\mathrm{Var}(X) = E[(X - E(X))^2]$ and $\mathrm{Cov}(X, Y) = E[(X - E(X))(Y - E(Y))]$. Independence gives $E(XY) = E(X)E(Y)$ and so zero covariance; the converse fails, for example for $X$ uniform on $\{-1, 0, 1\}$ and $Y = X^2$. Setting $Y = X$ in the definition gives $\mathrm{Cov}(X, X) = \mathrm{Var}(X)$.
+
+[single] Which formula defines the covariance of $X$ and $Y$?
+@ L04 s14
+- $E[X - E(X)] \cdot E[Y - E(Y)]$
+  > Wrong. Each factor is $0$, so this would be $0$ for every pair of variables.
+* $E\big[(X - E(X))(Y - E(Y))\big]$
+  > Right. The expectation is of the product of the two deviations, taken inside one expectation.
+- $E\big[(X - Y)^2\big]$
+  > Wrong. It measures the squared distance between $X$ and $Y$, which is not covariance.
+- $E(XY) + E(X)E(Y)$
+  > Wrong. The shortcut formula has a minus sign: $\mathrm{Cov}(X, Y) = E(XY) - E(X)E(Y)$.
+
+# --- Question 3 (2 points): Chebyshev inequality
+
+[cloze] Chebyshev's inequality needs a random variable $X$ with {*finite variance|non-negative values|independent components}, and no other assumption. For every $t > 0$ it bounds the probability that $X$ deviates from its {*expectation|median|variance} by {*at least|at most|exactly} $t$ from above by the variance divided by {*$t$ squared|$t$|the square root of $t$}. The bound is informative only for $t$ {*larger|smaller} than the standard deviation. It is the {*Markov inequality applied to the squared deviation|Chernoff bound with a fixed parameter|law of large numbers} in disguise.
+@ L04 s36-37
+@ L03 s45
+> $P(|X - E(X)| \ge t) \le \mathrm{Var}(X)/t^2$ for $t > 0$. Applying Markov's inequality to the non-negative variable $(X - E(X))^2$ and the threshold $t^2$ gives exactly this. For $t \le \sigma_X$ the right-hand side is at least $1$ and tells nothing.
+
+[single] Which inequality is Chebyshev's inequality?
+@ L04 s36
+* $P(|X - E(X)| \ge t) \le \dfrac{\mathrm{Var}(X)}{t^2}$ for every $t > 0$.
+  > Right.
+- $P(X \ge t) \le \dfrac{E(X)}{t}$ for every $t > 0$.
+  > Wrong. This is Markov's inequality and it needs $X \ge 0$.
+- $P(|X - E(X)| \ge t) \le \dfrac{\mathrm{Var}(X)}{t}$ for every $t > 0$.
+  > Wrong. The denominator must be $t^2$: the proof applies Markov to the squared deviation, with threshold $t^2$.
+- $P(|X - E(X)| \ge t) \le \dfrac{\sqrt{\mathrm{Var}(X)}}{t^2}$ for every $t > 0$.
+  > Wrong. The numerator is the variance and not the standard deviation (check the units: both sides should be dimensionless).
+
+# --- Question 4 (2 points): irreducible and aperiodic chains, ergodic theorem
+
+[cloze] A discrete-time Markov chain is irreducible if every state is {*reachable from every other state|absorbing|visited at time zero}, which holds if and only if its graph is {*strongly connected|weakly connected|a tree}. A state $j$ is periodic if there is $\Delta$ {*greater than 1|equal to 1|smaller than 1} such that a return to $j$ is impossible unless the number of steps is {*divisible by $\Delta$|equal to $\Delta$|prime}; a chain is aperiodic if {*none of its states is periodic|some state is periodic|it has an absorbing state}. By the ergodic theorem, a finite-state irreducible chain has a {*unique|not necessarily unique} stationary distribution $\vec\pi$, and with probability one the {*fraction of steps spent in state $i$|probability of being in state $i$ after one step|number of states reachable from $i$} converges to $\pi_i$, even if the chain is periodic.
+@ L07 s15
+@ L07 s40-43
+> Irreducible means a single strongly connected component. Aperiodicity is needed for convergence of the distributions $\vec\lambda P^n$ to $\vec\pi$ (slide 43), but not for the ergodic theorem (slide 40), which speaks about frequencies of visits along a single run and holds for every finite irreducible chain.
+
+[single] Which statement is the ergodic theorem for a finite-state irreducible Markov chain with stationary distribution $\vec\pi$?
+@ L07 s40
+- $\lim_{n \to \infty} \dfrac{\text{number of visits to } i \text{ in the first } n \text{ steps}}{n} = \dfrac{1}{|S|}$ with probability one, where $|S|$ is the number of states.
+  > Wrong. The limit is $\pi_i$, which is uniform only for special chains.
+* $P\Big(\pi_i = \lim_{n \to \infty} \dfrac{\text{number of visits to } i \text{ in the first } n \text{ steps}}{n}\Big) = 1$ for every state $i$.
+  > Right. The frequencies of visits along an infinite run equal the stationary distribution almost surely.
+- $\lim_{n \to \infty} \dfrac{\text{number of visits to } i \text{ in the first } n \text{ steps}}{n} = p_{i{,}i}$ with probability one.
+  > Wrong. The self-loop probability describes a single step and is generally not the long-run frequency.
+- $\lim_{n \to \infty} \vec\lambda P^n = \vec\pi$ for every finite irreducible chain, whatever its period.
+  > Wrong. This is the convergence theorem and needs aperiodicity; a periodic chain with $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ never converges from $\vec\lambda = (1, 0)$.
+
+# --- Question 5 (2 points): prefix codes and the Kraft inequality
+
+[cloze] A code is a prefix code if and only if no codeword is a {*prefix|suffix|substring} of another codeword. A prefix code is {*uniquely decodable|not necessarily uniquely decodable}, and each codeword can be decoded {*as soon as its last symbol has been read|only after the entire message has arrived}. The Kraft inequality says that the codeword lengths $l_1, \dots, l_m$ of every prefix code over an alphabet of size $d$ satisfy the sum of $d^{-l_i}$ being {*at most 1|exactly 1|at least 1}. Conversely, any lengths satisfying it are the lengths of {*some prefix code|a uniquely decodable code that is never a prefix code}.
+@ L10 s14
+@ L10 s16
+> A prefix code has no codeword on the path to another one, so it can be drawn as leaves of a $d$-ary tree; this is the reason for $\sum_i d^{-l_i} \le 1$. The converse of the theorem constructs a prefix code for any admissible lengths, so for binary $d = 2$ the lengths $1, 2, 3, 3$ have sum $\frac12 + \frac14 + \frac18 + \frac18 = 1$ and a prefix code exists (e.g. $0, 10, 110, 111$).
+
+[single] Which condition on lengths $l_1, \dots, l_m$ is the Kraft inequality for a prefix code over an alphabet with $d$ symbols?
+@ L10 s16
+- $\sum_{i=1}^{m} d^{l_i} \le 1$
+  > Wrong. The exponent is negative; with positive exponents the sum would exceed $1$ for every code with at least two codewords.
+- $\sum_{i=1}^{m} l_i\, d^{-l_i} \le 1$
+  > Wrong. The expected length weights the lengths $l_i$ by the probabilities $p_i$; the Kraft inequality has no weights, only the terms $d^{-l_i}$.
+* $\sum_{i=1}^{m} d^{-l_i} \le 1$
+  > Right. It is necessary for any prefix code and also sufficient for the existence of a prefix code with these lengths.
+- $\sum_{i=1}^{m} d^{-l_i} = 1$
+  > Wrong. Equality holds for complete codes only; for example the prefix code $0, 10$ over $\{0, 1\}$ has sum $\frac34 < 1$.
+
+# --- Question 6 (15 points): a distribution function
+
+[cloze] The picture below shows a {*distribution function|probability density|probability mass function} of {*a discrete|a continuous|any} random variable $X$.
+
+```graph
+x -1..5 step 1 "x"
+y 0..1 step 0.1 "F(x)"
+grid
+line (-1,0) (1,0)
+line (1,0.2) (2,0.2)
+line (2,0.7) (4,0.7)
+line (4,1) (5,1)
+line (1,0) (1,0.2) dashed
+line (2,0.2) (2,0.7) dashed
+line (4,0.7) (4,1) dashed
+point (1,0.2)
+point (2,0.7)
+point (4,1)
+```
+@ L02 s39-41
+> The function is a step function with values $0 \le F \le 1$ that never decreases: it is the distribution function $F(x) = P(X \le x)$. It is constant between the jumps, so all probability sits in atoms at the jumps $x = 1, 2, 4$ and $X$ is discrete. A density or a probability mass function would not have a graph that rises to $1$ and stays there.
+
+[number] The random variable $X$ has the distribution function $F$ shown below (dots mark the values of $F$ at the jumps). What is $P(X = 2)$?
+
+```graph
+x -1..5 step 1 "x"
+y 0..1 step 0.1 "F(x)"
+grid
+line (-1,0) (1,0)
+line (1,0.2) (2,0.2)
+line (2,0.7) (4,0.7)
+line (4,1) (5,1)
+line (1,0) (1,0.2) dashed
+line (2,0.2) (2,0.7) dashed
+line (4,0.7) (4,1) dashed
+point (1,0.2)
+point (2,0.7)
+point (4,1)
+```
+@ L02 s39-41
+= 1/2
+= 0.5
+> The probability of an atom is the height of the jump: $P(X = 2) = F(2) - \lim_{x \to 2^-} F(x) = 0.7 - 0.2 = \frac12$.
+
+[number] The random variable $X$ has the distribution function $F$ shown below (dots mark the values of $F$ at the jumps). What is $P(X = 3)$?
+
+```graph
+x -1..5 step 1 "x"
+y 0..1 step 0.1 "F(x)"
+grid
+line (-1,0) (1,0)
+line (1,0.2) (2,0.2)
+line (2,0.7) (4,0.7)
+line (4,1) (5,1)
+line (1,0) (1,0.2) dashed
+line (2,0.2) (2,0.7) dashed
+line (4,0.7) (4,1) dashed
+point (1,0.2)
+point (2,0.7)
+point (4,1)
+```
+@ L02 s39-41
+= 0
+> $F$ is constant on $[2, 4)$, so there is no jump at $3$: $P(X = 3) = F(3) - \lim_{x \to 3^-} F(x) = 0.7 - 0.7 = 0$. The value $F(3) = 0.7$ is the probability $P(X \le 3)$, not $P(X = 3)$.
+
+[number] The random variable $X$ has the distribution function $F$ shown below (dots mark the values of $F$ at the jumps). What is $P(1 \le X < 4)$?
+
+```graph
+x -1..5 step 1 "x"
+y 0..1 step 0.1 "F(x)"
+grid
+line (-1,0) (1,0)
+line (1,0.2) (2,0.2)
+line (2,0.7) (4,0.7)
+line (4,1) (5,1)
+line (1,0) (1,0.2) dashed
+line (2,0.2) (2,0.7) dashed
+line (4,0.7) (4,1) dashed
+point (1,0.2)
+point (2,0.7)
+point (4,1)
+```
+@ L02 s39-41
+= 7/10
+= 0.7
+> The event contains the atoms $1$ and $2$ (and nothing at $3$) and excludes the atom $4$: $P(1 \le X < 4) = P(X = 1) + P(X = 2) = 0.2 + 0.5 = 0.7$. Equivalently $\lim_{x \to 4^-} F(x) - \lim_{x \to 1^-} F(x) = 0.7 - 0 = 0.7$; using $F(4) - F(1) = 0.8$ would be wrong, since $F(4) = P(X \le 4)$ includes the atom $4$ and $F(1)$ includes the atom $1$.
+
+[cloze] The distribution function $F$ from the graph below is {*constant|strictly increasing|decreasing|undefined} on the interval $[2, 4)$, which means that $X$ has {*no atom inside the open interval $(2, 4)$|an atom at every point of $(2, 4)$|a positive density on $(2, 4)$}. At every jump the function is {*right-continuous|left-continuous|continuous}, because $F(x) = P(X \le x)$ already {*includes|excludes} the atom at $x$. The size of the jump at $x$ equals {*$P(X = x)$|$P(X \le x)$|$P(X < x)$}.
+
+```graph
+x -1..5 step 1 "x"
+y 0..1 step 0.1 "F(x)"
+grid
+line (-1,0) (1,0)
+line (1,0.2) (2,0.2)
+line (2,0.7) (4,0.7)
+line (4,1) (5,1)
+line (1,0) (1,0.2) dashed
+line (2,0.2) (2,0.7) dashed
+line (4,0.7) (4,1) dashed
+point (1,0.2)
+point (2,0.7)
+point (4,1)
+```
+@ L02 s40-41
+> On $[2, 4)$ the graph is horizontal at height $0.7$, so $P(a < X \le b) = F(b) - F(a) = 0$ for $2 \le a < b < 4$ and no probability sits strictly inside the interval. The dot marks the value at the jump: $F(2) = 0.7$, the upper end of the jump, which is right-continuity (F4).
+
+# --- Question 7 (20 points): a Markov chain
+
+[multi] A Markov chain on the states $1, \dots, 6$ has the transition matrix below. Which states are transient?
+
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
+
+@ L07 s13-14
+* State 1
+  > Transient. From 1 the chain can move to 4, and from the bottom component $\{4, 5, 6\}$ there is no way back, so with positive probability it never returns to 1.
+* State 2
+  > Transient. It reaches 5 in one step, and nothing in $\{4, 5, 6\}$ leads back to 2.
+* State 3
+  > Transient. It reaches 6 in one step and cannot be reached from there.
+- State 4
+  > Recurrent. $\{4, 5, 6\}$ is closed (rows 4, 5, 6 have no mass on states 1–3) and strongly connected ($4 \to 5 \to 6 \to 4$), so it is a bottom SCC.
+- State 5
+  > Recurrent, as a member of the bottom component $\{4, 5, 6\}$.
+- State 6
+  > Recurrent, as a member of the bottom component $\{4, 5, 6\}$.
+> In a finite chain a state is recurrent if and only if it lies in a bottom strongly connected component. Here $\{1, 2, 3\}$ is a transient part that leads into the bottom SCC $\{4, 5, 6\}$.
+
+[multi] The same chain with the transition matrix below. Which states are recurrent?
+
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
+
+@ L07 s13-14
+- State 1
+  > Transient. A positive self-loop probability $p_{1{,}1} = \frac14$ does not make a state recurrent; what matters is that it can leave to the bottom SCC for good.
+- State 2
+  > Transient, it can leave the set $\{1, 2, 3\}$ through state 5.
+- State 3
+  > Transient, it can leave the set $\{1, 2, 3\}$ through state 6.
+* State 4
+  > Recurrent, in the bottom SCC $\{4, 5, 6\}$.
+* State 5
+  > Recurrent, in the bottom SCC $\{4, 5, 6\}$.
+* State 6
+  > Recurrent, in the bottom SCC $\{4, 5, 6\}$.
+> In a finite chain recurrent states are exactly those in bottom SCCs.
+
+[multi] The same chain with the transition matrix below. Which states are absorbing?
+
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
+
+@ L07 s10
+@ L07 s13-14
+- State 1
+  > Not absorbing: $p_{1{,}1} = \frac14 \ne 1$.
+- State 2
+  > Not absorbing: $p_{2{,}2} = 0$.
+- State 3
+  > Not absorbing: $p_{3{,}3} = 0$.
+- State 4
+  > Not absorbing: $p_{4{,}4} = 0$. Being recurrent is not the same as being absorbing.
+- State 5
+  > Not absorbing: $p_{5{,}5} = 0$.
+- State 6
+  > Not absorbing: $p_{6{,}6} = \frac13 \ne 1$, although it has a self-loop.
+* None of the states
+  > Right. A state is absorbing iff $p_{i{,}i} = 1$ and no diagonal entry of $P$ equals $1$. The bottom SCC $\{4, 5, 6\}$ has three states, so it is not a single absorbing state.
+> Absorbing states are the one-state bottom components; this chain has a bottom component with three states and none with one.
+
+[recall] The chain has the transition matrix below. Write down the equations for the mean hitting times $k_i$ of state $4$ (the mean number of steps needed to reach state $4$ from state $i$) and solve them.
+
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
+
+@ L06 s23-27
+- Boundary condition: $k_4 = 0$ for the target state
+- Equation for $k_1$: one step plus the weighted mean over the successors, without the term of state 4 (value 0)
+- Equations for $k_2$ and $k_3$ in the same form
+- Equations for $k_5$ and $k_6$ (they stay inside the bottom SCC)
+- Solution of the linear system, minimal non-negative solution and finite
+> Let $A = \{4\}$ and $k_i$ the mean hitting time of $A$. Then $k_4 = 0$ and for $i \ne 4$: $k_i = 1 + \sum_{j \notin A} p_{i{,}j} k_j$.
+> $k_1 = 1 + \frac14 k_1 + \frac12 k_2$
+> $k_2 = 1 + \frac13 k_1 + \frac13 k_3 + \frac13 k_5$
+> $k_3 = 1 + \frac12 k_2 + \frac12 k_6$
+> $k_5 = 1 + \frac34 k_6$
+> $k_6 = 1 + \frac13 k_5 + \frac13 k_6$
+> The mean hitting times are the minimal non-negative solution of this system; here it is the unique finite one, since $4$ is reachable from every state. From the last two: $\frac23 k_6 = 1 + \frac13 k_5$ gives $k_6 = \frac32 + \frac12 k_5$, so $k_5 = 1 + \frac98 + \frac38 k_5$, $k_5 = \frac{17}{5}$, $k_6 = \frac{16}{5}$. Then $k_1 = \frac43 + \frac23 k_2$ and $k_3 = 1 + \frac12 k_2 + \frac85$; substituting into the second equation gives $k_2 = \frac{62}{11}$, $k_1 = \frac{56}{11}$, $k_3 = \frac{298}{55}$.
+
+[number] The same chain as above (transition matrix below). What is the mean hitting time of state $4$ when starting in state $1$?
+
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
+
+@ L06 s27
+= 56/11
+> Solve $k_i = 1 + \sum_{j \ne 4} p_{i{,}j} k_j$ with $k_4 = 0$. The bottom part: $k_5 = 1 + \frac34 k_6$, $k_6 = 1 + \frac13 k_5 + \frac13 k_6$, so $k_5 = \frac{17}{5}$, $k_6 = \frac{16}{5}$. Then $k_1 = \frac43 + \frac23 k_2$, $k_3 = \frac{13}{5} + \frac12 k_2$ and $k_2 = 1 + \frac13 k_1 + \frac13 k_3 + \frac13 k_5$ give $k_2 = \frac{62}{11}$ and $k_1 = \frac43 + \frac23 \cdot \frac{62}{11} = \frac{56}{11}$.
+
+[number] The same chain (matrix below). What is the probability that the chain started in state $1$ is in state $3$ after exactly two steps?
+
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
+
+@ L06 s18-20
+= 1/6
+> $p^{(2)}_{1{,}3} = \sum_j p_{1{,}j} p_{j{,}3}$. Only $j = 2$ contributes, since $p_{1{,}2} = \frac12$, $p_{2{,}3} = \frac13$, and $p_{1{,}1}p_{1{,}3} = p_{1{,}4}p_{4{,}3} = 0$. So $p^{(2)}_{1{,}3} = \frac12 \cdot \frac13 = \frac16$.
+
+[number] The same chain (matrix below). What is the probability that the chain started in state $5$ is in state $6$ after exactly two steps?
+
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
+
+@ L06 s18-20
+= 3/8
+> $p^{(2)}_{5{,}6} = \sum_j p_{5{,}j} p_{j{,}6}$. From 5 the chain goes to 4 (probability $\frac14$) or to 6 (probability $\frac34$): $\frac14 \cdot p_{4{,}6} + \frac34 \cdot p_{6{,}6} = \frac14 \cdot \frac12 + \frac34 \cdot \frac13 = \frac18 + \frac14 = \frac38$.
+
+# --- Question 8 (15 points): a joint distribution
+
+[number] The random variables $X$ and $Y$ have the joint distribution below. What is $P(X = 2 \mid Y = 1)$?
+
+| | $Y = 0$ | $Y = 1$ |
+|---|---|---|
+| $X = 1$ | $\frac{1}{6}$ | $\frac{1}{3}$ |
+| $X = 2$ | $\frac{1}{12}$ | $\frac{1}{6}$ |
+| $X = 4$ | $\frac{1}{12}$ | $\frac{1}{6}$ |
+
+@ L02 s69-72
+@ L03 s40
+= 1/4
+= 0.25
+> The marginals are $P(Y = 1) = \frac13 + \frac16 + \frac16 = \frac23$ and $P(X = 2) = \frac1{12} + \frac16 = \frac14$. Then $P(X = 2 \mid Y = 1) = \dfrac{1/6}{2/3} = \dfrac14$, which equals $P(X = 2)$: the table is the product of its marginals ($\frac12, \frac14, \frac14$ for $X$ and $\frac13, \frac23$ for $Y$), so $X$ and $Y$ are independent and conditioning on $Y$ changes nothing.
+
+[number] The joint distribution of $(X, Y)$ is below. What is $\mathrm{Var}(X)$?
+
+| | $Y = 0$ | $Y = 1$ |
+|---|---|---|
+| $X = 1$ | $\frac{1}{6}$ | $\frac{1}{3}$ |
+| $X = 2$ | $\frac{1}{12}$ | $\frac{1}{6}$ |
+| $X = 4$ | $\frac{1}{12}$ | $\frac{1}{6}$ |
+
+@ L04 s7-8
+= 3/2
+= 1.5
+> Marginal of $X$: $P(X = 1) = \frac12$, $P(X = 2) = P(X = 4) = \frac14$. $E(X) = \frac12 + \frac12 + 1 = 2$, $E(X^2) = \frac12 + 1 + 4 = \frac{11}{2}$, so $\mathrm{Var}(X) = E(X^2) - E(X)^2 = \frac{11}{2} - 4 = \frac32$.
+
+[number] The joint distribution of $(X, Y)$ is below. What is the joint entropy $H(X, Y)$?
+
+| | $Y = 0$ | $Y = 1$ |
+|---|---|---|
+| $X = 1$ | $\frac{1}{6}$ | $\frac{1}{3}$ |
+| $X = 2$ | $\frac{1}{12}$ | $\frac{1}{6}$ |
+| $X = 4$ | $\frac{1}{12}$ | $\frac{1}{6}$ |
+
+@ L09 s16
+@ L09 s19
+= 5/6 + log(3)
+> Every cell equals $P(X = x)P(Y = y)$, so $X$ and $Y$ are independent and $H(X, Y) = H(X) + H(Y)$. $H(X) = \frac12 \cdot 1 + 2 \cdot \frac14 \cdot 2 = \frac32$ and $H(Y) = \frac13 \log 3 + \frac23 \log\frac32 = \log 3 - \frac23$. Hence $H(X, Y) = \frac32 + \log 3 - \frac23 = \frac56 + \log 3 \approx 2.415$. (Direct sum over the six cells gives the same value.)
+
+[number] The joint distribution of $(X, Y)$ is below. What is the conditional entropy $H(X \mid Y)$?
+
+| | $Y = 0$ | $Y = 1$ |
+|---|---|---|
+| $X = 1$ | $\frac{1}{6}$ | $\frac{1}{3}$ |
+| $X = 2$ | $\frac{1}{12}$ | $\frac{1}{6}$ |
+| $X = 4$ | $\frac{1}{12}$ | $\frac{1}{6}$ |
+
+@ L09 s17-19
+= 3/2
+= 1.5
+> For independent variables $P(X = x \mid Y = y) = P(X = x)$, so $H(X \mid Y = y) = H(X) = \frac32$ for both $y$, and the weighted average $H(X \mid Y) = H(X) = \frac32$. The chain rule gives the same: $H(X \mid Y) = H(X, Y) - H(Y) = \frac56 + \log 3 - (\log 3 - \frac23) = \frac32$.
+
+[number] The joint distribution of $(X, Y)$ is below. What is the mutual information $I(X; Y)$?
+
+| | $Y = 0$ | $Y = 1$ |
+|---|---|---|
+| $X = 1$ | $\frac{1}{6}$ | $\frac{1}{3}$ |
+| $X = 2$ | $\frac{1}{12}$ | $\frac{1}{6}$ |
+| $X = 4$ | $\frac{1}{12}$ | $\frac{1}{6}$ |
+
+@ L09 s28-30
+= 0
+> $I(X; Y) = H(X) - H(X \mid Y) = \frac32 - \frac32 = 0$. It is also $D(p_{X{,}Y} \,\|\, p_X p_Y)$, and the joint distribution equals the product of the marginals, so the relative entropy is $0$: the variables are independent.
+
+# --- Question 9 (20 points): conditional probability with a repeated test
+
+[recall] A pump in a plant is faulty with probability $\frac{1}{50}$. A vibration sensor raises an alarm for a faulty pump with probability $\frac{9}{10}$ and for a healthy pump with probability $\frac{3}{20}$. A pump is checked twice, and the two readings are independent given the state of the pump (faulty or healthy). Both readings raise an alarm. Solve formally: what is the probability that the pump is faulty?
+@ L01 s62-66
+@ L01 s39
+@ L01 s58
+@ L02 s28
+- Sample space (the state of the pump and the two readings) and its probability function
+- Events as subsets: $F$ (faulty), $A_1$, $A_2$ (alarm at the first and the second reading)
+- The question as a mathematical expression: $P(F \mid A_1 \cap A_2)$
+- Computation by Bayes' rule and total probability, using the independence of readings given the state
+> Sample space: $\Omega = \{F, H\} \times \{0, 1\}^2$, an outcome $(s, r_1, r_2)$ being the state of the pump and the two readings (1 = alarm). The probability function is given by $P(s, r_1, r_2) = P(s)\,P(r_1 \mid s)\,P(r_2 \mid s)$ with $P(F) = \frac1{50}$, $P(H) = \frac{49}{50}$, $P(r = 1 \mid F) = \frac9{10}$, $P(r = 1 \mid H) = \frac3{20}$, which expresses the conditional independence of the readings given the state.
+> Events: $F = \{F\} \times \{0, 1\}^2$, $A_1 = \{(s, 1, r_2)\}$, $A_2 = \{(s, r_1, 1)\}$, so we need $P(F \mid A_1 \cap A_2)$.
+> Bayes: $P(F \mid A_1 \cap A_2) = \dfrac{P(A_1 \cap A_2 \mid F) P(F)}{P(A_1 \cap A_2 \mid F) P(F) + P(A_1 \cap A_2 \mid H) P(H)}$ with $P(A_1 \cap A_2 \mid F) = \left(\frac9{10}\right)^2 = \frac{81}{100}$ and $P(A_1 \cap A_2 \mid H) = \left(\frac3{20}\right)^2 = \frac{9}{400}$.
+> The numerator is $\frac{81}{100} \cdot \frac1{50} = \frac{81}{5000}$ and the denominator $\frac{81}{5000} + \frac{9}{400} \cdot \frac{49}{50} = \frac{81}{5000} + \frac{441}{20000} = \frac{765}{20000} = \frac{153}{4000}$. Hence $P(F \mid A_1 \cap A_2) = \frac{81/5000}{153/4000} = \frac{36}{85} \approx 0.424$.
+
+[number] In the pump problem (faulty with probability $\frac{1}{50}$; alarm for a faulty pump with probability $\frac9{10}$ and for a healthy one with probability $\frac3{20}$; two readings independent given the state), what is the probability that both readings raise an alarm?
+@ L01 s58-66
+@ L02 s28
+= 153/4000
+= 0.03825
+> By the law of total probability, $P(A_1 \cap A_2) = P(F)\left(\frac9{10}\right)^2 + P(H)\left(\frac3{20}\right)^2 = \frac1{50} \cdot \frac{81}{100} + \frac{49}{50} \cdot \frac{9}{400} = \frac{153}{4000}$. The squaring is allowed only given the state of the pump.
+
+[number] In the pump problem (faulty with probability $\frac{1}{50}$; alarm for a faulty pump with probability $\frac9{10}$ and for a healthy one with probability $\frac3{20}$; two readings independent given the state), what is the probability that the pump is faulty, given that both readings raise an alarm?
+@ L01 s62-66
+= 36/85
+> Bayes' rule: $P(F \mid A_1 \cap A_2) = \dfrac{\frac1{50} \cdot \frac{81}{100}}{\frac{153}{4000}} = \dfrac{81/5000}{153/4000} = \dfrac{36}{85} \approx 0.424$. For comparison, a single alarm gives only $\frac{0.018}{0.165} = \frac{6}{55} \approx 0.109$, so the second alarm matters a lot.
+
+[number] In the pump problem (faulty with probability $\frac{1}{50}$; alarm for a faulty pump with probability $\frac9{10}$ and for a healthy one with probability $\frac3{20}$; two readings independent given the state), what is the probability that the second reading raises an alarm, given that the first one did?
+@ L01 s51
+@ L01 s58
+@ L01 s62-66
+= 51/220
+> $P(A_1) = \frac1{50} \cdot \frac9{10} + \frac{49}{50} \cdot \frac3{20} = \frac{33}{200}$ and $P(A_1 \cap A_2) = \frac{153}{4000}$, so $P(A_2 \mid A_1) = \frac{153/4000}{33/200} = \frac{51}{220} \approx 0.232$. This is larger than $P(A_2) = \frac{33}{200} = 0.165$: the readings are independent given the state but not independent unconditionally, because the first alarm is evidence that the pump is faulty.
+
+# --- Question 10 (20 points): geometric waiting times and linearity
+
+[recall] A drone tries to connect to two independent base stations $A$ and $B$. In every second, station $A$ answers with probability $\frac15$ and station $B$ with probability $\frac13$, independently of each other and of the past seconds. Let $T_A$ and $T_B$ be the numbers of the seconds in which $A$ and $B$ answer for the first time. (a) Find $E(\min(T_A, T_B))$ and $E(\max(T_A, T_B))$. (b) Find $\mathrm{Var}(T_A + T_B)$ and use Chebyshev's inequality to bound $P(|T_A + T_B - 8| \ge 10)$.
+@ L03 s20-21
+@ L03 s29-31
+@ L04 s12
+@ L04 s36
+- $T_A$ and $T_B$ are independent geometric random variables with $p = \frac15$ and $p = \frac13$, so $E(T_A) = 5$, $E(T_B) = 3$
+- $\min(T_A, T_B)$ is the first second with an answer from either station: geometric with $p = 1 - \frac45 \cdot \frac23 = \frac7{15}$
+- $\max = T_A + T_B - \min$, then linearity of expectation
+- Variance of the independent sum: $\frac{1-p}{p^2}$ for each part, added
+- Chebyshev: bound $\mathrm{Var}/t^2$ with $E(T_A + T_B) = 8$ and $t = 10$
+> $T_A \sim \mathrm{Geom}(\frac15)$ and $T_B \sim \mathrm{Geom}(\frac13)$ are independent, with $E(T_A) = 5$, $E(T_B) = 3$.
+> (a) $\min(T_A, T_B) > n$ iff both stations are silent for $n$ seconds, which has probability $\left(\frac45 \cdot \frac23\right)^n = \left(\frac8{15}\right)^n$. So $\min$ is geometric with $p = 1 - \frac8{15} = \frac7{15}$ and $E(\min) = \frac{15}{7}$. Since $\min + \max = T_A + T_B$, linearity gives $E(\max) = 5 + 3 - \frac{15}7 = \frac{41}{7}$.
+> (b) $\mathrm{Var}(T_A) = \frac{1 - 1/5}{(1/5)^2} = 20$ and $\mathrm{Var}(T_B) = \frac{1 - 1/3}{(1/3)^2} = 6$; by independence $\mathrm{Var}(T_A + T_B) = 26$. Chebyshev with $E(T_A + T_B) = 8$ and $t = 10$: $P(|T_A + T_B - 8| \ge 10) \le \frac{26}{100} = \frac{13}{50}$.
+
+[number] In the base-station problem ($T_A$ and $T_B$ independent geometric with success probabilities $\frac15$ and $\frac13$), what is the expected time until the first answer from either station, $E(\min(T_A, T_B))$?
+@ L03 s20-21
+= 15/7
+> Both stations are silent in a second with probability $\frac45 \cdot \frac23 = \frac8{15}$, so at least one answers with probability $\frac7{15}$ per second, independently across seconds. The waiting time is geometric with $p = \frac7{15}$ and its mean is $\frac{1}{p} = \frac{15}{7}$.
+
+[number] In the base-station problem ($T_A$ and $T_B$ independent geometric with success probabilities $\frac15$ and $\frac13$), what is the expected time until both stations have answered at least once, $E(\max(T_A, T_B))$?
+@ L03 s29-31
+= 41/7
+> Because $\max(T_A, T_B) + \min(T_A, T_B) = T_A + T_B$, linearity of expectation gives $E(\max) = E(T_A) + E(T_B) - E(\min) = 5 + 3 - \frac{15}{7} = \frac{41}{7} \approx 5.857$. Taking the maximum of the two means (5) would be wrong.
+
+[number] In the base-station problem ($T_A$ and $T_B$ independent geometric with success probabilities $\frac15$ and $\frac13$), what is $\mathrm{Var}(T_A + T_B)$?
+@ L04 s12
+@ L04 s21
+= 26
+> $\mathrm{Var}$ of a geometric variable is $\frac{1-p}{p^2}$: $\mathrm{Var}(T_A) = \frac{4/5}{1/25} = 20$ and $\mathrm{Var}(T_B) = \frac{2/3}{1/9} = 6$. Independence makes variances add: $20 + 6 = 26$.
+
+[number] In the base-station problem, what upper bound does Chebyshev's inequality give for $P(|T_A + T_B - 8| \ge 10)$, using $\mathrm{Var}(T_A + T_B) = 26$?
+@ L04 s36
+= 13/50
+= 0.26
+> $E(T_A + T_B) = 5 + 3 = 8$, so $P(|T_A + T_B - E(T_A + T_B)| \ge 10) \le \dfrac{\mathrm{Var}(T_A + T_B)}{10^2} = \dfrac{26}{100} = \dfrac{13}{50}$.
