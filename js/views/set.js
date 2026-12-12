@@ -121,17 +121,31 @@ function schedule(set, attempts, summary) {
 
 const examText = (left) => (left > 0 ? t('sched.daysLeft', { n: left }) : left === 0 ? t('sched.examToday') : t('sched.examPassed'));
 
+// The page layout has one time limit for the whole test and always shows answers at the end,
+// so it hides the per-question time and the feedback choice (disabled fields are not submitted).
+function syncLayout(form) {
+  const all = form.elements.layout.value === 'all';
+  for (const [name, hide] of [['time', all], ['feedback', all], ['testTime', !all]]) {
+    form.elements[name].disabled = hide;
+    form.elements[name].closest('.field').hidden = hide;
+  }
+  form.querySelector('.layout-hint').hidden = !all;
+}
+
 // summary: for the saved topics (picks the default pool); whole: for the whole set (enables pools,
 // since the topics can still change in the form).
 function optionsForm(set, attempts, summary, whole) {
   const { saved, chosen, style } = savedOptions(set);
   const cfg = { ...DEFAULTS, ...set.options, ...saved, style, pool: summary.due ? 'due' : 'all' };
   const hasMistakes = mistakes(set, attempts).length > 0;
-  return h(
+  const form = h(
     'form',
     {
       class: 'card stack',
-      onChange: (event) => event.currentTarget.querySelector('[name=pool]').setCustomValidity(''),
+      onChange: (event) => {
+        event.currentTarget.querySelector('[name=pool]').setCustomValidity('');
+        syncLayout(event.currentTarget);
+      },
       onSubmit: (event) => {
         event.preventDefault();
         const options = readOptions(event.target);
@@ -166,7 +180,15 @@ function optionsForm(set, attempts, summary, whole) {
         ]),
       ),
       field(t('setup.count'), number('count', Math.min(cfg.count, set.questions.length) || '', { max: set.questions.length, placeholder: t('setup.countAll') })),
+      field(
+        t('setup.layout'),
+        select('layout', cfg.layout, [
+          ['one', t('setup.layoutOne')],
+          ['all', t('setup.layoutAll')],
+        ]),
+      ),
       field(t('setup.time'), number('time', cfg.time || '', { placeholder: t('setup.timeOff') })),
+      field(t('setup.testTime'), number('testTime', cfg.testTime || '', { placeholder: t('setup.timeOff') })),
       field(
         t('setup.feedback'),
         select('feedback', cfg.feedback, [
@@ -175,6 +197,7 @@ function optionsForm(set, attempts, summary, whole) {
         ]),
       ),
     ),
+    h('p', { class: 'muted layout-hint' }, t('setup.layoutHint')),
     h(
       'div',
       { class: 'checks' },
@@ -200,6 +223,8 @@ function optionsForm(set, attempts, summary, whole) {
     h('p', { class: 'muted' }, t('setup.modeHint')),
     h('button', { class: 'button primary', type: 'submit' }, t('setup.start')),
   );
+  syncLayout(form);
+  return form;
 }
 
 function history(set, attempts) {

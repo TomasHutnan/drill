@@ -226,12 +226,16 @@ Before the first question a file may also have `title:` and `tags:` (comma-separ
 | `time` | seconds per question, `0` for no limit |
 | `count` | number of questions, `0` for all |
 | `feedback` | `end` or `immediate` |
+| `layout` | `one` (a question at a time) or `all` (the whole test on one page, like a paper exam) |
+| `testTime` | minutes for the whole test with `layout: all`, `0` for no limit |
 | `shuffleQuestions`, `shuffleAnswers` | `yes` or `no` |
 | `mode` | `question` (all or nothing) or `answer` (per answer) |
 | `points` | points for a correct question or answer |
 | `penalty` | points lost for a wrong question or answer |
 | `floor` | `yes` to stop a question scoring below zero |
 | `decimal` | `dot` or `comma`: how graph ticks and coordinates are written (`1.5` or `1,5`) |
+
+With `layout: all` every question is on one page: a strip at the top shows which are answered and flagged and jumps to them, answers are shown only after submitting (so `feedback` and `time` do not apply), and `[recall]` questions then show their model answers to tick the key points before the results.
 
 With `mode: answer`, an incomplete question counts as partly correct when at least one answer is right and its sum before `floor` is not negative. Otherwise it counts as wrong.
 

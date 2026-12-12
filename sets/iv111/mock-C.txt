@@ -1,6 +1,8 @@
 title: IV111 – mock test C
 tags: Mock test
 feedback: end
+layout: all
+testTime: 100
 shuffleQuestions: no
 shuffleAnswers: yes
 

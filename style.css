@@ -259,6 +259,51 @@ input[type='checkbox'], input[type='radio'] { width: 1.15rem; height: 1.15rem; f
 .quiz-footer { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .paused { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding-block: 3rem; }
 
+/* All on one page: the header and the question strip stay on top while scrolling. Answered
+   questions are filled squares, unanswered ones outlined, flagged ones carry ⚑ (shape, not colour). */
+.page-top {
+  position: sticky;
+  top: var(--nav-h, 0);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-inline: -0.5rem;
+  padding: 0.6rem 0.5rem;
+  background: var(--desk);
+  border-bottom: 1px solid var(--edge);
+}
+.question-strip { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.strip-item {
+  min-width: 2rem;
+  padding: 0.2rem 0.35rem;
+  font: 600 0.8rem/1.2 var(--mono);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px dashed var(--edge);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.strip-item.answered { background: var(--accent); border: 1px solid var(--accent); color: var(--on-accent); }
+.strip-item.flagged { box-shadow: 0 0 0 1px var(--desk), 0 0 0 3px var(--warn); }
+.strip-item span { margin-left: 0.15rem; }
+.strip-item:hover { border-color: var(--accent); }
+/* On a phone the strip is one row that scrolls sideways, so it covers less of the screen. */
+@media (max-width: 600px) {
+  .question-strip { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.2rem; }
+  .strip-item { flex: none; }
+}
+.flag {
+  padding: 0.1rem 0.5rem;
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.flag.on { color: var(--warn); border-color: var(--warn); }
+
 .question { border-top: 4px solid var(--head); }
 .question h2 { font-size: 1.4rem; font-weight: 600; }
 .question-text { display: flex; flex-direction: column; gap: 0.75rem; }

@@ -26,7 +26,9 @@ const OPTIONS = {
   time: 'number',
   points: 'number',
   penalty: 'number',
+  testTime: 'number',
   feedback: ['end', 'immediate'],
+  layout: ['one', 'all'],
   mode: ['question', 'answer'],
   decimal: ['dot', 'comma'],
 };
