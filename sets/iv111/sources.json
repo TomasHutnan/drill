@@ -1,0 +1,46 @@
+{
+  "L01": {
+    "title": "Lecture 1 – Introduction and basic definitions",
+    "kind": "lecture"
+  },
+  "L02": {
+    "title": "Lecture 2 – Random variables",
+    "kind": "lecture"
+  },
+  "L03": {
+    "title": "Lecture 3 – Expectation and Markov inequality",
+    "kind": "lecture"
+  },
+  "L04": {
+    "title": "Lecture 4 – Variance and Chebyshev inequality",
+    "kind": "lecture"
+  },
+  "L05": {
+    "title": "Lecture 5 – Chernoff bounds and laws of large numbers",
+    "kind": "lecture"
+  },
+  "L06": {
+    "title": "Lecture 6 – Stochastic processes and Markov chains",
+    "kind": "lecture"
+  },
+  "L07": {
+    "title": "Lecture 7 – Long-run analysis of discrete-time Markov chains",
+    "kind": "lecture"
+  },
+  "L08": {
+    "title": "Lecture 8 – Markov chain Monte Carlo, rewards and Markov decision processes",
+    "kind": "lecture"
+  },
+  "L09": {
+    "title": "Lecture 9 – Information theory",
+    "kind": "lecture"
+  },
+  "L10": {
+    "title": "Lecture 10 – Codes for data compression",
+    "kind": "lecture"
+  },
+  "L12": {
+    "title": "Lecture 12 – Channel capacity",
+    "kind": "lecture"
+  }
+}

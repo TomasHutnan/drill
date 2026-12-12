@@ -26,7 +26,7 @@ decimal: comma
 [single] Studentka se rozhoduje, zda stráví příští rok na jednoletém kurzu. Školné je 30 000 Kč, učebnice 5 000 Kč. Bydlení a stravu by platila ve stejné výši (60 000 Kč za rok) i bez kurzu. Pokud by kurz nestudovala, pracovala by za čistou mzdu 240 000 Kč za rok. Jaké jsou náklady příležitosti studia kurzu?
 @ B01 p33
 * 275 000 Kč
-  > Správně, 30 000 + 5 000 + 240 000. Školné, učebnice a ušlá mzda jsou cena kurzu; bydlení a strava by byly stejné i bez něj.
+  > Správně, $30\,000 + 5\,000 + 240\,000$. Školné, učebnice a ušlá mzda jsou cena kurzu; bydlení a strava by byly stejné i bez něj.
 - 335 000 Kč
   > Špatně, chybně se přičetlo i bydlení a strava (60 000 Kč), které by studentka platila v každém případě.
 - 35 000 Kč
@@ -41,7 +41,7 @@ decimal: comma
 [single] Autobus odjíždí na linku se 40 místy. Celý jízdní provoz (palivo, řidič) stojí 2 400 Kč bez ohledu na počet cestujících, takže průměrné náklady jsou při plném autobusu 60 Kč na místo. Před odjezdem zůstalo 5 míst volných. Dodatečný cestující by dopravce stál jen 8 Kč (drobné občerstvení) a nabízí za jízdenku 35 Kč. O kolik se změní zisk dopravce, když mu jízdenku prodá?
 @ B01 p34
 - Zisk klesne o 25 Kč.
-  > Špatně, 35 − 60 = −25 porovnává cenu s průměrnými náklady; rozhodují však mezní náklady.
+  > Špatně, $35 - 60 = -25$ porovnává cenu s průměrnými náklady; rozhodují však mezní náklady.
 - Zisk vzroste o 35 Kč.
   > Špatně, to je celá tržba; nezapočetly se dodatečné náklady 8 Kč na cestujícího.
 - Zisk vzroste o 8 Kč.

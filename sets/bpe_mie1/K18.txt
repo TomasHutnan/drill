@@ -32,13 +32,13 @@ decimal: comma
 Jaký je mezní produkt práce čtvrtého pracovníka?
 @ B18 p385-386
 * 6 kusů
-  > Správně, MPL = ΔQ / ΔL = 36 − 30 = 6 kusů.
+  > Správně, $MP_L = \Delta Q / \Delta L = 36 - 30 = 6$ kusů.
 - 9 kusů
-  > Špatně, 36 / 4 = 9 je průměrný produkt na pracovníka, ne mezní produkt.
+  > Špatně, $36 / 4 = 9$ je průměrný produkt na pracovníka, ne mezní produkt.
 - 36 kusů
   > Špatně, to je celkový výstup se čtyřmi pracovníky.
 - 8 kusů
-  > Špatně, 30 − 22 = 8 je mezní produkt třetího pracovníka, ne čtvrtého.
+  > Špatně, $30 - 22 = 8$ je mezní produkt třetího pracovníka, ne čtvrtého.
 
 [single] Truhlářská dílna prodává stoly za 40 Kč za kus (stejně bez ohledu na množství). Tabulka ukazuje týdenní výstup (stolů) podle počtu zaměstnanců.
 
@@ -49,13 +49,13 @@ Jaký je mezní produkt práce čtvrtého pracovníka?
 Jaká je hodnota mezního produktu práce třetího zaměstnance?
 @ B18 p385-387
 - 1 440 Kč
-  > Špatně, 36 · 40 = 1 440 Kč je hodnota celého výstupu při třech zaměstnancích, ne hodnota mezního produktu.
+  > Špatně, $36 \cdot 40 = 1\,440$ Kč je hodnota celého výstupu při třech zaměstnancích, ne hodnota mezního produktu.
 - 9 Kč
-  > Špatně, 9 je mezní produkt (36 − 27) v kusech; hodnotu získáme až vynásobením cenou.
+  > Špatně, 9 je mezní produkt ($36 - 27$) v kusech; hodnotu získáme až vynásobením cenou.
 * 360 Kč
-  > Správně, MPL = 36 − 27 = 9 kusů, VMPL = P · MPL = 40 · 9 = 360 Kč.
+  > Správně, $MP_L = 36 - 27 = 9$ kusů, $VMP_L = P \cdot MP_L = 40 \cdot 9 = 360$ Kč.
 - 480 Kč
-  > Špatně, 12 · 40 = 480 Kč je hodnota mezního produktu druhého zaměstnance (27 − 15 = 12).
+  > Špatně, $12 \cdot 40 = 480$ Kč je hodnota mezního produktu druhého zaměstnance ($27 - 15 = 12$).
 
 [single] Konkurenční firma prodává svůj výrobek za 30 Kč za kus a platí mzdu 200 Kč za den. Tabulka ukazuje denní výstup podle počtu pracovníků.
 
@@ -66,41 +66,43 @@ Jaká je hodnota mezního produktu práce třetího zaměstnance?
 Kolik pracovníků firma maximalizující zisk najme?
 @ B18 p387-388
 - 3
-  > Špatně, čtvrtý pracovník ještě zvyšuje zisk: MPL = 7, VMPL = 7 · 30 = 210 Kč > 200 Kč. Zastavit dříve znamená přijít o zisk.
+  > Špatně, čtvrtý pracovník ještě zvyšuje zisk: $MP_L = 7$, $VMP_L = 7 \cdot 30 = 210$ Kč $> 200$ Kč. Zastavit dříve znamená přijít o zisk.
 * 4
   > Správně, VMPL jednotlivých pracovníků je 300, 270, 240, 210, 180 a 150 Kč. Čtvrtý (210 Kč) ještě převyšuje mzdu 200 Kč, pátý (180 Kč) už ne.
 - 5
-  > Špatně, pátý pracovník přidá hodnotu 6 · 30 = 180 Kč, ale stojí 200 Kč, takže zisk by snížil o 20 Kč.
+  > Špatně, pátý pracovník přidá hodnotu $6 \cdot 30 = 180$ Kč, ale stojí 200 Kč, takže zisk by snížil o 20 Kč.
 - 6
   > Špatně, celkový výstup sice stále roste, ale šestý pracovník přidá jen 150 Kč a stojí 200 Kč.
 
 [single] Konkurenční firma platí mzdu 480 Kč za den. Poslední najatý pracovník vyrobí za den o 12 kusů víc. Mzda i cena výstupu jsou pro firmu dány. Jaké jsou mezní náklady výroby jednoho kusu při tomto pracovníku?
 @ B18 p387
 * 40 Kč
-  > Správně, MC = W / MPL = 480 / 12 = 40 Kč na kus.
+  > Správně, $MC = W / MP_L = 480 / 12 = 40$ Kč na kus.
 - 5 760 Kč
-  > Špatně, 480 · 12 = 5 760 je součin mzdy a mezního produktu; správný vztah je podíl.
+  > Špatně, $480 \cdot 12 = 5\,760$ je součin mzdy a mezního produktu; správný vztah je podíl.
 - 468 Kč
   > Špatně, mzdu a mezní produkt nelze odečítat; mezní náklady jsou náklad na kus, tedy podíl.
 - 0,025 Kč
-  > Špatně, 12 / 480 = 0,025 je převrácený podíl (MPL / W), ne mezní náklad.
+  > Špatně, $12 / 480 = 0{,}025$ je převrácený podíl ($MP_L / W$), ne mezní náklad.
 
-[single] Rozhodování firmy o počtu pracovníků a o objemu výstupu spolu souvisí. Konkurenční firma najímá pracovníky, dokud P · MPL = W, a vyrábí výstup, kdy P = MC. Proč jsou obě pravidla totéž?
+[single] Rozhodování firmy o počtu pracovníků a o objemu výstupu spolu souvisí. Konkurenční firma najímá pracovníky, dokud $P \cdot MP_L = W$, a vyrábí výstup, kdy $P = MC$. Proč jsou obě pravidla totéž?
+# id: 12dbnik
 @ B18 p387
 - Protože mezní produkt práce je vždy roven mezním nákladům.
   > Špatně, MPL se měří v kusech výstupu, MC v penězích na kus; nejde o stejnou veličinu.
-* Protože MC = W / MPL, takže podmínka P · MPL = W je po úpravě P = MC.
-  > Správně, dosazením MC = W / MPL do P = MC dostaneme P · MPL = W.
+* Protože $MC = W / MP_L$, takže podmínka $P \cdot MP_L = W$ je po úpravě $P = MC$.
+  > Správně, dosazením $MC = W / MP_L$ do $P = MC$ dostaneme $P \cdot MP_L = W$.
 - Protože se mzda vždy rovná ceně výstupu.
   > Špatně, mzda je cena práce, cena výstupu je cena statku; obecně se liší.
 - Protože VMPL je v každém bodě rovna mzdě.
-  > Špatně, rovnost VMPL = W platí jen v optimu, ne v každém bodě.
+  > Špatně, rovnost $VMP_L = W$ platí jen v optimu, ne v každém bodě.
 
 # -----------------------------------------------------------------------------
 # 18.2 Rovnováha na trhu práce
 # -----------------------------------------------------------------------------
 
-[single] Graf ukazuje křivku hodnoty mezního produktu práce konkurenční firmy (VMPL) a tržní mzdu W = 40 Kč za hodinu. Kolik pracovníků firma maximalizující zisk najme?
+[single] Graf ukazuje křivku hodnoty mezního produktu práce konkurenční firmy (VMPL) a tržní mzdu $W = 40$ Kč za hodinu. Kolik pracovníků firma maximalizující zisk najme?
+# id: vgykle
 ```graph
 x 0..11 step 1 "počet pracovníků"
 y 0..100 step 20 "Kč za hodinu"
@@ -114,11 +116,11 @@ point E (6,40) guides after
 ```
 @ B18 p387-388
 - 4
-  > Špatně, při 4 pracovnících je VMPL = 60 Kč, tedy nad mzdou 40 Kč, takže se vyplatí najímat dál.
+  > Špatně, při 4 pracovnících je $VMP_L = 60$ Kč, tedy nad mzdou 40 Kč, takže se vyplatí najímat dál.
 - 5
   > Špatně, při pěti pracovnících je VMPL 50 Kč, tedy nad mzdou 40 Kč; mezní zisk je ještě kladný, takže firma najímá dál.
 * 6
-  > Správně, křivka VMPL protíná mzdu 40 Kč při 6 pracovnících (100 − 10 · 6 = 40).
+  > Správně, křivka VMPL protíná mzdu 40 Kč při 6 pracovnících ($100 - 10 \cdot 6 = 40$).
 - 10
   > Špatně, při 10 pracovnících je VMPL nulová, a tedy pod mzdou; ten pracovník by zisk snížil.
 
@@ -129,14 +131,14 @@ point E (6,40) guides after
 - Mezní produkt práce se nezmění, proto se nezmění ani poptávka po práci ani mzda.
   > Špatně, poptávku určuje hodnota mezního produktu, a ta cenou výstupu klesla.
 - Mezní produkt práce i jeho hodnota se nezmění, mění se pouze zisk firmy.
-  > Špatně, hodnota mezního produktu je P · MPL, takže s cenou klesá.
+  > Špatně, hodnota mezního produktu je $P \cdot MP_L$, takže s cenou klesá.
 * Mezní produkt práce se nezmění, hodnota mezního produktu klesne, poptávka po práci se posune doleva, mzda i zaměstnanost klesnou.
-  > Správně, při dané technologii je MPL stejný; cena nižší, a tedy P · MPL klesá a s ní poptávka po práci.
+  > Správně, při dané technologii je MPL stejný; cena nižší, a tedy $P \cdot MP_L$ klesá a s ní poptávka po práci.
 
 [single] Firmy v celém odvětví zaškolí své zaměstnance a každý z nich teď při stejném množství ostatních vstupů vyrobí víc než dřív. Cena výstupu se nezměnila. Jak se tato změna lidského kapitálu projeví na trhu práce v tomto odvětví?
 @ B18 p392-393
 - Poptávka po práci se nezmění, protože cena výstupu zůstala stejná.
-  > Špatně, poptávku určuje P · MPL; MPL vzrostl, takže se zvýšila i při stejné ceně.
+  > Špatně, poptávku určuje $P \cdot MP_L$; MPL vzrostl, takže se zvýšila i při stejné ceně.
 * Poptávka po práci se posune doprava, mzda stoupne.
   > Správně, vyšší produktivita zvyšuje MPL i VMPL, poptávka po práci roste a s ní mzda; produktivita práce určuje reálné mzdy.
 - Nabídka práce se posune doprava, mzda klesne.
@@ -225,11 +227,11 @@ target D (4,4)
 ```
 @ B18 p387-388
 - A Jeden pracovník
-  > Špatně, při 1 pracovníkovi je VMPL = 10 tis. Kč, tedy víc než mzda 6 tis. Kč; další pracovník by zisk ještě zvýšil, takže firma nemá zastavit.
+  > Špatně, při 1 pracovníkovi je $VMP_L = 10$ tis. Kč, tedy víc než mzda 6 tis. Kč; další pracovník by zisk ještě zvýšil, takže firma nemá zastavit.
 - D Čtyři pracovníci
   > Špatně, čtvrtý pracovník přidá hodnotu jen 4 tis. Kč, ale stojí 6 tis. Kč; firma by na něm ztratila 2 tis. Kč.
 * B Tři pracovníci
-  > Správně, v bodě B se VMPL = 6 tis. Kč rovná mzdě; každý dřívější pracovník vydělává víc, než stojí, každý další by byl ztrátový.
+  > Správně, v bodě B se $VMP_L = 6$ tis. Kč rovná mzdě; každý dřívější pracovník vydělává víc, než stojí, každý další by byl ztrátový.
 - C Pět pracovníků
   > Špatně, pátý pracovník přidá jen 2 tis. Kč a stojí 6 tis. Kč; firma by na něm ztratila 4 tis. Kč.
 

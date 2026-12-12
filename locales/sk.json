@@ -204,5 +204,21 @@
   "setup.style": "Štýl otázok",
   "setup.style.all": "Všetky",
   "setup.style.exam": "Len ako na skúške",
-  "setup.style.interactive": "Len interaktívne (klikanie do grafov, grafy ako odpovede)"
+  "setup.style.interactive": "Len interaktívne (klikanie do grafov, grafy ako odpovede)",
+  "type.cloze": "Doplňte medzery",
+  "type.number": "Napíšte odpoveď",
+  "type.recall": "Vysvetlite a potom skontrolujte",
+  "cloze.blank": "Medzera {n}",
+  "number.label": "Odpoveď",
+  "number.hint": "Číslo, zlomok alebo výraz ako 3/8 či log(3)/4 (log má základ 2); funguje desatinná bodka aj čiarka. Stačí zaokrúhliť na 3 desatinné miesta.",
+  "recall.hint": "Najprv odpoveď vysvetlite nahlas alebo na papier (alebo si ju poznačte nižšie), potom zobrazte vzorovú odpoveď a zaškrtnite kľúčové body, ktoré ste spomenuli.",
+  "recall.notes": "Vaše poznámky (nepovinné, nehodnotia sa)",
+  "recall.show": "Zobraziť vzorovú odpoveď",
+  "recall.model": "Vzorová odpoveď",
+  "recall.points": "Kľúčové body, ktoré ste spomenuli",
+  "err.number": "otázka [number] potrebuje aspoň jeden riadok s odpoveďou =",
+  "err.recallPoints": "otázka [recall] potrebuje aspoň jeden kľúčový bod (riadok -)",
+  "err.recallAnswer": "otázka [recall] potrebuje vzorovú odpoveď (riadky >)",
+  "err.clozeBlanks": "otázka [cloze] potrebuje aspoň jednu medzeru {a|*b} a žiadne riadky s odpoveďami",
+  "err.clozeBlank": "každá medzera potrebuje aspoň dve neprázdne možnosti a práve jednu označenú *"
 }

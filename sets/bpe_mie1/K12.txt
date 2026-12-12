@@ -35,20 +35,20 @@ decimal: comma
 - průměrná 30 %, mezní 18 %
   > Špatně, sazby jsou zaměněné: průměrná sazba je podíl celkové daně na příjmu, mezní sazba je přírůstek daně z dodatečně vydělané koruny.
 * průměrná 18 %, mezní 30 %
-  > Správně, daň = 0,10 × 30 000 + 0,30 × 20 000 = 3 000 + 6 000 = 9 000 Kč. Průměrná sazba = 9 000 / 50 000 = 18 %. Mezní sazba je 30 %, protože každá další koruna příjmu se zdaňuje touto sazbou.
+  > Správně, daň = $0{,}10 \times 30\,000 + 0{,}30 \times 20\,000 = 3\,000 + 6\,000 = 9\,000$ Kč. Průměrná sazba = $9\,000 / 50\,000 = 18$ %. Mezní sazba je 30 %, protože každá další koruna příjmu se zdaňuje touto sazbou.
 - průměrná 12 %, mezní 30 %
-  > Špatně, 12 % vznikne, když se do daně nezapočítá první pásmo (6 000 / 50 000). Daň z prvních 30 000 Kč (3 000 Kč) se do celkové daně počítá.
+  > Špatně, 12 % vznikne, když se do daně nezapočítá první pásmo ($6\,000 / 50\,000$). Daň z prvních 30 000 Kč (3 000 Kč) se do celkové daně počítá.
 - průměrná 18 %, mezní 10 %
   > Špatně, průměrná sazba je správně, ale 10 % je sazba prvního pásma. Další vydělaná koruna už spadá do pásma se sazbou 30 %.
 
 [single] Stát zavede paušální daň 6 000 Kč měsíčně na každého dospělého bez ohledu na příjem. Petr vydělává 30 000 Kč měsíčně, Jana 80 000 Kč měsíčně. Jaká je u Jany průměrná a jaká mezní daňová sazba?
 @ B12 p259
 * průměrná 7,5 %, mezní 0 %
-  > Správně, průměrná sazba = 6 000 / 80 000 = 7,5 %. Mezní sazba je nulová, protože další vydělaná koruna výši daně vůbec nezmění.
+  > Správně, průměrná sazba = $6\,000 / 80\,000 = 7{,}5$ %. Mezní sazba je nulová, protože další vydělaná koruna výši daně vůbec nezmění.
 - průměrná 7,5 %, mezní 7,5 %
   > Špatně, mezní sazba se nerovná průměrné. U paušální daně se výše daně s příjmem nemění, takže mezní sazba je 0 %.
 - průměrná 20 %, mezní 0 %
-  > Špatně, 20 % (6 000 / 30 000) je průměrná sazba Petra, ne Jany. Mezní sazba 0 % je správně.
+  > Špatně, 20 % ($6\,000 / 30\,000$) je průměrná sazba Petra, ne Jany. Mezní sazba 0 % je správně.
 - průměrná 0 %, mezní 7,5 %
   > Špatně, sazby jsou zaměněné. Daň 6 000 Kč je u Jany kladná, takže průměrná sazba není nulová, a mezní sazba je nulová.
 

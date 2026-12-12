@@ -485,3 +485,34 @@ label.option:has(:disabled):not(.correct, .wrong) { color: var(--muted); }
 .click-results li.wrong .option-label { text-decoration: line-through 2px var(--bad); }
 .click-target.is-point.right .shape { fill: var(--good); stroke: var(--good); }
 .click-target.is-point.wrong .shape { fill: var(--bad); stroke: var(--bad); }
+
+/* [cloze]: dropdowns inline in the text; after checking each blank is framed, struck through when
+   wrong, and followed by a mark and the correct option. */
+.cloze { line-height: 2.4; }
+select.blank { display: inline-block; width: auto; min-height: 2.1rem; max-width: 100%; padding: 0.15rem 0.4rem; margin: 0 0.15rem; vertical-align: baseline; font: inherit; font-weight: 600; }
+select.blank.correct { border: 2px solid var(--good); background: var(--good-bg); }
+select.blank.wrong { border: 2px solid var(--bad); background: var(--bad-bg); text-decoration: line-through 2px var(--bad); }
+select.blank:disabled { opacity: 1; color: var(--ink); }
+.blank-result { display: inline-flex; align-items: baseline; gap: 0.25rem; white-space: nowrap; }
+.blank-result .mark { display: inline-flex; flex-direction: row; align-self: auto; font-size: 1rem; }
+.blank-result .tag { font: 600 0.9rem/1 var(--mono); color: var(--good); white-space: normal; }
+
+/* [number] */
+.number-answer label.option { flex-wrap: wrap; align-items: center; cursor: text; }
+.number-answer input { flex: 1 1 12rem; min-height: 2.5rem; padding: 0.4rem 0.6rem; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: 1rem var(--mono); }
+.number-answer input:disabled { color: var(--ink); }
+.number-preview { color: var(--muted); font: 0.9rem var(--mono); min-width: 6rem; }
+.number-answer .option.wrong input { text-decoration: line-through 2px var(--bad); }
+.number-answer label.option.wrong .option-label { text-decoration: none; }
+
+/* [recall] */
+.recall-notes { width: 100%; padding: 0.5rem 0.6rem; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: 0.95rem/1.45 var(--serif); resize: vertical; }
+.model-answer { border-left: 3px solid var(--accent); padding: 0.25rem 0 0.25rem 0.85rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.model-answer h3, .key-points legend { margin: 0; font: 600 0.75rem/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.key-points { border: 0; padding: 0; margin: 0; }
+.key-points legend { margin-bottom: 0.5rem; }
+
+/* KaTeX formulas: display formulas scroll sideways on narrow screens instead of overflowing. */
+.math-display { display: block; overflow-x: auto; overflow-y: hidden; padding: 0.15rem 0; }
+.math .katex { font-size: 1.08em; }
+.math-display .katex-display { margin: 0.35rem 0; }

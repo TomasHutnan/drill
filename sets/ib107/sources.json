@@ -1,0 +1,46 @@
+{
+  "L02": {
+    "title": "Prednáška 2 – štandardná numerácia, problém zastavenia, veta o numerácii",
+    "kind": "lecture"
+  },
+  "L03": {
+    "title": "Prednáška 3 – veta o parametrizácii, rekurzívne množiny",
+    "kind": "lecture"
+  },
+  "L04": {
+    "title": "Prednáška 4 – r.e. množiny a ich štandardná numerácia",
+    "kind": "lecture"
+  },
+  "L05": {
+    "title": "Prednáška 5 – uzáverové vlastnosti rekurzívnych a r.e. množín, veta o projekcii",
+    "kind": "lecture"
+  },
+  "L06": {
+    "title": "Prednáška 6 – Riceove vety, redukcie",
+    "kind": "lecture"
+  },
+  "L07": {
+    "title": "Prednáška 7 – Turingove stroje a redukcie, Postov korešpondenčný problém",
+    "kind": "lecture"
+  },
+  "L08": {
+    "title": "Prednáška 8 – časová zložitosť algoritmu, časové triedy zložitosti",
+    "kind": "lecture"
+  },
+  "L09": {
+    "title": "Prednáška 9 – trieda P, trieda NP",
+    "kind": "lecture"
+  },
+  "L10": {
+    "title": "Prednáška 10 – polynomiálne redukcie a NP-úplné problémy",
+    "kind": "lecture"
+  },
+  "L11": {
+    "title": "Prednáška 11 – ďalšie NP-úplné problémy, priestorová zložitosť, vzťahy tried",
+    "kind": "lecture"
+  },
+  "L12": {
+    "title": "Prednáška 12 – sublineárne priestorové triedy, TQBF",
+    "kind": "lecture"
+  }
+}

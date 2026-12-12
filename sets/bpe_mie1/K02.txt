@@ -40,13 +40,13 @@ decimal: comma
 Kolik tisíc metrů látky ekonomika průměrně obětuje za každou další tunu obilí, když se přesune z bodu C do bodu D?
 @ B02 p50
 * 2,5
-  > Správně, z C do D roste obilí o 10 t a látka klesá o 60 − 35 = 25 tisíc metrů, tedy 25 / 10 = 2,5 tisíce metrů na tunu.
+  > Správně, z C do D roste obilí o 10 t a látka klesá o $60 - 35 = 25$ tisíc metrů, tedy $25 / 10 = 2{,}5$ tisíce metrů na tunu.
 - 25
   > Špatně, to je celkový pokles látky za celý přesun, nikoli za jednu tunu obilí.
 - 0,4
-  > Špatně, 10 / 25 = 0,4 je převrácený poměr (tuny obilí na tisíc metrů látky), ne náklad příležitosti tuny obilí.
+  > Špatně, $10 / 25 = 0{,}4$ je převrácený poměr (tuny obilí na tisíc metrů látky), ne náklad příležitosti tuny obilí.
 - 3,5
-  > Špatně, 35 / 10 = 3,5 platí pro přesun z D do E, tedy pro jiný úsek; náklady příležitosti obilí s jeho množstvím rostou.
+  > Špatně, $35 / 10 = 3{,}5$ platí pro přesun z D do E, tedy pro jiný úsek; náklady příležitosti obilí s jeho množstvím rostou.
 
 [single] Hranice produkčních možností ekonomiky vyrábějící stoly a židle je přímka na obrázku. Ekonomika se přesune z bodu A do bodu B, oba leží na hranici.
 
@@ -68,24 +68,25 @@ point B (4,4) guides
 Kolik tisíc židlí ekonomika obětuje za každý tisíc stolů navíc?
 @ B02 p50
 - 6
-  > Špatně, 6 tisíc židlí je celkový pokles (10 − 4), ne ztráta na jeden tisíc stolů.
+  > Špatně, 6 tisíc židlí je celkový pokles ($10 - 4$), ne ztráta na jeden tisíc stolů.
 - 0,5
-  > Špatně, 3 / 6 = 0,5 je převrácený poměr: tisíce stolů na tisíc židlí. Ptáme se na židle obětované za stůl.
+  > Špatně, $3 / 6 = 0{,}5$ je převrácený poměr: tisíce stolů na tisíc židlí. Ptáme se na židle obětované za stůl.
 * 2
-  > Správně, stoly rostou o 4 − 1 = 3 tisíce, židle klesají o 10 − 4 = 6 tisíc, tedy 6 / 3 = 2 tisíce židlí na tisíc stolů; to je absolutní hodnota sklonu přímky.
+  > Správně, stoly rostou o $4 - 1 = 3$ tisíce, židle klesají o $10 - 4 = 6$ tisíc, tedy $6 / 3 = 2$ tisíce židlí na tisíc stolů; to je absolutní hodnota sklonu přímky.
 - 3
-  > Špatně, 3 je jen přírůstek stolů (4 − 1), nikoli poměr obětovaných židlí k získaným stolům.
+  > Špatně, 3 je jen přírůstek stolů ($4 - 1$), nikoli poměr obětovaných židlí k získaným stolům.
 
 [single] Na přímce jsou dva body: při ceně 50 Kč se prodá 20 lístků denně, při ceně 30 Kč se prodá 60 lístků denně. Na vodorovné ose je množství lístků, na svislé ose cena v Kč. Jaký je sklon přímky (změna svislé proměnné dělená změnou vodorovné)?
+# id: 1lbk0le
 @ B02 p65-066
 - 0,5
   > Špatně, velikost je správná, ale přímka je klesající, takže sklon je záporný (chyba ve znaménku).
-- −2
-  > Špatně, −2 vznikne, když se změna množství dělí změnou ceny (40 / −20); sklon je změna ceny dělená změnou množství.
-- −20
-  > Špatně, −20 je jen změna ceny (30 − 50); chybí dělení změnou množství.
-* −0,5
-  > Správně, sklon = (30 − 50) / (60 − 20) = −20 / 40 = −0,5 Kč na lístek.
+- $-2$
+  > Špatně, $-2$ vznikne, když se změna množství dělí změnou ceny ($40 / -20$); sklon je změna ceny dělená změnou množství.
+- $-20$
+  > Špatně, $-20$ je jen změna ceny ($30 - 50$); chybí dělení změnou množství.
+* $-0{,}5$
+  > Správně, sklon = $(30 - 50) / (60 - 20) = -20 / 40 = -0{,}5$ Kč na lístek.
 
 [single] Které z následujících tvrzení o hranici produkčních možností ekonomiky vyrábějící dva statky, X a Y, jsou pravdivá?
 

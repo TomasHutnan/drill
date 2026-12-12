@@ -27,7 +27,8 @@ decimal: comma
 # 17.2 Krátké a dlouhé období
 # -----------------------------------------------------------------------------
 
-[single] V odvětví s monopolistickou konkurencí je při množství, kde MR = MC, cena firem nižší než jejich průměrné celkové náklady. Co se bude v odvětví dít v dalším průběhu?
+[single] V odvětví s monopolistickou konkurencí je při množství, kde $MR = MC$, cena firem nižší než jejich průměrné celkové náklady. Co se bude v odvětví dít v dalším průběhu?
+# id: 14g731g
 @ B17 p366-367
 - Do odvětví budou vstupovat nové firmy a poptávka po výrobcích stávajících firem se posune doleva.
   > Špatně, vstup láká zisk, ne ztráta. Vstup by poptávku po výrobcích stávajících firem posunul doleva a ztráty by prohloubil.
@@ -47,11 +48,11 @@ decimal: comma
 - Pouze (i).
   > Špatně, (i) platí, ale neplatí jen ono: i (iii) je pravdivé, protože při nulovém zisku se poptávka a ATC dotýkají.
 - Pouze (i) a (ii).
-  > Špatně, P = MC neplatí. Výroba leží v klesající části ATC, kde je MC < ATC = P, takže P > MC.
+  > Špatně, $P = MC$ neplatí. Výroba leží v klesající části ATC, kde je $MC < ATC = P$, takže $P > MC$.
 * Pouze (i) a (iii).
-  > Správně, nulový zisk znamená P = ATC a poptávka se jako tečna dotýká klesající části ATC. P > MC.
+  > Správně, nulový zisk znamená $P = ATC$ a poptávka se jako tečna dotýká klesající části ATC. $P > MC$.
 - Pouze (ii) a (iii).
-  > Špatně, P = MC neplatí. Nulový zisk zaručuje jen P = ATC, nikoli rovnost s mezními náklady.
+  > Špatně, $P = MC$ neplatí. Nulový zisk zaručuje jen $P = ATC$, nikoli rovnost s mezními náklady.
 
 # -----------------------------------------------------------------------------
 # 17.2 Výpočty: množství maximalizující zisk a přirážka
@@ -70,20 +71,20 @@ decimal: comma
 | 6 | 50 | 305 |
 @ B17 p366-367
 * Cena 70 Kč, zisk 60 Kč.
-  > Správně, MR = 100, 80, 60, 40, 20, 0 a MC = 25, 27, 32, 36, 40, 45. Poslední jednotka s MR ≥ MC je čtvrtá (40 > 36), pátá už ne (20 < 40). Při 4 ks je TR = 280, TC = 220, zisk 60 Kč.
+  > Správně, $MR = 100, 80, 60, 40, 20, 0$ a $MC = 25, 27, 32, 36, 40, 45$. Poslední jednotka s $MR \ge MC$ je čtvrtá ($40 > 36$), pátá už ne ($20 < 40$). Při 4 ks je $TR = 280$, $TC = 220$, zisk 60 Kč.
 - Cena 60 Kč, zisk 40 Kč.
-  > Špatně, to je 5 ks (TR 300 − TC 260). Pátá jednotka má MR = 20, ale MC = 40, takže zisk snižuje.
+  > Špatně, to je 5 ks ($TR\ 300 - TC\ 260$). Pátá jednotka má $MR = 20$, ale $MC = 40$, takže zisk snižuje.
 - Cena 80 Kč, zisk 56 Kč.
-  > Špatně, to je 3 ks (TR 240 − TC 184). Při 3 ks je MR = 60 > MC = 32, další jednotky tedy ještě zisk zvyšují.
+  > Špatně, to je 3 ks ($TR\ 240 - TC\ 184$). Při 3 ks je $MR = 60 > MC = 32$, další jednotky tedy ještě zisk zvyšují.
 - Cena 70 Kč, zisk 280 Kč.
-  > Špatně, 280 Kč jsou tržby (4 × 70). Zisk je po odečtení celkových nákladů 220 Kč jen 60 Kč.
+  > Špatně, 280 Kč jsou tržby ($4 \times 70$). Zisk je po odečtení celkových nákladů 220 Kč jen 60 Kč.
 
 [single] Firma v monopolistické konkurenci je v dlouhodobé rovnováze s nulovým ekonomickým ziskem. Měsíčně prodá 100 kusů za 60 Kč, fixní náklady jsou 1 800 Kč měsíčně a mezní náklady jsou konstantní, 42 Kč. Jak velká je její cenová přirážka k mezním nákladům na kus?
 @ B17 p367-369
 - 0 Kč
-  > Špatně, nulový zisk znamená P = ATC, ne P = MC. ATC = (1 800 + 4 200) / 100 = 60 Kč, ale MC je jen 42 Kč.
+  > Špatně, nulový zisk znamená $P = ATC$, ne $P = MC$. $ATC = (1\,800 + 4\,200) / 100 = 60$ Kč, ale MC je jen 42 Kč.
 * 18 Kč
-  > Správně, přirážka je P − MC = 60 − 42 = 18 Kč. Kontrola: TR = 6 000 = TC = 1 800 + 42 × 100.
+  > Správně, přirážka je $P - MC = 60 - 42 = 18$ Kč. Kontrola: $TR = 6\,000 = TC = 1\,800 + 42 \times 100$.
 - 42 Kč
   > Špatně, to jsou samotné mezní náklady, ne rozdíl proti ceně.
 - 60 Kč
@@ -100,7 +101,7 @@ decimal: comma
 - Obě firmy vyrábějí v minimu ATC, liší se jen tím, že monopolisticky konkurenční firma má vyšší cenu.
   > Špatně, v minimu ATC vyrábí jen dokonale konkurenční firma. Monopolisticky konkurenční se dotýká ATC v klesající části.
 - Obě firmy mají nulový zisk, a proto se každá nachází v bodě minima ATC.
-  > Špatně, nulový zisk znamená jen P = ATC. Minimum ATC plyne z vodorovné poptávky, kterou monopolisticky konkurenční firma nemá.
+  > Špatně, nulový zisk znamená jen $P = ATC$. Minimum ATC plyne z vodorovné poptávky, kterou monopolisticky konkurenční firma nemá.
 * Dokonale konkurenční firma vyrábí efektivní rozsah (minimum ATC), monopolisticky konkurenční méně, takže má nadbytek kapacit a mohla by zvýšením výroby snížit ATC.
   > Správně, volný vstup dotlačí dokonale konkurenční firmy do minima ATC, kdežto monopolisticky konkurenční firmy zůstávají v klesající části ATC.
 
@@ -113,7 +114,7 @@ decimal: comma
 - V obou je ekonomický zisk nulový, protože každá firma čelí klesající poptávce.
   > Špatně, klesající poptávka sama zisk nenuluje. Nulu zajišťuje volný vstup, který monopol nemá.
 - Monopolisticky konkurenční firma má cenu rovnou mezním nákladům, monopol má cenu nad nimi.
-  > Špatně, i monopolisticky konkurenční firma má P > MC.
+  > Špatně, i monopolisticky konkurenční firma má $P > MC$.
 
 [single] Na trhu A působí čtyři velké firmy, které při volbě ceny pečlivě sledují a odhadují kroky ostatních. Na trhu B působí stovky malých firem s mírně odlišnými výrobky a volným vstupem. Který výrok je správný?
 @ B17 p365-366
@@ -131,14 +132,15 @@ decimal: comma
 # -----------------------------------------------------------------------------
 
 [single] Firma v monopolistické konkurenci prodává svůj výrobek za 70 Kč, mezní náklady jsou 40 Kč. Zájemce by za výrobek byl ochoten zaplatit 55 Kč, ale za 70 Kč jej nekoupí. Co z toho plyne?
+# id: 1tol0by
 @ B17 p370
 - Žádná neefektivita nevzniká, protože ochota platit 55 Kč je nižší než cena 70 Kč.
-  > Špatně, pro společnost se srovnává hodnota s mezními náklady (55 > 40), ne s cenou.
+  > Špatně, pro společnost se srovnává hodnota s mezními náklady ($55 > 40$), ne s cenou.
 - Žádná neefektivita nevzniká, protože firma má v dlouhém období nulový zisk.
-  > Špatně, nulový zisk zaručuje jen P = ATC. Přirážka P > MC přesto zákazníky vyřazuje.
+  > Špatně, nulový zisk zaručuje jen $P = ATC$. Přirážka $P > MC$ přesto zákazníky vyřazuje.
 * Vzniká ztráta mrtvé váhy, protože obchod, který by společnosti přinesl hodnotu 55 Kč při nákladech 40 Kč, se neuskuteční.
-  > Správně, přirážka P > MC odrazuje zákazníky s ochotou platit mezi MC a P.
-- Zákazník získá přebytek spotřebitele 15 Kč, protože 55 − 40 = 15.
+  > Správně, přirážka $P > MC$ odrazuje zákazníky s ochotou platit mezi MC a P.
+- Zákazník získá přebytek spotřebitele 15 Kč, protože $55 - 40 = 15$.
   > Špatně, zákazník nekoupil, takže žádný přebytek nezískal. Těch 15 Kč je ušlý společenský přínos.
 
 [single] Do čtvrti s několika pekárnami vstoupí nová pekárna s nabídkou originálního kvasového chleba. Část zákazníků přejde od stávajících pekáren k ní. Který výrok o externalitách vstupu je správný?
@@ -176,7 +178,7 @@ decimal: comma
 - Řetězec má nižší mezní náklady, a proto si může dovolit kvalitnější suroviny.
   > Špatně, argument obránců značek se netýká nákladů, ale pověsti.
 - Řetězec musí podle zákona prodávat za cenu rovnou mezním nákladům, takže kvalitou soutěží.
-  > Špatně, i značkové firmy mají P > MC a vláda ceny na úroveň MC nenutí.
+  > Špatně, i značkové firmy mají $P > MC$ a vláda ceny na úroveň MC nenutí.
 - Kvalita nehraje roli, protože zákazníci jsou na značce věrni z iracionálních důvodů.
   > Špatně, to je argument kritiků značek. Obránci mluví o informaci a pověsti.
 * Případná zkažená jídla by poškodila pověst značky budované dlouhou reklamou a snížila tržby v mnoha provozovnách, kdežto u místního podniku by se ztráta omezila na jedno místo.
@@ -186,7 +188,8 @@ decimal: comma
 # 17.1 Monopolisticky konkurenční firma: krátké a dlouhé období (interaktivní)
 # -----------------------------------------------------------------------------
 
-[click] Firma v monopolistické konkurenci v krátkém období maximalizuje zisk (minimalizuje ztrátu) při MR = MC. Graf ukazuje její poptávku D, mezní příjmy MR, mezní náklady MC a průměrné celkové náklady ATC. Klikněte na plochu, která představuje její ztrátu.
+[click] Firma v monopolistické konkurenci v krátkém období maximalizuje zisk (minimalizuje ztrátu) při $MR = MC$. Graf ukazuje její poptávku D, mezní příjmy MR, mezní náklady MC a průměrné celkové náklady ATC. Klikněte na plochu, která představuje její ztrátu.
+# id: k3r3lk
 @ B17 p366-367
 ```graph
 x 0..9 step 1 "množství (kusy)"
@@ -203,9 +206,9 @@ region R3 (2,8) (3.333,5.333) (2,4)
 # check: area(R2) = 8
 ```
 - R1 Obdélník pod cenou (celkové příjmy)
-  > Špatně, to jsou celkové příjmy P × Q = 8 × 2 = 16 Kč, nikoli ztráta. Ztráta je rozdíl mezi celkovými příjmy a celkovými náklady.
+  > Špatně, to jsou celkové příjmy $P \times Q = 8 \times 2 = 16$ Kč, nikoli ztráta. Ztráta je rozdíl mezi celkovými příjmy a celkovými náklady.
 * R2 Obdélník mezi cenou a ATC
-  > Správně, firma vyrábí 2 kusy (MR = MC = 4 Kč), cenu 8 Kč čte z poptávky, ale ATC jsou 12 Kč. Ztráta = (ATC − P) × Q = (12 − 8) × 2 = 8 Kč.
+  > Správně, firma vyrábí 2 kusy ($MR = MC = 4$ Kč), cenu 8 Kč čte z poptávky, ale ATC jsou 12 Kč. Ztráta = $(ATC - P) \times Q = (12 - 8) \times 2 = 8$ Kč.
 - R3 Trojúhelník mezi poptávkou a MC
   > Špatně, to je plocha mezi D a MC vpravo od vyráběného množství. Nemá s ekonomickou ztrátou firmy nic společného, ztráta se čte z obdélníku mezi cenou a ATC.
 
@@ -229,11 +232,11 @@ target X (3,5.5)
 # check: X on D
 ```
 - E Bod, v němž se D dotýká ATC
-  > Špatně, tento bod ukazuje, co firma skutečně vyrábí (2 kusy za 7 Kč, P = ATC). Je to produkce v klesající části ATC, tedy méně než efektivní rozsah.
+  > Špatně, tento bod ukazuje, co firma skutečně vyrábí (2 kusy za 7 Kč, $P = ATC$). Je to produkce v klesající části ATC, tedy méně než efektivní rozsah.
 - A Průsečík MR a MC
-  > Špatně, to určuje množství maximalizující zisk (2 kusy) a leží na úrovni MC = 4 Kč. S efektivním rozsahem nesouvisí.
+  > Špatně, to určuje množství maximalizující zisk (2 kusy) a leží na úrovni $MC = 4$ Kč. S efektivním rozsahem nesouvisí.
 * M Minimum ATC
-  > Správně, efektivní rozsah je množství, kde jsou ATC nejnižší (4 kusy, ATC = 6 Kč); tam MC protíná ATC. Firma vyrábí v dlouhém období méně (2 kusy), má tedy nadbytek kapacit: vyšší výrobou by snížila ATC. Cena 7 Kč je přitom nad MC 4 Kč (přirážka 3 Kč).
+  > Správně, efektivní rozsah je množství, kde jsou ATC nejnižší (4 kusy, $ATC = 6$ Kč); tam MC protíná ATC. Firma vyrábí v dlouhém období méně (2 kusy), má tedy nadbytek kapacit: vyšší výrobou by snížila ATC. Cena 7 Kč je přitom nad MC 4 Kč (přirážka 3 Kč).
 - X Bod na poptávce při 3 kusech
   > Špatně, při 3 kusech leží poptávka (5,5 Kč) pod ATC (asi 6,2 Kč): firma by byla ve ztrátě. Navíc nejde o minimum ATC.
 
@@ -254,7 +257,7 @@ y 0..12 step 2 "cena a náklady"
 line D (0,10) (6,1)
 curve ATC (1,10.5) (2,7) (4,6) (5,6.1) (8,7)
 ```
-  > Správně, D se dotýká ATC v jediném bodě na její klesající části: P = ATC, ekonomický zisk je nulový, a tak nikdo nechce vstoupit ani odejít.
+  > Správně, D se dotýká ATC v jediném bodě na její klesající části: $P = ATC$, ekonomický zisk je nulový, a tak nikdo nechce vstoupit ani odejít.
 - (c)
 ```graph
 x 0..8 step 2 "množství"

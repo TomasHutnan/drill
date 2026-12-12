@@ -76,6 +76,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "iv111",
+      "title": "IV111 Probability in Computer Science",
+      "semester": "Podzim 2026 (Autumn 2026)",
+      "sets": [
+        {
+          "id": "iv111/misconceptions",
+          "title": "IV111 – common misconceptions",
+          "files": [
+            "iv111/misconceptions.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ib107",
+      "title": "IB107 Vyčíslitelnost a složitost",
+      "semester": "Podzim 2026 (jeseň 2026)",
+      "sets": [
+        {
+          "id": "ib107/misconceptions",
+          "title": "IB107 – časté omyly",
+          "files": [
+            "ib107/misconceptions.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pv021",
+      "title": "PV021 Neural Networks",
+      "semester": "Podzim 2026 (Autumn 2026)",
+      "sets": [
+        {
+          "id": "pv021/misconceptions",
+          "title": "PV021 – common misconceptions",
+          "files": [
+            "pv021/misconceptions.txt"
+          ]
+        }
+      ]
     }
   ]
 }

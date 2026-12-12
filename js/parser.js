@@ -1,11 +1,15 @@
 // Parses the plain-text question format documented in README.md.
+import { parseBlanks, parseExpected } from './answers.js';
 import { parseGraph } from './graph.js';
 import { splitRich } from './rich.js';
 
-const HEADER = /^\[(single|multi|order|exact|sum|click)\]\s*(.*)$/i;
+const HEADER = /^\[(single|multi|order|exact|sum|click|cloze|number|recall)\]\s*(.*)$/i;
 const OPTION = /^([-*])\s+(.+)$/;
 const EXPLANATION = /^>\s*(.*)$/;
 const SOURCE = /^@\s+(\S+)(?:\s+(.+))?$/;
+// [number]: `= 0.375`, `= 3/8 ± 0.001`, `= undef` (alternatives on separate lines).
+const EXPECTED = /^=\s*(.+)$/;
+const PIN = /^#\s*id:\s*(\S+)\s*$/;
 const METADATA = /^(\w+):\s*(.+)$/;
 // A fenced block (```graph, ```, …): its lines are read as they are, so `- `, `#`, `>` or `@`
 // inside it is not an option, comment, explanation or source.
@@ -46,11 +50,22 @@ export function hash(text) {
 
 function validate(q) {
   if (!q.text) return 'err.emptyQuestion';
+  if (q.type === 'cloze') return validateCloze(q);
+  if (q.type === 'number') return q.options.length ? 'err.unexpected' : q.expected.length ? undefined : 'err.number';
+  if (q.type === 'recall') return !q.options.length ? 'err.recallPoints' : !q.explanation ? 'err.recallAnswer' : undefined;
+  if (q.expected.length) return 'err.unexpected';
   if (q.options.length < 2) return 'err.tooFewOptions';
   if (q.type === 'single' && q.correct.length !== 1) return 'err.single';
   if (['multi', 'exact', 'sum'].includes(q.type) && !q.correct.length) return 'err.multi';
   if (q.type === 'order' && q.correct.length) return 'err.order';
   if (q.type === 'click') return validateClick(q);
+}
+
+// [cloze]: blanks `{a|*b|c}` in the text, no option lines; each blank has 2+ options and one `*`.
+function validateCloze(q) {
+  if (q.options.length) return 'err.unexpected';
+  if (!q.blanks.length) return 'err.clozeBlanks';
+  if (q.blanks.some((blank) => blank.options.length < 2 || blank.correct < 0 || blank.options.some((option) => !option))) return 'err.clozeBlank';
 }
 
 // A [click] question's options name targets (`region` or `target`) of the graph in its text:
@@ -103,11 +118,18 @@ export function parseSet(text) {
       q.noteFor = undefined;
       return;
     }
+    // `# id: <id>` keeps a question's old id (and so its statistics) after its text was edited,
+    // e.g. when formulas were rewritten as `$…$`. It is a comment to older versions of the app.
+    const pin = q && line.match(PIN);
+    if (pin) {
+      q.pinnedId = pin[1];
+      return;
+    }
     if (!line || line.startsWith('#')) return;
 
     const header = line.match(HEADER);
     if (header) {
-      q = { type: header[1].toLowerCase(), text: header[2], options: [], correct: [], explanation: '', notes: [], sources: [], line: no };
+      q = { type: header[1].toLowerCase(), text: header[2], options: [], correct: [], expected: [], explanation: '', notes: [], sources: [], line: no };
       set.questions.push(q);
       return;
     }
@@ -131,6 +153,13 @@ export function parseSet(text) {
     const source = line.match(SOURCE);
     if (source) {
       q.sources.push({ doc: source[1], loc: source[2] ?? '' });
+      return;
+    }
+
+    const expected = line.match(EXPECTED);
+    if (expected && q.type === 'number') {
+      q.expected.push(parseExpected(expected[1]));
+      q.noteFor = undefined;
       return;
     }
 
@@ -166,15 +195,20 @@ export function parseSet(text) {
 
   set.questions.forEach((question, index) => {
     delete question.noteFor;
+    if (question.type === 'cloze') question.blanks = parseBlanks(question.text);
     const error = validate(question);
     if (error) fail(question.line, error);
-    if (question.type === 'order') question.correct = question.options.map((_, i) => i);
+    // [order] and [recall]: every item is expected (in order / as a key point of the answer).
+    if (question.type === 'order' || question.type === 'recall') question.correct = question.options.map((_, i) => i);
     question.number = index + 1;
     // Option graphs are part of the question; without them the id stays as it always was.
     const key = [question.type, question.text, question.options, question.correct];
     if (question.optionGraphs) key.push(question.options.map((_, i) => question.optionGraphs[i] ?? null));
     if (question.targets) key.push(question.targets);
-    question.id = hash(JSON.stringify(key));
+    if (question.expected.length) key.push(question.expected.map((e) => [e.source, e.tol]));
+    if (!question.expected.length) delete question.expected;
+    question.id = question.pinnedId ?? hash(JSON.stringify(key));
+    delete question.pinnedId;
   });
   if (!set.questions.length) fail(1, 'err.noQuestions');
   set.errors.sort((a, b) => a.line - b.line);

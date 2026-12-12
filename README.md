@@ -173,6 +173,7 @@ penalty: 0.5
 
 - `[single]` needs exactly one answer marked `*`; `[multi]` needs at least one.
 - `[click]` answers by clicking a graph: see [Graphs](#graphs).
+- `[cloze]`, `[number]` and `[recall]` have no option lines: see [Fill-in, typed and recall questions](#fill-in-typed-and-recall-questions).
 - `[order]` lists its items with `-` in the correct order. They are always shuffled when shown.
 - `[exact]` (exact fit) and `[sum]` (sum of options) are scored like the PB007 exam, 3.5 points per question, whatever the set's `mode`, `points` and `penalty`:
   - `[exact]`: 3.5 points only for exactly the correct set of options, otherwise 0.
@@ -182,6 +183,39 @@ penalty: 0.5
 - Question text may continue on the following lines, up to the first answer.
 - Question text, explanations and option notes may contain tables (GFM pipe tables: lines starting with `|`, an optional `|---|--:|` row under the header) and fenced blocks (```` ``` ````). Inside a block, lines are read as they are: a `- ` line is not an answer and `#` is not a comment. In explanations and notes, prefix each block line with `>` like the rest of the text.
 - Editing a question's text, answers or type makes it a new question, so its previous statistics no longer apply to it. Changing its explanations, option notes or `@` sources does not.
+
+### Formulas
+
+Question text, options, explanations, notes and table cells may contain TeX formulas, rendered with [KaTeX](https://katex.org) (vendored in `vendor/katex/`, MIT licence, no network access):
+
+- `$…$` inline, `$$…$$` on its own (display). A formula ends at a blank line.
+- Like Pandoc, `$` opens a formula only when a non-space follows, and closes it only when a non-space precedes and no digit follows, so "$440M in 30 minutes" stays text. Write `\$` for a literal dollar sign.
+- Czech decimal commas need braces in TeX: `$0{,}4$` (otherwise KaTeX adds a space after the comma); thousands are separated with `\,`: `$12\,000$`.
+- Options of a `[cloze]` dropdown cannot hold markup: a formula there is shown as its TeX source.
+- KaTeX runs with `trust` off, so imported sets cannot add links or HTML through TeX commands.
+
+Rewriting a question's text or options with formulas makes it a new question (see above). To keep its statistics, add `# id: <old id>` under the question line: the question keeps that id. Older versions of the app read the line as a comment.
+
+### Fill-in, typed and recall questions
+
+```text
+[cloze] Let X be {a random value|*a random variable}. Its variance is the {first|*second} moment.
+> Each {…|…} is a dropdown; the option marked * is correct. \{ and \} are literal braces.
+
+[number] What is the probability that two dice sum to 7?
+= 1/6
+= 0.1667 ± 0.001
+> Six of the 36 pairs.
+
+[recall] State and prove Markov's inequality.
+- Statement with X ≥ 0 and t > 0
+- The auxiliary variable Y = t·1[X ≥ t]
+> The model answer, shown once the learner has explained it.
+```
+
+- `[cloze]` shows a dropdown for every `{…|…}` blank in the text (a blank needs a `|` and exactly one `*`). It scores like `[single]`, or per blank with `mode: answer`. After checking, every blank gets ✓ or ✗ and a wrong one shows the correct option. Blank lines separate paragraphs; a blank stays on one line.
+- `[number]` takes a typed answer. `=` lines list the accepted answers: a number, a fraction or an expression (`+ - * / ^`, parentheses, `log` base 2, `log10`, `ln`, `sqrt`, `exp`, `abs`, `e`, `pi`), with an optional tolerance `± 0.01`. Without one, an answer rounded to 3 decimal places is accepted. The learner may type expressions too (`3/8`, `-(1/4)*log(1/4)`, decimal point or comma), and sees their value while typing. An `=` answer that is not a number (such as `= undef`) must be typed exactly, ignoring case.
+- `[recall]` asks for an explanation (out loud, on paper, or in an optional notes field). The learner then shows the model answer (the `>` lines) and ticks the key points (`-` lines) they covered. It is self-graded: the score is the share of ticked points, never negative, and all points make it correct.
 
 ### Settings
 
@@ -271,6 +305,9 @@ One `*` scores like `[single]`, several like `[multi]`. Answers are never shuffl
 | Path | Purpose |
 | --- | --- |
 | `js/parser.js` | Question format parser |
+| `js/math.js`, `js/views/math.js` | Splitting text into `$…$` formulas; rendering them with KaTeX |
+| `vendor/katex/` | KaTeX 0.19.1 (MIT): script, stylesheet, fonts |
+| `js/answers.js` | `[cloze]` blanks, `[number]` answers and the expression evaluator |
 | `js/rich.js`, `js/views/rich.js` | Tables and fenced blocks in question text: splitting, plain text, rendering |
 | `js/graph.js`, `js/views/graphView.js` | Graph notation: parser, layout, description; SVG rendering |
 | `js/views/clickGraph.js` | Clickable targets of `[click]` questions |

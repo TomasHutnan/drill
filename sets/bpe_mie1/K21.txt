@@ -22,13 +22,13 @@ decimal: comma
 | K4  | 4           | 10        |
 @ B21 p442-443
 - K1
-  > Špatně, 5 · 60 + 12 · 30 = 300 + 360 = 660 Kč, což je víc než příjem; koš je nedosažitelný.
+  > Špatně, $5 \cdot 60 + 12 \cdot 30 = 300 + 360 = 660$ Kč, což je víc než příjem; koš je nedosažitelný.
 * K2
-  > Správně, 3 · 60 + 14 · 30 = 180 + 420 = 600 Kč, celý příjem je utracen.
+  > Správně, $3 \cdot 60 + 14 \cdot 30 = 180 + 420 = 600$ Kč, celý příjem je utracen.
 - K3
-  > Špatně, 8 · 60 + 3 · 30 = 480 + 90 = 570 Kč; koš je dosažitelný, ale leží uvnitř rozpočtového omezení a část příjmu zůstává nevyužita.
+  > Špatně, $8 \cdot 60 + 3 \cdot 30 = 480 + 90 = 570$ Kč; koš je dosažitelný, ale leží uvnitř rozpočtového omezení a část příjmu zůstává nevyužita.
 - K4
-  > Špatně, 4 · 60 + 10 · 30 = 240 + 300 = 540 Kč; koš je dosažitelný, ale leží uvnitř rozpočtového omezení.
+  > Špatně, $4 \cdot 60 + 10 \cdot 30 = 240 + 300 = 540$ Kč; koš je dosažitelný, ale leží uvnitř rozpočtového omezení.
 
 [single] Spotřebitel s příjmem 1 200 Kč kupuje jen vstupenky (vodorovná osa) a svačiny (svislá osa) a celý příjem utratí. Jeho rozpočtové omezení je na obrázku. Jaká je cena jedné svačiny?
 
@@ -44,20 +44,20 @@ point P (4,16)
 ```
 @ B21 p442-443
 - 100 Kč
-  > Špatně, 1 200 / 12 = 100 Kč je cena vstupenky (průsečík s vodorovnou osou), ne svačiny.
+  > Špatně, $1\,200 / 12 = 100$ Kč je cena vstupenky (průsečík s vodorovnou osou), ne svačiny.
 - 33 Kč
-  > Špatně, vzniklo dělením příjmu součtem obou průsečíků (1 200 / 36); cenu určuje jen průsečík se svislou osou.
+  > Špatně, vzniklo dělením příjmu součtem obou průsečíků ($1\,200 / 36$); cenu určuje jen průsečík se svislou osou.
 - 2 Kč
-  > Špatně, 24 / 12 = 2 je sklon omezení, tedy relativní cena (kolik svačin se vyměňuje za vstupenku), ne cena v korunách.
+  > Špatně, $24 / 12 = 2$ je sklon omezení, tedy relativní cena (kolik svačin se vyměňuje za vstupenku), ne cena v korunách.
 * 50 Kč
-  > Správně, kdyby celý příjem šel na svačiny, koupil by jich 24, takže cena je 1 200 / 24 = 50 Kč.
+  > Správně, kdyby celý příjem šel na svačiny, koupil by jich 24, takže cena je $1\,200 / 24 = 50$ Kč.
 
 [single] Spotřebitel má příjem 800 Kč a kupuje knihy (40 Kč za kus, vodorovná osa) a vstupenky do kina (80 Kč za kus, svislá osa). Cena knihy klesne na 20 Kč, ostatní se nemění. Co platí o jeho novém rozpočtovém omezení?
 @ B21 p451-452
 * Nejvíc může koupit 40 knih a 10 vstupenek; sklon klesne z 0,5 na 0,25.
-  > Správně, 800 / 20 = 40 knih, 800 / 80 = 10 vstupenek se nezměnilo; sklon je poměr cen kniha / vstupenka: 40 / 80 = 0,5, nově 20 / 80 = 0,25. Omezení se otočí kolem průsečíku na svislé ose.
+  > Správně, $800 / 20 = 40$ knih, $800 / 80 = 10$ vstupenek se nezměnilo; sklon je poměr cen kniha / vstupenka: $40 / 80 = 0{,}5$, nově $20 / 80 = 0{,}25$. Omezení se otočí kolem průsečíku na svislé ose.
 - Nejvíc může koupit 40 knih a 20 vstupenek; sklon se nezmění.
-  > Špatně, zlevnila jen kniha, takže se průsečík na ose vstupenek nemění (800 / 80 = 10).
+  > Špatně, zlevnila jen kniha, takže se průsečík na ose vstupenek nemění ($800 / 80 = 10$).
 - Nejvíc může koupit 40 knih a 10 vstupenek; sklon se nezmění.
   > Špatně, průsečíky jsou správně, ale změna ceny jednoho statku mění relativní cenu, a tím sklon. Beze změny sklonu by se omezení posouvalo jen při změně příjmu.
 - Nejvíc může koupit 40 knih a 10 vstupenek; sklon vzroste ze 2 na 4.
@@ -66,11 +66,11 @@ point P (4,16)
 [single] Spotřebitel má příjem 800 Kč a kupuje kávu (20 Kč za šálek, vodorovná osa) a sendviče (40 Kč za kus, svislá osa). Jeho příjem vzroste na 1 000 Kč, ceny se nemění. Co platí o novém rozpočtovém omezení?
 @ B21 p449-450
 - Průsečík s osou káv se posune na 50, průsečík s osou sendvičů zůstane 20.
-  > Špatně, příjem se dělí oběma cenami, proto se zvýší oba průsečíky (1 000 / 40 = 25 sendvičů).
+  > Špatně, příjem se dělí oběma cenami, proto se zvýší oba průsečíky ($1\,000 / 40 = 25$ sendvičů).
 - Průsečíky jsou 50 a 25, sklon vzroste na 0,625.
-  > Špatně, sklon je poměr cen 20 / 40 = 0,5; při změně příjmu se nemění. Hodnota 0,625 vznikne spojením nesprávných průsečíků (25 / 40).
+  > Špatně, sklon je poměr cen $20 / 40 = 0{,}5$; při změně příjmu se nemění. Hodnota 0,625 vznikne spojením nesprávných průsečíků ($25 / 40$).
 * Průsečíky jsou 50 a 25, sklon zůstane 0,5.
-  > Správně, 1 000 / 20 = 50 káv, 1 000 / 40 = 25 sendvičů; ceny jsou stejné, omezení se tedy posune rovnoběžně směrem ven.
+  > Správně, $1\,000 / 20 = 50$ káv, $1\,000 / 40 = 25$ sendvičů; ceny jsou stejné, omezení se tedy posune rovnoběžně směrem ven.
 - Průsečíky zůstanou 40 a 20, omezení se jen otočí.
   > Špatně, 40 a 20 jsou průsečíky při příjmu 800 Kč; změna příjmu bez změny cen omezení otočit nemůže, jen ho posune rovnoběžně.
 
@@ -129,13 +129,13 @@ point P (4,16)
 [single] Spotřebitel s příjmem 6 000 Kč kupuje vstupenky na koncert (300 Kč, vodorovná osa) a knihy (100 Kč, svislá osa). Kolik knih je v optimu ochoten vyměnit za jednu vstupenku (MMS)?
 @ B21 p443, p449
 - 0,33 knihy
-  > Špatně, 100 / 300 je obrácený poměr (cena knihy dělená cenou vstupenky).
+  > Špatně, $100 / 300$ je obrácený poměr (cena knihy dělená cenou vstupenky).
 * 3 knihy
-  > Správně, v optimu se MMS rovná relativní ceně: 300 / 100 = 3 knihy za vstupenku (příjem na tom nezáleží).
+  > Správně, v optimu se MMS rovná relativní ceně: $300 / 100 = 3$ knihy za vstupenku (příjem na tom nezáleží).
 - 2 knihy
-  > Špatně, (300 − 100) / 100 = 2 vychází z rozdílu cen; MMS v optimu je poměr cen 300 / 100, ne rozdíl.
+  > Špatně, $(300 - 100) / 100 = 2$ vychází z rozdílu cen; MMS v optimu je poměr cen $300 / 100$, ne rozdíl.
 - 1 kniha
-  > Špatně, MMS = 1 by platilo jen při stejných cenách obou statků.
+  > Špatně, $MMS = 1$ by platilo jen při stejných cenách obou statků.
 
 # -----------------------------------------------------------------------------
 # 21.4 Změna příjmu a změna ceny
@@ -192,13 +192,13 @@ point P (4,16)
 [single] Petr je vzhůru 80 hodin týdně, jeho hodinová mzda je 150 Kč a veškerý výdělek utratí za spotřebu. Pracuje 30 hodin týdně. Který koš (volný čas; spotřeba) odpovídá jeho rozpočtovému omezení?
 @ B21 p456-457
 - 30 hodin; 4 500 Kč
-  > Špatně, 30 hodin je práce, volného času je 80 − 30 = 50 hodin.
+  > Špatně, 30 hodin je práce, volného času je $80 - 30 = 50$ hodin.
 - 50 hodin; 7 500 Kč
-  > Špatně, 50 · 150 = 7 500 je mzda za volný čas, který Petr nepracuje.
+  > Špatně, $50 \cdot 150 = 7\,500$ je mzda za volný čas, který Petr nepracuje.
 * 50 hodin; 4 500 Kč
-  > Správně, volný čas 80 − 30 = 50 h, spotřeba 30 · 150 = 4 500 Kč.
+  > Správně, volný čas $80 - 30 = 50$ h, spotřeba $30 \cdot 150 = 4\,500$ Kč.
 - 50 hodin; 12 000 Kč
-  > Špatně, 12 000 Kč (80 · 150) je spotřeba při práci všech 80 hodin, tedy bez volného času.
+  > Špatně, 12 000 Kč ($80 \cdot 150$) je spotřeba při práci všech 80 hodin, tedy bez volného času.
 
 [single] Zuzaně vzroste hodinová mzda a ona začne pracovat méně hodin. Jak to vysvětlit?
 @ B21 p456-458
@@ -227,7 +227,7 @@ point P (4,16)
 - 80 000 Kč
   > Špatně, to jsou úspory bez úroku.
 * 84 000 Kč
-  > Správně, 80 000 · 1,05 = 84 000 Kč.
+  > Správně, $80\,000 \cdot 1{,}05 = 84\,000$ Kč.
 - 126 000 Kč
   > Špatně, úrok se nepřipisuje ke spotřebě, ale jen k úsporám.
 - 4 000 Kč
@@ -320,11 +320,11 @@ target D (2.5,10)
 * A Bod A
   > Správně, A leží na rozpočtovém omezení a zároveň na nejvyšší křivce, kterou si lze dovolit; křivka I2 se tam rozpočtového omezení dotýká.
 - B Bod B
-  > Špatně, B je dosažitelný (leží uvnitř omezení, 3 + 3 = 6 < 10), ale leží na nižší křivce I1; spotřebitel by si mohl dovolit lepší koš.
+  > Špatně, B je dosažitelný (leží uvnitř omezení, $3 + 3 = 6 < 10$), ale leží na nižší křivce I1; spotřebitel by si mohl dovolit lepší koš.
 - C Bod C
   > Špatně, C leží na vyšší křivce I3, ale mimo rozpočtové omezení: nedosažitelný koš.
 - D Bod D
-  > Špatně, D leží na téže křivce I2 jako optimum, ale mimo rozpočtové omezení (2,5 + 10 = 12,5 > 10), takže si ho spotřebitel dovolit nemůže.
+  > Špatně, D leží na téže křivce I2 jako optimum, ale mimo rozpočtové omezení ($2{,}5 + 10 = 12{,}5 > 10$), takže si ho spotřebitel dovolit nemůže.
 
 [click] Spotřebitel má rozpočet 12 a koupí statky X a Y. Cena Y je 1. Cena statku X klesne ze 2 na 1. Původní optimum je v bodě A (na I1 a na omezení BC1), nové optimum v C (na I2 a na omezení BC2). Klikněte na koš, který zachycuje čistý substituční efekt poklesu ceny, tedy bod na původní indiferenční křivce I1, v němž má omezení nový sklon.
 ```graph

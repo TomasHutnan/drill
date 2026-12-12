@@ -204,5 +204,21 @@
   "setup.style": "Question style",
   "setup.style.all": "All",
   "setup.style.exam": "Exam style only",
-  "setup.style.interactive": "Interactive only (graphs to click or pick)"
+  "setup.style.interactive": "Interactive only (graphs to click or pick)",
+  "type.cloze": "Fill in the blanks",
+  "type.number": "Type the answer",
+  "type.recall": "Explain, then check",
+  "cloze.blank": "Blank {n}",
+  "number.label": "Answer",
+  "number.hint": "A number, a fraction or an expression such as 3/8 or log(3)/4 (log is base 2); a decimal point or comma both work. Rounding to 3 decimal places is enough.",
+  "recall.hint": "Explain the answer out loud or on paper first (or jot it down below), then show the model answer and tick the key points you covered.",
+  "recall.notes": "Your notes (optional, not graded)",
+  "recall.show": "Show model answer",
+  "recall.model": "Model answer",
+  "recall.points": "Key points you covered",
+  "err.number": "a [number] question needs at least one = answer line",
+  "err.recallPoints": "a [recall] question needs at least one key point (a - line)",
+  "err.recallAnswer": "a [recall] question needs a model answer (> lines)",
+  "err.clozeBlanks": "a [cloze] question needs at least one {a|*b} blank and no answer lines",
+  "err.clozeBlank": "each blank needs at least two non-empty options and exactly one marked with *"
 }

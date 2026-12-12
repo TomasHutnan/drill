@@ -1,0 +1,296 @@
+title: IV111 – common misconceptions
+tags: Misconceptions
+feedback: immediate
+shuffleQuestions: yes
+shuffleAnswers: yes
+
+# Unofficial study notes for IV111 Probability in Computer Science (FI MUNI), based on the Podzim 2026
+# (Autumn 2026) lecture slides. Not affiliated with the course or its teachers. Written from the slides;
+# no question comes from a real exam. In answers to [number] questions, log means log base 2.
+
+# --- Lectures 1-2: probability spaces, conditioning, independence, random variables
+
+[multi] Which statements about independence of two events $A$ and $B$ are true?
+@ L01 s53-54
+- Two disjoint events with positive probabilities are independent, since one does not influence the other.
+  > False. Disjoint means $P(A \cap B) = 0$, but independence needs $P(A \cap B) = P(A)P(B) > 0$. Disjoint events with positive probability are even strongly dependent: if one occurs, the other cannot.
+* Disjoint events $A$ and $B$ are independent if and only if $P(A) = 0$ or $P(B) = 0$.
+  > True. Then $P(A \cap B) = 0$ and the product $P(A)P(B)$ is $0$ exactly when one factor is $0$.
+* If $A$ and $B$ are independent, then $A$ and the complement of $B$ are independent too.
+  > True. Learning that $B$ did not occur is as uninformative as learning that it did; the slides list this among the remarks.
+- If $A$ and $B$ are independent and $B$ and $C$ are independent, then $A$ and $C$ are independent.
+  > False. Independence is symmetric but not transitive.
+* An event $A$ is independent of itself if and only if $P(A) = 0$ or $P(A) = 1$.
+  > True. $P(A \cap A) = P(A)$ must equal $P(A)^2$, which holds only for $0$ and $1$. An event that is not certain or impossible carries information about itself.
+
+[multi] Which statements about several events $A_1, \dots, A_n$ are true?
+@ L01 s56-57
+- If the events are pairwise independent, they are (mutually) independent.
+  > False. Mutual independence needs the product rule for every subset of the events, not only for pairs.
+* If the events are mutually independent, they are pairwise independent.
+  > True. Pairs are among the subsets the definition of mutual independence quantifies over.
+* For a four-point sample space with equal probabilities, the events $A = \{s_1, s_2\}$, $B = \{s_2, s_3\}$ and $C = \{s_2, s_4\}$ are pairwise independent.
+  > True. Each has probability $1/2$ and every pairwise intersection is $\{s_2\}$ with probability $1/4 = \frac12 \cdot \frac12$.
+- The same events $A$, $B$, $C$ are also mutually independent.
+  > False. $P(A \cap B \cap C) = P(\{s_2\}) = 1/4$, but $P(A)P(B)P(C) = 1/8$.
+- Mutual independence of $A_1, \dots, A_n$ means only that $P(A_1 \cap \dots \cap A_n) = P(A_1) \cdots P(A_n)$.
+  > False. The product rule must hold for every subset of at least two indices, not just the full set.
+
+[number] A disease affects $10\,\%$ of a population. A test is positive for $90\,\%$ of the ill people and also for $10\,\%$ of the healthy people. A random person tests positive. What is the probability that the person is ill?
+@ L01 s62-66
+= 1/2
+= 0.5
+> Bayes' rule with total probability: $P(D \mid +) = \dfrac{0.9 \cdot 0.1}{0.9 \cdot 0.1 + 0.1 \cdot 0.9} = \dfrac{0.09}{0.18} = \dfrac12$. The trap is answering $0.9$, which is the likelihood $P(+ \mid D)$ and not the posterior $P(D \mid +)$; the prior of $0.1$ matters.
+
+[multi] Let a fair six-sided die be rolled, $A = \{1, 2, 5\}$, $B = \{2, 4, 6\}$ and $X = \{1, 2, 3, 4\}$. Which statements are true?
+@ L02 s28-30
+* $A$ and $B$ are not independent, but they are independent given $X$.
+  > True. $P(A \cap B) = 1/6 \neq 1/4 = P(A)P(B)$, while $P(A \cap B \mid X) = 1/4 = \frac12 \cdot \frac12 = P(A \mid X)P(B \mid X)$.
+- Since $A$ and $B$ are independent given $X$, they are independent given the complement of $X$ as well.
+  > False. Given the complement $\{5, 6\}$, $P(A \cap B \mid \bar X) = 0$ but $P(A \mid \bar X)P(B \mid \bar X) = \frac12 \cdot \frac12$.
+* Independence given $X$ means $P(A \cap B \mid X) = P(A \mid X) \cdot P(B \mid X)$.
+  > True, this is the definition. Conditioning on $X$ is just a switch to another probability function $P(\cdot \mid X)$.
+- Conditional independence given $X$ is the same thing as plain independence of $A$ and $B$.
+  > False. Neither implies the other, and the die example shows conditional independence without independence.
+
+[multi] Which statements about distribution functions, densities and random variables are true?
+@ L02 s39-40
+@ L02 s60-65
+- The value $f(x)$ of a density is the probability that $X = x$.
+  > False. A density is not a probability, and for a continuous random variable $P(X = x) = 0$ for every $x$; probabilities are areas under $f$.
+* For a continuous random variable, $P(X = r) = 0$ for every real $r$.
+  > True. That is why a probability mass function is useless there and a density is used.
+* $P(a < X \le b) = F(b) - F(a)$ for every random variable with distribution function $F$.
+  > True. It follows from $(-\infty, b] = (-\infty, a] \cup (a, b]$.
+- Every random variable is either discrete or continuous.
+  > False. If $P(X = 1) = 1/2$ and the rest of the probability is spread uniformly over an interval, $X$ is neither, and only the distribution function describes it.
+* A density can take values larger than $1$.
+  > True. Densities range over all non-negative reals; for example the uniform density on an interval of length $1/2$ equals $2$. Only its integral must be $1$.
+
+[cloze] The distribution function $F_X(x)$ of a random variable $X$ is the probability that $X$ is {exactly $x$|*at most $x$|at least $x$}. As a function of $x$ it is {*non-decreasing|non-increasing|constant}, with limit {*0|1} at minus infinity, and it is {*right-continuous|left-continuous|continuous for every random variable}. For a continuous random variable, the density is the {*derivative|integral|inverse} of $F_X$.
+@ L02 s39-40
+@ L02 s62
+> $F_X(x) = P(X \le x)$. The inequality is non-strict, which is what makes $F_X$ right-continuous and not left-continuous: a jump at an atom is already included at that point. Discrete variables have jumps, so $F_X$ is not continuous in general; only for continuous variables is it, and then the density is its derivative.
+
+# --- Lectures 3-5: expectation, variance, concentration inequalities, laws of large numbers
+
+[multi] Which statements about expectation are true?
+@ L03 s29-37
+@ L03 s51
+* $E(X + Y) = E(X) + E(Y)$ for any random variables $X$, $Y$, even dependent ones.
+  > True. Linearity of expectation does not need independence.
+- $E(XY) = E(X)E(Y)$ for any random variables $X$, $Y$.
+  > False. It holds when $X$ and $Y$ are independent. Take $Y = X$: $E(X^2) = E(X)^2$ would force zero variance.
+* $E(X^2) \ge (E(X))^2$ for any random variable $X$.
+  > True. It is Jensen's inequality for the convex function $x \mapsto x^2$; equivalently $\mathrm{Var}(X) \ge 0$.
+- In the St. Petersburg lottery $E(X) = \infty$, so a very large payoff is likely.
+  > False. An infinite expectation comes from rare huge payoffs; for example $P(X \ge 1024) \approx 0.001$. Expectation alone says little about typical outcomes.
+* If $X$ takes values in $\mathbb{N}$, then $E(X) = \sum_{i=1}^{\infty} P(X \ge i)$.
+  > True. This is the tail-sum formula; note $P(X \ge i)$ and not $P(X = i)$.
+
+[multi] Which statements about variance and covariance are true?
+@ L03 s57
+@ L04 s10
+@ L04 s19
+@ L04 s23
+* $\mathrm{Var}(aX + b) = a^2\,\mathrm{Var}(X)$.
+  > True. Shifting by $b$ changes nothing, and scaling by $a$ scales the squared deviations by $a^2$.
+- If $\mathrm{Cov}(X, Y) = 0$, then $X$ and $Y$ are independent.
+  > False. Take $X$ uniform on $\{-1, 0, 1\}$ and $Y = X^2$: $Y$ is fully determined by $X$, yet the covariance is $0$. Independence implies zero covariance, not conversely.
+- For independent $X$, $Y$: $\mathrm{Var}(X - Y) = \mathrm{Var}(X) - \mathrm{Var}(Y)$.
+  > False. Variances of independent variables add whatever the signs: $\mathrm{Var}(X - Y) = \mathrm{Var}(X) + \mathrm{Var}(Y)$, since the coefficient is squared.
+* In general $\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,\mathrm{Cov}(X, Y)$.
+  > True. The covariance term vanishes when the variables are independent (or merely uncorrelated).
+* $\mathrm{Var}(X) = E(X^2) - (E(X))^2$.
+  > True. It is the usual shortcut for the second central moment.
+
+[number] Let $X$ and $Y$ be independent random variables with $\mathrm{Var}(X) = 4$ and $\mathrm{Var}(Y) = 1$. What is $\mathrm{Var}(2X - 3Y + 5)$?
+@ L04 s10
+@ L04 s23
+= 25
+> $\mathrm{Var}(2X - 3Y + 5) = 2^2 \cdot 4 + (-3)^2 \cdot 1 = 16 + 9 = 25$. Typical slips are subtracting ($16 - 9 = 7$), forgetting to square the coefficients ($8 + 3 = 11$), or adding the constant ($+5$).
+
+[multi] Which statements about the Markov and Chebyshev inequalities are true?
+@ L03 s45
+@ L04 s36-37
+- Markov's inequality $P(X \ge t) \le E(X)/t$ holds for every random variable with a finite mean.
+  > False. It needs $X \ge 0$. For a variable with negative values the argument $X \ge Y_t$ breaks down, and the claim can fail.
+* Markov's inequality needs $X$ to be non-negative and $t > 0$.
+  > True. Both conditions are used in its proof with $Y_t = t \cdot \mathbf{1}[X \ge t] \le X$.
+- Chebyshev's inequality needs $X \ge 0$.
+  > False. It only needs a finite variance; it is Markov's inequality applied to the non-negative variable $(X - E(X))^2$.
+* Chebyshev's inequality bounds $P(|X - E(X)| \ge t)$ by $\mathrm{Var}(X)/t^2$ for every $t > 0$.
+  > True, and it bounds deviations in both directions around the mean.
+* For $t \le \sigma_X$ Chebyshev's bound $\mathrm{Var}(X)/t^2$ is at least $1$, so it tells nothing.
+  > True. The bound is only informative for deviations larger than one standard deviation.
+
+[single] Which assumption is used in the Chernoff bound for a sum $X = X_1 + \dots + X_n$ of Poisson trials in the lectures?
+@ L05 s14-15
+@ L05 s27
+* The $X_i$ are independent and take values in $\{0, 1\}$, with possibly different probabilities $p_i = P(X_i = 1)$.
+  > Right. Independence lets the moment generating function of the sum factor, and the $p_i$ enter only through $E(X) = \sum p_i$.
+- The $X_i$ must be identically distributed, i.e. all $p_i$ equal.
+  > Wrong. That is the special case of Bernoulli trials; Poisson trials allow different $p_i$.
+- The $X_i$ are Poisson distributed random variables.
+  > Wrong. Poisson trials are independent coin flips with different biases; they have nothing to do with Poisson random variables, as the slide stresses.
+- The $X_i$ can be arbitrary real numbers, as long as their variances are finite.
+  > Wrong. That is the setting of Chebyshev. The Chernoff bound as derived needs $X_i \in \{0, 1\}$; Hoeffding's inequality extends it to bounded variables $a_i \le X_i \le b_i$.
+
+[multi] Which statements about limit theorems for $X_1, X_2, \dots$ independent and identically distributed are true?
+@ L05 s34-37
+* The random variables $Y_n$ with $P(Y_n = 1) = 1/n$ and $P(Y_n = 0) = 1 - 1/n$ converge to $0$ in probability.
+  > True. $P(Y_n = 0) = 1 - 1/n \to 1$.
+- Convergence in probability to $0$ implies that the sequence $Y_n$ converges to $0$ with probability $1$.
+  > False. For independent $Y_n$ with $P(Y_n = 1) = 1/n$, the probability that no $1$ occurs after position $N$ is $\prod_{n \ge N}(1 - 1/n) = 0$. This is the gap between the weak and the strong law.
+* The strong law says $P\!\left(\lim_{n \to \infty} \frac{X_1 + \dots + X_n}{n} = \mu\right) = 1$.
+  > True. The averages of almost every infinite run converge to $\mu = E(X_k)$.
+- The central limit theorem requires the $X_i$ to be normally distributed.
+  > False. The scaled average $\sqrt{n}(A_n - \mu)$ approaches a normal distribution whatever the shape of the $X_i$ is, given finite positive variance.
+- By the central limit theorem, the average $A_n$ of any finite number $n$ of variables is exactly normal.
+  > False. The statement is a limit for $n \to \infty$; for finite $n$ the distribution of $A_n$ is only approximately normal at best.
+
+# --- Lectures 6-8: Markov chains, stationary distributions, MCMC, rewards, MDPs
+
+[multi] Which statements about a finite Markov chain with transition matrix $P$ are true?
+@ L06 s4
+@ L06 s7
+@ L06 s11
+@ L06 s15
+@ L06 s20
+* Every row of $P$ sums to $1$.
+  > True. Row $i$ is the distribution on the outgoing edges of state $i$; such matrices are called stochastic.
+- Every column of $P$ sums to $1$.
+  > False. Columns do not have to sum to $1$ (their sums only total $n$ together); matrices whose columns also sum to $1$ are called doubly stochastic.
+* If the distribution on states at time $t$ is the row vector $\vec\lambda(t)$, then $\vec\lambda(t+1) = \vec\lambda(t)\,P$.
+  > True. By the law of total probability, $\lambda_i(t+1) = \sum_j \lambda_j(t)\,p_{j,i}$. The row vector $\vec\lambda(t)$ stands to the left of $P$.
+- The Markov property says that $X_t$ is independent of $X_{t-2}$.
+  > False. It says that given $X_{t-1}$ the earlier history does not matter. Unconditionally $X_t$ and $X_{t-2}$ are in general dependent, as they are linked through $X_{t-1}$.
+- The $m$-step transition matrix is obtained by raising every entry of $P$ to the power $m$.
+  > False. $P^{(m)} = P^m$ is the matrix power, which sums over all intermediate paths; raising entries to a power is a different operation.
+
+[number] A Markov chain has two states and the transition matrix with rows $(0.5,\ 0.5)$ for state $1$ and $(0.2,\ 0.8)$ for state $2$. Starting in state $1$, what is the probability that the chain is in state $2$ after exactly two steps?
+@ L06 s20
+= 0.65
+= 13/20
+> Sum over both intermediate states: $0.5 \cdot 0.5 + 0.5 \cdot 0.8 = 0.25 + 0.4 = 0.65$, i.e. the entry $(P^2)_{1{,}2}$. The trap is to follow only the direct path $1 \to 2 \to 2$ ($0.4$) or to square the single entry ($0.25$).
+
+[cloze] A state $i$ of a Markov chain is {absorbing|*recurrent|transient} if, starting from $i$, the process eventually returns to $i$ with probability $1$. In a finite-state chain this holds if and only if the state lies in a {*bottom|any non-trivial|reachable} strongly connected component. A state with a positive probability of never returning is {*transient|absorbing|periodic}, and it is visited {*finitely many|infinitely many} times almost surely.
+@ L07 s10-11
+@ L07 s14
+> A state is recurrent iff the return probability is exactly $1$, and transient iff it is below $1$. In a finite chain the recurrent states are exactly those in bottom SCCs (a component with no way out); a state in a non-bottom SCC can still be left forever, so it is transient. An absorbing state ($p_{i,i} = 1$) is a special recurrent state.
+
+[multi] Which statements about stationary distributions $\vec\pi$ (with $\vec\pi P = \vec\pi$) are true?
+@ L07 s16-20
+@ L07 s44
+* Every finite-state Markov chain has at least one stationary distribution.
+  > True. For irreducible chains it is also unique, but existence needs no extra assumption in the finite case.
+* A finite-state irreducible chain has exactly one stationary distribution.
+  > True. Irreducibility suffices; aperiodicity is not needed for uniqueness.
+- A finite-state chain that is not irreducible has more than one stationary distribution.
+  > False. Uniqueness can fail without irreducibility (in the drunkard's walk with two absorbing ends, both $(1, 0, 0, 0)$ and $(0, 0, 0, 1)$ are stationary), but it need not: a transient state that moves to a single absorbing state has the unique stationary distribution $(0, 1)$.
+- A chain started in an arbitrary state has distribution $\vec\pi$ at every time $t \ge 1$.
+  > False. Stationarity only means that if $\vec\lambda(0) = \vec\pi$, then $\vec\lambda(t) = \vec\pi$ for all $t$; the chain starts wherever it starts.
+- A stationary distribution exists only if the chain is aperiodic.
+  > False. Even a periodic irreducible chain has its stationary distribution; aperiodicity matters for convergence of $\vec\lambda P^n$.
+
+[multi] Which statements about long-run behaviour of Markov chains are true?
+@ L07 s34
+@ L07 s40
+@ L07 s43
+@ L07 s48
+* In a finite-state irreducible chain, $\pi_i = 1/m_i$, where $m_i$ is the mean inter-visit (return) time of state $i$.
+  > True. A frequently visited state is returned to quickly.
+* In a finite-state irreducible chain, the frequency of visits to $i$ converges to $\pi_i$ almost surely, even if the chain is periodic.
+  > True. The ergodic theorem assumes only finite and irreducible; it is about averages over time.
+- In every finite-state irreducible chain, $\vec\lambda P^n \to \vec\pi$ whatever the initial distribution $\vec\lambda$.
+  > False. This needs aperiodicity too. For the two-state chain that always switches, $\vec\pi = (\frac12, \frac12)$ but starting in state $1$ the distribution alternates between $(1, 0)$ and $(0, 1)$.
+- In an irreducible Markov chain with infinitely many states, every state is recurrent.
+  > False. In the random walk on $\{0, 1, 2, \dots\}$ that steps right with probability $2/3$, the states are transient although the chain is irreducible. The corollary "all states recurrent" is for finite chains.
+* In an infinite-state chain a state can be recurrent while its mean inter-visit time is infinite.
+  > True. The symmetric random walk on the integers returns with probability $1$, but the expected return time is infinite.
+
+[multi] Which statements about Markov chain Monte Carlo (the Metropolis algorithm in the lectures) are true?
+@ L08 s11
+@ L08 s13
+@ L08 s19
+* The normalizing constant $Z$ of the target $\pi(s) = w(s)/Z$ is not needed, because only the ratio $w(s')/w(s)$ is used.
+  > True. This is the main point: $Z$ is a sum over a huge state space and unknown, but ratios of weights are cheap.
+* The proposal $Q(s, s')$ used in the lecture's version of Metropolis is symmetric.
+  > True. Symmetry makes the detailed balance $\pi(s)P(s,s') = \pi(s')P(s',s)$ hold with acceptance $\min(1, w(s')/w(s))$.
+- Any transition matrix $P$ with $\pi P = \pi$ is as good for MCMC as the Metropolis chain.
+  > False. Putting $\pi$ in every row has $\pi$ stationary, but one step is a draw from $\pi$, the very problem we wanted to solve. A useful $P$ must be cheap to simulate using only $w$.
+- After a fixed number of steps the state of the chain is exactly distributed as $\pi$, so no burn-in is needed.
+  > False. The theorems are limits as $n \to \infty$; early states depend on the start and are discarded (burn-in).
+- If a run stays in one state for $20\,000$ steps, that state must be very probable under $\pi$.
+  > False. Runs can get stuck in states whose weight is tiny; the mixing time can be exponential, which is why several chains are run and compared.
+
+[multi] Which statements about rewards on Markov chains and about Markov decision processes (MDPs) are true?
+@ L08 s24-25
+@ L08 s28
+@ L08 s33
+@ L08 s44
+@ L08 s46
+- If two infinite runs both have an infinite sum of rewards, they are equally good.
+  > False. The sums are both infinite and do not distinguish the runs; the average reward per step (mean payoff) or discounting is used to tell them apart.
+* For a finite irreducible chain, the expected mean payoff equals $\sum_s \pi(s) \cdot r(s)$.
+  > True. It follows from the ergodic theorem: the long-run fraction of time in $s$ is $\pi(s)$.
+* With discount factor $\gamma \in (0, 1)$, the discounted payoff of every run lies in $\left[-\frac{r_{\max}}{1-\gamma}, \frac{r_{\max}}{1-\gamma}\right]$.
+  > True. It is bounded by the geometric series $\sum_i \gamma^i r_{\max}$.
+- In a finite MDP, achieving the optimal discounted payoff may require remembering the whole history or randomizing.
+  > False. There is always a memoryless deterministic optimal strategy.
+- Every strategy of an MDP is a function of the current state only.
+  > False. In general a strategy maps the whole history $S^*$ to a distribution over actions; being memoryless and deterministic are special cases.
+
+# --- Lectures 9-12: entropy, information, codes, channel capacity
+
+[multi] Which statements about entropy are true?
+@ L09 s11
+@ L09 s36-37
+@ L09 s39
+@ L10 s5
+* $H(X) \le \log |\mathrm{Im}(X)|$, with equality if and only if $X$ is uniform on its image.
+  > True. The uniform distribution is the most uncertain one.
+- $H(X \mid Y = y) \le H(X)$ for every value $y$.
+  > False. Only the average is guaranteed: some outcomes $y$ can make $X$ more uncertain, $H(X \mid Y = y) > H(X)$.
+* $H(X \mid Y) \le H(X)$, with equality if and only if $X$ and $Y$ are independent.
+  > True. On average, conditioning reduces uncertainty.
+- $H(X, Y) = H(X) + H(Y)$ for any random variables $X$, $Y$.
+  > False. Only $H(X, Y) \le H(X) + H(Y)$ in general, with equality iff the variables are independent; in general $H(X, Y) = H(X) + H(Y \mid X)$.
+- Entropy can be negative when some outcomes have very small probability, since then $\log p(x)$ is very negative.
+  > False. Each term $-p(x)\log p(x)$ is non-negative because $p(x) \le 1$, hence $H(X) \ge 0$. Differential entropy of densities is a different story.
+
+[cloze] The mutual information $I(X;Y)$ is the relative entropy between the {*joint distribution|marginal distribution of $X$|conditional distribution of $X$ given $Y$} and the {*product of the marginals|joint distribution|uniform distribution}. It is always {*non-negative|non-positive|any real number} and it is zero if and only if $X$ and $Y$ are {*independent|uncorrelated|identically distributed}. The relative entropy $D(p \,\|\, q)$ is {*not symmetric|symmetric} in its arguments, so it is not a distance.
+@ L09 s26
+@ L09 s28
+@ L09 s34
+> $I(X;Y) = D(p \,\|\, p_X \cdot p_Y) \ge 0$ with equality iff $p = p_X \cdot p_Y$, i.e. iff the variables are independent. Uncorrelated is weaker: $X$ uniform on $\{-1, 0, 1\}$ and $Y = X^2$ are uncorrelated but have positive mutual information. Also $I(X;X) = H(X)$, not $0$.
+
+[multi] Which statements about codes and the Kraft inequality are true?
+@ L10 s12-14
+@ L10 s16
+@ L10 s21
+@ L10 s27
+@ L10 s34
+- If the lengths $l_1, \dots, l_m$ of the codewords of a binary code satisfy $\sum_i 2^{-l_i} \le 1$, then the code is a prefix code.
+  > False. The Kraft inequality guarantees that some prefix code with these lengths exists, not that a given code is prefix. For example $\{0, 01\}$ has sum $3/4$ but $0$ is a prefix of $01$.
+* There are uniquely decodable codes that are not prefix codes, yet their lengths still satisfy the Kraft inequality.
+  > True (McMillan). The code $\{10, 00, 11, 110\}$ is uniquely decodable, not prefix, and $\frac14 + \frac14 + \frac14 + \frac18 = \frac78 \le 1$. So restricting to prefix codes loses no codeword lengths.
+- Every non-singular code is uniquely decodable.
+  > False. Non-singular only means different symbols get different codewords. With $\{0, 010, 01, 10\}$ the string $010$ is $C(2)$ and also $C(3)C(1)$.
+* The expected length of any binary prefix code for $X$ is at least $H(X)$.
+  > True. The proof uses $D(p \,\|\, r) \ge 0$ and the Kraft inequality.
+- The optimal prefix code for $X$ always has expected length exactly $H(X)$.
+  > False. Equality needs $p_i = 2^{-l_i}$ for integer $l_i$. In general only $H(X) \le L^* < H(X) + 1$ holds.
+
+[cloze] The capacity of a discrete memoryless channel is $C = \max I(X;Y)$, where the maximum is over all {*input distributions|output distributions|channel transition matrices}. By the channel coding theorem, if the rate $R$ is {*below|above} $C$, the error probability can be made {*arbitrarily small|exactly zero} by a code with large enough block length, while for a rate above $C$ the error probability of every code is {*bounded away from zero|also arbitrarily small|zero for long enough codes}. For a binary symmetric channel with error probability $p$, the capacity is $0$ for $p$ equal to {*1/2|0|1}.
+@ L12 s19
+@ L12 s23
+@ L12 s39
+> The channel matrix is given; only the input distribution is chosen to maximize $I(X;Y)$. For the binary symmetric channel $C = 1 - H(p, 1-p)$, which is $0$ at $p = 1/2$ (the output is independent of the input) but $1$ at both $p = 0$ and $p = 1$: a channel that always flips the bit is perfectly decodable.
+
+[number] A source emits four symbols with probabilities $\frac12, \frac14, \frac18, \frac18$. What is its entropy in bits?
+@ L09 s8
+@ L09 s13
+= 7/4
+= 1.75
+> $H = \frac12 \cdot 1 + \frac14 \cdot 2 + \frac18 \cdot 3 + \frac18 \cdot 3 = 1.75$ bits. The trap is answering $\log 4 = 2$, the entropy of the uniform distribution on four symbols, which is only an upper bound.

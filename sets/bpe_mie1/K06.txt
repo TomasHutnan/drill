@@ -36,11 +36,11 @@ decimal: comma
 - 70 kusů
   > Špatně, 70 je jen poptávané množství při ceně 20 Kč; nedostatek je rozdíl poptávky a nabídky.
 * 40 kusů
-  > Správně, při ceně 20 Kč je Qd = 70 a Qs = 30, nedostatek je 70 − 30 = 40.
+  > Správně, při ceně 20 Kč je $Q_d = 70$ a $Q_s = 30$, nedostatek je $70 - 30 = 40$.
 - 30 kusů
   > Špatně, 30 je nabízené (a tedy skutečně prodané) množství při stropu, ne nedostatek.
 - 20 kusů
-  > Špatně, 20 vznikne odečtením nabízeného množství od rovnovážného množství (50 − 30), ne od poptávaného.
+  > Špatně, 20 vznikne odečtením nabízeného množství od rovnovážného množství ($50 - 30$), ne od poptávaného.
 
 [single] Cenový strop na trhu s polotovary je původně 30 Kč a rovnovážná cena je 24 Kč. Poté zdražení surovin posune nabídku tak, že nová rovnovážná cena bez regulace by byla 36 Kč. Co se stane, pokud strop zůstane 30 Kč?
 @ B06 p133-134
@@ -53,12 +53,13 @@ decimal: comma
 * Cena bude 30 Kč a vznikne nedostatek.
   > Správně, strop, dříve nesvazující, se stal svazujícím: poptávané množství převyšuje nabízené při ceně 30 Kč.
 
-[single] Poptávka po bytech je Qd = 120 − 4P a nabídka Qs = 20 + 6P (P je nájem v tisících Kč, Q počet bytů). Vláda zavede maximální nájem 8 tisíc Kč. Kolik činí nedostatek bytů?
+[single] Poptávka po bytech je $Q_d = 120 - 4P$ a nabídka $Q_s = 20 + 6P$ (P je nájem v tisících Kč, Q počet bytů). Vláda zavede maximální nájem 8 tisíc Kč. Kolik činí nedostatek bytů?
+# id: 14lhd1y
 @ B06 p132-133
 * 20 bytů
-  > Správně, rovnováha je P = 10 (Q = 80), strop 8 je svazující; Qd = 120 − 32 = 88, Qs = 20 + 48 = 68, nedostatek 88 − 68 = 20.
+  > Správně, rovnováha je $P = 10$ ($Q = 80$), strop 8 je svazující; $Q_d = 120 - 32 = 88$, $Q_s = 20 + 48 = 68$, nedostatek $88 - 68 = 20$.
 - 12 bytů
-  > Špatně, 12 = 80 − 68 je rovnovážné množství minus nabízené množství, ne poptávka minus nabídka.
+  > Špatně, $12 = 80 - 68$ je rovnovážné množství minus nabízené množství, ne poptávka minus nabídka.
 - 88 bytů
   > Špatně, 88 je jen poptávané množství při ceně 8.
 - 0 bytů
@@ -98,7 +99,8 @@ decimal: comma
 # 6.2 Daně a jejich dopad
 # -----------------------------------------------------------------------------
 
-[single] Na trhu s lahvovým pivem je poptávka Qd = 100 − 2P a nabídka Qs = 3P (P v Kč, Q v tisících lahví). Vláda uvalí daň 5 Kč za láhev na prodávající. Kolik po zavedení daně platí kupující za láhev? (Graf ukazuje poptávku D, nabídku S a nabídku po zavedení daně S'.)
+[single] Na trhu s lahvovým pivem je poptávka $Q_d = 100 - 2P$ a nabídka $Q_s = 3P$ (P v Kč, Q v tisících lahví). Vláda uvalí daň 5 Kč za láhev na prodávající. Kolik po zavedení daně platí kupující za láhev? (Graf ukazuje poptávku D, nabídku S a nabídku po zavedení daně S'.)
+# id: se1k12
 
 ```graph
 x 0..100 step 20 "množství (tis.)"
@@ -118,13 +120,13 @@ point E2 (54,23) guides after
 ```
 @ B06 p142-143
 - 18 Kč
-  > Špatně, 18 Kč je čistá cena, kterou po zaplacení daně dostanou prodávající (23 − 5).
+  > Špatně, 18 Kč je čistá cena, kterou po zaplacení daně dostanou prodávající ($23 - 5$).
 - 20 Kč
   > Špatně, to je rovnovážná cena před zavedením daně.
 * 23 Kč
-  > Správně, 100 − 2(Ps + 5) = 3Ps vede na Ps = 18, kupující platí 18 + 5 = 23 Kč (a prodá se 54 tisíc lahví).
+  > Správně, $100 - 2(P_s + 5) = 3P_s$ vede na $P_s = 18$, kupující platí $18 + 5 = 23$ Kč (a prodá se 54 tisíc lahví).
 - 25 Kč
-  > Špatně, 25 = 20 + 5 by platilo, kdyby kupující nesli celou daň; kupující ale nesou jen část.
+  > Špatně, $25 = 20 + 5$ by platilo, kdyby kupující nesli celou daň; kupující ale nesou jen část.
 
 [single] Vláda zavede daň 10 Kč za kus na kupující zboží, jehož cena před zdaněním byla 50 Kč. Po zavedení daně dostávají prodávající čistě 46 Kč za kus. Kolik platí kupující a kdo nese větší část daňového břemene?
 @ B06 p142-143, p145-146
@@ -133,9 +135,9 @@ point E2 (54,23) guides after
 - Kupující platí 46 Kč a daň nenesou.
   > Špatně, 46 Kč dostávají prodávající; kupující platí tuto cenu plus daň.
 * Kupující platí 56 Kč a větší část nesou kupující.
-  > Správně, cena pro kupující je 46 + 10 = 56 Kč; kupující ztratí 6 Kč na kus, prodávající 4 Kč.
+  > Správně, cena pro kupující je $46 + 10 = 56$ Kč; kupující ztratí 6 Kč na kus, prodávající 4 Kč.
 - Kupující platí 56 Kč a větší část nesou prodávající.
-  > Špatně, prodávající nesou 50 − 46 = 4 Kč, kupující 56 − 50 = 6 Kč.
+  > Špatně, prodávající nesou $50 - 46 = 4$ Kč, kupující $56 - 50 = 6$ Kč.
 
 [single] Zákon dosud ukládal odvádět daň 2 Kč z každého prodaného kusu prodávajícím. Nově ji mají odvádět kupující ve stejné výši. Co to změní?
 @ B06 p143-144
@@ -252,7 +254,7 @@ target Q (3,0)
 - E Původní rovnováha
   > Špatně, po zavedení daně už se za 5 Kč neobchoduje: kupující platí víc a prodávající dostanou méně.
 - Ps Bod na původní nabídce nad novým množstvím
-  > Špatně, 4 Kč je cena, kterou prodávající po odvedení daně skutečně dostanou (6 − 2 = 4 Kč), ne cena kupujících.
+  > Špatně, 4 Kč je cena, kterou prodávající po odvedení daně skutečně dostanou ($6 - 2 = 4$ Kč), ne cena kupujících.
 * Pb Průsečík nové nabídky S' s poptávkou
   > Správně, nové množství je 3 kusy a kupující platí na poptávce 6 Kč, o 1 Kč více než dřív. Prodávající po odvedení daně dostanou 4 Kč, o 1 Kč méně; rozdíl 2 Kč je daňový klín.
 - Q Nové množství na vodorovné ose

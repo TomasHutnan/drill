@@ -53,27 +53,29 @@ decimal: comma
 # 20.4 Politiky zaměřené na snižování chudoby
 # -----------------------------------------------------------------------------
 
-[single] Vláda zavede systém záporné daně z příjmu, kde dlužná daň = 0,4 × příjem − 12 000 Kč za měsíc. Domácnost má příjem 18 000 Kč za měsíc. Jak dopadne její vztah ke státu?
+[single] Vláda zavede systém záporné daně z příjmu, kde dlužná daň = $0{,}4 \times$ příjem $- 12\,000$ Kč za měsíc. Domácnost má příjem 18 000 Kč za měsíc. Jak dopadne její vztah ke státu?
+# id: hk9rge
 @ B20 p432
 - Zaplatí daň 7 200 Kč.
-  > Špatně, to je 0,4 × 18 000 Kč; zapomněla se odečíst částka 12 000 Kč.
+  > Špatně, to je $0{,}4 \times 18\,000$ Kč; zapomněla se odečíst částka 12 000 Kč.
 * Dostane od státu 4 800 Kč.
-  > Správně, dlužná daň = 0,4 × 18 000 − 12 000 = 7 200 − 12 000 = −4 800 Kč. Záporná daň znamená, že stát domácnosti vyplatí 4 800 Kč.
+  > Správně, dlužná daň = $0{,}4 \times 18\,000 - 12\,000 = 7\,200 - 12\,000 = -4\,800$ Kč. Záporná daň znamená, že stát domácnosti vyplatí 4 800 Kč.
 - Zaplatí daň 4 800 Kč.
   > Špatně, záporné znaménko výsledku znamená transfer od státu, ne platbu.
 - Dostane od státu 12 000 Kč.
-  > Špatně, 12 000 Kč je částka, kterou stát vyplácí domácnosti s nulovým příjmem. Při příjmu 18 000 Kč se od ní odečte 0,4 × 18 000 = 7 200 Kč.
+  > Špatně, 12 000 Kč je částka, kterou stát vyplácí domácnosti s nulovým příjmem. Při příjmu 18 000 Kč se od ní odečte $0{,}4 \times 18\,000 = 7\,200$ Kč.
 
-[single] Stát zaručí každé domácnosti příjem 20 000 Kč za měsíc takto: dávka = 20 000 − 0,4 × vlastní výdělek, dokud je výsledek kladný. Jiné daně a dávky neexistují. Jaká je skutečná mezní daňová sazba z dodatečného výdělku a při jakém výdělku dávka zaniká?
+[single] Stát zaručí každé domácnosti příjem 20 000 Kč za měsíc takto: dávka = $20\,000 - 0{,}4 \times$ vlastní výdělek, dokud je výsledek kladný. Jiné daně a dávky neexistují. Jaká je skutečná mezní daňová sazba z dodatečného výdělku a při jakém výdělku dávka zaniká?
+# id: 1s11ogm
 @ B20 p433, p435
 - 100 %, při výdělku 20 000 Kč
   > Špatně, 100 % by bylo, kdyby stát dorovnával celý rozdíl do 20 000 Kč, tedy snižoval dávku o celou korunu na každou vydělanou korunu. Zde klesá jen o 0,4 Kč.
 - 60 %, při výdělku 33 333 Kč
-  > Špatně, 60 % je podíl vydělané koruny, který si domácnost ponechá (1 − 0,4), ne ztracený podíl.
+  > Špatně, 60 % je podíl vydělané koruny, který si domácnost ponechá ($1 - 0{,}4$), ne ztracený podíl.
 - 40 %, při výdělku 8 000 Kč
-  > Špatně, sazba 40 % je správná, ale 8 000 Kč je 0,4 × 20 000. Dávka zanikne při 20 000 / 0,4.
+  > Špatně, sazba 40 % je správná, ale 8 000 Kč je $0{,}4 \times 20\,000$. Dávka zanikne při $20\,000 / 0{,}4$.
 * 40 %, při výdělku 50 000 Kč
-  > Správně, každá vydělaná koruna sníží dávku o 0,4 Kč, tedy skutečná mezní sazba je 40 %. Dávka je nulová, když 20 000 − 0,4 × výdělek = 0, tj. výdělek = 50 000 Kč.
+  > Správně, každá vydělaná koruna sníží dávku o 0,4 Kč, tedy skutečná mezní sazba je 40 %. Dávka je nulová, když $20\,000 - 0{,}4 \times$ výdělek $= 0$, tj. výdělek = 50 000 Kč.
 
 [single] Podle učebnice existuje nástroj boje proti chudobě, který je vázán jen na pracující chudé domácnosti. Proto neodrazuje příjemce od práce tolik jako ostatní programy, ale také nepomáhá domácnostem chudým kvůli nezaměstnanosti, nemoci nebo neschopnosti pracovat. O jaký nástroj jde?
 @ B20 p430, p432-433
