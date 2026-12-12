@@ -137,6 +137,13 @@
           "files": [
             "pv021/misconceptions.txt"
           ]
+        },
+        {
+          "id": "pv021/oral",
+          "title": "PV021 – oral exam practice (explain, then check)",
+          "files": [
+            "pv021/oral.txt"
+          ]
         }
       ]
     }

@@ -1,0 +1,681 @@
+title: PV021 – oral exam practice (explain, then check)
+tags: Oral exam
+feedback: immediate
+shuffleQuestions: yes
+
+# Unofficial study notes for PV021 Neural Networks (FI MUNI), based on the Podzim 2026
+# (Autumn 2026) lecture slides and the course's exam manual. Not affiliated with the course or
+# its teachers. Explain the answer aloud or on paper, then reveal the model answer and tick
+# the key points you covered.
+
+# --- Slides 16-54
+
+[recall] Define a formal neuron (with bias) using mathematical notation and explain its geometric interpretation. Draw the picture for two inputs. Why can a single neuron not compute XOR?
+@ SL s16-23, s32
+- Inputs $x_1,\dots,x_n$, formal input $x_0=1$, weights $w_0,\dots,w_n$, inner potential $\xi=w_0+\sum_{i=1}^n w_ix_i$, output $y=\sigma(\xi)$
+- Unit step $\sigma(\xi)=1$ for $\xi\ge 0$, else $0$; the threshold $h$ becomes the bias $w_0=-h$; other activations: sigmoid, tanh, ReLU
+- The set $\xi=0$ is a hyperplane (a line for $n=2$) with normal vector $(w_1,\dots,w_n)$ that splits the input space into two half-spaces
+- The neuron outputs 1 on one side and 0 on the other; the weights rotate the hyperplane, the bias shifts it
+- XOR: no line separates $\{(1{,}0),(0{,}1)\}$ from $\{(0{,}0),(1{,}1)\}$
+> A formal neuron has inputs $x_1,\dots,x_n\in\mathbb R$ and a formal input $x_0=1$. Its weights are $w_0,w_1,\dots,w_n\in\mathbb R$. The inner potential is
+> $$\xi=w_0+\sum_{i=1}^n w_ix_i,$$
+> and the output is $y=\sigma(\xi)$ for an activation function $\sigma$. For the unit step $\sigma(\xi)=1$ if $\xi\ge 0$ and $\sigma(\xi)=0$ otherwise. This is the same as the threshold form $\sum_{i\ge 1} w_ix_i\ge h$ with $w_0=-h$; the number $w_0$ is the bias. Other activations: the logistic sigmoid $1/(1+e^{-\lambda\xi})$, the hyperbolic tangent $(1-e^{-2\xi})/(1+e^{-2\xi})$ and ReLU $\max(\xi,0)$.
+> Geometry. The equation $w_0+\sum_i w_ix_i=0$ describes a hyperplane in the $n$-dimensional input space (a line in the plane, a plane in 3D). The vector $(w_1,\dots,w_n)$ is its normal and points into the half-space where $\xi>0$. The hyperplane cuts the space into two half-spaces: $\xi>0$ (and $\xi=0$) gives output 1, $\xi<0$ gives output 0. The picture: two classes of points in the plane and a line between them; changing $w_1,w_2$ turns the line, changing $w_0$ moves it parallel to itself, and learning moves the line until it separates the classes.
+> XOR. The inputs where XOR is 1 are $(1{,}0),(0{,}1)$, and the inputs where it is 0 are $(0{,}0),(1{,}1)$. These are the two diagonals of the unit square, so no line has the first pair on one side and the second pair on the other. A single neuron can only compute a function whose ones and zeros are separated by a hyperplane, hence it cannot compute XOR.
+
+[recall] Define formally what a neural network is and what it means that a network computes a function: architecture, state, network input, computation, output. What is an MLP? What are a configuration and learning?
+@ SL s24-30, s37-38
+- Architecture = digraph of neurons; input, output and hidden neurons; cyclic (recurrent) vs acyclic (feed-forward)
+- MLP: layers numbered from 0, every neuron of layer $i$ is connected to all neurons of layer $i+1$, described by layer sizes
+- State $\in\mathbb R^n$ (outputs of all neurons), network input $\in\mathbb R^k$, initial state: inputs set, other neurons 0
+- Computation in discrete steps: a selected set of neurons is evaluated; it is finite if the state changes finitely often; output $\in\mathbb R^\ell$ is the values of the output neurons
+- Network computes $F:A\to B$ if it stops on every $\vec x\in A$ and $F(\vec x)$ is the output after stopping
+- Configuration = vector of all weights; learning = rule for changing weights, supervised (input-output pairs, minimizing an error) or unsupervised (inputs only)
+> Architecture. A neural network is described by its architecture, its inference rule and its learning rule. The architecture is a directed graph whose nodes are neurons and whose edges are connections. Neurons are input, output or hidden (neither input nor output). If the graph has a directed cycle the network is recurrent, otherwise feed-forward. In a multilayer perceptron the neurons are split into layers, the input layer has number 0, and every neuron of layer $i$ is connected with every neuron of layer $i+1$; it is described by the layer sizes, e.g. 2-4-3-2. A three-layer network has two hidden layers and an output layer.
+> Inference. Take a network with $n$ neurons, $k$ inputs and $\ell$ outputs. A state is the vector of outputs of all neurons, an element of $\mathbb R^n$. A network input is a vector from $\mathbb R^k$. In the initial state the input neurons carry the network input and all other neurons carry 0. The computation proceeds in discrete steps: in each step a set of neurons chosen by some rule is evaluated (a neuron computes its output from the current outputs of its inputs). The computation on $\vec x$ is finite if after some step the state never changes, and then the network stops. The network output is the vector of the output neurons' values in $\mathbb R^\ell$. For an MLP the rule is: in step $i$ evaluate all neurons of layer $i$; so it always stops.
+> Semantics. Let $A\subseteq\mathbb R^k$, $B\subseteq\mathbb R^\ell$ and let the network stop on every input from $A$. It computes the function $F:A\to B$ if for every $\vec x\in A$ the vector $F(\vec x)$ is the network output after the computation on $\vec x$ stops.
+> Learning. The configuration is the vector of all weights (an element of $\mathbb R^m$ for $m$ connections); the weight-space is the set of all configurations; the initial configuration is random or set by an algorithm. A learning algorithm changes the configuration so that the network computes the desired function. In supervised learning the desired function is given by training pairs (input, output) and the algorithm minimizes an error function; in unsupervised learning only inputs are given and the goal is to find structure in them.
+
+[recall] State and prove: every function $F:\{0{,}1\}^n\to\{0{,}1\}$ is computed by a two-layer MLP with unit-step neurons.
+@ SL s42-43
+- Statement: one hidden layer of unit-step neurons suffices for every Boolean function
+- For each $\vec v\in\{0{,}1\}^n$ a neuron $N_{\vec v}$ with $w_0=-\sum_i v_i$ and $w_i=1$ if $v_i=1$, $w_i=-1$ if $v_i=0$
+- Computation of $\xi$: it equals minus the number of coordinates where $\vec x$ differs from $\vec v$, so $N_{\vec v}$ fires iff $\vec x=\vec v$
+- Output neuron is an OR of the $N_{\vec v}$ with $F(\vec v)=1$ (bias $-1$, weights 1)
+- Size: up to $2^n$ hidden neurons
+> Theorem. Let $\sigma$ be the unit step. Two-layer MLPs in which all neurons have activation $\sigma$ can compute every function $F:\{0{,}1\}^n\to\{0{,}1\}$.
+> Proof. Fix $\vec v=(v_1,\dots,v_n)\in\{0{,}1\}^n$. Define a neuron $N_{\vec v}$ with weights
+> $$w_0=-\sum_{i=1}^n v_i,\qquad w_i=\begin{cases}1&v_i=1\\-1&v_i=0\end{cases}\quad(i=1,\dots,n).$$
+> For an input $\vec x\in\{0{,}1\}^n$ let $a=|\{i: v_i=1,x_i=0\}|$ and $b=|\{i:v_i=0,x_i=1\}|$. Then
+> $$\xi=-\sum_i v_i+\sum_{i:v_i=1}x_i-\sum_{i:v_i=0}x_i=\sum_{i:v_i=1}(x_i-1)-\sum_{i:v_i=0}x_i=-a-b.$$
+> If $\vec x=\vec v$ then $a=b=0$, so $\xi=0$ and the output is 1. If $\vec x\ne\vec v$ then $a+b\ge 1$, so $\xi\le -1<0$ and the output is 0. Hence $N_{\vec v}$ outputs 1 exactly on $\vec v$.
+> Take all $N_{\vec v}$ with $F(\vec v)=1$ as the hidden layer and connect their outputs to one output neuron that computes OR: weights 1 and bias $-1$, so $\xi=-1+(\text{number of active hidden neurons})\ge 0$ iff at least one is active. The output is 1 exactly when the input equals some $\vec v$ with $F(\vec v)=1$, i.e. it equals $F(\vec x)$ (and it is constantly 0 if $F\equiv 0$). $\square$
+> The construction may need up to $2^n$ hidden neurons.
+
+[recall] Explain how networks of unit-step neurons separate regions of the input space layer by layer (slides 44-45), and show a network computing XOR with its geometric meaning.
+@ SL s34-35, s44-45
+- First layer: half-spaces; second layer: intersections of half-spaces (convex sets); third layer: unions of convex sets
+- Any reasonable set can be approximated by covering it with small hypercubes, one two-layer subnetwork per hypercube, and an OR on top
+- XOR network: $h_1=\sigma(-1+2x_1+2x_2)$, $h_2=\sigma(3-2x_1-2x_2)$, $y=\sigma(-2+h_1+h_2)$
+- Geometry: $h_1$ is 1 above the line $2x_1+2x_2=1$, $h_2$ is 1 below the line $2x_1+2x_2=3$, the output is their AND = the strip between the lines
+- Check on the four inputs
+> A neuron with unit step splits the space by a hyperplane into two half-spaces. In a network with unit steps everywhere and layers 1, 2, 3, the first (hidden) layer produces indicators of half-spaces, the second layer can AND several of them, which gives a convex set (intersection of half-spaces), and the third layer can OR several such convex sets, i.e. take their union. So a three-layer network can represent any set that is a union of convex polyhedra.
+> Approximating a "reasonable" set $A\subseteq\mathbb R^k$: cover $A$ with small hypercubes; each hypercube $K$ is the intersection of $2k$ half-spaces, so a two-layer network $N_K$ outputs 1 exactly inside $K$; connect the outputs of all $N_K$ with $K\cap A\ne\emptyset$ by an OR neuron.
+> XOR network. Let
+> $$h_1=\sigma(-1+2x_1+2x_2),\quad h_2=\sigma(3-2x_1-2x_2),\quad y=\sigma(-2+h_1+h_2).$$
+> The neuron $h_1$ is 1 on and above the line $P_1:\ 2x_1+2x_2=1$, and $h_2$ is 1 on and below the line $P_2:\ 2x_1+2x_2=3$. The output neuron is AND of the two (it needs $h_1+h_2\ge 2$), so $y=1$ exactly in the strip between the parallel lines. This strip contains $(1{,}0)$ and $(0{,}1)$ and does not contain $(0{,}0)$ and $(1{,}1)$. Check: $(0{,}0)\mapsto(h_1,h_2)=(0{,}1)\mapsto y=0$; $(1{,}0)$ and $(0{,}1)\mapsto(1{,}1)\mapsto y=1$; $(1{,}1)\mapsto(1{,}0)\mapsto y=0$.
+
+[recall] State the approximation theorems for ReLU networks (slide 46) and explain the basic idea of how a two-layer ReLU network approximates a continuous function (slide 47).
+@ SL s46-47
+- Network: one input, one hidden layer of ReLU neurons, one linear output neuron
+- Theorem 1: every continuous $f:[0{,}1]\to[0{,}1]$ can be approximated within any $\varepsilon>0$ uniformly on $[0{,}1]$
+- Theorem 2: for an open $A\subseteq[0{,}1]$ the network output is $>1/2$ iff $x\in A$ for "most" $x$
+- Idea: approximate $f$ by a piecewise linear function; each kink is one ReLU neuron with a shifted bias, the slope changes are the output weights
+- Uniform continuity makes a fine enough grid give error $\le\varepsilon$
+> Setting: a network with one input, a hidden layer of ReLU neurons $\sigma(\xi)=\max(\xi,0)$ and one output neuron with identity activation.
+> Theorem 1. For every continuous $f:[0{,}1]\to[0{,}1]$ and every $\varepsilon>0$ there is such a network computing $F$ with $|f(x)-F(x)|\le\varepsilon$ for all $x\in[0{,}1]$.
+> Theorem 2. For every open set $A\subseteq[0{,}1]$ there is such a network such that, for "most" $x\in[0{,}1]$ (all except a set of arbitrarily small measure), $x\in A$ iff the output on $x$ is greater than $1/2$.
+> Idea of the proof of Theorem 1. Since $f$ is continuous on a compact interval it is uniformly continuous, so there is a grid $0=x_0<x_1<\dots<x_m=1$ on which $f$ varies by at most $\varepsilon$ in each cell. Let $F$ be the piecewise linear interpolation of the points $(x_j,f(x_j))$; on each cell it lies between the values of $f$ at the ends, so $|f-F|\le\varepsilon$. If $s_j$ is the slope of $F$ on $[x_{j-1},x_j]$ and $s_0=0$, then
+> $$F(x)=f(0)+\sum_{j=0}^{m-1}(s_{j+1}-s_j)\,\max(x-x_j,0).$$
+> Indeed, to the right of $x_j$ the term $\max(x-x_j,0)$ adds the slope change $s_{j+1}-s_j$, so the slopes add up to $s_j$ on the $j$-th cell. This is a two-layer network: hidden neuron $j$ has weight 1 and bias $-x_j$, the linear output neuron has weights $s_{j+1}-s_j$ and bias $f(0)$.
+> Theorem 2 is derived from Theorem 1: approximate the continuous function $g(x)=\min\{1,\mathrm{dist}(x,[0{,}1]\setminus A)/\delta\}$, which is 0 outside $A$ and equals 1 on $A$ except on a part of $A$ whose measure shrinks to 0 as $\delta\to 0$, with error below $1/4$.
+
+[recall] State the Cybenko theorems for sigmoidal networks (function approximation and non-linear separation). What do they not say?
+@ SL s48-50
+- Sigmoidal activation: continuous, limit 1 at $+\infty$ and 0 at $-\infty$
+- Approximation: for continuous $f:[0{,}1]^n\to[0{,}1]$ and $\varepsilon>0$ a two-layer network (sigmoid hidden, linear output) with $|f(\vec v)-F(\vec v)|<\varepsilon$ everywhere
+- Separation: for a "reasonable" (measurable) set $A$ and every $\varepsilon>0$ there is a two-layer network with output $>0$ iff $\vec v\in A$ for all $\vec v$ except a set of measure $<\varepsilon$
+- Holds for every continuous non-polynomial activation (ReLU included)
+- Says nothing about the size (hidden layer may be astronomically large) or about learnability
+> Call $\sigma$ sigmoidal if it is continuous with $\lim_{x\to\infty}\sigma(x)=1$ and $\lim_{x\to-\infty}\sigma(x)=0$.
+> Approximation theorem (Cybenko 1989). For every continuous $f:[0{,}1]^n\to[0{,}1]$ and every $\varepsilon>0$ there is a function $F:[0{,}1]^n\to\mathbb R$ computed by a two-layer network (hidden neurons with a sigmoidal $\sigma$, linear output neurons) such that $|f(\vec v)-F(\vec v)|<\varepsilon$ for every $\vec v\in[0{,}1]^n$.
+> Separation theorem. For every "reasonable" set $A\subseteq[0{,}1]^n$ (Lebesgue measurable) and every $\varepsilon>0$ there is such a two-layer network such that for "most" $\vec v\in[0{,}1]^n$ (all except a set of measure $<\varepsilon$) we have $\vec v\in A$ iff the network output on $\vec v$ is positive.
+> The same results hold for any continuous activation that is not a polynomial, including ReLU. Limits: the theorems are existence statements; they give no bound on the number of hidden neurons (it may be astronomical), they say nothing about whether gradient descent finds the weights, and deeper networks can be exponentially more economical for some functions.
+
+[recall] What does the lecture claim about the computational power of recurrent neural networks? State the model, the recognition of languages and the claims for rational and real weights.
+@ SL s51-54
+- Model: recurrent network, one input and one output neuron, real weights, parallel update of all neurons, saturated-linear activation
+- Word $\omega\in\{0{,}1\}^+$ is encoded into one number $\delta(\omega)$ given to the input neuron
+- Network recognizes $L$ if $\omega\in L\iff \delta(\omega)\in A$ and $F(\delta(\omega))>0$
+- Rational weights: exactly as powerful as Turing machines (every r.e. language, a universal network, undecidable halting problem)
+- Real weights: every language, i.e. more than Turing machines
+- Caveat: purely theoretical (huge networks, unbounded precision)
+> Model. A recurrent network with real weights, one input neuron and one output neuron, computing $F:A\to\mathbb R$ where $A\subseteq\mathbb R$ is the set of inputs on which it stops. All neurons are updated in parallel in every step. The activation is the saturated linear function: $0$ for $\xi<0$, $\xi$ for $0\le\xi\le 1$, $1$ for $\xi>1$. A word $\omega\in\{0{,}1\}^+$ is encoded as one real number
+> $$\delta(\omega)=\sum_{i=1}^{|\omega|}\frac{\omega(i)}{2^i}+\frac1{2^{|\omega|+1}},$$
+> i.e. the binary expansion of $\omega$ followed by a final 1 that marks the end. The whole word is the single network input.
+> Recognition. The network recognizes $L\subseteq\{0{,}1\}^+$ if $\omega\in L\iff\delta(\omega)\in A\text{ and }F(\delta(\omega))>0$.
+> Claims. With rational weights, recurrent networks recognize exactly the recursively enumerable languages: they are equivalent to Turing machines, a small network suffices to recognize any r.e. language, there is a universal network, and the halting problem for such networks is undecidable. With real weights, the networks can recognize every language, so they are strictly stronger than Turing machines (the real weights can hide an infinite amount of information). Exact neuron counts need not be remembered. These are theoretical results: they need unbounded precision and enormous networks, so they do not say that such networks can be trained.
+
+# --- Slides 82-101
+
+[recall] Define the multilayer perceptron formally in the notation of slides 82-86: neurons, weights, inference, error function, and batch gradient descent.
+@ SL s82-86
+- Notation: $X$ inputs, $Y$ outputs, $Z$ all neurons, $w_{ji}$ weight from $i$ to $j$, $w_{j0}$ bias, $j_\leftarrow$ and $j_\rightarrow$
+- $\xi_j=\sum_{i\in j_\leftarrow}w_{ji}y_i$ and $y_j=\sigma_j(\xi_j)$ with differentiable $\sigma_j$, layer-wise computation
+- Training set $\{(\vec x_k,\vec d_k)\}_{k=1}^p$ and $E=\frac1p\sum_kE_k$, $E_k=\frac12\sum_{j\in Y}(y_j-d_{kj})^2$
+- Batch gradient descent: $w_{ji}^{(t+1)}=w_{ji}^{(t)}-\varepsilon(t)\frac{\partial E}{\partial w_{ji}}(\vec w^{(t)})$, random initialization close to 0
+- Learning rate $0<\varepsilon(t)\le 1$
+> Notation. $X$ is the set of input neurons, $Y$ the set of output neurons, $Z$ the set of all neurons ($X,Y\subseteq Z$). $\xi_j$ and $y_j$ are the inner potential and the output of neuron $j$. A formal unit input $0\notin Z$ has $y_0=1$. $w_{ji}$ is the weight of the connection from $i$ to $j$ and $w_{j0}$ is the bias of $j$. The set $j_\leftarrow$ contains all $i$ with an arc to $j$ (including 0 for non-input neurons) and $j_\rightarrow$ all $i$ with an arc from $j$.
+> Inference. $\xi_j=\sum_{i\in j_\leftarrow}w_{ji}y_i$ and $y_j=\sigma_j(\xi_j)$ for $j\in Z\setminus X$, where $\sigma_j$ is any differentiable activation. The input neurons get the network input and then layer $\ell$ is evaluated in step $\ell$. So $y_j=y_j(\vec w,\vec x)$ depends on the configuration $\vec w$ and on the input.
+> Learning. The training set is $\mathcal T=\{(\vec x_k,\vec d_k)\mid k=1,\dots,p\}$, where $\vec d_k$ is the desired output and $d_{kj}$ its component for $j\in Y$. The error is
+> $$E(\vec w)=\frac1p\sum_{k=1}^pE_k(\vec w),\qquad E_k(\vec w)=\frac12\sum_{j\in Y}\bigl(y_j(\vec w,\vec x_k)-d_{kj}\bigr)^2.$$
+> Batch gradient descent builds $\vec w^{(0)},\vec w^{(1)},\dots$, with $\vec w^{(0)}$ random close to 0, and in step $t+1$
+> $$w_{ji}^{(t+1)}=w_{ji}^{(t)}+\Delta w_{ji}^{(t)},\qquad\Delta w_{ji}^{(t)}=-\varepsilon(t)\frac{\partial E}{\partial w_{ji}}(\vec w^{(t)}),$$
+> that is $\vec w^{(t+1)}=\vec w^{(t)}-\varepsilon(t)\nabla E(\vec w^{(t)})$, with learning rate $0<\varepsilon(t)\le 1$.
+
+[recall] Derive the formulas for the gradient of the error of an MLP: $\partial E_k/\partial w_{ji}$ and $\partial E_k/\partial y_j$ for output and for other neurons. Specialize to the logistic sigmoid.
+@ SL s87-90
+- $E$ is an average, so $\partial E/\partial w_{ji}=\frac1p\sum_k\partial E_k/\partial w_{ji}$
+- Chain rule: $\frac{\partial E_k}{\partial w_{ji}}=\frac{\partial E_k}{\partial y_j}\sigma_j'(\xi_j)\,y_i$ because $\partial\xi_j/\partial w_{ji}=y_i$
+- Output neurons ($j\in Y$): $\partial E_k/\partial y_j=y_j-d_{kj}$
+- Other neurons: sum over successors $r\in j_\rightarrow$ of $\frac{\partial E_k}{\partial y_r}\sigma_r'(\xi_r)w_{rj}$
+- Logistic sigmoid: $\sigma'(\xi_j)=y_j(1-y_j)$
+> Since $E=\frac1p\sum_kE_k$, we get $\partial E/\partial w_{ji}=\frac1p\sum_k\partial E_k/\partial w_{ji}$. Fix $k$ and $w_{ji}$.
+> Weights. $w_{ji}$ influences $E_k$ only through $\xi_j$ and $y_j$, so by the chain rule
+> $$\frac{\partial E_k}{\partial w_{ji}}=\frac{\partial E_k}{\partial y_j}\cdot\frac{\partial y_j}{\partial\xi_j}\cdot\frac{\partial\xi_j}{\partial w_{ji}}=\frac{\partial E_k}{\partial y_j}\cdot\sigma_j'(\xi_j)\cdot y_i,$$
+> because $y_j=\sigma_j(\xi_j)$ and $\xi_j=\sum_{r\in j_\leftarrow}w_{jr}y_r$ has derivative $y_i$ with respect to $w_{ji}$.
+> Output neurons. For $j\in Y$:
+> $$\frac{\partial E_k}{\partial y_j}=\frac{\partial}{\partial y_j}\frac12\sum_{r\in Y}(y_r-d_{kr})^2=y_j-d_{kj}.$$
+> Other neurons. For $j\notin Y$ the output $y_j$ influences $E_k$ only through the neurons $r\in j_\rightarrow$ it feeds, so
+> $$\frac{\partial E_k}{\partial y_j}=\sum_{r\in j_\rightarrow}\frac{\partial E_k}{\partial y_r}\cdot\frac{\partial y_r}{\partial\xi_r}\cdot\frac{\partial\xi_r}{\partial y_j}=\sum_{r\in j_\rightarrow}\frac{\partial E_k}{\partial y_r}\cdot\sigma_r'(\xi_r)\cdot w_{rj},$$
+> because $\xi_r=\sum_{s\in r_\leftarrow}w_{rs}y_s$ has derivative $w_{rj}$ with respect to $y_j$.
+> Logistic sigmoid. If $y_j=1/(1+e^{-\xi_j})$ then $\sigma_j'(\xi_j)=y_j(1-y_j)$, so $\partial E_k/\partial y_j=y_j-d_{kj}$ for $j\in Y$ and $\partial E_k/\partial y_j=\sum_{r\in j_\rightarrow}\frac{\partial E_k}{\partial y_r}y_r(1-y_r)w_{rj}$ otherwise.
+
+[recall] Write down the backpropagation algorithm that computes $\partial E/\partial w_{ji}$ (slides 91-92) and prove that it runs in time linear in the network size times the training set size.
+@ SL s91-93
+- Initialize $E_{ji}:=0$; for each example $k$ do a forward pass, a backward pass, and accumulate
+- Forward pass computes and stores $\xi_j,y_j$ for all neurons
+- Backward pass: output layer $\partial E_k/\partial y_j=y_j-d_{kj}$, then layers downwards via $\sum_{r\in j_\rightarrow}\frac{\partial E_k}{\partial y_r}\sigma_r'(\xi_r)w_{rj}$
+- Then $\partial E_k/\partial w_{ji}=\frac{\partial E_k}{\partial y_j}\sigma_j'(\xi_j)y_i$ and $E_{ji}:=E_{ji}+\frac1p\partial E_k/\partial w_{ji}$
+- Correctness of the backward pass: induction over layers (all successors of layer $\ell$ are in layer $\ell+1$)
+- Complexity: $p$ times a pass linear in the number of weights
+> Algorithm. Set $E_{ji}:=0$ for all weights. For $k=1,\dots,p$:
+> 1. Forward pass: compute $\xi_j$ and $y_j=y_j(\vec w,\vec x_k)$ for all neurons and store them.
+> 2. Backward pass: compute $\partial E_k/\partial y_j$ for all $j$. For $j\in Y$ it is $y_j-d_{kj}$. For $j\in Z\setminus Y$ in layer $\ell$, assuming all values in layer $\ell+1$ are known,
+> $$\frac{\partial E_k}{\partial y_j}=\sum_{r\in j_\rightarrow}\frac{\partial E_k}{\partial y_r}\cdot\sigma_r'(\xi_r)\cdot w_{rj}.$$
+> This is well defined because all $r\in j_\rightarrow$ lie in layer $\ell+1$; so we go from the output layer down, and correctness follows by induction over the layers.
+> 3. For all weights compute $\partial E_k/\partial w_{ji}:=\frac{\partial E_k}{\partial y_j}\sigma_j'(\xi_j)y_i$.
+> 4. Update $E_{ji}:=E_{ji}+\frac1p\frac{\partial E_k}{\partial w_{ji}}$.
+> After the loop $E_{ji}=\partial E/\partial w_{ji}(\vec w^{(t)})$.
+> Complexity claim. Under unit cost of operations (including evaluating $\sigma_r'(\xi_r)$), the computation of $\partial E/\partial w_{ji}$ takes time linear in the size of the network times the size of the training set. Proof: the loop runs $p$ times. In one iteration the forward pass evaluates every neuron once, i.e. it costs time linear in the number of weights; the backward pass computes one sum per neuron over its successors, so every connection is used once, again linear in the number of weights; step 3 and 4 are constant per weight. So one iteration is linear in the network size and the whole algorithm takes $O(p\cdot\text{size})$. Nothing similar can be said about the number of gradient-descent steps needed for convergence.
+
+[recall] Describe the online and the minibatch stochastic gradient descent (slides 95-96) and how they differ from the batch algorithm.
+@ SL s95-96
+- Online: step $t+1$ uses the gradient of one example $k$ (cyclically or randomly): $\Delta w_{ji}^{(t)}=-\varepsilon(t)\,\partial E_k/\partial w_{ji}$
+- SGD: a random minibatch $T\subseteq\{1,\dots,p\}$, $\Delta\vec w^{(t)}=-\varepsilon(t)\frac1{|T|}\sum_{k\in T}\nabla E_k(\vec w^{(t)})$
+- Implementation: shuffle all data, take minibatches sequentially; one pass is an epoch
+- Cheaper steps, noisy gradient estimates
+> Batch gradient descent uses the gradient of $E$ over all $p$ examples in every step. The online variant instead uses the gradient of the error of a single example $k\in\{1,\dots,p\}$ in step $t+1$ (examples are taken cyclically or randomly):
+> $$\Delta w_{ji}^{(t)}=-\varepsilon(t)\frac{\partial E_k}{\partial w_{ji}}(\vec w^{(t)}),\qquad 0<\varepsilon(t)\le 1.$$
+> Stochastic (minibatch) gradient descent is in between: in step $t+1$ we choose a minibatch $T\subseteq\{1,\dots,p\}$ randomly and set
+> $$\vec w^{(t+1)}=\vec w^{(t)}+\Delta\vec w^{(t)},\qquad\Delta\vec w^{(t)}=-\varepsilon(t)\cdot\frac1{|T|}\sum_{k\in T}\nabla E_k(\vec w^{(t)}).$$
+> In practice the random choice is done by shuffling the whole data set and taking the minibatches one after another; a round through all data is an epoch. Each step is much cheaper than a batch step, the minibatch gradient is only an estimate of the full gradient (with batch size 1 we get the online algorithm), and the updates are more frequent.
+
+[recall] What output activation and error function do we use for regression, multi-class classification and binary classification? Write the formulas.
+@ SL s97-98, s100
+- Regression: identity output activation, squared error $E_k=\frac12\sum_{i\in Y}(y_i-d_{ki})^2$
+- Classification: softmax $y_i=e^{\xi_i}/\sum_{j\in Y}e^{\xi_j}$, one-hot targets, cross-entropy $E_k=-\sum_id_{ki}\log y_i$
+- Binary: one output neuron with logistic sigmoid, $d_k\in\{0{,}1\}$, binary cross-entropy $E_k=-(d_k\log y_o+(1-d_k)\log(1-y_o))$
+- Softmax outputs form a probability distribution; it depends on all output potentials
+> Regression. The output neurons use the identity $y_i=\sigma(\xi_i)=\xi_i$ and the error is the mean squared error $E=\frac1p\sum_kE_k$ with $E_k=\frac12\sum_{i\in Y}(y_i(\vec w,\vec x_k)-d_{ki})^2$.
+> Multi-class classification. The output layer uses softmax, which depends on the potentials of all output neurons:
+> $$y_i=\frac{e^{\xi_i}}{\sum_{j\in Y}e^{\xi_j}}.$$
+> The outputs are positive and sum to 1, so they form a probability distribution over the classes. The target $\vec d_k$ is one-hot ($d_{ki}\in\{0{,}1\}$ and $\sum_id_{ki}=1$). The error is the categorical cross-entropy
+> $$E_k(\vec w)=-\sum_{i\in Y}d_{ki}\log y_i(\vec w,\vec x_k).$$
+> Binary classification. One output neuron $o$ with the logistic sigmoid $y_o=1/(1+e^{-\xi_o})$, targets $d_k\in\{0{,}1\}$, and binary cross-entropy
+> $$E_k(\vec w)=-\bigl(d_k\log y_o+(1-d_k)\log(1-y_o)\bigr).$$
+
+[recall] Compare squared error and cross-entropy for a single sigmoid neuron: derive both gradients and explain why cross-entropy is preferred (slide 101).
+@ SL s101
+- Neuron $y=\sigma(wx)=1/(1+e^{-wx})$, $x\in\mathbb R$, $d\in\{0{,}1\}$, and $\partial y/\partial w=y(1-y)x$
+- Squared error: $\partial E/\partial w=(y-d)\,y(1-y)\,x$, which is about 0 when $y\approx 0,d=1$ or $y\approx1,d=0$
+- Cross-entropy, $d=1$: $-(1-y)x$; $d=0$: $yx$; so in general $(y-d)x$
+- Cross-entropy gradient is large exactly when the model is wrong; squared error saturates and learns slowly
+> Let $y=\sigma(wx)=\frac1{1+e^{-wx}}$ with $w\in\mathbb R$ (no bias), a single example $(x,d)$ with $d\in\{0{,}1\}$. By the chain rule $\partial y/\partial w=y(1-y)\,x$.
+> Squared error $E=\frac12(y-d)^2$:
+> $$\frac{\partial E}{\partial w}=(y-d)\cdot y(1-y)\cdot x.$$
+> If $d=1$ and the neuron saturates at $y\approx 0$, then $y(1-y)\approx 0$ and the gradient is $\approx 0$ although the error is maximal; likewise for $d=0$ and $y\approx 1$. Learning is very slow exactly when the model is badly wrong.
+> Cross-entropy $E=-d\log y-(1-d)\log(1-y)$. For $d=1$, $E=-\log y$ and
+> $$\frac{\partial E}{\partial w}=-\frac1y\,y(1-y)x=-(1-y)x\approx -x\ \ (y\approx 0).$$
+> For $d=0$, $E=-\log(1-y)$ and
+> $$\frac{\partial E}{\partial w}=-\frac1{1-y}\bigl(-y(1-y)x\bigr)=yx\approx x\ \ (y\approx 1).$$
+> In both cases $\partial E/\partial w=(y-d)\,x$: the factor $y(1-y)$ cancels, and the gradient is large when the output is far from the target and vanishes only when the output is right.
+
+# --- Slides 103-153
+
+[recall] What difficulties does gradient descent face in training neural networks (slides 104-110)? Include what the theorem on slide 108 says roughly, the issues with computing the gradient and the choice of the minibatch size.
+@ SL s104-110
+- Local minima in small networks, symmetries (many equivalent minima), saddle points, flat regions, steep cliffs; initialization matters
+- Large networks: the theorem says gradient descent converges to a global minimum with zero error (smooth activation, enough neurons, small constant rate)
+- Vanishing and exploding gradient from the products in the backprop recursion
+- Minibatch gradient is an inexact estimate: standard deviation $\approx\sigma/\sqrt m$
+- Minibatch size: accuracy has diminishing returns, small batches underuse hardware, memory grows with batch size, powers of 2, typically 32 to 256
+> Problems of the descent itself: in small networks there are many local minima; swapping the incoming and outgoing weights of two neurons in the same layer gives an equivalent network, so the minima are replicated; in large networks local minima are mostly good, but saddle points are far more numerous; flat regions make the descent too slow, steep cliffs make one step jump far away and skip good weights; the result depends on where we start.
+> Theorem (slide 108, roughly). For networks with a smooth non-polynomial activation (e.g. softplus), inputs of norm 1, bounded targets, sufficiently many neurons per layer and a small constant learning rate, gradient descent converges with high probability to a global minimum with zero error, at a linear rate.
+> Computing the gradient. In backpropagation the derivative of the error at a neuron is a sum of $\frac{\partial E_k}{\partial y_r}\sigma_r'(\xi_r)w_{rj}$ over the successors $r\in j_\rightarrow$; unrolled across the layers above it becomes a sum of long products of factors, which tends to shrink exponentially (vanishing gradient) or grow exponentially (exploding gradient). The minibatch gradient is also only an estimate: its standard deviation is about $\sigma/\sqrt m$ for minibatch size $m$, so 100 times more examples give only 10 times less deviation.
+> Minibatch size. Larger batches give a better estimate with sub-linear returns; very small batches do not use multicore hardware; with parallel processing the memory grows with the batch size; powers of 2 run faster on GPUs; typical values are 32 to 256.
+
+[recall] Explain momentum and gradient clipping: formulas, motivation, and the role of the parameters.
+@ SL s111-115
+- Problem: the gradient keeps changing direction (zigzag) although the error decreases
+- Momentum: $\Delta\vec w^{(t)}=-\varepsilon(t)\frac1{|T|}\sum_{k\in T}\nabla E_k(\vec w^{(t)})+\alpha\,\Delta\vec w^{(t-1)}$, $0<\alpha<1$, $\Delta\vec w^{(-1)}=\vec 0$
+- Nesterov variant: the gradient is evaluated at the look-ahead point
+- Clipping: if $\lVert\vec g\rVert>c$ rescale to $\vec g\mapsto\min(1,c/\lVert\vec g\rVert)\vec g$ (keeps direction)
+- Clipping addresses steep cliffs (exploding gradients)
+> Momentum. The minibatch gradient zigzags, but its components in the persistent direction keep adding up if we reuse the previous change. With a random minibatch $T$:
+> $$\Delta\vec w^{(t)}=-\varepsilon(t)\cdot\frac1{|T|}\sum_{k\in T}\nabla E_k(\vec w^{(t)})+\alpha\cdot\Delta\vec w^{(t-1)},\qquad\vec w^{(t+1)}=\vec w^{(t)}+\Delta\vec w^{(t)},$$
+> with $\Delta\vec w^{(-1)}=\vec 0$ and $0<\alpha<1$ (typically 0.9) measuring the influence of the momentum; $\vec w^{(0)}$ is random close to 0. In Nesterov momentum the gradient is taken at the look-ahead point $\vec w^{(t)}+\alpha\Delta\vec w^{(t-1)}$.
+> Gradient clipping. On a steep cliff the gradient is huge and one step throws the weights far away. Let $\vec g=\frac1{|T|}\sum_{k\in T}\nabla E_k(\vec w^{(t)})$. If its norm exceeds a threshold $c>0$, it is rescaled to norm $c$ while keeping its direction:
+> $$\vec g\longleftarrow\min\Bigl(1,\frac{c}{\lVert\vec g\rVert}\Bigr)\vec g,\qquad\vec w^{(t+1)}=\vec w^{(t)}-\varepsilon(t)\vec g.$$
+> It is used especially in recurrent networks and transformers, where long products of Jacobians cause exploding gradients.
+
+[recall] Why do we schedule the learning rate and how do we choose it? Demonstrate one schedule.
+@ SL s116-118
+- Too large a rate overshoots, too small is slow; the rate is usually decreased during training
+- Search: start from a known good setting, try values from about 0.001 to 0.1, watch learning curves for a few epochs
+- Be able to demonstrate one schedule, e.g. power $\varepsilon(t)=\varepsilon_0/(1+t/s)$
+- Concrete numbers for one schedule
+> The learning rate $\varepsilon(t)$ trades speed against stability: a large rate at the beginning makes quick progress, but near a minimum it makes the weights jump around, so it is decreased with time (a schedule). The initial value is found by search: start from a setting that worked on a similar problem, try values from small (0.001) up to 0.1, for example multiplying by 2, train for a few epochs and compare the learning curves.
+> Power scheduling: $\varepsilon(t)=\dfrac{\varepsilon_0}{1+t/s}$ with initial rate $\varepsilon_0$ and constant $s$. For example with $\varepsilon_0=0.1$ and $s=1000$: $\varepsilon(0)=0.1$, $\varepsilon(1000)=0.05$, $\varepsilon(2000)\approx0.033$. Other schedules exist (the slide lists several); the exam asks only for the idea and one example.
+
+[recall] Derive and explain AdaGrad and RMSProp: formulas, motivation, and what RMSProp fixes.
+@ SL s119-122
+- Idea: per-weight rate; bigger for weights with small past gradients, smaller for large ones
+- AdaGrad: $r^{(t)}=r^{(t-1)}+(g^{(t)})^2$, $\Delta w=-\frac{\eta}{\sqrt{r^{(t)}+\delta}}g^{(t)}$
+- $g_{ji}^{(t)}$ is the gradient w.r.t. $w_{ji}$ averaged over the minibatch $T$, $\delta>0$ avoids dividing by 0
+- AdaGrad accumulates all squared gradients, so the rate only shrinks and can become too small before reaching a good valley
+- RMSProp: $r^{(t)}=\rho r^{(t-1)}+(1-\rho)(g^{(t)})^2$ (exponentially decaying average, forgets the far past)
+> Idea: a single learning rate fits all weights badly, so use a rate for each weight that is large when the gradients of this weight have been small so far and small when they have been large. Let
+> $$g_{ji}^{(t)}=\frac1{|T|}\sum_{k\in T}\frac{\partial E_k}{\partial w_{ji}}(\vec w^{(t)})$$
+> be the minibatch gradient in step $t+1$; the update is $w_{ji}^{(t+1)}=w_{ji}^{(t)}+\Delta w_{ji}^{(t)}$, $\vec w^{(0)}$ random close to 0.
+> AdaGrad:
+> $$r_{ji}^{(t)}=r_{ji}^{(t-1)}+\bigl(g_{ji}^{(t)}\bigr)^2,\quad r_{ji}^{(-1)}=0,\qquad\Delta w_{ji}^{(t)}=-\frac{\eta}{\sqrt{r_{ji}^{(t)}+\delta}}\,g_{ji}^{(t)}.$$
+> Here $\eta$ (typically 0.01) is the global rate and $\delta>0$ (about $10^{-8}$) prevents division by zero. Weakness: $r_{ji}$ only grows, so the effective rate decreases monotonically; if the descent has to cross several hills before reaching a valley, the steps become too small by then.
+> RMSProp replaces the sum by an exponentially decaying average,
+> $$r_{ji}^{(t)}=\rho\,r_{ji}^{(t-1)}+(1-\rho)\bigl(g_{ji}^{(t)}\bigr)^2,\qquad\Delta w_{ji}^{(t)}=-\frac{\eta}{\sqrt{r_{ji}^{(t)}+\delta}}\,g_{ji}^{(t)},$$
+> with $\rho$ about 0.9 and $\eta$ about 0.001. The far past is forgotten, so after finding a convex bowl RMSProp converges quickly as if AdaGrad started there. Because $r^{(-1)}=0$, the first averages are too small and the first steps are too large (roughly $1/\sqrt{1-\rho}$ times); Adam corrects this.
+
+[recall] Derive the Adam algorithm: what two quantities does it track, why the bias correction, and what are the update formulas?
+@ SL s123-124
+- Combines momentum (first moment $m$) and RMSProp (second moment $r$) with decay rates $\beta_1,\beta_2$
+- $m^{(t)}=\beta_1m^{(t-1)}+(1-\beta_1)g^{(t)}$ and $r^{(t)}=\beta_2r^{(t-1)}+(1-\beta_2)(g^{(t)})^2$, both start at 0
+- Bias correction: $\hat m=m/(1-\beta_1^{t+1})$, $\hat r=r/(1-\beta_2^{t+1})$ because the averages start at 0
+- Update: $\Delta w=-\frac{\eta}{\sqrt{\hat r+\delta}}\hat m$
+- Typical $\beta_1=0.9$, $\beta_2=0.999$, $\eta=0.001$, $\delta=10^{-8}$
+> Adam (adaptive moment estimation) keeps for every weight an exponentially decaying average of the gradients (first moment, as in momentum) and of the squared gradients (second moment, as in RMSProp). With $g_{ji}^{(t)}$ the minibatch gradient and $m_{ji}^{(-1)}=r_{ji}^{(-1)}=0$:
+> $$m_{ji}^{(t)}=\beta_1m_{ji}^{(t-1)}+(1-\beta_1)g_{ji}^{(t)},\qquad r_{ji}^{(t)}=\beta_2r_{ji}^{(t-1)}+(1-\beta_2)\bigl(g_{ji}^{(t)}\bigr)^2.$$
+> Because both start at 0, early values are biased towards 0 (for $\beta_2=0.999$ the first step would be about 30 times too large), so they are corrected:
+> $$\hat m_{ji}^{(t)}=\frac{m_{ji}^{(t)}}{1-\beta_1^{t+1}},\qquad\hat r_{ji}^{(t)}=\frac{r_{ji}^{(t)}}{1-\beta_2^{t+1}}.$$
+> The correction factor tends to 1 as $t$ grows. The update is
+> $$\Delta w_{ji}^{(t)}=-\frac{\eta}{\sqrt{\hat r_{ji}^{(t)}+\delta}}\cdot\hat m_{ji}^{(t)},\qquad w_{ji}^{(t+1)}=w_{ji}^{(t)}+\Delta w_{ji}^{(t)},$$
+> with typical $\beta_1=0.9$, $\beta_2=0.999$, $\eta=0.001$, $\delta=10^{-8}$. The size of a step is roughly $\eta$ whatever the scale of the gradient, and its direction is smoothed by the momentum.
+
+[recall] What do we require from the activation functions of hidden neurons, and why and how do we preprocess the inputs?
+@ SL s126-127
+- Differentiable, non-linear, monotone, as linear as possible
+- Non-linearity is needed: linear layers collapse to one
+- Monotonicity: local extrema of the activation induce local extrema of the error
+- Inputs of very different scale: large ones dominate and saturate neurons
+- Standardization: subtract the mean, divide by the standard deviation, estimated on the training set
+> Hidden activations should be (1) differentiable, so that gradient descent works; (2) non-linear, because a composition of linear layers is a single linear layer; (3) monotone, because local extrema of the activation create local extrema of the error function; (4) as close to linear as possible, since linear models are the easiest to fit, so we use the minimum non-linearity the task needs.
+> Input preprocessing. Inputs have different scales (height in metres, price in crowns). Large inputs affect training more and can saturate neurons, which slows learning. So we standardize every input: subtract its mean (mean becomes 0) and divide by its standard deviation (variance becomes 1). The mean and the standard deviation are computed from the training set.
+
+[recall] Derive the normal LeCun initialization. Then say how the Glorot and He initializations differ.
+@ SL s128-132
+- Goal: inner potentials neither vanish nor explode through layers; target $\mathrm{Var}[\xi]=1$ for inputs with mean 0, variance 1
+- Setting: $\xi=\sum_{i=1}^nw_ix_i$, independent $w_i\sim\mathcal N(0,w^2)$, $\mathbb Ex_i=0$, $\mathrm{Var}[x_i]=1$
+- $\mathbb E\xi=0$ and $\mathrm{Var}[w_ix_i]=\mathbb E[w_i^2]\mathbb E[x_i^2]=w^2$
+- Independence: $\mathrm{Var}[\xi]=\sum_i\mathrm{Var}[w_ix_i]=nw^2$, hence $w=1/\sqrt n$, i.e. $w_i\sim\mathcal N(0{,}1/n)$
+- Glorot (compromise with gradient variance) uses variance $2/(m+n)$; He for ReLU uses $2/n$
+> Intuition. If the weights are small, the inner potentials shrink layer by layer; if large, they explode. We want potentials of similar size in all layers, so we choose the weight variance such that the potential of a neuron has variance 1 when its inputs have mean 0 and variance 1.
+> Derivation. Take one neuron without bias, $\xi=\sum_{i=1}^nw_ix_i$. All $w_i$ and $x_i$ are independent, $w_i\sim\mathcal N(0,w^2)$, $\mathbb E x_i=0$ and $\mathrm{Var}[x_i]=\mathbb E[(x_i-\mathbb Ex_i)^2]=1$.
+> Mean: by independence $\mathbb E[w_ix_i]=\mathbb Ew_i\,\mathbb Ex_i=0$, so
+> $$\mathbb E\xi=\sum_{i=1}^n\mathbb E[w_ix_i]=0.$$
+> Variance of one term: $\mathbb E[w_i^2]=w^2$ (mean 0) and $\mathbb E[x_i^2]=1$ (mean 0), and $w_i^2,x_i^2$ are independent, so
+> $$\mathrm{Var}[w_ix_i]=\mathbb E[w_i^2x_i^2]-\bigl(\mathbb E[w_ix_i]\bigr)^2=\mathbb E[w_i^2]\,\mathbb E[x_i^2]-0=w^2.$$
+> The terms are independent, so variances add:
+> $$\mathrm{Var}[\xi]=\sum_{i=1}^n\mathrm{Var}[w_ix_i]=n\,w^2.$$
+> We want $\mathrm{Var}[\xi]=1$, so $w=1/\sqrt n$, i.e. $w_i\sim\mathcal N\bigl(0,\tfrac1n\bigr)$, where $n$ is the number of inputs of the neuron (the size of the layer below).
+> Variants. LeCun controls only the forward activations. Glorot (Xavier) is a compromise between equal activation variance and equal gradient variance in all layers: $w_i\sim\mathcal N\bigl(0,\tfrac{2}{m+n}\bigr)$, with $n$ inputs and $m$ neurons in the layer above. He initialization for ReLU, which zeroes negative potentials, doubles the variance: $\mathcal N\bigl(0,\tfrac2n\bigr)$. There are also uniform variants with the same variance.
+
+[recall] Explain batch normalization: what it does, the formulas, what happens at inference, and work out a small example.
+@ SL s133-137
+- Standardize the inner potentials of a layer over the minibatch, separately for each neuron
+- $\hat z_{ki}=(z_{ki}-\mu_i)/s_i$ with $\mu_i$ the batch mean and $s_i=\sqrt{\text{batch variance}+\delta}$
+- Then use $\gamma_i\hat z_{ki}+\beta_i$ as the inner potential, with trainable $\gamma_i$ (init 1) and $\beta_i$ (init 0)
+- Inference: running (exponentially decaying) averages of $\mu_i,s_i$ from training
+- The network can undo the normalization ($\gamma_i=s_i$, $\beta_i=\mu_i$)
+> Idea. Instead of hoping that initialization keeps potentials standardized, we renormalize them in every layer. The inner potentials of layer $\ell$ are the inputs of the part of the network above, so we standardize them like input data, using the minibatch as the data set.
+> For a layer with $n$ neurons and a batch of $p$ examples let $z_{ki}$ be the inner potential of neuron $i$ on example $k$. Then
+> $$\mu_i=\frac1p\sum_{k=1}^pz_{ki},\qquad s_i=\sqrt{\frac1p\sum_{k=1}^p(z_{ki}-\mu_i)^2+\delta},\qquad\hat z_{ki}=\frac{z_{ki}-\mu_i}{s_i},$$
+> with a small $\delta>0$. The neuron then computes $\sigma_i(\gamma_i\hat z_{ki}+\beta_i)$ where $\vec\gamma,\vec\beta$ are new trainable parameters, initially $\gamma_i=1,\beta_i=0$. They let the network undo the normalization if it is useful ($\gamma_i=s_i$, $\beta_i=\mu_i$ restores $z_{ki}$).
+> Inference. A single input has no batch statistics, so we use running exponentially decaying averages of $\mu_i$ and $s_i$ collected during training.
+> Example (own numbers). One neuron, $p=4$ potentials $2{,}4{,}4{,}6$, $\delta=0$: $\mu=4$, variance $(4+0+0+4)/4=2$, $s=\sqrt2$, so $\hat z=(-\sqrt2{,}0{,}0,\sqrt2)\approx(-1.41{,}0{,}0{,}1.41)$, which has mean 0 and variance 1.
+
+[recall] What is generalization and how do early stopping and the choice of network size help? What data split do we use?
+@ SL s138-140
+@ SL s143-146
+- Generalization = performing on unseen data; data are noisy, $d_{kj}=g_j(\vec x_k)+\Theta_{kj}$, we want to fit $g_j$, not the noise
+- Regularization methods fight overfitting
+- Early stopping: stop before the minimum of $E$, observe validation error, stop when it has not improved for $k$ steps
+- Split: training (e.g. 60%), validation (20%), test (20%, used once)
+- Too small a network underfits, large ones overfit faster; start from a network for a similar problem
+> Training data are assumed to be generated as $d_{kj}=g_j(\vec x_k)+\Theta_{kj}$, where $g_j$ is the underlying function and $\Theta_{kj}$ is noise. A network with very many parameters can fit the noise (overfitting) and then generalize badly to unseen inputs. Methods that improve generalization are called regularization.
+> Early stopping. We do not train until $E$ is minimal: the minimum of the training error is not what we really care about, and a full minimization fits the noise. We split the data into a training set (e.g. 60 %) for the gradient descent, a validation set (e.g. 20 %) used to decide when to stop, and a test set (e.g. 20 %) used once at the end to evaluate the final model. During training we watch the error on the validation set and stop when it has not improved for the last $k$ steps. Alternatively we stop when the gradient is small for a while (cheaper, but studies show it is a worse rule). Models are compared with e.g. cross-validation.
+> Size of the network. A too small network cannot capture the structure of the data, a large one overfits faster. Theoretical bounds are useless in practice; in practice we start from a network that solved a similar problem and experiment; an old rule of thumb is about ten times fewer neurons than training examples.
+
+[recall] Explain ensembles (bagging) and dropout, including the exact formulas of dropout in training and in inference. How are they related?
+@ SL s148-150
+- Ensemble: several models make different errors, combine them by averaging or voting
+- Bagging: $k$ training sets sampled with replacement from $T$, a model for each (about $(1-1/e)|T|$ distinct examples each)
+- Dropout: in each step drop each neuron with probability $p$, train only the remaining ones
+- Inner potential: $r_i\sim\mathrm{Bernoulli}(1-p)$, $\xi_j=\sum_iw_{ji}\frac{r_i}{1-p}y_i$, bias never dropped
+- Inference: nothing dropped, nothing scaled (inverted dropout keeps the expected $\xi_j$)
+- Dropout = huge ensemble of sub-networks with shared parameters
+> Ensembles. Different models usually make different errors on the test set, so combining them reduces the generalization error. Bagging generates $k$ training sets $T_1,\dots,T_k$ by sampling from $T$ uniformly with replacement (each contains on average a fraction $1-1/e$ of distinct examples), trains a model on each and combines the outputs by averaging (regression) or voting (classification).
+> Dropout. In each gradient-descent step every neuron is dropped independently with probability $p$ (e.g. $1/2$) and forward and backward propagation use only the remaining neurons; the weights of dropped neurons stay unchanged. For a neuron $j$:
+> $$r_i\sim\mathrm{Bernoulli}(1-p)\ (i\in j_\leftarrow\setminus\{0\}),\qquad\xi_j=w_{j0}+\sum_{i\in j_\leftarrow\setminus\{0\}}w_{ji}\,\frac{r_i}{1-p}\,y_i.$$
+> The bias is never dropped and not scaled (the slide writes $r_0=1$ inside the scaled sum, which would scale the bias too; keep it outside); the surviving values are scaled by $1/(1-p)$, which keeps the expected value of $\xi_j$ equal to its value without dropout. At inference nothing is dropped and nothing is scaled (the original paper instead scales by $1-p$ at inference; equivalent).
+> Relation. Dropout resembles bagging with an exponential number of sub-networks, but the sub-networks share parameters, each step trains one of them, and this is feasible in memory, unlike training a separate model per bag.
+
+[recall] Explain weight decay and prove that it is equivalent to L2 regularization. Why is AdamW needed?
+@ SL s151-152
+- Weight decay: $w_{ji}^{(t+1)}=(1-\zeta)w_{ji}^{(t)}-\varepsilon\,\partial E/\partial w_{ji}(\vec w^{(t)})$
+- Equivalent to gradient descent on $E'(\vec w)=E(\vec w)+\frac{\zeta}{2\varepsilon}\,\vec w\cdot\vec w$ with constant $\varepsilon$
+- Proof: $\partial E'/\partial w_{ji}=\partial E/\partial w_{ji}+\frac\zeta\varepsilon w_{ji}$ and substitute into the step
+- With Adam the L2 gradient term gets divided by $\sqrt{\hat r}$, so large-gradient weights are hardly regularized
+- AdamW decays the weights directly: $w^{(t+1)}=(1-\zeta)w^{(t)}+\Delta w^{(t)}$ with the Adam step on $E$ only
+> Weights that are large are considered important and others are pushed towards 0: in each step all weights are multiplied by $1-\zeta$ (weight decay),
+> $$w_{ji}^{(t+1)}=(1-\zeta)\,w_{ji}^{(t)}-\varepsilon\frac{\partial E}{\partial w_{ji}}(\vec w^{(t)}).$$
+> Claim. This equals plain gradient descent with constant rate $\varepsilon$ on the error $E'(\vec w)=E(\vec w)+\frac{\zeta}{2\varepsilon}\,\vec w\cdot\vec w$ (L2 regularization).
+> Proof. $\dfrac{\partial E'}{\partial w_{ji}}=\dfrac{\partial E}{\partial w_{ji}}+\dfrac{\zeta}{2\varepsilon}\cdot2w_{ji}=\dfrac{\partial E}{\partial w_{ji}}+\dfrac\zeta\varepsilon w_{ji}$, hence a gradient step is
+> $$w_{ji}-\varepsilon\frac{\partial E'}{\partial w_{ji}}=w_{ji}-\varepsilon\frac{\partial E}{\partial w_{ji}}-\zeta w_{ji}=(1-\zeta)w_{ji}-\varepsilon\frac{\partial E}{\partial w_{ji}}.\ \square$$
+> The equivalence holds only for plain gradient descent with a constant rate. In Adam the extra gradient term of L2 regularization is divided by $\sqrt{\hat r+\delta}$ together with the rest, so weights with large gradients are hardly regularized. AdamW decouples the decay from the gradient: the Adam update uses the gradient of $E$ only,
+> $$w_{ji}^{(t+1)}=(1-\zeta)\,w_{ji}^{(t)}+\Delta w_{ji}^{(t)},\qquad\Delta w_{ji}^{(t)}=-\frac{\eta}{\sqrt{\hat r_{ji}^{(t)}+\delta}}\hat m_{ji}^{(t)}.$$
+
+# --- Slides 161-168 and 177-184
+
+[recall] Describe the convolutional network architecture of slides 161-168: local receptive fields, stride, feature maps with shared weights, pooling, and a complete simple network.
+@ SL s161-168
+- Neuron connected only to a $k\times k$ local receptive field of the layer below, normal neuron (weighted sum, activation)
+- Stride = shift of the field; a feature map = all neurons sharing weights and bias, detecting one spatially invariant feature
+- A convolutional layer has several feature maps
+- Pooling (max, L2, average): no weights, function of the receptive field, shrinks the map
+- Simple network: $28\times28$ input, 3 feature maps $5\times5$, 2x2 max-pooling, dense output
+> Local receptive fields. A neuron of a convolutional layer is connected with only a small field of neurons (e.g. $5\times5$) of the layer below, its receptive field, and computes a weighted sum of them plus activation as a normal neuron. Sliding the field by one position (the stride is the size of the slide) gives the next neuron.
+> Feature map. All neurons obtained by sliding the same field over the whole layer share their weights and the bias, so they detect the same feature at every position (spatial invariance) and the number of parameters is small. A convolutional layer consists of several feature maps, each with its own weights.
+> Pooling. A pooling neuron computes a fixed function of its receptive field: maximum (max-pooling), square root of the sum of squares (L2-pooling) or the mean (average-pooling). It has no weights and shrinks the map; the fields of pooling neurons do not overlap.
+> Simple network. A $28\times28$ input image; a convolutional layer of 3 feature maps with $5\times5$ fields and stride 1 (each map is $24\times24$); each feature map followed by its own max-pooling with a $2\times2$ field and stride 2 (giving $12\times12$); and a dense output layer of 10 neurons, each connected to all pooled neurons. The whole network is trained by backpropagation (slides 177-183).
+
+[recall] Define a convolutional network formally (slides 177-181) and derive backpropagation for it, including shared weights and max-pooling.
+@ SL s177-183
+- Layers: input, dense, convolutional (shared weights within a feature map), pooling (no weights, max or average)
+- $[ji]$ = set of connections sharing the weight $w_{ji}$
+- Weight derivative in a conv layer: $\frac{\partial E_k}{\partial w_{ji}}=\sum_{(r,\ell)\in[ji]}\frac{\partial E_k}{\partial y_r}\sigma_r'(\xi_r)\,y_\ell$ (sum over all uses)
+- Neuron derivative for dense/conv successors: $\sum_{r\in j_\rightarrow}\frac{\partial E_k}{\partial y_r}\sigma_r'(\xi_r)w_{rj}$
+- Max-pooling successor $i$: gradient passes to the arg-max neuron, 0 to the others
+- Output neurons: $y_j-d_{kj}$ for squared error; update each shared weight once per step
+> Definition. Layers $L_0,\dots,L_n$, connections (typically) from $L_m$ to $L_{m+1}$. A dense layer is fully connected to the previous one; a convolutional layer consists of feature maps whose neurons share weights (but have different inputs); a pooling layer has neurons without weights computing a fixed aggregate of disjoint input sets. Notation as for the MLP: $\xi_j,y_j,w_{ji},j^\leftarrow,j^\rightarrow$, unit input $y_0=1$, and $[ji]$ is the set of connections $(r,\ell)$ with $w_{r\ell}=w_{ji}$. Dense and convolutional neurons: $\xi_j=\sum_{i\in j^\leftarrow}w_{ji}y_i$, $y_j=\sigma_j(\xi_j)$; pooling: $y_j=\max_{i\in j^\leftarrow}y_i$ or the average. The error is e.g. $E_k=\frac12\sum_{j\in Y}(y_j-d_{kj})^2$ and training is SGD with minibatches, where each shared weight is one parameter.
+> Derivation. We want $\partial E_k/\partial w_{ji}$ for every distinct weight.
+> Weights. $E_k$ depends on the shared weight $w_{ji}$ through the potential $\xi_r$ of every neuron $r$ that uses it, i.e. through every $(r,\ell)\in[ji]$, where $\partial\xi_r/\partial w_{r\ell}=y_\ell$. The chain rule sums over all these occurrences:
+> $$\frac{\partial E_k}{\partial w_{ji}}=\sum_{(r,\ell)\in[ji]}\frac{\partial E_k}{\partial y_r}\cdot\sigma_r'(\xi_r)\cdot y_\ell.$$
+> For a dense layer $[ji]$ has one element and we get the MLP formula.
+> Neuron outputs. For $j\in Y$: $\partial E_k/\partial y_j=y_j-d_{kj}$. For other $j$ the output influences $E_k$ through its successors $r\in j^\rightarrow$:
+> $$\frac{\partial E_k}{\partial y_j}=\sum_{r\in j^\rightarrow}\frac{\partial E_k}{\partial y_r}\frac{\partial y_r}{\partial y_j}.$$
+> If $r$ is dense or convolutional, $\partial y_r/\partial y_j=\sigma_r'(\xi_r)w_{rj}$, which gives the MLP formula (in a convolutional layer one neuron feeds several neurons, all of them appear in the sum). If $j^\rightarrow=\{i\}$ with $i$ a max-pooling neuron, then $y_i=\max_{r\in i^\leftarrow}y_r$ and $\partial y_i/\partial y_j=1$ if $j$ is the maximizer, else 0:
+> $$\frac{\partial E_k}{\partial y_j}=\begin{cases}\dfrac{\partial E_k}{\partial y_i}&j=\arg\max_{r\in i^\leftarrow}y_r\\0&\text{otherwise.}\end{cases}$$
+> (For average-pooling it would be $\frac{1}{|i^\leftarrow|}\frac{\partial E_k}{\partial y_i}$.) The values are computed from the output layer downwards, so every successor is known before its predecessor; the forward pass stores all $\xi_j,y_j$ and the arg-max positions.
+
+# --- Slides 202-217
+
+[recall] Define a computational graph and explain in detail how backpropagation computes derivatives in an arbitrary computational graph.
+@ SL s202-206
+- DAG; input, hidden and output nodes; each non-input node $n$ has value $y^n=f^n(y^{n_1},\dots,y^{n_k})$ for its predecessors
+- Forward pass: evaluate a node when all its predecessors are evaluated
+- Jacobian $\partial y^n/\partial y^m$ is a $|y^n|\times|y^m|$ matrix
+- Chain rule: $\frac{\partial y^o}{\partial y^n}=\sum_{m\in n^\rightarrow}\frac{\partial y^o}{\partial y^m}\frac{\partial y^m}{\partial y^n}$, start with $\partial y^o/\partial y^o=I$
+- Algorithm: process nodes so that all successors are done first; nodes with several successors sum over paths
+> Computational graph. A directed acyclic graph $(V,E)$. For a node $n$, $n^\leftarrow$ are its predecessors and $n^\rightarrow$ its successors. Nodes without predecessors are inputs, nodes without successors are outputs, the others are hidden. Every node $n$ has a value $y^n$ (a vector), and every non-input node a function $f^n$ with $y^n=f^n(y^{n_1},\dots,y^{n_k})$ where $n^\leftarrow=\{n_1,\dots,n_k\}$. The input assigns vectors to input nodes; then repeatedly any node whose predecessors are all evaluated is evaluated. The output is the values of the output nodes.
+> Jacobians. For $(m,n)\in E$ the Jacobian $\frac{\partial y^n}{\partial y^m}$ is the $|y^n|\times|y^m|$ matrix with entries $\frac{\partial y^n_i}{\partial y^m_j}$, the derivatives of $f^n$ with respect to its argument $y^m$ at the values from the forward pass.
+> Backpropagation. Fix a node $o$ (typically the error). We want $\frac{\partial y^o}{\partial y^n}$ for all other nodes $n$. Clearly $\frac{\partial y^o}{\partial y^o}=I$. By the chain rule (every path from $n$ to $o$ goes through some successor $m$ of $n$):
+> $$\frac{\partial y^o}{\partial y^n}=\sum_{m\in n^\rightarrow}\frac{\partial y^o}{\partial y^m}\cdot\frac{\partial y^m}{\partial y^n}.$$
+> Algorithm: run the forward pass and store all values. Set $\frac{\partial y^o}{\partial y^o}=I$ and mark $o$ processed. While unprocessed nodes exist, take a node $n$ all of whose successors are processed, compute the sum above, and mark it. This is reverse topological order, every edge is used once, and a node with several successors collects a sum. If $y^o$ is a number, every $\frac{\partial y^o}{\partial y^n}$ is a row vector and a step is a row vector times a Jacobian matrix.
+
+[recall] Work out a new example of backpropagation in a computational graph: input $\vec y^1=(1{,}2)$, $y^2=y^1_1+y^1_2$, $y^3=y^1_1y^1_2$, $y^4=y^2y^3$ and $y^o=\frac12(y^4)^2$. Compute $\partial y^o/\partial y^1$ and verify it. Then show how the MLP is a special case.
+@ SL s207-217
+- Forward pass: $y^2=3$, $y^3=2$, $y^4=6$, $y^o=18$
+- Local Jacobians: $\partial y^2/\partial y^1=(1{,}1)$, $\partial y^3/\partial y^1=(y^1_2,y^1_1)=(2{,}1)$, $\partial y^4/\partial y^2=y^3$, $\partial y^4/\partial y^3=y^2$, $\partial y^o/\partial y^4=y^4$
+- Backward: $\partial y^o/\partial y^4=6$, $\partial y^o/\partial y^2=12$, $\partial y^o/\partial y^3=18$
+- Node 1 has two successors: $12\cdot(1{,}1)+18\cdot(2{,}1)=(48{,}30)$
+- MLP: $y^n=\sigma^n(W^ny^{n-1})$ gives Jacobian $\dot\sigma^nW^n$ with diagonal $\dot\sigma^n$, so $\frac{\partial y^o}{\partial y^{n-1}}=\frac{\partial y^o}{\partial y^n}\dot\sigma^nW^n$
+> Forward pass: $y^2=1+2=3$, $y^3=1\cdot 2=2$, $y^4=3\cdot 2=6$, $y^o=\frac12\cdot 36=18$.
+> Local Jacobians (at these values): $\frac{\partial y^2}{\partial y^1}=(1,\ 1)$; $\frac{\partial y^3}{\partial y^1}=(y^1_2,\ y^1_1)=(2,\ 1)$; $\frac{\partial y^4}{\partial y^2}=y^3=2$; $\frac{\partial y^4}{\partial y^3}=y^2=3$; $\frac{\partial y^o}{\partial y^4}=y^4=6$.
+> Backward pass: $\frac{\partial y^o}{\partial y^o}=1$; $\frac{\partial y^o}{\partial y^4}=6$; node 2 has the only successor 4: $\frac{\partial y^o}{\partial y^2}=6\cdot2=12$; node 3 likewise $\frac{\partial y^o}{\partial y^3}=6\cdot3=18$; node 1 has two successors 2 and 3, so
+> $$\frac{\partial y^o}{\partial y^1}=12\cdot(1{,}1)+18\cdot(2{,}1)=(48,\ 30).$$
+> Check: $y^o=\frac12\bigl(ab(a+b)\bigr)^2$ with $a=1,b=2$; $\partial/\partial a=ab(a+b)\cdot(2ab+b^2)=6\cdot8=48$ and $\partial/\partial b=ab(a+b)\cdot(a^2+2ab)=6\cdot5=30$. It matches.
+> MLP as a special case. A $k$-layer MLP is a chain $0\to1\to\dots\to k$ with $y^n=\sigma^n(W^ny^{n-1})$, where $\sigma^n$ acts component-wise. Its Jacobian is $\frac{\partial y^n}{\partial y^{n-1}}=\dot\sigma^nW^n$ with $\dot\sigma^n=\mathrm{diag}(\sigma'_1,\dots,\sigma'_r)$ evaluated at the potentials. Adding the error node $o$ after node $k$, backprop starts with the derivative of the error function and
+> $$\frac{\partial y^o}{\partial y^{n-1}}=\frac{\partial y^o}{\partial y^n}\,\dot\sigma^nW^n,\quad n=k,\dots,1,$$
+> the matrix form of the MLP recursion.
+
+# --- Slides 219-245
+
+[recall] Why do we need to explain neural networks, what is the difference between interpretability and explainability, and what do filters and feature maps show (slides 219-223)?
+@ SL s219-223
+- Test accuracy hides shortcuts (the hospital that took the X-ray, a source watermark); we want to debug, decide reliability, learn, and satisfy the law
+- Interpretability = understanding how the technology works; explainability = understanding how the system produced a given result
+- Explanations must be faithful, not just plausible
+- Post-hoc methods: what the network learned, why this output, is the explanation right
+- First-layer filters can be shown as images; feature maps show where a feature responds, not what the output depends on
+> Test-set accuracy does not tell what a decision is based on: if the shortcut (the hospital that took an X-ray, a watermark on horse photos) is also in the test data, the evaluation will not reveal it. Explanations help to debug the model and data, to decide when to rely on outputs, to learn from the model, and the law may demand them.
+> Interpretability is the level of understanding of how the underlying technology works; explainability is the level of understanding of how an AI-based system came up with a given result. An explanation is useful only if it is faithful, meaning it reflects what the network really computes; a convincing but unfaithful one creates undeserved trust. The lecture treats post-hoc methods (applied to a trained network): what has the network learned (filters, feature maps, maximizing inputs), why this output for this input (gradients, GradCAM, occlusion, LIME), and is the explanation right / which concepts are inside (faithfulness tests, TCAV).
+> Filters. The weights of first-layer convolutional filters (e.g. $11\times11\times3$) can be displayed as images because the first layer works directly on the input (edges, colour blobs); deeper filters cannot. Feature maps display the values of the neurons of a feature map on a given input; they show where a feature responds, but not what it detects or whether the output depends on it.
+
+[recall] Explain input maximization (slide 224): the objective, the algorithm with the gradient step, and its limitations.
+@ SL s224-225
+- Question: which input is the best example of class $i$; weights fixed, the input is optimized
+- Maximize $\xi_i(\vec x)-\lambda\lVert\vec x\rVert_2^2$
+- Gradient ascent: $\vec x:=\vec x+\varepsilon\bigl(\frac{\partial\xi_i}{\partial X}(\vec x)-2\lambda\vec x\bigr)$
+- Gradient w.r.t. inputs by backpropagation from $\xi_i$
+- Only a local maximum, not a typical member of the class, images may look unnatural or like noise
+> We take a trained network (weights fixed) and an output neuron $i$ with potential $\xi_i(\vec x)$ on input $\vec x$, and ask for the input that the network considers the best example of class $i$. We maximize over inputs
+> $$\xi_i(\vec x)-\lambda\lVert\vec x\rVert_2^2,$$
+> where the penalty keeps the input small. We use gradient ascent in the input, starting for example from the zero image:
+> $$\vec x:=\vec x+\varepsilon\Bigl(\frac{\partial\xi_i}{\partial X}(\vec x)-2\lambda\vec x\Bigr).$$
+> Here $\frac{\partial\xi_i}{\partial X}$ is the vector of derivatives $\frac{\partial\xi_i}{\partial y_k}$ for the input neurons $k\in X$, computed by backpropagation started at $\xi_i$ (one backward pass), and $-2\lambda\vec x$ is the gradient of the penalty. Limitations: we get only a local maximum, an input with a high score that is not necessarily the most representative of the class; the pictures show fragments of the class, are not natural and can look like noise.
+
+[recall] Explain gradient-based saliency (slide 227) and SmoothGrad: definition, computation, interpretation and noise.
+@ SL s226-229
+- Sensitivity $\partial\xi_i/\partial y_k(\vec x)$ of the output potential to input $k$ at the given input; rank inputs by absolute value
+- Computed by one backward pass from $\xi_i$, weights unchanged
+- Interpretation: local linear approximation (first-order Taylor)
+- Noisy: derivative may fluctuate at small scales
+- SmoothGrad: average gradients at $n$ noisy copies of the input
+> Fix an output neuron $i$ and an input $\vec x$. For every input neuron $k\in X$ take the sensitivity
+> $$\frac{\partial\xi_i}{\partial y_k}(\vec x),$$
+> and rank inputs by its absolute value (for colour images the maximum over the three channels gives one value per pixel). It is computed by backpropagation started from $\xi_i$ instead of the error (the recursion of the MLP with $\frac{\partial\xi_i}{\partial y_j}=w_{ij}$ in the layer below $Y$): one backward pass down to the input layer, no weights change. It is the local linear surrogate of the network: $\xi_i(\vec x')\approx\xi_i(\vec x)+\frac{\partial\xi_i}{\partial X}(\vec x)\cdot(\vec x'-\vec x)$.
+> The maps are noisy, probably because the derivative fluctuates at small scales (nothing in training makes it smooth, and with ReLU it is not even continuously differentiable). SmoothGrad averages: repeat $n$ times (e.g. 50) adding Gaussian noise to the input and computing the gradient, then average the gradients (and take absolute values). It costs $n$ backward passes and looks nicer, but a nicer map is not automatically more faithful.
+
+[recall] Explain GradCAM (slide 231): definitions, formulas and what the heat map means.
+@ SL s231-232
+- Convolutional layer $L$ (usually the last) with feature maps $F^1,\dots,F^m$, all values computed on image $I$
+- Average sensitivity $\alpha_i^\ell=\frac1{|F^\ell|}\sum_{j\in F^\ell}\frac{\partial\xi_i}{\partial y_j}(I)$
+- Heat map $M_i^L=\mathrm{ReLU}\bigl(\sum_\ell\alpha_i^\ell F^\ell(I)\bigr)$
+- ReLU keeps only places that speak for class $i$
+- Coarse (resolution of the layer), needs convolutional feature maps; one forward and one backward pass
+> Take a convolutional network, an image $I$ and a convolutional layer $L$ (typically the last one) made of feature maps $F^1,\dots,F^m$; $F^\ell(I)$ are the values of the neurons of the $\ell$-th map on $I$. Fix the output neuron $i$. One forward pass computes all values, then one backward pass from $\xi_i$ stopped at $L$ gives the derivatives of $\xi_i$ with respect to the neurons of $L$. The importance of map $\ell$ is the average sensitivity
+> $$\alpha_i^\ell=\frac1{|F^\ell|}\sum_{j\in F^\ell}\frac{\partial\xi_i}{\partial y_j}(I),$$
+> and the heat map is the weighted sum of the maps passed through ReLU:
+> $$M_i^L=\mathrm{ReLU}\Bigl(\sum_{\ell=1}^m\alpha_i^\ell\,F^\ell(I)\Bigr).$$
+> Maps with a high $\alpha$ increase the class score; ReLU keeps only places that speak for class $i$. The map has the size of layer $L$ (e.g. $14\times14$) and is rescaled and smoothed for the overlay. It is coarse but expressed in the network's high-level features; it requires convolutional feature maps, unlike gradients, occlusion and LIME.
+
+[recall] Explain the occlusion method (slide 233): procedure, cost, advantages and weaknesses compared with gradients.
+@ SL s233-235
+- Slide a grey square over the image, record the output (e.g. the class probability) for each position
+- Large drop = important region
+- Real, not infinitesimal, change; works with any model (only inputs and outputs); one forward pass per position
+- Weaknesses: covered images are unnatural, patch size and colour choices, one region at a time (misses redundancy)
+> Procedure: cover a part of the image with a grey square, run the network and record the output value (the probability or potential of the class); repeat for all positions of the square; the positions where the output drops most are the regions the network needs. Plot the output as a function of the square's position.
+> Compared with gradients, the change of the input is real rather than infinitesimal, only inputs and outputs of the network are needed (no gradients, any model), but it costs one forward pass per position, the result depends on the square size and replacement colour, and grey images are unlike the training data. It tests one region at a time: if either of two regions alone suffices for the class, covering one shows nothing; this is why LIME removes whole sets of regions.
+
+[recall] Explain how LIME works: superpixels, how the training set is built, the linear model, and how to read the explanation.
+@ SL s236-242
+- Superpixels $P_1,\dots,P_\ell$ of the image $I$; vector $\vec z\in\{0{,}1\}^\ell$ selects which superpixels are kept; removed ones are replaced by a baseline
+- Training set $\{(\vec z_h,\xi_i(I[\vec z_h]))\}_{h=1}^p$, with random $\vec z_h$ (each superpixel removed with probability $1/2$), typically $p=1000$
+- Linear model $F(\vec z)=w_0+\sum_{r=1}^\ell w_rz_r$ trained on it (ADALINE)
+- Large positive weight = superpixel speaks for the class, negative = against
+- Model-agnostic: needs only forward passes; explanation belongs to one output neuron
+> Fix an image $I$ and an output neuron $i$. Segment $I$ into superpixels $P_1,\dots,P_\ell$ (areas of similar colour). A binary vector $\vec z=(z_1,\dots,z_\ell)\in\{0{,}1\}^\ell$ defines the subimage $I[\vec z]$ in which every superpixel $P_r$ with $z_r=0$ is removed (replaced by grey or by its mean colour); $I[(1,\dots,1)]=I$.
+> Training set. Select $\vec z_1,\dots,\vec z_p$ randomly, each superpixel being removed independently with probability $1/2$ (typically $p=1000$), run the network on every subimage, and take
+> $$T=\Bigl\{\bigl(\vec z_1,\xi_i(I[\vec z_1])\bigr),\dots,\bigl(\vec z_p,\xi_i(I[\vec z_p])\bigr)\Bigr\}.$$
+> (Original LIME uses the output probability instead of the potential.) So the inputs of the training set are the binary vectors and the targets are the network's outputs on the corresponding subimages: it needs $p$ forward passes.
+> Then we train a linear model (ADALINE) $F(\vec z)=w_0+\sum_{r=1}^\ell w_rz_r$ on $T$, so that it approximates the network on subimages of $I$. The weights are the explanation: a large positive $w_r$ means superpixel $P_r$ speaks for the class, a negative one against it. LIME needs only inputs and outputs of the network, so it works for any model. The explanation is for one output neuron and one image. Example: a wolf-vs-husky classifier that actually detects snow in the background; the superpixel weights reveal the shortcut.
+
+[recall] Explain TCAV (slides 244-245): concept activation vector, sensitivity, TCAV score and the statistical test.
+@ SL s244-245
+- Concept $C$ given by examples, compared with random images; layer $L$ with activations $f_L(\vec x)$
+- Train a linear classifier on $f_L$ of concept examples vs random images; the normal vector $\vec v_C$ of its hyperplane is the concept activation vector
+- Sensitivity $S_{C,i}(\vec x)=\sum_{j\in L}\frac{\partial\xi_i}{\partial y_j}(\vec x)(\vec v_C)_j$ (directional derivative)
+- TCAV score = fraction of inputs of class $i$ with $S_{C,i}>0$
+- Repeat with different random sets; the score must differ significantly from 0.5
+> Question: does class $i$ (zebra) depend on a human concept $C$ (stripes)? This is a global explanation.
+> Fix a layer $L$ and let $f_L(\vec x)$ be the vector of its neuron values on $\vec x$. Collect examples of the concept and random images and train a linear classifier separating the vectors $f_L(\cdot)$ of the two groups. Its hyperplane's normal vector $\vec v_C$ is the concept activation vector, the direction in the activation space of $L$ that points towards the concept.
+> Sensitivity of class $i$ to the concept at input $\vec x$ is the derivative of the class potential in the direction $\vec v_C$:
+> $$S_{C,i}(\vec x)=\sum_{j\in L}\frac{\partial\xi_i}{\partial y_j}(\vec x)\cdot(\vec v_C)_j.$$
+> (The same derivatives as in GradCAM: one backward pass from $\xi_i$ stopped at $L$.) Intuition: move the activations along the concept direction (make the zebra stripier); does the class score grow? The TCAV score is the fraction of inputs $\vec x$ of class $i$ with $S_{C,i}(\vec x)>0$. To make sure the concept is meaningful, the procedure is repeated with many different sets of random images and the concept counts only if its scores differ significantly from 0.5. Caveats: the concept examples are chosen by us, and the concept is assumed to be a direction in the layer.
+
+[recall] How do we check whether an explanation is faithful (slide 243)? Describe the tests and what they show.
+@ SL s243
+- Plausible (looks right) is not faithful (reflects what the network computes)
+- Randomization test: randomize the trained weights; the explanation must change
+- Deletion test: delete pixels in the claimed order of importance; the output must fall faster than for random order
+- Planted shortcut: add a known artefact to the training data and check that the method finds it
+- Some methods (guided backprop) fail the randomization test: they show image edges, not the model
+> Looking at a map and saying it "looks at the cat" shows only that it is plausible. An explanation is a hypothesis about the network, so we test it.
+> 1. Randomization test: replace the trained weights by random ones. If the explanation describes the network, it must change. Guided backpropagation barely changes (it shows edges of the image); gradients and GradCAM pass.
+> 2. Deletion test: delete pixels in the order of their claimed importance and watch the output; it must fall faster than when deleting in random order. A stronger variant deletes the top pixels in the training data and retrains; for several gradient-based methods the accuracy then falls no faster than for random pixels.
+> 3. Planted shortcut: put a known artefact (e.g. snow) in the training data so that the network uses it, and check that the method finds it.
+
+# --- Slides 252-262
+
+[recall] Define a recurrent neural network and explain how it computes on a sequence (slides 252-257): architecture, weights, formulas, weight sharing.
+@ SL s252-257
+- $M$ inputs, $H$ hidden neurons, $N$ outputs; matrices $U$ ($H\times M$), $W$ ($H\times H$), $V$ ($N\times H$)
+- $\vec h_0=\vec 0$, $\vec h_t=\sigma(U\vec x_t+W\vec h_{t-1})$, $\vec y_t=\sigma(V\vec h_t)$
+- The hidden vector is the memory of the history
+- Same weights in all time steps: sharing in time; variable-length sequences
+- Component form $h_{tk}=\sigma(\sum_{k'}U_{kk'}x_{tk'}+\sum_{k'}W_{kk'}h_{(t-1)k'})$
+> The network has $M$ input neurons, $H$ hidden neurons and $N$ output neurons. $U_{kk'}$ is the weight from input $k'$ to hidden $k$, $W_{kk'}$ from hidden $k'$ to hidden $k$ (the recurrent part), $V_{kk'}$ from hidden $k'$ to output $k$. Biases are omitted to keep the notation simple.
+> Computation. Input sequence $\vec x_1,\dots,\vec x_T$ with $\vec x_t\in\mathbb R^M$, hidden vectors $\vec h_0=\vec0,\vec h_1,\dots,\vec h_T$ and outputs $\vec y_1,\dots,\vec y_T$:
+> $$h_{tk}=\sigma\Bigl(\sum_{k'=1}^MU_{kk'}x_{tk'}+\sum_{k'=1}^HW_{kk'}h_{(t-1)k'}\Bigr),\qquad y_{tk}=\sigma\Bigl(\sum_{k'=1}^HV_{kk'}h_{tk'}\Bigr),$$
+> or in matrix form $\vec h_t=\sigma(U\vec x_t+W\vec h_{t-1})$ and $\vec y_t=\sigma(V\vec h_t)$ with $\sigma$ applied component-wise.
+> Meaning. The hidden vector $\vec h_t$ is the memory: it summarizes the previous inputs (with decaying quality), so the output at time $t$ depends on the whole history. The weights $U,V,W$ are the same at every time step (sharing in time, as a CNN shares weights in space), so one network processes sequences of any length, unlike an MLP with a fixed input dimension.
+
+[recall] Derive backpropagation through time (BPTT) for an RNN with squared error: error function, derivative formulas for $U,V,W$ and the backward recursion.
+@ SL s259-262
+- Training sequence $(x,d)$, error $E=\sum_{t=1}^T\sum_{k=1}^N\frac12(y_{tk}-d_{tk})^2$
+- Unfold in time: the same $U,V,W$ in every copy, so a weight derivative is a sum over $t$
+- $\partial E/\partial U_{kk'}=\sum_t\frac{\partial E}{\partial h_{tk}}\sigma'x_{tk'}$, $\partial E/\partial V_{kk'}=\sum_t\frac{\partial E}{\partial y_{tk}}\sigma'h_{tk'}$, $\partial E/\partial W_{kk'}=\sum_t\frac{\partial E}{\partial h_{tk}}\sigma'h_{(t-1)k'}$
+- $\partial E/\partial y_{tk}=y_{tk}-d_{tk}$
+- $\partial E/\partial h_{tk}$ = output path + next-time-step path, computed for $t=T,\dots,1$; for $t=T$ the second sum is missing
+- BPTT only computes derivatives; gradient descent changes the weights
+> Setting. One training pair $x=\vec x_1,\dots,\vec x_T$ and $d=\vec d_1,\dots,\vec d_T$ and $E=\sum_{t=1}^T\sum_{k=1}^N\frac12(y_{tk}-d_{tk})^2$. Inner potentials: $\xi^h_{tk}=\sum_{k'}U_{kk'}x_{tk'}+\sum_{k'}W_{kk'}h_{(t-1)k'}$, $h_{tk}=\sigma(\xi^h_{tk})$, $\xi^y_{tk}=\sum_{k'}V_{kk'}h_{tk'}$, $y_{tk}=\sigma(\xi^y_{tk})$. Unfolding the network in time gives an MLP-like acyclic graph with $T$ copies in which every copy uses the same $U,V,W$; the chain rule then adds the contributions of all copies.
+> Weights. $U_{kk'}$ enters $\xi^h_{tk}$ at every $t$ with $\partial\xi^h_{tk}/\partial U_{kk'}=x_{tk'}$, hence
+> $$\frac{\partial E}{\partial U_{kk'}}=\sum_{t=1}^T\frac{\partial E}{\partial h_{tk}}\,\sigma'(\xi^h_{tk})\,x_{tk'}.$$
+> In the same way ($V_{kk'}$ enters $\xi^y_{tk}$ with factor $h_{tk'}$ and $W_{kk'}$ enters $\xi^h_{tk}$ with factor $h_{(t-1)k'}$):
+> $$\frac{\partial E}{\partial V_{kk'}}=\sum_{t=1}^T\frac{\partial E}{\partial y_{tk}}\,\sigma'(\xi^y_{tk})\,h_{tk'},\qquad\frac{\partial E}{\partial W_{kk'}}=\sum_{t=1}^T\frac{\partial E}{\partial h_{tk}}\,\sigma'(\xi^h_{tk})\,h_{(t-1)k'}.$$
+> Output neurons. $y_{tk}$ appears only in the term of time $t$, so $\frac{\partial E}{\partial y_{tk}}=y_{tk}-d_{tk}$.
+> Hidden neurons. $h_{tk}$ influences $E$ in two ways: through the outputs $y_{tk'}$ of the same time step (with $\partial y_{tk'}/\partial h_{tk}=\sigma'(\xi^y_{tk'})V_{k'k}$) and, if $t<T$, through the hidden neurons of the next step $h_{(t+1)k'}$ (with $\partial h_{(t+1)k'}/\partial h_{tk}=\sigma'(\xi^h_{(t+1)k'})W_{k'k}$). Adding both:
+> $$\frac{\partial E}{\partial h_{tk}}=\sum_{k'=1}^N\frac{\partial E}{\partial y_{tk'}}\sigma'(\xi^y_{tk'})V_{k'k}+\sum_{k'=1}^H\frac{\partial E}{\partial h_{(t+1)k'}}\sigma'(\xi^h_{(t+1)k'})W_{k'k}.$$
+> Order: first all $\partial E/\partial y_{tk}$, then $\partial E/\partial h_{tk}$ for $t=T,T-1,\dots,1$ (the second sum is missing for $t=T$), then the three weight derivatives. BPTT only computes derivatives; gradient descent $U^{(s+1)}_{kk'}=U^{(s)}_{kk'}-\varepsilon(s)\partial E/\partial U_{kk'}$ (and the same for $V,W$) changes the weights.
+
+[recall] What exactly is the vanishing gradient in a recurrent network and why does it appear (slide 263)?
+@ SL s263
+- Let $\vec g_t=\partial E/\partial\vec h_t$; then $\vec g_t=\frac{\partial E_t}{\partial\vec h_t}+W^\top D_{t+1}\vec g_{t+1}$ with $D_{t+1}$ the diagonal matrix of $\sigma'$ at time $t+1$
+- Unrolled: $\vec g_t=\sum_{s=t}^TW^\top D_{t+1}\cdots W^\top D_s\,\frac{\partial E_s}{\partial\vec h_s}$
+- Norm of the product at most $(\gamma\lVert W\rVert)^{s-t}$ with $\gamma=\max|\sigma'|$
+- If $\gamma\lVert W\rVert<1$ the contribution of distant errors vanishes exponentially, so long-term dependencies cannot be learned
+- Explosion only possible if $\gamma\lVert W\rVert>1$; clipping; the same $W$ is used in every step
+> The hidden-layer recursion of BPTT in matrix form, with $\vec g_t=\partial E/\partial\vec h_t$, is
+> $$\vec g_t=\frac{\partial E_t}{\partial\vec h_t}+W^\top D_{t+1}\,\vec g_{t+1},$$
+> where $E_t$ is the error term at time $t$ and $D_{t+1}$ is the diagonal matrix of the derivatives $\sigma'$ of the hidden neurons at time $t+1$ (for $t=T$ the second term is missing). Substituting repeatedly,
+> $$\vec g_t=\sum_{s=t}^{T}\bigl(W^\top D_{t+1}\bigr)\bigl(W^\top D_{t+2}\bigr)\cdots\bigl(W^\top D_s\bigr)\,\frac{\partial E_s}{\partial\vec h_s},$$
+> so the influence of an error at time $s$ on the gradient at the earlier time $t$ passes through $s-t$ multiplications by matrices $W^\top D$. With $\gamma=\max|\sigma'|$ (1 for tanh, 1/4 for the logistic sigmoid) and $\lVert W\rVert$ the largest singular value, the norm of the product is at most $(\gamma\lVert W\rVert)^{s-t}$.
+> Why the gradient vanishes. If $\gamma\lVert W\rVert<1$, contributions of distant steps decay exponentially in $s-t$; this holds especially after initialization with small weights. The gradient $\vec g_t$ is then dominated by errors of the near future, so the network gets almost no learning signal from errors caused by distant inputs, and long-term dependencies are hard to learn. The product can explode only if $\gamma\lVert W\rVert>1$ (an upper bound, not a guarantee); in practice the gradient norm is bounded by clipping. The problem is as in a deep MLP, but here the same matrix $W$ is multiplied in every step.
+
+# --- Slides 286-313
+
+[recall] Define the self-attention layer (slides 287-288): queries, keys, values, scores, weights, outputs. Why do we scale by $\sqrt{d_k}$?
+@ SL s287-289
+- $\vec q_i=W_q\vec x_i$, $\vec k_i=W_k\vec x_i$, $\vec v_i=W_v\vec x_i$
+- Scores $e_{ij}=\vec q_i\cdot\vec k_j$, weights $\alpha_{ij}=\mathrm{softmax}_j(e_{ij}/\sqrt{d_k})$, output $\vec y_i=\sum_j\alpha_{ij}\vec v_j$
+- $\vec y_i$ is a weighted average of the values; every position reads from every position
+- All outputs computed in parallel, $T^2$ scores, no hidden state
+- Scaling: the variance of $\vec q\cdot\vec k$ is $d_k$ for independent unit-variance components; without scaling the softmax saturates
+> Input $\vec x_1,\dots,\vec x_T\in\mathbb R^d$. Learnable matrices $W_q,W_k\in\mathbb R^{d_k\times d}$ and $W_v\in\mathbb R^{d_v\times d}$ give, for every $i$, the query $\vec q_i=W_q\vec x_i$, key $\vec k_i=W_k\vec x_i$ and value $\vec v_i=W_v\vec x_i$. The score of positions $i,j$ is how well the query of $i$ fits the key of $j$:
+> $$e_{ij}=\vec q_i\cdot\vec k_j.$$
+> The weights are a softmax over the row $i$ of the scaled scores, and the output is the weighted average of values:
+> $$\alpha_{ij}=\frac{\exp(e_{ij}/\sqrt{d_k})}{\sum_{m=1}^T\exp(e_{im}/\sqrt{d_k})},\qquad\vec y_i=\sum_{j=1}^T\alpha_{ij}\vec v_j\in\mathbb R^{d_v}.$$
+> In matrix form, with $\vec x_i,\vec q_i,\vec k_i,\vec v_i,\vec y_i$ as the rows of $X,Q,K,V,Y$: $E=QK^\top$, $A=\mathrm{softmax}(E/\sqrt{d_k})$ row-wise, $Y=AV$. The weights $\alpha_{i1},\dots,\alpha_{iT}$ form a probability distribution, so $\vec y_i$ is an average of the values. Every position has direct access to every other one, there is no hidden state passed along the sequence, all outputs can be computed in parallel, at the cost of $T^2$ scores.
+> Scaling. If the components of $\vec q_i$ and $\vec k_j$ are independent with mean 0 and variance 1, then $\vec q_i\cdot\vec k_j=\sum_{l=1}^{d_k}q_{il}k_{jl}$ is a sum of $d_k$ independent terms of variance 1, so its variance is $d_k$. Dividing by $\sqrt{d_k}$ restores variance 1. Without it the scores are large for large $d_k$, the softmax saturates ($\alpha_{ij}\approx1$ for one $j$) and its gradient vanishes, so queries and keys stop learning.
+
+[recall] Derive the gradient (backpropagation) of the self-attention layer with respect to $\vec v_j$, $e_{ij}$, $\vec q_i$, $\vec k_j$, the weights and the inputs, assuming $\partial E/\partial\vec y_i$ is known.
+@ SL s289
+- $\vec v_j$ appears in all $\vec y_i$ with coefficient $\alpha_{ij}$: $\partial E/\partial\vec v_j=\sum_i\alpha_{ij}\,\partial E/\partial\vec y_i$
+- Softmax derivative $\partial\alpha_{im}/\partial e_{ij}=\alpha_{im}(\delta_{mj}-\alpha_{ij})/\sqrt{d_k}$
+- $\frac{\partial E}{\partial e_{ij}}=\frac{\alpha_{ij}}{\sqrt{d_k}}(\vec v_j-\vec y_i)\cdot\frac{\partial E}{\partial\vec y_i}$
+- $\partial E/\partial\vec q_i=\sum_j\frac{\partial E}{\partial e_{ij}}\vec k_j$ and $\partial E/\partial\vec k_j=\sum_i\frac{\partial E}{\partial e_{ij}}\vec q_i$
+- $\partial E/\partial W_q=\sum_i\frac{\partial E}{\partial\vec q_i}\vec x_i^\top$ (same for $W_k,W_v$) and $\partial E/\partial\vec x_i$ sums three paths
+> Write $\vec g_i=\partial E/\partial\vec y_i$ (known from the layers above) and recall $\vec y_i=\sum_m\alpha_{im}\vec v_m$.
+> Values. $\vec v_j$ appears in every output $\vec y_i$ with the scalar coefficient $\alpha_{ij}$, so
+> $$\frac{\partial E}{\partial\vec v_j}=\sum_{i=1}^T\alpha_{ij}\,\vec g_i.$$
+> Scores. The score $e_{ij}$ influences only row $i$ of the weights. Since $\frac{\partial E}{\partial\alpha_{im}}=\vec g_i\cdot\vec v_m$ and the softmax derivative is $\frac{\partial\alpha_{im}}{\partial e_{ij}}=\frac{\alpha_{im}(\delta_{mj}-\alpha_{ij})}{\sqrt{d_k}}$ (with $\delta_{mj}=1$ iff $m=j$),
+> $$\frac{\partial E}{\partial e_{ij}}=\sum_{m=1}^T(\vec g_i\cdot\vec v_m)\frac{\alpha_{im}(\delta_{mj}-\alpha_{ij})}{\sqrt{d_k}}=\frac{\alpha_{ij}}{\sqrt{d_k}}\Bigl(\vec g_i\cdot\vec v_j-\vec g_i\cdot\sum_m\alpha_{im}\vec v_m\Bigr)=\frac{\alpha_{ij}}{\sqrt{d_k}}\,(\vec v_j-\vec y_i)\cdot\vec g_i.$$
+> Queries and keys. As $e_{ij}=\vec q_i\cdot\vec k_j$,
+> $$\frac{\partial E}{\partial\vec q_i}=\sum_{j=1}^T\frac{\partial E}{\partial e_{ij}}\,\vec k_j,\qquad\frac{\partial E}{\partial\vec k_j}=\sum_{i=1}^T\frac{\partial E}{\partial e_{ij}}\,\vec q_i.$$
+> Weights and inputs, as for a dense layer, since $\vec q_i=W_q\vec x_i$ (and similarly for $W_k,W_v$):
+> $$\frac{\partial E}{\partial W_q}=\sum_{i=1}^T\frac{\partial E}{\partial\vec q_i}\,\vec x_i^\top,\qquad\frac{\partial E}{\partial\vec x_i}=W_q^\top\frac{\partial E}{\partial\vec q_i}+W_k^\top\frac{\partial E}{\partial\vec k_i}+W_v^\top\frac{\partial E}{\partial\vec v_i},$$
+> where the input gets gradient through all three roles (query, key, value).
+> Intuition: $e_{ij}$ is increased when moving $\vec y_i$ towards $\vec v_j$ decreases the error. If the softmax saturates ($\alpha_{ij}\approx1$ for one $j$) then $\vec y_i\approx\vec v_j$ and $\partial E/\partial e_{ij}\approx0$ for all $j$, so queries and keys stop learning.
+
+[recall] Derive the backpropagation of a simplified self-attention layer in which the weights are the scores themselves, $\alpha_{ij}=e_{ij}$ (no softmax, no scaling).
+@ SL s287-289
+- Forward: $e_{ij}=\vec q_i\cdot\vec k_j$, $\vec y_i=\sum_je_{ij}\vec v_j$
+- $\partial E/\partial\vec v_j=\sum_ie_{ij}\,\partial E/\partial\vec y_i$
+- $\partial E/\partial e_{ij}=\frac{\partial E}{\partial\vec y_i}\cdot\vec v_j$
+- Queries, keys as in the full layer: sums of $\partial E/\partial e_{ij}$ times $\vec k_j$ or $\vec q_i$
+- Weights and inputs as for a dense layer
+> Forward pass: $\vec q_i=W_q\vec x_i$, $\vec k_i=W_k\vec x_i$, $\vec v_i=W_v\vec x_i$, $e_{ij}=\vec q_i\cdot\vec k_j$ and $\vec y_i=\sum_{j=1}^Te_{ij}\vec v_j$. Let $\vec g_i=\partial E/\partial\vec y_i$ be known.
+> Values: $\vec v_j$ occurs in each $\vec y_i$ with scalar coefficient $e_{ij}$, so
+> $$\frac{\partial E}{\partial\vec v_j}=\sum_{i=1}^Te_{ij}\,\vec g_i.$$
+> Scores: $e_{ij}$ occurs only in $\vec y_i$, multiplying $\vec v_j$, hence
+> $$\frac{\partial E}{\partial e_{ij}}=\vec g_i\cdot\vec v_j.$$
+> Queries and keys: $\frac{\partial E}{\partial\vec q_i}=\sum_j\frac{\partial E}{\partial e_{ij}}\vec k_j$ and $\frac{\partial E}{\partial\vec k_j}=\sum_i\frac{\partial E}{\partial e_{ij}}\vec q_i$.
+> Weights and inputs: $\frac{\partial E}{\partial W_q}=\sum_i\frac{\partial E}{\partial\vec q_i}\vec x_i^\top$, similarly for $W_k$ and $W_v$, and $\frac{\partial E}{\partial\vec x_i}=W_q^\top\frac{\partial E}{\partial\vec q_i}+W_k^\top\frac{\partial E}{\partial\vec k_i}+W_v^\top\frac{\partial E}{\partial\vec v_i}$. The differences from the full layer: no softmax and no $1/\sqrt{d_k}$ scaling, so $\frac{\partial E}{\partial e_{ij}}=\vec g_i\cdot\vec v_j$ directly, and $e_{ij}$ replaces $\alpha_{ij}$ in $\frac{\partial E}{\partial\vec v_j}$ (and in the forward pass).
+
+[recall] What is a language model and what are tokens? Explain the objective, text generation, and byte-pair encoding.
+@ SL s292-293
+- Tokens $a_1,\dots,a_T$ from a finite vocabulary $\Sigma$, $a_1$ is a special start token, length $T\le n_{ctx}$
+- Goal: maximize $\prod_{k=2}^TP(a_k\mid a_1,\dots,a_{k-1};W)$, the probability of the sequence by the chain rule
+- Network computes the distribution of the next token
+- Generation: sample $a_{k+1}$ from $P(\cdot\mid a_1,\dots,a_k;W)$
+- BPE: start with characters/bytes, repeatedly merge the most frequent adjacent pair into a new token, until $|\Sigma|$ is the desired size; done before training
+> A language model assigns a probability to a sequence of tokens $a_1,\dots,a_T\in\Sigma$ ($\Sigma$ a finite vocabulary, $a_1$ the start token, $T\le n_{ctx}$). By the chain rule $P(a_1,\dots,a_T;W)=\prod_{k=2}^TP(a_k\mid a_1,\dots,a_{k-1};W)$, where each factor is a distribution on $\Sigma$ computed by a network with weights $W$. Training maximizes this product on the training text. To generate text, given $a_1,\dots,a_k$ we sample $a_{k+1}$ from $P(\cdot\mid a_1,\dots,a_k;W)$.
+> Tokens. Words would be too many (names, typos always missing), characters give very long sequences. Byte-pair encoding computes $\Sigma$ from a large text before training: start with single characters (in GPT-2 the 256 bytes) as tokens; find the most frequent pair of adjacent tokens, add a new token for it and replace the pair everywhere; repeat until the vocabulary has the desired size. Frequent words become single tokens, rare words split into several. GPT-2 has $|\Sigma|=256+50000+1=50257$ (bytes, merges, end-of-text token).
+
+[recall] Explain masked self-attention: why is the mask needed, how is it defined, and what are its consequences for training and inference?
+@ SL s296-297
+@ SL s289
+- Output $\vec y_i$ predicts $a_{i+1}$, so it must not see $\vec x_{i+1},\dots,\vec x_T$
+- Scores $e_{ij}=\vec q_i\cdot\vec k_j$ for $j\le i$ and $-\infty$ otherwise, hence $\alpha_{ij}=0$ for $j>i$
+- Softmax over $j\le i$, $\vec y_i=\sum_{j\le i}\alpha_{ij}\vec v_j$
+- Training: one pass over a sequence gives $T-1$ predictions, none sees its target
+- Inference: appending a token does not change earlier outputs; cost $\propto T^2d$
+> Problem. In a language model $\vec y_i$ is used to predict the next token $a_{i+1}$. If it could see $\vec x_{i+1},\dots,\vec x_T$, it could just copy the answer. So position $i$ may attend only to positions $j\le i$:
+> $$e_{ij}=\begin{cases}\vec q_i\cdot\vec k_j&j\le i\\-\infty&\text{otherwise,}\end{cases}\qquad\alpha_{ij}=\begin{cases}\dfrac{\exp(e_{ij}/\sqrt{d_k})}{\sum_{m=1}^{i}\exp(e_{im}/\sqrt{d_k})}&j\le i\\0&\text{otherwise,}\end{cases}\qquad\vec y_i=\sum_{j=1}^i\alpha_{ij}\vec v_j.$$
+> Consequences. In training, one pass over $a_1,\dots,a_T$ yields $T-1$ predictions at once, each made from its own prefix and none able to see its target. In inference, appending a new vector $\vec x_{T+1}$ does not change $\vec y_1,\dots,\vec y_T$, so nothing needs to be recomputed for earlier positions. The price is that a self-attention layer needs about $T^2\cdot d$ operations, hence the sequence length is bounded. In the gradient, masked entries have $\alpha_{ij}=0$ and therefore pass no gradient.
+
+[recall] Explain multi-head self-attention, why positions need to be encoded, and token and position embeddings.
+@ SL s298-303
+- $H$ heads, each with own $W_q^h,W_k^h,W_v^h$; outputs concatenated and multiplied by $W_o$: $\vec y_i=W_o[\vec y_i^1;\dots;\vec y_i^H]$
+- Reason: one weighted average focuses on few positions; heads attend to different things
+- $d_k=d_v=d/H$, $4d^2$ weights regardless of $H$
+- Self-attention is permutation-equivariant, so it ignores order; masked: $\vec y_i$ does not depend on the order of earlier inputs
+- Embedding $\vec x_k=W_e\vec u_k+\vec p_k$ with learnable $W_e\in\mathbb R^{d\times|\Sigma|}$, $W_p\in\mathbb R^{d\times n_{ctx}}$
+> Multi-head. A single attention head averages the values with one weight vector, so it concentrates on a few positions. With $H$ heads, head $h$ has its own matrices $W_q^h,W_k^h\in\mathbb R^{d_k\times d}$, $W_v^h\in\mathbb R^{d_v\times d}$ and produces $\vec y_i^h\in\mathbb R^{d_v}$. The outputs are concatenated and mixed by a learnable $W_o\in\mathbb R^{d\times(Hd_v)}$:
+> $$\vec y_i=W_o\bigl[\vec y_i^1;\vec y_i^2;\dots;\vec y_i^H\bigr]\in\mathbb R^d.$$
+> In transformers $d_k=d_v=d/H$, so the number of weights is $3\cdot H\cdot\frac dH\cdot d+d\cdot d=4d^2$ whatever $H$ is (GPT-2: $d=768$, $H=12$, $d_k=64$).
+> Positions. Without a mask, permuting the inputs permutes the outputs in the same way (permutation equivariance), because $\vec y_i$ is a sum over positions $j$ and $\alpha_{ij}$ depends only on $\vec x_i$ and the set of the other vectors; with the mask $\vec y_i$ does not depend on the order of $\vec x_1,\dots,\vec x_{i-1}$. All other parts process each position separately. So information about the position is added to the input.
+> Embedding. A token $a_k$ with one-hot vector $\vec u_k\in\{0{,}1\}^{|\Sigma|}$ gets the vector $W_e\vec u_k$, the column of the learnable $W_e\in\mathbb R^{d\times|\Sigma|}$ for this token. The learnable $W_p\in\mathbb R^{d\times n_{ctx}}$ has a column $\vec p_k$ for every position, so longer sequences cannot be processed. The input of the first block is $\vec x_k=W_e\vec u_k+\vec p_k\in\mathbb R^d$. (The original Transformer used fixed sinusoidal encodings instead.)
+
+[recall] Describe layer normalization, the feed-forward sub-layer and the transformer block of GPT, including residual connections and where the layer normalizations are placed.
+@ SL s305-309
+- LN: $\vec x'=\vec\gamma\odot\frac{\vec x-\mu}{\sqrt{\sigma^2+\epsilon}}+\vec\beta$, statistics over the components of one vector, same in training and inference
+- FF: $W_2\,\sigma(W_1\vec x+\vec b_1)+\vec b_2$ with hidden size $4d$, GELU, applied to each position separately with shared weights
+- Block: $\vec x_i'=\vec x_i+\mathrm{MHA}(\mathrm{LN}(\vec x_1),\dots,\mathrm{LN}(\vec x_T))_i$, $\vec x_i''=\vec x_i'+\mathrm{FF}(\mathrm{LN}(\vec x_i'))$
+- Residual: Jacobian $I+F'$, gradient reaches lower blocks directly
+- Pre-LN in GPT-2 (before sub-layers and once after the last block)
+> Layer normalization. For $\vec x\in\mathbb R^d$,
+> $$\vec x'=\vec\gamma\odot\frac{\vec x-\mu}{\sqrt{\sigma^2+\epsilon}}+\vec\beta,\qquad\mu=\frac1d\sum_{i=1}^dx_i,\quad\sigma^2=\frac1d\sum_{i=1}^d(x_i-\mu)^2,$$
+> with trainable $\vec\gamma,\vec\beta\in\mathbb R^d$ and small $\epsilon>0$. Unlike batch normalization the statistics are taken over the components of a single vector, so no minibatch is needed and training and inference do the same. It is applied to every position separately, with the same $\vec\gamma,\vec\beta$.
+> Feed-forward sub-layer. A one-hidden-layer MLP applied to each position separately with the same weights:
+> $$\mathrm{FF}(\vec x)=W_2\,\sigma(W_1\vec x+\vec b_1)+\vec b_2,\quad W_1\in\mathbb R^{4d\times d},\ W_2\in\mathbb R^{d\times4d},$$
+> with the GELU activation (a smooth ReLU); GPT-2: $768\to3072\to768$. Attention moves information between positions, the FF layer transforms it at each position.
+> Block. For input $\vec x_1,\dots,\vec x_T$:
+> $$\vec a_1,\dots,\vec a_T=\mathrm{MHA}\bigl(\mathrm{LN}(\vec x_1),\dots,\mathrm{LN}(\vec x_T)\bigr),\quad\vec x_i'=\vec x_i+\vec a_i,\quad\vec x_i''=\vec x_i'+\mathrm{FF}\bigl(\mathrm{LN}(\vec x_i')\bigr),$$
+> where the two LNs have their own parameters. Each sub-layer only adds a correction to its input (a residual connection), so all vectors have dimension $d$. The Jacobian of $\vec x\mapsto\vec x+F(\vec x)$ is $I+F'(\vec x)$, so gradients reach lower blocks directly through $I$ instead of only through a long product of matrices as in RNNs. GPT-2 places LN before each sub-layer and once after the last block (pre-LN); the original Transformer applied it after the addition. Blocks are stacked, each with its own weights.
+
+[recall] Describe the whole GPT model: the output layer, training (error function and its gradient) and inference (text generation).
+@ SL s294, s311-313
+- Architecture: token + position embedding, 12 blocks (masked MHA and FF with residuals and LN), final LN, linear layer with softmax
+- Output layer: $\vec\xi_k=W_u\,\mathrm{LN}(\vec x_k)$, $\vec y_k=\mathrm{softmax}(\vec\xi_k)$, modeling $P(a_{k+1}\mid a_1,\dots,a_k)$; weight tying $W_u=W_e^\top$
+- Training error $E=-\sum_{\ell=1}^{T-1}\log\vec y_\ell[a_{\ell+1}]$, no labels needed
+- Gradient at the logits $\partial E/\partial\vec\xi_\ell=\vec y_\ell-\vec u_{\ell+1}$, rest by backprop and gradient descent
+- Inference: embed, run, sample $a_{\ell+1}\sim\vec y_\ell$, append, repeat until end token or $n_{ctx}$
+> Architecture. Tokens $\to$ embedding $\vec x_k=W_e\vec u_k+\vec p_k$ $\to$ 12 transformer blocks (each: masked multi-head self-attention and feed-forward sub-layer, both with LN and residual connection) $\to$ final layer normalization $\to$ output layer. The output for each position $k$ is a distribution on $\Sigma$ predicting the next token.
+> Output layer. For the output $\vec x_k$ of the last block,
+> $$\vec\xi_k=W_u\cdot\mathrm{LN}(\vec x_k)\in\mathbb R^{|\Sigma|},\qquad\vec y_k=\mathrm{softmax}(\vec\xi_k),$$
+> like MLP classification with $|\Sigma|$ output neurons; $\vec y_k[a]$ models $P(a_{k+1}=a\mid a_1,\dots,a_k;W)$. GPT uses weight tying $W_u=W_e^\top$.
+> Training. Given a text $a_1,\dots,a_T$ with one-hot $\vec u_1,\dots,\vec u_T$, one forward pass gives $\vec y_1,\dots,\vec y_T$ (thanks to masking, each from its prefix). The error is the cross-entropy against the actual next tokens, $\vec u_{\ell+1}$ being the desired output at position $\ell$:
+> $$E=-\sum_{\ell=1}^{T-1}\log\vec y_\ell[a_{\ell+1}].$$
+> For softmax with cross-entropy, $\frac{\partial E}{\partial\vec\xi_\ell}=\vec y_\ell-\vec u_{\ell+1}$ (derivative of $-\log\mathrm{softmax}_a(\vec\xi)$ with respect to $\xi_c$ is $y_c-[c=a]$). The rest is backpropagation through the blocks (self-attention gradient above) and gradient descent. No labels are needed: the desired outputs come from the text itself.
+> Inference. Given tokens $a_1,\dots,a_\ell$: embed them, apply the network to get $\vec y_1,\dots,\vec y_\ell$, sample the next token $a_{\ell+1}$ from $\vec y_\ell$, append it, and repeat until an end token is generated or the length reaches $n_{ctx}$.
