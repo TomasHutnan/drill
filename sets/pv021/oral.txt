@@ -108,7 +108,7 @@ shuffleQuestions: yes
 
 # --- Slides 82-101
 
-[recall] Define the multilayer perceptron formally in the notation of slides 82-86: neurons, weights, inference, error function, and batch gradient descent.
+[recall] Define the multilayer perceptron formally as in the lecture: the sets of input, hidden and output neurons, the predecessors and successors of a neuron, weights, inner potentials, inference, the error function, and batch gradient descent with learning rate $\varepsilon(t)$.
 @ SL s82-86
 - Notation: $X$ inputs, $Y$ outputs, $Z$ all neurons, $w_{ji}$ weight from $i$ to $j$, $w_{j0}$ bias, $j_\leftarrow$ and $j_\rightarrow$
 - $\xi_j=\sum_{i\in j_\leftarrow}w_{ji}y_i$ and $y_j=\sigma_j(\xi_j)$ with differentiable $\sigma_j$, layer-wise computation
@@ -203,7 +203,7 @@ shuffleQuestions: yes
 
 # --- Slides 103-153
 
-[recall] What difficulties does gradient descent face in training neural networks (slides 104-110)? Include what the theorem on slide 108 says roughly, the issues with computing the gradient and the choice of the minibatch size.
+[recall] What difficulties does gradient descent face in training neural networks (slides 104-110)? Include, roughly, what the theorem on the convergence of gradient descent in large (wide) networks says, the issues with computing the gradient and the choice of the minibatch size.
 @ SL s104-110
 - Local minima in small networks, symmetries (many equivalent minima), saddle points, flat regions, steep cliffs; initialization matters
 - Large networks: the theorem says gradient descent converges to a global minimum with zero error (smooth activation, enough neurons, small constant rate)
@@ -264,7 +264,7 @@ shuffleQuestions: yes
 - Typical $\beta_1=0.9$, $\beta_2=0.999$, $\eta=0.001$, $\delta=10^{-8}$
 > Adam (adaptive moment estimation) keeps for every weight an exponentially decaying average of the gradients (first moment, as in momentum) and of the squared gradients (second moment, as in RMSProp). With $g_{ji}^{(t)}$ the minibatch gradient and $m_{ji}^{(-1)}=r_{ji}^{(-1)}=0$:
 > $$m_{ji}^{(t)}=\beta_1m_{ji}^{(t-1)}+(1-\beta_1)g_{ji}^{(t)},\qquad r_{ji}^{(t)}=\beta_2r_{ji}^{(t-1)}+(1-\beta_2)\bigl(g_{ji}^{(t)}\bigr)^2.$$
-> Because both start at 0, early values are biased towards 0 (for $\beta_2=0.999$ the first step would be about 30 times too large), so they are corrected:
+> Because both start at 0, early values are biased towards 0 (with $\beta_1=0.9$, $\beta_2=0.999$ the first uncorrected step would be $0.1/\sqrt{0.001}\approx3.2$ times too large), so they are corrected:
 > $$\hat m_{ji}^{(t)}=\frac{m_{ji}^{(t)}}{1-\beta_1^{t+1}},\qquad\hat r_{ji}^{(t)}=\frac{r_{ji}^{(t)}}{1-\beta_2^{t+1}}.$$
 > The correction factor tends to 1 as $t$ grows. The update is
 > $$\Delta w_{ji}^{(t)}=-\frac{\eta}{\sqrt{\hat r_{ji}^{(t)}+\delta}}\cdot\hat m_{ji}^{(t)},\qquad w_{ji}^{(t+1)}=w_{ji}^{(t)}+\Delta w_{ji}^{(t)},$$
