@@ -130,7 +130,7 @@ shuffleAnswers: yes
 
 [cloze] Dropout with drop probability $p$: during training every neuron is dropped independently, so it is kept with probability {p|*1 - p|always 1/2}. The values of the kept neurons are multiplied by {1 - p|p|*1/(1 - p)}, so that the expected inner potential stays the same as at inference. At inference {*nothing is dropped and nothing is scaled|the same neurons as in the last training step are dropped|every value is divided by p}.
 @ SL s149-150
-> Slide 150: $r_i \sim \mathrm{Bernoulli}(1-p)$ and $\xi_j = \sum_i w_{ji}\,\frac{r_i}{1-p}\,y_i$ (inverted dropout). The bias is never masked. Beware: $p$ is the probability of dropping, not of keeping.
+> Slide 150: $r_i \sim \mathrm{Bernoulli}(1-p)$ and the kept values are scaled by $\frac{1}{1-p}$ (inverted dropout), $\xi_j = w_{j0} + \sum_{i\neq0} w_{ji}\,\frac{r_i}{1-p}\,y_i$. The bias is never masked (the slide's shorthand puts it inside the scaled sum). Beware: $p$ is the probability of dropping, not of keeping.
 
 [multi] Which statements about batch normalization are true?
 @ SL s133-135
@@ -176,7 +176,7 @@ shuffleAnswers: yes
 
 # --- Computational graphs (slides 202-217)
 
-[multi] Which statements about backpropagation in a computational graph are true?
+[multi] Which statements about backpropagation in a computational graph are true? (Each node $n$ has the value $y^n$, $o$ is the node whose derivatives we want, and $m$ ranges over the successors of $n$.)
 @ SL s202, s205-206, s210, s213-214
 * If node $n$ has several successors, $\partial y^o/\partial y^n$ is the sum over the successors of the product $\frac{\partial y^o}{\partial y^m}\frac{\partial y^m}{\partial y^n}$.
   > True: the chain rule sums over all paths from $n$ to $o$.
@@ -219,7 +219,7 @@ shuffleAnswers: yes
 
 # --- Recurrent networks (slides 252-262)
 
-[multi] Which statements about the RNN with weights $U$, $V$, $W$ and backpropagation through time are true?
+[multi] Consider an RNN with $\vec h_t=\sigma(U\vec x_t+W\vec h_{t-1})$, $\vec y_t=\sigma(V\vec h_t)$ for $t=1,\dots,T$ and an error $E$ summed over the time steps. Which statements about it and backpropagation through time are true?
 @ SL s255-257, s261-262
 * The same matrices $U$, $V$, $W$ are used at every time step, so the number of weights does not depend on the length of the sequence.
   > True. This is weight sharing in time, similar to convolutional networks sharing weights in space.

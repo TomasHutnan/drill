@@ -293,7 +293,7 @@ Let $X_0 = 2$. What is $P(X_2 = 4)$?
 = 5/12
 > $P(X_2 = 4 \mid X_0 = 2) = \sum_k p_{2k} p_{k4}$. From state $2$ the chain goes only to $3$ or $5$, each with probability $\frac12$: $\frac12 \cdot p_{34} + \frac12 \cdot p_{54} = \frac12 \cdot \frac13 + \frac12 \cdot \frac12 = \frac16 + \frac14 = \frac{5}{12}$.
 
-[number] This chain is irreducible and aperiodic (it has the self-loop $p_{11} = \frac14$), so it has a unique stationary distribution $\pi$ with $\pi P = \pi$. What is $\pi_5$ for the Markov chain with transition matrix
+[number] The Markov chain below is irreducible and aperiodic (it has the self-loop $p_{11} = \frac14$), so it has a unique stationary distribution $\pi$ with $\pi P = \pi$. What is $\pi_5$ for the Markov chain with transition matrix
 $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
 @ L07 s16-21
 @ L07 s34
@@ -366,7 +366,7 @@ What is $H(X \mid Y)$?
 What is the mutual information $I(X; Y)$?
 @ L09 s28-30
 = 3 - (3/2)*log(3)
-> $I(X; Y) = H(X) - H(X \mid Y)$. $H(X) = H(\frac14, \frac38, \frac38) = \frac14 \cdot 2 + \frac34 \log\frac83 = \frac{11}{4} - \frac34 \log 3 \approx 1.561$. With $H(X \mid Y) = \frac34 \log 3 - \frac14$ from the previous question: $I(X; Y) = \frac{11}{4} - \frac34 \log 3 - \frac34 \log 3 + \frac14 = 3 - \frac32 \log 3 \approx 0.623$. It is positive, so $X$ and $Y$ are dependent.
+> $I(X; Y) = H(X) - H(X \mid Y)$. $H(X) = H(\frac14, \frac38, \frac38) = \frac14 \cdot 2 + \frac34 \log\frac83 = \frac{11}{4} - \frac34 \log 3 \approx 1.561$. With $H(X \mid Y) = \frac34 \log 3 - \frac14$ (computed from the table as $H(X,Y)-H(Y)$): $I(X; Y) = \frac{11}{4} - \frac34 \log 3 - \frac34 \log 3 + \frac14 = 3 - \frac32 \log 3 \approx 0.623$. It is positive, so $X$ and $Y$ are dependent.
 
 # --- Question 9 (20 points)
 
@@ -410,8 +410,8 @@ Separately, a robot has to pass three checkpoints in this order. Each attempt at
 
 Write down a solution.
 @ L03 s41-42
-@ L04 s28-34
-@ L02 s51-52
+@ L04 s28-29
+@ L03 s20-21
 - Random variables: $N$ geometric with $p = \frac16$, the rolls $R_i$, and $S = R_1 + \dots + R_N$
 - (a) Conditioning on $N = n$: the first $n - 1$ rolls are uniform on $\{1, \dots, 5\}$ and the last roll is $6$
 - (a) Law of total expectation $E(S) = \sum_n E(S \mid N = n) P(N = n)$ with $E(N) = 6$
@@ -429,11 +429,11 @@ Write down a solution.
 [number] (a) A fair six-sided die is rolled until the first $6$ appears. Let $S$ be the sum of all rolls, including the final $6$. What is $E(S)$?
 @ L03 s41-42
 @ L04 s28-29
+@ L03 s20-21
 = 21
-> $E(S \mid N = n) = 3(n - 1) + 6 = 3n + 3$, and $E(N) = 6$ for a geometric variable with $p = \frac16$. By total expectation $E(S) = 3 E(N) + 3 = 21$. (A common mistake is to use the mean $3.5$ of a die also for the last roll: $3.5 \cdot 5 + 6 = 23.5$ is wrong, because the rolls before the end are known to differ from $6$.)
+> $E(S \mid N = n) = 3(n - 1) + 6 = 3n + 3$, and $E(N) = 6$ for a geometric variable with $p = \frac16$. By total expectation $E(S) = 3 E(N) + 3 = 21$. (A common mistake is to use the mean $3.5$ of a die for the rolls before the final $6$: $3.5 \cdot 5 + 6 = 23.5$ is wrong, because the rolls before the end are known to differ from $6$.)
 
 [number] (b) A robot passes three checkpoints, each attempt succeeds with probability $\frac12$, and any failure sends it back to the start. What is the expected total number $E(T)$ of attempts?
 @ L03 s41-42
-@ L02 s51-52
 = 14
 > $a_k = a_{k-1} + 1 + \frac12 a_k$ gives $a_k = 2 a_{k-1} + 2$, so $a_1 = 2$, $a_2 = 6$, $a_3 = 14$. Check with $E(T) = \frac{1}{p} + \frac{1}{p^2} + \frac{1}{p^3} = 2 + 4 + 8 = 14$ for $p = \frac12$.

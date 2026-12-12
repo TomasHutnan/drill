@@ -352,7 +352,7 @@ $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \fr
 @ L09 s16
 @ L09 s19
 = 5/6 + log(3)
-> Every cell equals $P(X = x)P(Y = y)$, so $X$ and $Y$ are independent and $H(X, Y) = H(X) + H(Y)$. $H(X) = \frac12 \cdot 1 + 2 \cdot \frac14 \cdot 2 = \frac32$ and $H(Y) = \frac13 \log 3 + \frac23 \log\frac32 = \log 3 - \frac23$. Hence $H(X, Y) = \frac32 + \log 3 - \frac23 = \frac56 + \log 3 \approx 2.415$. (Direct sum over the six cells gives the same value.)
+> Every cell equals $P(X = x)P(Y = y)$, so $X$ and $Y$ are independent and $H(X, Y) = H(X) + H(Y)$. $H(X) = \frac12 \cdot 1 + 2 \cdot \frac14 \cdot 2 = \frac32$ and $H(Y) = \frac13 \log 3 + \frac23 \log\frac32 = \log 3 - \frac23$. Hence $H(X, Y) = \frac32 + \log 3 - \frac23 = \frac56 + \log 3 \approx 2.418$. (Direct sum over the six cells gives the same value.)
 
 [number] The joint distribution of $(X, Y)$ is below. What is the conditional entropy $H(X \mid Y)$?
 

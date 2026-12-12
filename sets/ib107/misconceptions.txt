@@ -110,6 +110,7 @@ shuffleAnswers: yes
 
 [multi] Ktoré tvrdenia o uzáverových vlastnostiach sú pravdivé?
 @ L05 s2
+@ L05 s4
 @ L05 s10-12
 @ L05 s15
 * Trieda r.e. množín je uzavretá na zjednotenie a prienik (relácií rovnakej arity).
@@ -147,10 +148,10 @@ shuffleAnswers: yes
 - $\{ i \mid P_i \text{ má aspoň 10 príkazov} \}$
   > Nerespektuje. Dĺžka programu je syntaktická vlastnosť: funkcia má programy rôznej dĺžky (stačí pridať zbytočné príkazy). Riceova veta sa naň nevzťahuje a množina je mimochodom rekurzívna.
 - $\{ i \mid i \text{ je párne} \}$
-  > Nerespektuje. Každá vyčísliteľná funkcia má indexy párne aj nepárne. Množina je rekurzívna, takže Riceova veta sa nepoužije.
+  > Nerespektuje. Napríklad $\varepsilon$ má párny index $12$ (12 nie je kód programu, takže $P_{12} = P_{empty}$) aj nepárny index $\mathrm{code}(P_{empty})$. Množina je rekurzívna, takže Riceova veta sa nepoužije.
 
 [multi] Ktoré tvrdenia o 1. Riceovej vete sú pravdivé?
-@ L06 s3-5
+@ L06 s3-6
 * Množina $\{ i \mid \varphi_i \text{ je prostá} \}$ nie je rekurzívna.
   > Pravda: je neprázdna, nie je celá $\mathbb N$ a respektuje funkcie, takže platí 1. Riceova veta.
 - Každá netriviálna vlastnosť programov (aj syntaktická, napr. dĺžka programu) je nerozhodnuteľná.
@@ -183,7 +184,7 @@ shuffleAnswers: yes
 - 2. Riceova veta.
   > Nie. Slajdy výslovne uvádzajú, že túto množinu 2. Riceovou vetou dokázať nejde: indexy konštantnej funkcie 1 by museli ležať v $A$ aj v jej doplnku, keďže každé rozšírenie $\theta'$ totálnej funkcie je ňou samou.
 * 3. Riceova veta s $\theta$ = konštantnou funkciou 1.
-  > Áno. Všetky indexy $\theta$ patria do $A$, a všetky funkcie $\le \theta$ s konečným definičným oborom nepatria do $A$. Podľa slajdu 10 tak nie je r.e. ani množina indexov nijakej pevnej totálnej funkcie.
+  > Áno. Všetky indexy $\theta$ patria do $A$, a všetky funkcie $\le \theta$ s konečným definičným oborom nepatria do $A$. Podľa slajdu 10 tak nie je r.e. ani množina indexov nijakej pevnej totálne vyčísliteľnej funkcie.
 - K dôkazu sa nedá použiť žiadna Riceova veta, treba redukciu z $K$.
   > Nie. 3. Riceova veta sa použiť dá. Redukcia z $K$ by navyše nestačila: $K$ je r.e., takže $K \le_m A$ ukáže iba nerekurzívnosť $A$. Na dôkaz, že $A$ nie je r.e., treba redukciu z $\overline{K}$.
 
@@ -339,8 +340,7 @@ shuffleAnswers: yes
 # --- L11–L12: priestorová zložitosť, TQBF
 
 [multi] Ktoré tvrdenia o priestorovej zložitosti a Savitchovej vete sú pravdivé?
-@ L11 s15-16
-@ L11 s19-20
+@ L11 s15-20
 * $\mathrm{TIME}(f(n)) \subseteq \mathrm{SPACE}(f(n))$.
   > Pravda: za $f(n)$ krokov stroj navštívi najviac $f(n)$ políčok pásky.
 * Pre $f(n) \ge n$ platí $\mathrm{NSPACE}(f(n)) \subseteq \mathrm{SPACE}(f^2(n))$.
@@ -365,7 +365,7 @@ shuffleAnswers: yes
   > Nepravda. Slajdy ukazujú PSPACE-úplnosť (SAT má iba existenčné kvantifikátory a je v NP; alternácia $\exists$ a $\forall$ zvyšuje zložitosť). TQBF je NP-úplný iba v prípade, že $\mathrm{NP} = \mathrm{PSPACE}$, čo nie je známe.
 * TQBF sa dá rozhodnúť rekurzívnym vyhodnocovaním: kvantifikátor $\exists x$ nahradíme volaniami s $x \mapsto 0$ a $x \mapsto 1$ a berieme „alebo“, kvantifikátor $\forall x$ rovnako, ale berieme „a“.
   > Pravda. Hĺbka rekurzie je počet premenných, takže stačí polynomiálny priestor (hoci čas je exponenciálny).
-- Pri $\forall x\, \varphi'$ stačí, aby aspoň jedno z volaní $t(\varphi'[x \mapsto 0])$, $t(\varphi'[x \mapsto 1])$ akceptovalo.
+- Pri $\forall x\, \varphi'$ stačí, aby aspoň jedno z rekurzívnych volaní pre $\varphi'[x \mapsto 0]$ a $\varphi'[x \mapsto 1]$ akceptovalo.
   > Nepravda. Pre $\forall$ musia akceptovať obe volania; „aspoň jedno“ platí pre $\exists$.
 * Dôkaz PSPACE-ťažkosti kombinuje myšlienky dôkazu NP-ťažkosti SAT (formula opisujúca výpočet) a Savitchovej vety (rozpolenie výpočtu).
   > Pravda: $\Phi'_{c_1, c_2, t} = \exists m\, \forall (c_3, c_4) \dots$ opisuje výpočet dĺžky $t$ cez stred $m$ a formula zostáva polynomiálne veľká.

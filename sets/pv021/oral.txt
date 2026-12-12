@@ -93,7 +93,7 @@ shuffleQuestions: yes
 > The same results hold for any continuous activation that is not a polynomial, including ReLU. Limits: the theorems are existence statements; they give no bound on the number of hidden neurons (it may be astronomical), they say nothing about whether gradient descent finds the weights, and deeper networks can be exponentially more economical for some functions.
 
 [recall] What does the lecture claim about the computational power of recurrent neural networks? State the model, the recognition of languages and the claims for rational and real weights.
-@ SL s51-54
+@ SL s51-53
 - Model: recurrent network, one input and one output neuron, real weights, parallel update of all neurons, saturated-linear activation
 - Word $\omega\in\{0{,}1\}^+$ is encoded into one number $\delta(\omega)$ given to the input neuron
 - Network recognizes $L$ if $\omega\in L\iff \delta(\omega)\in A$ and $F(\delta(\omega))>0$
@@ -105,6 +105,15 @@ shuffleQuestions: yes
 > i.e. the binary expansion of $\omega$ followed by a final 1 that marks the end. The whole word is the single network input.
 > Recognition. The network recognizes $L\subseteq\{0{,}1\}^+$ if $\omega\in L\iff\delta(\omega)\in A\text{ and }F(\delta(\omega))>0$.
 > Claims. With rational weights, recurrent networks recognize exactly the recursively enumerable languages: they are equivalent to Turing machines, a small network suffices to recognize any r.e. language, there is a universal network, and the halting problem for such networks is undecidable. With real weights, the networks can recognize every language, so they are strictly stronger than Turing machines (the real weights can hide an infinite amount of information). Exact neuron counts need not be remembered. These are theoretical results: they need unbounded precision and enormous networks, so they do not say that such networks can be trained.
+
+[recall] Compare neural networks with classical computers: how are data stored, how does computation proceed, how robust and precise is it, and how is it programmed?
+@ SL s54
+- Data: implicitly in the weights vs explicitly in memory
+- Computation: naturally parallel vs sequential and localized
+- Robustness: robust to corrupted inputs and damage vs one changed bit may crash the computation
+- Precision: approximate, similar inputs give similar outputs vs typically exact
+- Programming: learning from data vs manual
+> A neural network stores what it knows implicitly, spread over its weights, while a classical computer stores data explicitly in addressable memory. Neurons of a layer compute in parallel; a classical program runs step by step and each step touches a few memory cells. Networks degrade gracefully: noise in the input or damage to some weights changes the output only a little, while flipping one bit of a program or of its data can completely break a classical computation. In return, a network is only approximate: similar inputs give similar outputs, which helps generalization but rules out exact answers that a classical computer gives. Finally, networks are programmed by learning from examples, classical computers by writing the algorithm by hand.
 
 # --- Slides 82-101
 
@@ -329,7 +338,7 @@ shuffleQuestions: yes
 - Ensemble: several models make different errors, combine them by averaging or voting
 - Bagging: $k$ training sets sampled with replacement from $T$, a model for each (about $(1-1/e)|T|$ distinct examples each)
 - Dropout: in each step drop each neuron with probability $p$, train only the remaining ones
-- Inner potential: $r_i\sim\mathrm{Bernoulli}(1-p)$, $\xi_j=\sum_iw_{ji}\frac{r_i}{1-p}y_i$, bias never dropped
+- Inner potential: $r_i\sim\mathrm{Bernoulli}(1-p)$, $\xi_j=w_{j0}+\sum_{i\neq0}w_{ji}\frac{r_i}{1-p}y_i$, bias never dropped or scaled
 - Inference: nothing dropped, nothing scaled (inverted dropout keeps the expected $\xi_j$)
 - Dropout = huge ensemble of sub-networks with shared parameters
 > Ensembles. Different models usually make different errors on the test set, so combining them reduces the generalization error. Bagging generates $k$ training sets $T_1,\dots,T_k$ by sampling from $T$ uniformly with replacement (each contains on average a fraction $1-1/e$ of distinct examples), trains a model on each and combines the outputs by averaging (regression) or voting (classification).
@@ -548,7 +557,21 @@ shuffleQuestions: yes
 > $$\frac{\partial E}{\partial h_{tk}}=\sum_{k'=1}^N\frac{\partial E}{\partial y_{tk'}}\sigma'(\xi^y_{tk'})V_{k'k}+\sum_{k'=1}^H\frac{\partial E}{\partial h_{(t+1)k'}}\sigma'(\xi^h_{(t+1)k'})W_{k'k}.$$
 > Order: first all $\partial E/\partial y_{tk}$, then $\partial E/\partial h_{tk}$ for $t=T,T-1,\dots,1$ (the second sum is missing for $t=T$), then the three weight derivatives. BPTT only computes derivatives; gradient descent $U^{(s+1)}_{kk'}=U^{(s)}_{kk'}-\varepsilon(s)\partial E/\partial U_{kk'}$ (and the same for $V,W$) changes the weights.
 
-[recall] What exactly is the vanishing gradient in a recurrent network and why does it appear (slide 263)?
+[recall] Binary adder (the exercise of slide 258): design a recurrent network with a single hidden layer of unit-step neurons that reads two binary numbers bit by bit, least significant bit first, and outputs the bits of their sum (ignoring the final carry). Check it on $111+101$, i.e. inputs $(1,1),(1,0),(1,1)$.
+@ SL s258
+@ SL s254-255
+- Input $\vec x_t=(a_t,b_t)$, the $t$-th bits of the two numbers; output $y_t$ the $t$-th bit of the sum
+- The carry is the only memory needed; it must be kept in the hidden state
+- Hidden neurons $h_{t1},h_{t2},h_{t3}$ fire iff $a_t+b_t+c_t\ge1,\ge2,\ge3$, where the carry $c_t=h_{(t-1)2}$
+- Weights: $U=\begin{pmatrix}1&1\\1&1\\1&1\end{pmatrix}$, recurrent weight 1 from $h_2$ to every hidden neuron, biases $-1,-2,-3$
+- Output $y_t=\sigma(h_{t1}-h_{t2}+h_{t3}-1)$: 1 iff the count of ones is odd
+- Example gives $0,0,1$
+> This is our own solution of the exercise set in the lecture; other designs work too. Let $\sigma(\xi)=1$ if $\xi\ge0$, otherwise $0$. At step $t$ the network reads $\vec x_t=(a_t,b_t)$. Adding bits only needs the carry, so the hidden state must encode it.
+> Hidden layer ($H=3$): $h_{tk}=\sigma(a_t+b_t+h_{(t-1)2}-k)$ for $k=1,2,3$, with $\vec h_0=\vec0$. So $h_{tk}=1$ iff $s_t=a_t+b_t+c_t\ge k$, where $c_t=h_{(t-1)2}$ is the carry from the previous step (a carry occurs iff $s_{t-1}\ge2$). In the slides' notation $U_{k1}=U_{k2}=1$, $W_{k2}=1$, $W_{k1}=W_{k3}=0$, and the bias $-k$ comes from the formal unit input.
+> Output: the sum bit is $s_t \bmod 2$. Since $h_{t1}-h_{t2}+h_{t3}$ equals $0,1,0,1$ for $s_t=0,1,2,3$, take $y_t=\sigma(h_{t1}-h_{t2}+h_{t3}-1)$.
+> Check: $t=1$: $(1,1)$, $c=0$, $s=2$, $\vec h=(1,1,0)$, $y=0$. $t=2$: $(1,0)$, $c=1$, $s=2$, $y=0$. $t=3$: $(1,1)$, $c=1$, $s=3$, $\vec h=(1,1,1)$, $y=1$. Output $0,0,1$, as required ($7+5=12=1100_2$ without the final carry is $001$ read least significant bit first).
+
+[recall] What exactly is the vanishing gradient in a recurrent network and why does it appear?
 @ SL s263
 - Let $\vec g_t=\partial E/\partial\vec h_t$; then $\vec g_t=\frac{\partial E_t}{\partial\vec h_t}+W^\top D_{t+1}\vec g_{t+1}$ with $D_{t+1}$ the diagonal matrix of $\sigma'$ at time $t+1$
 - Unrolled: $\vec g_t=\sum_{s=t}^TW^\top D_{t+1}\cdots W^\top D_s\,\frac{\partial E_s}{\partial\vec h_s}$
@@ -640,11 +663,15 @@ shuffleQuestions: yes
 - Reason: one weighted average focuses on few positions; heads attend to different things
 - $d_k=d_v=d/H$, $4d^2$ weights regardless of $H$
 - Self-attention is permutation-equivariant, so it ignores order; masked: $\vec y_i$ does not depend on the order of earlier inputs
+- Original Transformer: fixed $P_{k,2i}=\sin(k/n^{2i/d})$, $P_{k,2i+1}=\cos(k/n^{2i/d})$, $n=10000$; an offset $o$ is a linear map $M\vec P_k=\vec P_{k+o}$ (rotation of each pair)
 - Embedding $\vec x_k=W_e\vec u_k+\vec p_k$ with learnable $W_e\in\mathbb R^{d\times|\Sigma|}$, $W_p\in\mathbb R^{d\times n_{ctx}}$
 > Multi-head. A single attention head averages the values with one weight vector, so it concentrates on a few positions. With $H$ heads, head $h$ has its own matrices $W_q^h,W_k^h\in\mathbb R^{d_k\times d}$, $W_v^h\in\mathbb R^{d_v\times d}$ and produces $\vec y_i^h\in\mathbb R^{d_v}$. The outputs are concatenated and mixed by a learnable $W_o\in\mathbb R^{d\times(Hd_v)}$:
 > $$\vec y_i=W_o\bigl[\vec y_i^1;\vec y_i^2;\dots;\vec y_i^H\bigr]\in\mathbb R^d.$$
 > In transformers $d_k=d_v=d/H$, so the number of weights is $3\cdot H\cdot\frac dH\cdot d+d\cdot d=4d^2$ whatever $H$ is (GPT-2: $d=768$, $H=12$, $d_k=64$).
 > Positions. Without a mask, permuting the inputs permutes the outputs in the same way (permutation equivariance), because $\vec y_i$ is a sum over positions $j$ and $\alpha_{ij}$ depends only on $\vec x_i$ and the set of the other vectors; with the mask $\vec y_i$ does not depend on the order of $\vec x_1,\dots,\vec x_{i-1}$. All other parts process each position separately. So information about the position is added to the input.
+> The original Transformer used fixed (not learned) encodings: for position $k$ and $i=0,\dots,d/2-1$
+> $$P_{k,2i}=\sin\frac{k}{n^{2i/d}},\qquad P_{k,2i+1}=\cos\frac{k}{n^{2i/d}},\qquad n=10000,$$
+> sinusoids whose frequency decreases along the vector. For every offset $o$ there is a linear map $M$ with $M\vec P_k=\vec P_{k+o}$ for all $k$: it rotates each pair $(P_{k,2i},P_{k,2i+1})$ by the angle $o/n^{2i/d}$, so relative positions are easy to express. GPT-2 instead learns the position vectors:
 > Embedding. A token $a_k$ with one-hot vector $\vec u_k\in\{0{,}1\}^{|\Sigma|}$ gets the vector $W_e\vec u_k$, the column of the learnable $W_e\in\mathbb R^{d\times|\Sigma|}$ for this token. The learnable $W_p\in\mathbb R^{d\times n_{ctx}}$ has a column $\vec p_k$ for every position, so longer sequences cannot be processed. The input of the first block is $\vec x_k=W_e\vec u_k+\vec p_k\in\mathbb R^d$. (The original Transformer used fixed sinusoidal encodings instead.)
 
 [recall] Describe layer normalization, the feed-forward sub-layer and the transformer block of GPT, including residual connections and where the layer normalizations are placed.

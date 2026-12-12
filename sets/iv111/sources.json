@@ -39,6 +39,10 @@
     "title": "Lecture 10 – Codes for data compression",
     "kind": "lecture"
   },
+  "L11": {
+    "title": "Lecture 11 – Optimal codes for data compression",
+    "kind": "lecture"
+  },
   "L12": {
     "title": "Lecture 12 – Channel capacity",
     "kind": "lecture"
