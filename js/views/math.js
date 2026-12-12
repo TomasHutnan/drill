@@ -34,14 +34,22 @@ const SYMBOLS = {
 };
 const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', n: 'ⁿ', '-': '⁻' };
 
+// Escaped braces (`\{1, 2\}`) survive as set braces; other braces only group and are dropped.
+const superscript = (text) => ([...text].every((c) => SUP[c]) ? [...text].map((c) => SUP[c]).join('') : `^(${text})`);
+
 export function texToText(tex) {
   return tex
     .replace(/\\(?:mathrm|mathit|mathbf|text|operatorname)\{([^{}]*)\}/g, '$1')
     .replace(/\\(?:t|d)?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
+    .replace(/\\\{/g, '\u0001')
+    .replace(/\\\}/g, '\u0002')
     .replace(/\\([A-Za-z]+)/g, (match, name) => SYMBOLS[name] ?? name)
-    .replace(/\\([{}%$&#_,;! ])/g, (match, c) => (/[,;! ]/.test(c) ? ' ' : c))
-    .replace(/\^\{?([0-9n-])\}?/g, (match, c) => SUP[c] ?? `^${c}`)
+    .replace(/\\([%$&#_,;! ])/g, (match, c) => (/[,;! ]/.test(c) ? ' ' : c))
+    .replace(/\^\{([^{}]*)\}/g, (match, group) => superscript(group))
+    .replace(/\^([0-9n])/g, (match, c) => SUP[c])
     .replace(/[{}]/g, '')
+    .replace(/\u0001/g, '{')
+    .replace(/\u0002/g, '}')
     .replace(/\s+/g, ' ')
     .trim();
 }

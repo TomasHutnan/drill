@@ -229,7 +229,7 @@ $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \fr
   > Recurrent, as a member of the bottom component $\{4, 5, 6\}$.
 > In a finite chain a state is recurrent if and only if it lies in a bottom strongly connected component. Here $\{1, 2, 3\}$ is a transient part that leads into the bottom SCC $\{4, 5, 6\}$.
 
-[multi] The same chain with the transition matrix below. Which states are recurrent?
+[multi] A Markov chain with states $\{1, \dots, 6\}$ has the transition matrix below. Which states are recurrent?
 
 $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
 
@@ -248,7 +248,7 @@ $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \fr
   > Recurrent, in the bottom SCC $\{4, 5, 6\}$.
 > In a finite chain recurrent states are exactly those in bottom SCCs.
 
-[multi] The same chain with the transition matrix below. Which states are absorbing?
+[multi] A Markov chain with states $\{1, \dots, 6\}$ has the transition matrix below. Which states are absorbing?
 
 $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
 
@@ -288,7 +288,7 @@ $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \fr
 > $k_6 = 1 + \frac13 k_5 + \frac13 k_6$
 > The mean hitting times are the minimal non-negative solution of this system; here it is the unique finite one, since $4$ is reachable from every state. From the last two: $\frac23 k_6 = 1 + \frac13 k_5$ gives $k_6 = \frac32 + \frac12 k_5$, so $k_5 = 1 + \frac98 + \frac38 k_5$, $k_5 = \frac{17}{5}$, $k_6 = \frac{16}{5}$. Then $k_1 = \frac43 + \frac23 k_2$ and $k_3 = 1 + \frac12 k_2 + \frac85$; substituting into the second equation gives $k_2 = \frac{62}{11}$, $k_1 = \frac{56}{11}$, $k_3 = \frac{298}{55}$.
 
-[number] The same chain as above (transition matrix below). What is the mean hitting time of state $4$ when starting in state $1$?
+[number] A Markov chain with states $\{1, \dots, 6\}$ has the transition matrix below. What is the mean hitting time of state $4$ when starting in state $1$?
 
 $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
 
@@ -296,7 +296,7 @@ $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \fr
 = 56/11
 > Solve $k_i = 1 + \sum_{j \ne 4} p_{i{,}j} k_j$ with $k_4 = 0$. The bottom part: $k_5 = 1 + \frac34 k_6$, $k_6 = 1 + \frac13 k_5 + \frac13 k_6$, so $k_5 = \frac{17}{5}$, $k_6 = \frac{16}{5}$. Then $k_1 = \frac43 + \frac23 k_2$, $k_3 = \frac{13}{5} + \frac12 k_2$ and $k_2 = 1 + \frac13 k_1 + \frac13 k_3 + \frac13 k_5$ give $k_2 = \frac{62}{11}$ and $k_1 = \frac43 + \frac23 \cdot \frac{62}{11} = \frac{56}{11}$.
 
-[number] The same chain (matrix below). What is the probability that the chain started in state $1$ is in state $3$ after exactly two steps?
+[number] A Markov chain with states $\{1, \dots, 6\}$ has the transition matrix below. What is the probability that the chain started in state $1$ is in state $3$ after exactly two steps?
 
 $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
 
@@ -304,7 +304,7 @@ $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \fr
 = 1/6
 > $p^{(2)}_{1{,}3} = \sum_j p_{1{,}j} p_{j{,}3}$. Only $j = 2$ contributes, since $p_{1{,}2} = \frac12$, $p_{2{,}3} = \frac13$, and $p_{1{,}1}p_{1{,}3} = p_{1{,}4}p_{4{,}3} = 0$. So $p^{(2)}_{1{,}3} = \frac12 \cdot \frac13 = \frac16$.
 
-[number] The same chain (matrix below). What is the probability that the chain started in state $5$ is in state $6$ after exactly two steps?
+[number] A Markov chain with states $\{1, \dots, 6\}$ has the transition matrix below. What is the probability that the chain started in state $5$ is in state $6$ after exactly two steps?
 
 $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \frac{1}{3} & 0 & \frac{1}{3} & 0 & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & 0 & \frac{1}{2} \\ 0 & 0 & 0 & 0 & \frac{1}{2} & \frac{1}{2} \\ 0 & 0 & 0 & \frac{1}{4} & 0 & \frac{3}{4} \\ 0 & 0 & 0 & \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$$
 
@@ -446,7 +446,7 @@ $$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 & 0 \\ \fr
 = 26
 > $\mathrm{Var}$ of a geometric variable is $\frac{1-p}{p^2}$: $\mathrm{Var}(T_A) = \frac{4/5}{1/25} = 20$ and $\mathrm{Var}(T_B) = \frac{2/3}{1/9} = 6$. Independence makes variances add: $20 + 6 = 26$.
 
-[number] In the base-station problem, what upper bound does Chebyshev's inequality give for $P(|T_A + T_B - 8| \ge 10)$, using $\mathrm{Var}(T_A + T_B) = 26$?
+[number] $T_A$ and $T_B$ are independent geometric random variables with success probabilities $\frac15$ and $\frac13$ (so $E(T_A + T_B) = 8$). What upper bound does Chebyshev's inequality give for $P(|T_A + T_B - 8| \ge 10)$, using $\mathrm{Var}(T_A + T_B) = 26$?
 @ L04 s36
 = 13/50
 = 0.26

@@ -42,3 +42,11 @@ test('dropdown text: common TeX commands become symbols', async () => {
   assert.equal(texToText('\\mathrm{Var}(X)'), 'Var(X)');
   assert.equal(texToText('12\\,000'), '12 000');
 });
+
+test('dropdown text keeps set braces and whole exponents', async () => {
+  const { texToText } = await import('../js/views/math.js');
+  assert.equal(texToText('\\{1, 2\\}'), '{1, 2}');
+  assert.equal(texToText('2^{10}'), '2¹⁰');
+  assert.equal(texToText('x^{-1}'), 'x⁻¹');
+  assert.equal(texToText('e^{tX}'), 'e^(tX)');
+});
