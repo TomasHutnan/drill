@@ -31,7 +31,7 @@ shuffleAnswers: yes
   > True. Pairs are among the subsets the definition of mutual independence quantifies over.
 * For a four-point sample space with equal probabilities, the events $A = \{s_1, s_2\}$, $B = \{s_2, s_3\}$ and $C = \{s_2, s_4\}$ are pairwise independent.
   > True. Each has probability $1/2$ and every pairwise intersection is $\{s_2\}$ with probability $1/4 = \frac12 \cdot \frac12$.
-- The same events $A$, $B$, $C$ are also mutually independent.
+- For a four-point sample space with equal probabilities, the events $A = \{s_1, s_2\}$, $B = \{s_2, s_3\}$ and $C = \{s_2, s_4\}$ are mutually independent.
   > False. $P(A \cap B \cap C) = P(\{s_2\}) = 1/4$, but $P(A)P(B)P(C) = 1/8$.
 - Mutual independence of $A_1, \dots, A_n$ means only that $P(A_1 \cap \dots \cap A_n) = P(A_1) \cdots P(A_n)$.
   > False. The product rule must hold for every subset of at least two indices, not just the full set.
@@ -152,7 +152,6 @@ shuffleAnswers: yes
 # --- Lectures 6-8: Markov chains, stationary distributions, MCMC, rewards, MDPs
 
 [multi] Which statements about a finite Markov chain with transition matrix $P$ are true?
-@ L06 s4
 @ L06 s7
 @ L06 s11
 @ L06 s15

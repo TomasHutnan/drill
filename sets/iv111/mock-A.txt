@@ -306,7 +306,7 @@ You can give an expression or a numerical value rounded to 3 decimal places; $\l
 (d) $H(Y \mid X) =$ ? (log is base 2)
 @ L09 s18
 = (5/16)*(-(4/5)*log(4/5) - (1/5)*log(1/5)) + (1/4)*1 + (7/16)*(-(1/7)*log(1/7) - (6/7)*log(6/7))
-> $H(Y \mid X) = \sum_x P(X=x)\,H(Y \mid X=x)$. Given $X=0$: $Y$ has distribution $(\frac45, \frac15)$; given $X=1$: $(\frac12, \frac12)$ with entropy $1$; given $X=2$: $(\frac17, \frac67)$. So $H(Y \mid X) = \frac5{16} H(\frac45,\frac15) + \frac14 \cdot 1 + \frac7{16} H(\frac17,\frac67) \approx 0.231 + 0.25 + 0.253 = 0.734$ (not the same as $H(Y)$, since $X$ and $Y$ are dependent).
+> $H(Y \mid X) = \sum_x P(X=x)\,H(Y \mid X=x)$. Given $X=0$: $Y$ has distribution $(\frac45, \frac15)$; given $X=1$: $(\frac12, \frac12)$ with entropy $1$; given $X=2$: $(\frac17, \frac67)$. So $H(Y \mid X) = \frac5{16} H(\frac45,\frac15) + \frac14 \cdot 1 + \frac7{16} H(\frac17,\frac67) \approx 0.226 + 0.25 + 0.259 = 0.734$ (not the same as $H(Y)$, since $X$ and $Y$ are dependent).
 
 [number] Let $(X, Y)$ have the following joint distribution (rows $Y$, columns $X$):
 
