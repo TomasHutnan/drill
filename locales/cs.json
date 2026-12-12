@@ -204,5 +204,21 @@
   "setup.style": "Styl otázek",
   "setup.style.all": "Všechny",
   "setup.style.exam": "Jen ve stylu zkoušky",
-  "setup.style.interactive": "Jen interaktivní (klikání do grafů, grafy jako odpovědi)"
+  "setup.style.interactive": "Jen interaktivní (klikání do grafů, grafy jako odpovědi)",
+  "type.cloze": "Doplňte mezery",
+  "type.number": "Napište odpověď",
+  "type.recall": "Vysvětlete a pak zkontrolujte",
+  "cloze.blank": "Mezera {n}",
+  "number.label": "Odpověď",
+  "number.hint": "Číslo, zlomek nebo výraz jako 3/8 či log(3)/4 (log má základ 2); funguje desetinná tečka i čárka. Stačí zaokrouhlit na 3 desetinná místa.",
+  "recall.hint": "Nejdřív odpověď vysvětlete nahlas nebo na papír (nebo si ji poznamenejte níže), pak zobrazte vzorovou odpověď a zaškrtněte klíčové body, které jste zmínili.",
+  "recall.notes": "Vaše poznámky (nepovinné, nehodnotí se)",
+  "recall.show": "Zobrazit vzorovou odpověď",
+  "recall.model": "Vzorová odpověď",
+  "recall.points": "Klíčové body, které jste zmínili",
+  "err.number": "otázka [number] potřebuje aspoň jeden řádek s odpovědí =",
+  "err.recallPoints": "otázka [recall] potřebuje aspoň jeden klíčový bod (řádek -)",
+  "err.recallAnswer": "otázka [recall] potřebuje vzorovou odpověď (řádky >)",
+  "err.clozeBlanks": "otázka [cloze] potřebuje aspoň jednu mezeru {a|*b} a žádné řádky s odpověďmi",
+  "err.clozeBlank": "každá mezera potřebuje aspoň dvě neprázdné možnosti a právě jednu označenou *"
 }

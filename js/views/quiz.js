@@ -1,3 +1,4 @@
+import { clozeSegments, evaluate } from '../answers.js';
 import { cls, h } from '../dom.js';
 import { answerText } from '../export.js';
 import { choiceType, grade, round } from '../grading.js';
@@ -30,7 +31,9 @@ export function startQuiz(session) {
 }
 
 // With a note under every option, the highlighted options already show the correct answer.
-const allNoted = (q) => q.type !== 'order' && (q.type === 'click' || q.options.every((_, i) => q.notes?.[i]));
+// [cloze] marks every blank with its correct option, and [recall] shows the model answer.
+const allNoted = (q) =>
+  q.type === 'cloze' || q.type === 'recall' || (!['order', 'number'].includes(q.type) && (q.type === 'click' || q.options.every((_, i) => q.notes?.[i])));
 
 const clock = (seconds) => {
   const whole = Math.ceil(seconds);
@@ -84,8 +87,19 @@ export function quizView() {
 
   const advance = () => (isLast() ? finish() : go(s.pos + 1));
 
+  // [recall]: the model answer is shown first, then the learner ticks the key points they had.
+  function showModel() {
+    const item = current();
+    item.answer = [];
+    persist();
+    draw();
+  }
+
+  const needsModel = () => question().type === 'recall' && !Array.isArray(current().answer);
+
   function primaryAction() {
-    if (immediate && !current().checked) reveal();
+    if (needsModel()) showModel();
+    else if (immediate && !current().checked) reveal();
     else advance();
   }
 
@@ -256,6 +270,165 @@ export function quizView() {
     );
   }
 
+  function setBlank(blank, choice) {
+    const item = current();
+    const answer = item.answer ?? question().blanks.map(() => null);
+    answer[blank] = choice;
+    item.answer = answer;
+    persist();
+  }
+
+  // [cloze]: the text with a dropdown for every blank; after checking, each blank gets ✓ or ✗
+  // and a wrong one shows the correct option.
+  function clozeText() {
+    const item = current();
+    const q = question();
+    const paragraph = (segments) =>
+      h(
+        'p',
+        { class: 'text cloze' },
+        segments.map((segment) => {
+          if (typeof segment === 'string') return segment;
+          const blank = q.blanks[segment];
+          const chosen = item.answer?.[segment] ?? null;
+          const right = chosen === blank.correct;
+          const select = h(
+            'select',
+            {
+              class: cls('blank', item.checked && (right ? 'correct' : 'wrong')),
+              disabled: item.checked,
+              ariaLabel: t('cloze.blank', { n: segment + 1 }),
+              onChange: (event) => setBlank(segment, event.target.value === '' ? null : Number(event.target.value)),
+            },
+            h('option', { value: '', selected: chosen === null }, '…'),
+            blank.options.map((option, i) => h('option', { value: String(i), selected: chosen === i }, option)),
+          );
+          if (!item.checked) return select;
+          return h(
+            'span',
+            { class: 'blank-result' },
+            select,
+            mark(right, false),
+            !right && h('span', { class: 'tag' }, `→ ${blank.options[blank.correct]}`),
+          );
+        }),
+      );
+    // Paragraphs are separated by blank lines; a blank never spans lines.
+    const paragraphs = [];
+    let current_ = [];
+    for (const segment of clozeSegments(q.text)) {
+      if (typeof segment !== 'string') {
+        current_.push(segment);
+        continue;
+      }
+      segment.split(/\n/).forEach((part, i) => {
+        if (i) {
+          paragraphs.push(current_);
+          current_ = [];
+        }
+        if (part) current_.push(part);
+      });
+    }
+    paragraphs.push(current_);
+    return h('div', { class: 'question-text' }, paragraphs.filter((p) => p.length).map(paragraph));
+  }
+
+  // [number]: a text field; expressions like 3/8 or log(3)/4 are evaluated and the value shown.
+  function numberField() {
+    const item = current();
+    const q = question();
+    const typed = item.answer?.[0] ?? '';
+    const preview = h('span', { class: 'number-preview', 'aria-live': 'polite' });
+    const showPreview = (text) => {
+      const value = evaluate(text);
+      const shown = text.trim() && Number.isFinite(value) && String(value) !== text.trim().replace(',', '.') ? `= ${+value.toPrecision(10)}` : '';
+      preview.textContent = shown;
+    };
+    showPreview(typed);
+    const right = item.checked && grade(q, item.answer, s.cfg).status === 'correct';
+    return h(
+      'div',
+      { class: 'number-answer' },
+      h(
+        'label',
+        { class: cls('option', item.checked && (right ? 'correct' : 'wrong')) },
+        h('span', { class: 'option-label' }, t('number.label')),
+        h('input', {
+          type: 'text',
+          inputMode: 'text',
+          autocomplete: 'off',
+          spellcheck: false,
+          value: typed,
+          disabled: item.checked,
+          onInput: (event) => {
+            item.answer = [event.target.value];
+            persist();
+            showPreview(event.target.value);
+          },
+          onKeyDown: (event) => event.key === 'Enter' && primaryAction(),
+        }),
+        preview,
+        item.checked && typed.trim() && mark(right, false),
+      ),
+      !item.checked && h('p', { class: 'click-hint' }, t('number.hint')),
+    );
+  }
+
+  function tickPoint(point, ticked) {
+    const item = current();
+    const answer = (item.answer ?? []).filter((other) => other !== point);
+    item.answer = ticked ? [...answer, point].sort((a, b) => a - b) : answer;
+    persist();
+  }
+
+  // [recall]: explain first (on paper, or in the notes field), then reveal the model answer and
+  // tick the key points the explanation covered.
+  function recallPanel() {
+    const item = current();
+    const q = question();
+    const context = { checked: true, decimal: set.options.decimal };
+    const notes = h('textarea', {
+      class: 'recall-notes',
+      rows: 4,
+      placeholder: t('recall.notes'),
+      value: item.draft ?? '',
+      disabled: Array.isArray(item.answer),
+      onInput: (event) => {
+        item.draft = event.target.value;
+        persist();
+      },
+    });
+    if (!Array.isArray(item.answer)) {
+      return h(
+        'div',
+        { class: 'recall stack' },
+        h('p', { class: 'click-hint' }, t('recall.hint')),
+        notes,
+      );
+    }
+    return h(
+      'div',
+      { class: 'recall stack' },
+      item.draft && notes,
+      h('div', { class: 'model-answer' }, h('h3', null, t('recall.model')), rich(q.explanation, { context })),
+      h(
+        'fieldset',
+        { class: 'options key-points' },
+        h('legend', null, t('recall.points')),
+        q.options.map((point, i) => {
+          const ticked = item.answer.includes(i);
+          return h(
+            'label',
+            { class: cls('option', item.checked && (ticked ? 'correct' : 'missed')) },
+            h('input', { type: 'checkbox', checked: ticked, disabled: item.checked, onChange: (event) => tickPoint(i, event.target.checked) }),
+            h('span', { class: 'option-text' }, h('span', { class: 'option-label' }, point), item.checked && q.notes?.[i] && h('div', { class: 'option-note' }, rich(q.notes[i], { context }))),
+            item.checked && mark(ticked, !ticked),
+          );
+        }),
+      ),
+    );
+  }
+
   // Asked before checking: how sure the learner is. Spaced repetition uses it, and a confident
   // mistake is flagged as a misconception.
   function confidencePicker() {
@@ -295,7 +468,7 @@ export function quizView() {
       h('strong', null, `${t(`status.${status}`)} (${round(earned)} / ${round(max)})`),
       sureWrong && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
       status !== 'correct' && !allNoted(q) && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
-      rich(q.explanation, { context: { checked: true, decimal: set.options.decimal } }),
+      q.type !== 'recall' && rich(q.explanation, { context: { checked: true, decimal: set.options.decimal } }),
       sourceNote(q, set),
     );
   }
@@ -310,18 +483,30 @@ export function quizView() {
       h(
         'div',
         { class: 'card-body stack' },
-        h(
-          'div',
-          { class: 'question-text' },
-          rich(q.text, {
-            context: {
-              checked: item.checked,
-              decimal: set.options.decimal,
-              extra: q.type === 'click' ? clickLayer(q, item, pickTarget, choiceType(q) === 'multi') : undefined,
-            },
-          }),
-        ),
-        q.type === 'order' ? orderList() : q.type === 'click' ? clickPanel() : choiceList(),
+        q.type === 'cloze'
+          ? clozeText()
+          : h(
+              'div',
+              { class: 'question-text' },
+              rich(q.text, {
+                context: {
+                  checked: item.checked,
+                  decimal: set.options.decimal,
+                  extra: q.type === 'click' ? clickLayer(q, item, pickTarget, choiceType(q) === 'multi') : undefined,
+                },
+              }),
+            ),
+        q.type === 'order'
+          ? orderList()
+          : q.type === 'click'
+            ? clickPanel()
+            : q.type === 'number'
+              ? numberField()
+              : q.type === 'recall'
+                ? recallPanel()
+                : q.type === 'cloze'
+                  ? null
+                  : choiceList(),
         s.cfg.confidence && !item.checked && confidencePicker(),
         item.checked && feedback(),
       ),
@@ -351,7 +536,7 @@ export function quizView() {
   }
 
   function footer() {
-    const label = immediate && !current().checked ? 'quiz.check' : isLast() ? 'quiz.finish' : 'quiz.next';
+    const label = needsModel() ? 'recall.show' : immediate && !current().checked ? 'quiz.check' : isLast() ? 'quiz.finish' : 'quiz.next';
     return h(
       'footer',
       { class: 'quiz-footer' },

@@ -1,4 +1,7 @@
-// Scoring and per-question statistics. Answers are arrays of option indices.
+// Scoring and per-question statistics. Answers are arrays of option indices, except
+// [cloze] (the chosen option index of each blank, or null), [number] (the typed text) and
+// [recall] (the key points the learner ticked after revealing the model answer; null = not revealed).
+import { matchesExpected } from './answers.js';
 
 export const round = (value) => +value.toFixed(2);
 
@@ -38,8 +41,42 @@ function gradeExam(q, answer, floor) {
 // [single], with several like [multi].
 export const choiceType = (q) => (q.type === 'click' ? (q.correct.length === 1 ? 'single' : 'multi') : q.type);
 
-export function grade(q, answer, { mode, points, penalty, floor }) {
+// [recall] is self-graded: the share of key points covered, never negative.
+function gradeRecall(q, answer, points) {
+  if (!Array.isArray(answer)) return { status: 'skipped', earned: 0, max: points };
+  const hits = answer.filter((point) => q.correct.includes(point)).length;
+  const status = hits === q.correct.length ? 'correct' : hits ? 'partial' : 'wrong';
+  return { status, earned: round((points * hits) / q.correct.length), max: points };
+}
+
+// [cloze]: like a choice question with one answer per blank (per blank with mode: answer).
+function gradeCloze(q, answer, { mode, points, penalty, floor }) {
+  const perAnswer = mode === 'answer';
+  const max = points * (perAnswer ? q.blanks.length : 1);
+  const filled = (answer ?? []).map((choice, i) => [choice, i]).filter(([choice]) => choice != null);
+  if (!filled.length) return { status: 'skipped', earned: 0, max };
+  const hits = filled.filter(([choice, i]) => q.blanks[i]?.correct === choice).length;
+  const misses = filled.length - hits;
+  const correct = hits === q.blanks.length;
+  const raw = perAnswer ? hits * points - misses * penalty : correct ? points : -penalty;
+  const status = correct ? 'correct' : perAnswer && hits > 0 && raw >= 0 ? 'partial' : 'wrong';
+  return { status, earned: floor ? Math.max(0, raw) : raw, max };
+}
+
+function gradeNumber(q, answer, { points, penalty, floor }) {
+  const typed = String(answer?.[0] ?? '').trim();
+  if (!typed) return { status: 'skipped', earned: 0, max: points };
+  const correct = q.expected.some((expected) => matchesExpected(expected, typed));
+  const raw = correct ? points : -penalty;
+  return { status: correct ? 'correct' : 'wrong', earned: floor ? Math.max(0, raw) : raw, max: points };
+}
+
+export function grade(q, answer, cfg) {
+  const { mode, points, penalty, floor } = cfg;
   if (q.type === 'exact' || q.type === 'sum') return gradeExam(q, answer, floor);
+  if (q.type === 'recall') return gradeRecall(q, answer, points);
+  if (q.type === 'cloze') return gradeCloze(q, answer, cfg);
+  if (q.type === 'number') return gradeNumber(q, answer, cfg);
   const perAnswer = mode === 'answer' && choiceType(q) !== 'single';
   const max = points * (perAnswer ? q.correct.length : 1);
   if (!answer?.length) return { status: 'skipped', earned: 0, max };

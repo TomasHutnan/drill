@@ -1,11 +1,26 @@
 // Builds exportable tables from results and serializes them to each file format.
+import { clozeText } from './answers.js';
 import { isMistake, percent, questionStats, round } from './grading.js';
 import { plainText } from './rich.js';
 
 export const SCOPES = ['wrong', 'all'];
 export const DETAILS = ['numbers', 'questions', 'full'];
 
+// An expected [number] answer, with its value when it is written as an expression.
+function expectedText({ source, value, tol }) {
+  const plain = value === null || /^-?\d+(?:[.,]\d+)?$/.test(source);
+  return `${source}${plain ? '' : ` (≈ ${+value.toPrecision(4)})`}${tol != null ? ` ± ${tol}` : ''}`;
+}
+
+// `answer` may be q.correct: for [cloze] that means the correct option of every blank, for
+// [number] the expected answers.
 export function answerText(q, answer) {
+  if (q.type === 'cloze') {
+    const correct = answer === q.correct;
+    if (!correct && !answer?.some((choice) => choice != null)) return '';
+    return clozeText(q.text, (blank, i) => (correct ? blank.options[blank.correct] : blank.options[answer[i]]));
+  }
+  if (q.type === 'number') return answer === q.correct ? q.expected.map(expectedText).join(' / ') : String(answer?.[0] ?? '');
   return (answer ?? []).map((i) => q.options[i]).join(q.type === 'order' ? ' → ' : '; ');
 }
 

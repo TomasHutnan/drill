@@ -1,0 +1,28 @@
+title: Demo – fill-in, typed and recall questions
+tags: Demo
+shuffleQuestions: no
+
+# Not listed on the site: shows [cloze], [number] and [recall].
+
+[cloze] Let X be {a random value|*a random variable|a probabilistic function}. Its variance is the {first|*second|third} moment of X about its {*expected value|median|mode}.
+Escaped braces stay text: the set \{1, 2, 3\}.
+> Var(X) = E[(X − EX)²], the second central moment.
+
+[number] A fair die is rolled twice. What is the probability that the sum is 7?
+= 1/6
+> Six of the 36 equally likely pairs sum to 7.
+
+[number] A random variable takes value 1 with probability 1/4 and 0 otherwise. What is its entropy in bits? (Write log for log₂.)
+= -(1/4)*log(1/4) - (3/4)*log(3/4)
+> H = −¼ log ¼ − ¾ log ¾ ≈ 0,811 bits.
+
+[number] What is P(X = 2) for a continuous random variable X with density 2 on [1.5, 2]?
+= 0
+> A continuous random variable takes every single value with probability 0.
+
+[recall] State and prove Markov's inequality.
+- Statement: X ≥ 0, t > 0, P(X ≥ t) ≤ E(X)/t
+- The auxiliary variable Y = t·1[X ≥ t] with Y ≤ X
+- E(Y) = t·P(X ≥ t) ≤ E(X)
+> Theorem. For a non-negative random variable X and any t > 0: P(X ≥ t) ≤ E(X)/t.
+> Proof. Let Y = t if X ≥ t, else 0. Then Y ≤ X, so E(Y) ≤ E(X), and E(Y) = t·P(X ≥ t).
