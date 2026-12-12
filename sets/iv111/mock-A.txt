@@ -1,0 +1,377 @@
+title: IV111 – mock test A
+tags: Mock test
+feedback: end
+shuffleQuestions: no
+shuffleAnswers: yes
+
+# Unofficial practice test for IV111 Probability in Computer Science (FI MUNI), modelled on
+# the structure of the Podzim 2026 (Autumn 2026) written exam. Not affiliated with the course
+# or its teachers. All problems are new; none comes from a real exam or the course's
+# exercise collection. In answers, log means log base 2; answers rounded to 3 decimal places
+# are accepted.
+# Exam points: 1–5 2 each, 6 15, 7 20, 8 15, 9 20, 10 20 (total 100).
+
+# --- Question 1 (2 points): conditional probability
+
+[cloze] Let $A$ and $B$ be {numbers|*events|random variables} of the same {*probability space|sample point|random variable}, and let the probability of B be {zero|*non-zero|one}. Then the conditional probability of A given B is the probability of the {union|*intersection|difference} of A and B divided by the probability of {A|*B|A times B}. If the probability of B is zero, it is {*undefined|equal to zero|equal to one}.
+@ L01 s51
+> $P(A \mid B) = P(A \cap B) / P(B)$ for $P(B) \neq 0$. It is the probability function $P$ with all outcomes outside $B$ erased and the rest renormalised by $P(B)$. For $P(B) = 0$ it is undefined, not $0$.
+
+[single] Formally, for $P(B) \neq 0$ the conditional probability $P(A \mid B)$ equals
+@ L01 s51
+* $\dfrac{P(A \cap B)}{P(B)}$
+  > Correct: the part of $B$ that lies in $A$, relative to the size of $B$.
+- $\dfrac{P(A \cap B)}{P(A)}$
+  > This is $P(B \mid A)$: the condition is in the denominator.
+- $P(A) \cdot P(B)$
+  > This equals $P(A \cap B)$ only for independent events, and it is not a conditional probability.
+- $\dfrac{P(A \cup B)}{P(B)}$
+  > The numerator must be the intersection: the union can even give a value above $1$.
+
+# --- Question 2 (2 points): expectation
+
+[cloze] Let $X$ be {a discrete random value|*a discrete random variable|a discrete probability function}. Its expectation is the {*sum|product|maximum} over all {*values of X|probabilities of X|events} of the value multiplied by {*its probability|its cumulative probability|its square}, provided the sum is {*absolutely convergent|bounded by one|positive}.
+@ L03 s14
+> $E(X) = \sum_{x \in \mathrm{Im}(X)} x \cdot P(X = x)$. The weights are the probabilities $P(X = x)$, not the cumulative ones, and absolute convergence makes the value independent of the order of summation.
+
+[single] The expectation $E(X)$ of a discrete random variable $X$ is
+@ L03 s14
+* $\sum_{x} x \cdot P(X = x)$
+  > Correct, the definition.
+- $\sum_{x} x^2 \cdot P(X = x)$
+  > This is the second moment $E(X^2)$.
+- $\sum_{x} x \cdot P(X \le x)$
+  > Cumulative probabilities are not the weights of the average.
+- $\sum_{x} P(X = x) \log \dfrac{1}{P(X = x)}$
+  > This is the Shannon entropy $H(X)$.
+
+# --- Question 3 (2 points): Markov inequality
+
+[cloze] Let $X$ be a {*nonnegative|bounded|symmetric} random {*variable|value|function} with a finite {*expectation|variance|support}. Then for every {*positive|nonnegative|real} number $t$ the probability that $X$ is at least $t$ is {*at most|at least|exactly} the expectation of $X$ divided by {*t|the square of t|the variance of X}.
+@ L03 s45
+> Markov inequality: $P(X \ge t) \le E(X)/t$ for $X \ge 0$ with finite mean and $t > 0$. Nonnegativity is essential, $t$ must be positive to divide by it, and no variance is needed.
+
+[single] Which bound is the Markov inequality, for a nonnegative random variable $X$ with finite mean and $t > 0$?
+@ L03 s45
+* $P(X \ge t) \le \dfrac{E(X)}{t}$
+  > Correct.
+- $P(X \ge t) \le \dfrac{t}{E(X)}$
+  > Upside down: the bound would grow with $t$ although $P(X \ge t)$ shrinks.
+- $P(|X - E(X)| \ge t) \le \dfrac{E(X)}{t}$
+  > A deviation from the mean is bounded by Chebyshev's inequality, which uses the variance.
+- $P(X \ge t) \le \dfrac{E(X)^2}{t^2}$
+  > Not a valid form of Markov's inequality (it would need the second moment, as in $P(X \ge t) \le E(X^2)/t^2$).
+
+# --- Question 4 (2 points): stationary distribution
+
+[cloze] Let $P$ be the transition matrix of a discrete-time {*Markov chain|probability space|random variable} and $\vec\lambda$ a {*probability distribution|probability|transition} on its states. If multiplying the {*row vector $\vec\lambda$ by P from the left|column vector $\vec\lambda$ by P from the right|matrix P by itself} gives $\vec\lambda$ back, then $\vec\lambda$ is a stationary (invariant) distribution: after one step the distribution {*does not change|becomes uniform|is reversed}. Such a distribution is {always unique|*not necessarily unique|never unique}.
+@ L07 s18
+> $\vec\lambda P = \vec\lambda$. A chain with two absorbing states has a whole family of stationary distributions, so uniqueness needs extra assumptions (irreducibility).
+
+[single] A probability distribution $\vec\lambda$ (a row vector) is a stationary distribution of a chain with transition matrix $P$ if and only if
+@ L07 s18
+* $\vec\lambda P = \vec\lambda$
+  > Correct.
+- $P \vec\lambda = \vec\lambda$
+  > Here $\vec\lambda$ is multiplied as a column vector. This is an eigenvector equation of $P$ on the other side; the all-ones vector always solves it, so it says nothing about the distribution of states.
+- $\vec\lambda P = \vec 1$
+  > A row vector times a stochastic matrix has entries summing to $1$ only in total; it need not be the all-ones vector.
+- $\vec\lambda P = P \vec\lambda^{T}$
+  > Not the definition: a stationary distribution is a fixed point of the one-step update $\vec\lambda \mapsto \vec\lambda P$.
+
+# --- Question 5 (2 points): mutual information
+
+[cloze] Let $X$ and $Y$ be {*random variables|random events|random values} with a joint distribution $p$. The mutual information $I(X;Y)$ is the {*relative entropy|sum|product} between the {*joint distribution|marginal distribution of X|conditional distribution of X} and the {*product of the marginal distributions|sum of the marginal distributions|joint distribution of Y}. For {*independent|identically distributed|disjoint} $X$ and $Y$ it is zero.
+@ L09 s28
+> $I(X;Y) = D(p \,\|\, p_X \cdot p_Y)$. It vanishes exactly when the joint distribution equals the product of the marginals, i.e. for independent variables.
+
+[single] The mutual information of random variables $X$ and $Y$ with joint distribution $p$ equals
+@ L09 s28
+* $E_p \log \dfrac{p(X,Y)}{p_X(X)\, p_Y(Y)}$
+  > Correct.
+- $E_p \log \dfrac{p_X(X)\, p_Y(Y)}{p(X,Y)}$
+  > Upside down: this is $-I(X;Y)$, which is never positive.
+- $-\sum_{x,y} p(x,y) \log p(x,y)$
+  > This is the joint entropy $H(X,Y)$.
+- $\sum_{x,y} p(x,y) \log \dfrac{p(x,y)}{p_X(x) + p_Y(y)}$
+  > The marginals are multiplied, not added.
+
+# --- Question 6 (15 points): piecewise-linear density
+
+[cloze] Let $P$ be the probability function, $f$ the density function and $F$ the cumulative distribution function of a random variable $X$.
+
+```graph
+x 0..6 step 1 "x"
+y 0..0.6 step 0.1 "height"
+grid
+line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
+```
+
+This is a picture of {a distribution function|*a density function|a probability mass function} for {a discrete|*a continuous|a (neither discrete nor continuous)} random variable $X$.
+@ L02 s62
+> The graph is continuous, nonnegative and encloses the area $\frac12 \cdot 4 \cdot \frac12 = 1$ (a triangle with base $[1, 5]$ and height $\frac12$), so it is a density of a continuous random variable. It is not a distribution function (it decreases) and not a probability mass function (values are not probabilities, and a mass function would be a set of points).
+
+[number] Let $X$ have the density $f$ drawn below: $f$ is $0$ outside $[1, 5]$ and linear on $[1, 3]$ and on $[3, 5]$, with peak $f(3) = \frac12$. Enter the value or "undef" for undefined. $P(X = 3) =$ ?
+
+```graph
+x 0..6 step 1 "x"
+y 0..0.6 step 0.1 "height"
+grid
+line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
+```
+
+@ L02 s62
+= 0
+> For a continuous random variable $P(X = r) = 0$ for every real $r$; the point $3$ carries no area. Do not confuse it with $f(3) = \frac12$, which is a density value, not a probability.
+
+[number] Let $X$ have the density $f$ drawn below: $f$ is $0$ outside $[1, 5]$ and linear on $[1, 3]$ and on $[3, 5]$, with peak $f(3) = \frac12$. Enter the value or "undef" for undefined. $f(2) =$ ?
+
+```graph
+x 0..6 step 1 "x"
+y 0..0.6 step 0.1 "height"
+grid
+line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
+```
+
+@ L02 s62
+= 1/4
+> On $[1, 3]$ the density is the line through $(1, 0)$ and $(3,\frac12)$: $f(x) = \frac{x-1}{4}$, so $f(2) = \frac14$.
+
+[number] Let $X$ have the density $f$ drawn below: $f$ is $0$ outside $[1, 5]$ and linear on $[1, 3]$ and on $[3, 5]$, with peak $f(3) = \frac12$. Enter the value or "undef" for undefined. $F(4) =$ ?
+
+```graph
+x 0..6 step 1 "x"
+y 0..0.6 step 0.1 "height"
+grid
+line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
+```
+
+@ L02 s62
+= 7/8
+> $F(4) = 1 - P(X > 4)$. On $[3, 5]$ the density is $f(x) = \frac{5-x}{4}$, so the tail beyond $4$ is a small triangle with base $1$ and height $f(4) = \frac14$: its area is $\frac12 \cdot 1 \cdot \frac14 = \frac18$. Hence $F(4) = \frac78$. (Check: $F(3) = \frac12$ by symmetry and $\int_3^4 \frac{5-x}{4}\,dx = \frac38$.)
+
+[cloze] Let $X$ have the density $f$ drawn below: $f$ is $0$ outside $[1, 5]$ and linear on $[1, 3]$ and on $[3, 5]$.
+
+```graph
+x 0..6 step 1 "x"
+y 0..0.6 step 0.1 "height"
+grid
+line f (0,0) (1,0) (3,0.5) (5,0) (6,0)
+```
+
+On the interval $(3, 5)$ the distribution function of $X$ is {zero|decreasing|*increasing|non-zero constant|undefined}, while the density on that interval is {*decreasing|increasing|constant}.
+@ L02 s62
+> $F(x) = \int_{-\infty}^x f(t)\,dt$ grows whenever $f > 0$, so $F$ is increasing on $(3, 5)$, from $\frac12$ to $1$. The density is decreasing there, but that only makes $F$ flatten (grow more slowly); it does not make $F$ decrease. $F$ is constant only where $f = 0$, i.e. outside $[1, 5]$.
+
+# --- Question 7 (20 points): Markov chain, absorption probabilities
+
+[multi] Consider a Markov chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
+$$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}.$$
+Which states are transient?
+@ L06 s20
+- 1
+  > Not transient: $p_{11} = 1$, so the chain never leaves state $1$.
+* 2
+  > Transient: from $2$ the chain can reach $1$ (probability $\frac14$ in one step) and never returns from there.
+* 3
+  > Transient: from $3$ the chain can go to $1$ and never come back.
+- 4
+  > Not transient: $4$ and $5$ form a closed class, so the chain returns to $4$ with probability $1$.
+- 5
+  > Not transient: it is in the same closed class $\{4, 5\}$ as $4$.
+- none
+  > False: states $2$ and $3$ are transient.
+
+[multi] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
+$$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}.$$
+Which states are recurrent?
+@ L06 s20
+* 1
+  > Recurrent: $\{1\}$ is a bottom strongly connected component.
+- 2
+  > Transient, not recurrent: there is a positive probability of reaching $1$ or $\{4, 5\}$ and never returning.
+- 3
+  > Transient, not recurrent, for the same reason as $2$.
+* 4
+  > Recurrent: $\{4, 5\}$ is a closed class (a bottom component). The chain is periodic there with period $2$, which does not affect recurrence.
+* 5
+  > Recurrent, as $4$.
+- none
+  > False: $1$, $4$ and $5$ are recurrent.
+
+[multi] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
+$$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}.$$
+Which states are absorbing?
+@ L06 s20
+* 1
+  > Absorbing: $p_{11} = 1$.
+- 2
+  > $p_{22} = 0$, and it is transient.
+- 3
+  > $p_{33} = 0$, and it is transient.
+- 4
+  > Recurrent but not absorbing: $p_{44} = 0$, the chain alternates between $4$ and $5$.
+- 5
+  > Recurrent but not absorbing: $p_{55} = 0$.
+- none
+  > False: state $1$ is absorbing.
+
+[recall] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
+$$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}.$$
+From states $4$ and $5$ the chain never reaches state $1$, so the mean time to reach $1$ is infinite there. Write down the equations for the probabilities $h_i$ of ever reaching the absorbing state $1$ from state $i$ (the hitting probabilities of $\{1\}$), and solve them.
+@ L06 s27
+- $h_1 = 1$ (the target set itself)
+- $h_4 = h_5 = 0$ (the closed class $\{4, 5\}$ cannot reach $1$)
+- $h_2 = \frac14 h_1 + \frac12 h_3 + \frac14 h_4$
+- $h_3 = \frac14 h_1 + \frac14 h_2 + \frac12 h_4$
+- The solution $h_2 = \frac37$, $h_3 = \frac{5}{14}$
+> The hitting probabilities are the minimal nonnegative solution of: $h_i = 1$ for $i \in A = \{1\}$ and $h_i = \sum_j p_{ij} h_j$ otherwise.
+> $h_1 = 1$, $h_4 = h_5 = 0$ (a closed class not containing $1$; this is also the minimal solution).
+> $h_2 = \frac14 + \frac12 h_3$ and $h_3 = \frac14 + \frac14 h_2$.
+> Substituting: $h_2 = \frac14 + \frac18 + \frac18 h_2$, so $\frac78 h_2 = \frac38$ and $h_2 = \frac37$; then $h_3 = \frac14 + \frac{3}{28} = \frac{5}{14}$.
+
+[number] In the chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
+$$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}$$
+what is the probability of ever reaching state $1$ when starting from state $2$?
+@ L06 s27
+= 3/7
+> $h_2 = \frac14 + \frac12 h_3$ and $h_3 = \frac14 + \frac14 h_2$ give $\frac78 h_2 = \frac38$, so $h_2 = \frac37$.
+
+[number] In the chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
+$$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}$$
+what is the probability of ever reaching state $1$ when starting from state $3$?
+@ L06 s27
+= 5/14
+> $h_3 = \frac14 + \frac14 h_2 = \frac14 + \frac14 \cdot \frac37 = \frac14 + \frac{3}{28} = \frac{10}{28} = \frac{5}{14}$.
+
+[number] In the chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
+$$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}$$
+given $X_0 = 2$, what is the probability that $X_2 = 1$?
+@ L06 s10
+= 3/8
+> Two-step paths from $2$ to $1$: $2 \to 1 \to 1$ with probability $\frac14 \cdot 1$ and $2 \to 3 \to 1$ with probability $\frac12 \cdot \frac14 = \frac18$. Total $\frac14 + \frac18 = \frac38$ (the entry $(P^2)_{21}$).
+
+[number] In the chain with states $\{1, 2, 3, 4, 5\}$ and the transition matrix
+$$P = \begin{pmatrix} 1 & 0 & 0 & 0 & 0 \\ \frac14 & 0 & \frac12 & \frac14 & 0 \\ \frac14 & \frac14 & 0 & \frac12 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \end{pmatrix}$$
+given $X_0 = 2$, what is the probability that $X_2 = 2$?
+@ L06 s10
+= 1/8
+> The only two-step path from $2$ back to $2$ is $2 \to 3 \to 2$ with probability $\frac12 \cdot \frac14 = \frac18$ (the entry $(P^2)_{22}$).
+
+# --- Question 8 (15 points): joint distribution and information
+
+[number] Let $(X, Y)$ have the following joint distribution (rows $Y$, columns $X$):
+
+| | $X=0$ | $X=1$ | $X=2$ |
+|---|---|---|---|
+| $Y=1$ | $\frac{1}{4}$ | $\frac{1}{8}$ | $\frac{1}{16}$ |
+| $Y=2$ | $\frac{1}{16}$ | $\frac{1}{8}$ | $\frac{3}{8}$ |
+
+You can give an expression or a numerical value rounded to 3 decimal places; $\log$ is base 2. (a) $P(Y=2 \mid X=0) =$ ?
+@ L01 s51
+= 1/5
+> $P(X=0) = \frac14 + \frac1{16} = \frac5{16}$, so $P(Y=2 \mid X=0) = \dfrac{1/16}{5/16} = \dfrac15$.
+
+[number] Let $(X, Y)$ have the following joint distribution (rows $Y$, columns $X$):
+
+| | $X=0$ | $X=1$ | $X=2$ |
+|---|---|---|---|
+| $Y=1$ | $\frac{1}{4}$ | $\frac{1}{8}$ | $\frac{1}{16}$ |
+| $Y=2$ | $\frac{1}{16}$ | $\frac{1}{8}$ | $\frac{3}{8}$ |
+
+(b) $E(X) =$ ?
+@ L03 s14
+= 9/8
+> Marginal of $X$: $P(X=0) = \frac5{16}$, $P(X=1) = \frac14$, $P(X=2) = \frac7{16}$. Then $E(X) = 0 \cdot \frac5{16} + 1 \cdot \frac4{16} + 2 \cdot \frac7{16} = \frac{18}{16} = \frac98$.
+
+[number] Let $(X, Y)$ have the following joint distribution (rows $Y$, columns $X$):
+
+| | $X=0$ | $X=1$ | $X=2$ |
+|---|---|---|---|
+| $Y=1$ | $\frac{1}{4}$ | $\frac{1}{8}$ | $\frac{1}{16}$ |
+| $Y=2$ | $\frac{1}{16}$ | $\frac{1}{8}$ | $\frac{3}{8}$ |
+
+(c) $H(Y) =$ ? (log is base 2)
+@ L09 s9
+= -(7/16)*log(7/16) - (9/16)*log(9/16)
+> The marginal of $Y$ is $P(Y=1) = \frac4{16} + \frac2{16} + \frac1{16} = \frac7{16}$ and $P(Y=2) = \frac9{16}$. So $H(Y) = -\frac7{16}\log\frac7{16} - \frac9{16}\log\frac9{16} \approx 0.989$.
+
+[number] Let $(X, Y)$ have the following joint distribution (rows $Y$, columns $X$):
+
+| | $X=0$ | $X=1$ | $X=2$ |
+|---|---|---|---|
+| $Y=1$ | $\frac{1}{4}$ | $\frac{1}{8}$ | $\frac{1}{16}$ |
+| $Y=2$ | $\frac{1}{16}$ | $\frac{1}{8}$ | $\frac{3}{8}$ |
+
+(d) $H(Y \mid X) =$ ? (log is base 2)
+@ L09 s18
+= (5/16)*(-(4/5)*log(4/5) - (1/5)*log(1/5)) + (1/4)*1 + (7/16)*(-(1/7)*log(1/7) - (6/7)*log(6/7))
+> $H(Y \mid X) = \sum_x P(X=x)\,H(Y \mid X=x)$. Given $X=0$: $Y$ has distribution $(\frac45, \frac15)$; given $X=1$: $(\frac12, \frac12)$ with entropy $1$; given $X=2$: $(\frac17, \frac67)$. So $H(Y \mid X) = \frac5{16} H(\frac45,\frac15) + \frac14 \cdot 1 + \frac7{16} H(\frac17,\frac67) \approx 0.231 + 0.25 + 0.253 = 0.734$ (not the same as $H(Y)$, since $X$ and $Y$ are dependent).
+
+[number] Let $(X, Y)$ have the following joint distribution (rows $Y$, columns $X$):
+
+| | $X=0$ | $X=1$ | $X=2$ |
+|---|---|---|---|
+| $Y=1$ | $\frac{1}{4}$ | $\frac{1}{8}$ | $\frac{1}{16}$ |
+| $Y=2$ | $\frac{1}{16}$ | $\frac{1}{8}$ | $\frac{3}{8}$ |
+
+(e) $I(X;Y) =$ ? (log is base 2)
+@ L09 s30
+= -(7/16)*log(7/16) - (9/16)*log(9/16) - ((5/16)*(-(4/5)*log(4/5) - (1/5)*log(1/5)) + (1/4)*1 + (7/16)*(-(1/7)*log(1/7) - (6/7)*log(6/7)))
+> $I(X;Y) = H(Y) - H(Y \mid X) \approx 0.989 - 0.734 = 0.254$. It is positive, as $X$ and $Y$ are not independent (for instance $P(Y=2 \mid X=0) = \frac15 \ne \frac9{16} = P(Y=2)$).
+
+# --- Question 9 (20 points): total probability and Bayes with three causes
+
+[recall] A workshop buys a certain component from three suppliers $A$, $B$ and $C$, which deliver $50\,\%$, $30\,\%$ and $20\,\%$ of all components. A component from $A$ is defective with probability $1\,\%$, from $B$ with probability $2\,\%$ and from $C$ with probability $5\,\%$. One component is chosen uniformly at random from all components. Solve formally: (a) what is the probability that it is defective? (b) Given that it is defective, what is the probability that it came from $C$? (c) Given that it is not defective, what is the probability that it came from $A$? Describe the probability space and the events, write the questions as mathematical expressions, and compute.
+@ L01 s58-62
+- Sample space and probability function
+- The events as subsets
+- The questions as mathematical expressions
+- The computation
+> Sample space: $S = \{A, B, C\} \times \{\mathrm{ok}, \mathrm{def}\}$, i.e. a component is described by its supplier and by whether it is defective. The probability function is given on the sample points by $P(s, d) = P(\text{supplier } s) \cdot P(d \mid s)$, with $P(A) = 0.5$, $P(B) = 0.3$, $P(C) = 0.2$ and $P(\mathrm{def} \mid A) = 0.01$, $P(\mathrm{def} \mid B) = 0.02$, $P(\mathrm{def} \mid C) = 0.05$ (the probabilities of the sample points sum to $1$).
+> Events: $S_A = \{(A, \mathrm{ok}), (A, \mathrm{def})\}$, similarly $S_B$ and $S_C$ (they partition $S$), and $D = \{(A, \mathrm{def}), (B, \mathrm{def}), (C, \mathrm{def})\}$ the defective components.
+> (a) is $P(D)$, (b) is $P(S_C \mid D)$ and (c) is $P(S_A \mid \overline{D})$.
+> (a) Total probability: $P(D) = \sum_{X \in \{A,B,C\}} P(D \mid S_X) P(S_X) = 0.01 \cdot 0.5 + 0.02 \cdot 0.3 + 0.05 \cdot 0.2 = 0.005 + 0.006 + 0.010 = 0.021$.
+> (b) Bayes' rule: $P(S_C \mid D) = \dfrac{P(D \mid S_C) P(S_C)}{P(D)} = \dfrac{0.010}{0.021} = \dfrac{10}{21}$.
+> (c) $P(\overline{D}) = 1 - 0.021 = 0.979$ and $P(S_A \mid \overline{D}) = \dfrac{P(\overline{D} \mid S_A) P(S_A)}{P(\overline{D})} = \dfrac{0.99 \cdot 0.5}{0.979} = \dfrac{495}{979} \approx 0.506$.
+
+[number] Using the workshop with suppliers $A$, $B$, $C$ delivering $50\,\%$, $30\,\%$, $20\,\%$ of components with defect rates $1\,\%$, $2\,\%$, $5\,\%$: what is the probability that a random component is defective?
+@ L01 s58-62
+= 0.021
+= 21/1000
+> Total probability over the partition $S_A, S_B, S_C$: $0.5 \cdot 0.01 + 0.3 \cdot 0.02 + 0.2 \cdot 0.05 = 0.021$.
+
+[number] Using the workshop with suppliers $A$, $B$, $C$ delivering $50\,\%$, $30\,\%$, $20\,\%$ of components with defect rates $1\,\%$, $2\,\%$, $5\,\%$: given that a random component is defective, what is the probability that it came from $C$?
+@ L01 s62
+= 10/21
+> $P(S_C \mid D) = \dfrac{0.05 \cdot 0.2}{0.021} = \dfrac{10}{21} \approx 0.476$. Supplier $C$ delivers only $20\,\%$ of components but $48\,\%$ of the defective ones.
+
+[number] Using the workshop with suppliers $A$, $B$, $C$ delivering $50\,\%$, $30\,\%$, $20\,\%$ of components with defect rates $1\,\%$, $2\,\%$, $5\,\%$: given that a random component is not defective, what is the probability that it came from $A$?
+@ L01 s62
+= 495/979
+> $P(S_A \mid \overline{D}) = \dfrac{0.99 \cdot 0.5}{0.979} = \dfrac{495}{979} \approx 0.506$.
+
+# --- Question 10 (20 points): linearity of expectation with indicators
+
+[recall] Twelve balls are thrown independently and uniformly at random into six bins. Let $E$ be the number of empty bins and $C$ the number of pairs of balls that land in the same bin. Solve formally: (a) find $E(E)$, (b) find $E(C)$. Describe the probability space, define the random variables from indicators, write the questions as mathematical expressions and compute.
+@ L03 s29
+@ L03 s18
+- Sample space and probability function
+- The random variables as sums of indicators
+- The questions as mathematical expressions
+- The computation
+> Sample space: $S = \{1, \dots, 6\}^{12}$, where the $i$-th coordinate is the bin of ball $i$; the probability function is uniform, $P(s) = 6^{-12}$ (the balls are independent and uniform).
+> Random variables: for a bin $b$ let $I_b(s) = 1$ if no coordinate of $s$ equals $b$ and $0$ otherwise; then $E = \sum_{b=1}^6 I_b$. For a pair of balls $i < j$ let $J_{ij}(s) = 1$ if $s_i = s_j$ and $0$ otherwise; then $C = \sum_{i<j} J_{ij}$.
+> Questions: $E(E)$ and $E(C)$. By linearity of expectation (no independence between the indicators is needed) and $E(I_A) = P(A)$:
+> (a) $P(I_b = 1) = (5/6)^{12}$ since each ball must avoid bin $b$; so $E(E) = 6 \cdot (5/6)^{12} \approx 0.673$.
+> (b) $P(J_{ij} = 1) = \sum_{b} P(s_i = b, s_j = b) = 6 \cdot \frac1{36} = \frac16$; there are $\binom{12}{2} = 66$ pairs, so $E(C) = 66 \cdot \frac16 = 11$.
+
+[number] Twelve balls are thrown independently and uniformly at random into six bins. What is the expected number of empty bins?
+@ L03 s29
+= 6*(5/6)^12
+> Let $I_b$ indicate that bin $b$ is empty: $E(I_b) = P(\text{all 12 balls avoid } b) = (5/6)^{12}$. By linearity, $E = 6 (5/6)^{12} \approx 0.673$.
+
+[number] Twelve balls are thrown independently and uniformly at random into six bins. What is the expected number of pairs of balls that land in the same bin?
+@ L03 s29
+= 11
+> For each of the $\binom{12}{2} = 66$ pairs, the probability of landing in the same bin is $\frac16$ (the second ball must hit the bin of the first). By linearity, $66 \cdot \frac16 = 11$. The indicators of different pairs are not independent, but linearity does not need it.

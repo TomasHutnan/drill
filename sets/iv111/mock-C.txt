@@ -1,0 +1,438 @@
+title: IV111 – mock test C
+tags: Mock test
+feedback: end
+shuffleQuestions: no
+shuffleAnswers: yes
+
+# Unofficial practice test for IV111 Probability in Computer Science (FI MUNI), modelled on
+# the structure of the Podzim 2026 (Autumn 2026) written exam. Not affiliated with the course
+# or its teachers. All problems are new; none comes from a real exam or the course's
+# exercise collection. In answers, log means log base 2; answers rounded to 3 decimal places
+# are accepted.
+# Exam points: 1–5 2 each, 6 15, 7 20, 8 15, 9 20, 10 20 (total 100).
+
+# --- Question 1 (2 points)
+
+[cloze] A probability space is a {pair|*triple|quadruple} $(S, \mathcal{F}, P)$, where $S$ is the {*sample space|set of random variables|set of events}, i.e. the set of all possible {*outcomes|events|probabilities}. The collection $\mathcal{F} \subseteq 2^S$ is a {*$\sigma$-field|partition|random variable} of allowable {*events|outcomes|probabilities}, and $P$ is a {*probability function|random variable|density function} defined on {*events|outcomes}. It satisfies $P(S) = 1$ and is {*additive over countable sequences of pairwise disjoint events|multiplicative over independent events|additive over any events}.
+@ L01 s45
+> A probability space is the triple $(S, \mathcal{F}, P)$: the sample space of outcomes, the $\sigma$-field of events (the sets we may assign a probability to) and the probability function on events with $P(S) = 1$ and countable additivity for pairwise disjoint events. Random variables are defined on top of a probability space, they are not part of it.
+
+[single] For pairwise disjoint events $A_1, A_2, \dots \in \mathcal{F}$, the probability function must satisfy:
+@ L01 s45
+- $P\left(\bigcup_{i=1}^{\infty} A_i\right) = \prod_{i=1}^{\infty} P(A_i)$
+  > Wrong. A product is the rule for independent events, and it is not even the rule there for a union.
+* $P\left(\bigcup_{i=1}^{\infty} A_i\right) = \sum_{i=1}^{\infty} P(A_i)$
+  > Right. This is countable additivity for pairwise disjoint events.
+- $P\left(\bigcap_{i=1}^{\infty} A_i\right) = \sum_{i=1}^{\infty} P(A_i)$
+  > Wrong. The intersection of pairwise disjoint events is empty, so its probability is $0$.
+- $P\left(\bigcup_{i=1}^{\infty} A_i\right) = \max_i P(A_i)$
+  > Wrong. For disjoint events the probabilities add up; the maximum would ignore all the other events.
+> Countable additivity: the probability of a union of pairwise disjoint events is the sum of their probabilities.
+
+# --- Question 2 (2 points)
+
+[cloze] Let $X$ be {a probability function|*a random variable|a random value}. Its distribution function $F_X$ assigns to every {integer|*real} number $x$ the {*probability|value|density} that $X$ takes a value {*at most|exactly|at least} $x$. The function $F_X$ is {*non-decreasing|non-increasing|constant}, tends to {*0|1} at minus infinity and to {0|*1} at plus infinity, and it is {*right-continuous|left-continuous}.
+@ L02 s39-41
+> $F_X(x) = P(X \le x)$. It never decreases because the event $\{X \le x\}$ only grows with $x$; the limits are $0$ and $1$; the non-strict inequality makes it right-continuous.
+
+[single] The distribution function of a random variable $X$ is:
+@ L02 s39
+- $F_X(x) = P(X = x)$
+  > Wrong. That is the probability mass function, which exists only for discrete variables and is not non-decreasing.
+- $F_X(x) = P(X \ge x)$
+  > Wrong. That would be non-increasing; $F_X$ accumulates probability from the left.
+* $F_X(x) = P(X \le x)$
+  > Right.
+- $F_X(x) = E(X \le x)$
+  > Wrong. The event $X \le x$ has a probability; an expectation is taken of a random variable, not of an event.
+> $F_X(x) = P(X \le x)$ for every real $x$.
+
+# --- Question 3 (2 points)
+
+[cloze] Let $X_1, X_2, \dots$ be {*independent identically distributed|pairwise disjoint|dependent} random variables with expectation $\mu$, and let $A_n$ be their {*average|sum|maximum} of the first $n$. The weak law of large numbers says that for every $\varepsilon > 0$ the {*probability|expectation} that $A_n$ differs from $\mu$ by more than $\varepsilon$ {*tends to 0|is exactly 0|tends to 1} as $n$ grows. The strong law of large numbers says that with probability {0|*1} the sequence $A_n$ {*converges to $\mu$|stays within $\varepsilon$ of $\mu$ for a single $n$|equals $\mu$}, so it is a statement about {*whole infinite runs|a single finite $n$}.
+@ L05 s31
+@ L05 s35-36
+> The weak law is about the probability of a large error for each fixed large $n$ (convergence in probability); the strong law is about the infinite sequence of averages of a single run (almost sure convergence). The strong law implies the weak one, not conversely.
+
+[single] Which formula states the weak law of large numbers (for every $\varepsilon > 0$)?
+@ L05 s31
+@ L05 s35
+- $P\left(\lim_{n \to \infty} A_n = \mu\right) = 1$
+  > Wrong. This is the strong law: the limit is inside the probability.
+* $\lim_{n \to \infty} P\left(|A_n - \mu| > \varepsilon\right) = 0$
+  > Right. The limit is outside the probability and applies to each $n$ separately.
+- $\lim_{n \to \infty} P\left(|A_n - \mu| > \varepsilon\right) = 1$
+  > Wrong. Large errors become rarer, not certain.
+- $\lim_{n \to \infty} E\left(|A_n - \mu|\right) = \infty$
+  > Wrong. The averages concentrate around $\mu$; the deviation does not blow up.
+> Weak law: $\lim_{n \to \infty} P(|A_n - \mu| > \varepsilon) = 0$.
+
+# --- Question 4 (2 points)
+
+[cloze] Let $X$ and $Y$ be discrete random variables. The Shannon entropy $H(X)$ is the {*expected|maximal|minimal} {*information content $-\log P(X)$|value of $X$|probability of $X$} of an outcome of $X$. For a given outcome $y$ of $Y$, the entropy $H(X \mid Y = y)$ is the entropy of the {*conditional|marginal|joint} distribution of $X$ given $Y = y$. The conditional entropy $H(X \mid Y)$ is the {*average|sum|maximum} of these values {*weighted by $P(Y = y)$|weighted by $P(X = x)$|without weights}.
+@ L09 s8-9
+@ L09 s17-18
+> $H(X) = E(-\log P(X))$. $H(X \mid Y = y)$ uses the conditional distribution $P(X = x \mid Y = y)$, and $H(X \mid Y) = \sum_y P(Y = y)\, H(X \mid Y = y)$ averages over the outcomes of $Y$.
+
+[single] The conditional entropy of $X$ given $Y$, with joint probabilities $p(x, y)$, is:
+@ L09 s17-18
+- $H(X \mid Y) = -\sum_{x, y} p(x, y) \log p(x, y)$
+  > Wrong. This is the joint entropy $H(X, Y)$.
+* $H(X \mid Y) = -\sum_{x, y} p(x, y) \log p(x \mid y)$
+  > Right. It is the average over the joint distribution of $-\log$ of the conditional probability of $x$ given $y$.
+- $H(X \mid Y) = -\sum_{x, y} p(x, y) \log p(y \mid x)$
+  > Wrong. This is $H(Y \mid X)$, with the roles swapped.
+- $H(X \mid Y) = -\sum_{x, y} p(x)\, p(y) \log p(x \mid y)$
+  > Wrong. The weights must be the joint probabilities; $p(x)\,p(y)$ is the joint distribution only for independent variables.
+> $H(X \mid Y) = \sum_y p(y)\, H(X \mid Y = y) = -\sum_{x, y} p(x, y) \log p(x \mid y)$.
+
+# --- Question 5 (2 points)
+
+[cloze] A discrete channel is given by an input alphabet, an output alphabet and a {*transition|joint|marginal} probability matrix $p(y \mid x)$; it is memoryless when each use is {*independent of|the same as|a function of} the previous ones. The channel capacity is the {*maximum|minimum|average} of the {*mutual information|entropy|relative entropy} $I(X; Y)$ between the {*input and output|two inputs|two outputs} taken over all {*input|output|joint} distributions.
+@ L12 s4
+@ L12 s19
+> $C = \max_{p_X} I(X; Y)$. The channel matrix $p(y \mid x)$ is fixed; only the input distribution $p_X$ can be chosen, and the output distribution follows from it.
+
+[single] The capacity of a discrete memoryless channel with input $X$ and output $Y$ is:
+@ L12 s19
+- $C = \max_{p_X} H(X)$
+  > Wrong. This is the largest information the source can carry, without any noise; it ignores what arrives at the output.
+- $C = \min_{p_X} I(X; Y)$
+  > Wrong. The capacity is the best case over the input distributions, not the worst; the minimum is $0$ (a constant input).
+* $C = \max_{p_X} I(X; Y)$
+  > Right.
+- $C = \max_{p_X} H(X \mid Y)$
+  > Wrong. $H(X \mid Y)$ is the remaining uncertainty about the input, a loss and not a gain.
+> $C = \max_{p_X} I(X; Y) = \max_{p_X} [H(Y) - H(Y \mid X)]$.
+
+# --- Question 6 (15 points)
+
+[cloze] Let $P$ be the probability function and $F$ the distribution function of a random variable $X$. In the plot below the solid line starts at $0$, jumps at $x = 1$ and then rises linearly to $1$ at $x = 4$.
+
+```graph
+x 0..5 step 1 "x"
+y 0..1 step 0.25 "F(x)"
+grid
+line F (0,0) (1,0)
+line F (1,0.25) (4,1)
+line F (4,1) (5,1)
+line J (1,0) (1,0.25) dashed
+point A (1,0.25)
+```
+
+This is a picture of the {*distribution function|density function|probability mass function} for {the discrete|the continuous|*the (neither discrete, nor continuous)} random variable $X$.
+@ L02 s39-40
+@ L02 s61-62
+> It is a distribution function: it is non-decreasing with limits $0$ and $1$. It has a jump (an atom at $x = 1$), so $X$ is not continuous, and it also increases continuously on $(1, 4)$, so $X$ is not discrete either.
+
+[number] Same $X$ as in the picture: $F(x) = 0$ for $x < 1$, $F(x) = x/4$ for $1 \le x \le 4$ and $F(x) = 1$ for $x > 4$.
+
+```graph
+x 0..5 step 1 "x"
+y 0..1 step 0.25 "F(x)"
+grid
+line F (0,0) (1,0)
+line F (1,0.25) (4,1)
+line F (4,1) (5,1)
+line J (1,0) (1,0.25) dashed
+point A (1,0.25)
+```
+
+What is $P(X = 1)$?
+@ L02 s39-41
+= 1/4
+> The size of the jump of $F$ at $1$: $P(X = 1) = F(1) - \lim_{x \to 1^-} F(x) = \frac14 - 0 = \frac14$.
+
+[number] Same $X$: $F(x) = 0$ for $x < 1$, $F(x) = x/4$ for $1 \le x \le 4$ and $F(x) = 1$ for $x > 4$.
+
+```graph
+x 0..5 step 1 "x"
+y 0..1 step 0.25 "F(x)"
+grid
+line F (0,0) (1,0)
+line F (1,0.25) (4,1)
+line F (4,1) (5,1)
+line J (1,0) (1,0.25) dashed
+point A (1,0.25)
+```
+
+What is $P(X = 2)$?
+@ L02 s61-62
+= 0
+> $F$ is continuous at $2$, so there is no jump: $P(X = 2) = F(2) - \lim_{x \to 2^-} F(x) = \frac24 - \frac24 = 0$. Only the single point $x = 1$ carries positive probability.
+
+[number] Same $X$: $F(x) = 0$ for $x < 1$, $F(x) = x/4$ for $1 \le x \le 4$ and $F(x) = 1$ for $x > 4$.
+
+```graph
+x 0..5 step 1 "x"
+y 0..1 step 0.25 "F(x)"
+grid
+line F (0,0) (1,0)
+line F (1,0.25) (4,1)
+line F (4,1) (5,1)
+line J (1,0) (1,0.25) dashed
+point A (1,0.25)
+```
+
+What is $P(X \le 3 \mid X \ge 2)$?
+@ L02 s39-41
+= 1/2
+> $P(X \ge 2) = 1 - P(X < 2) = 1 - F(2) = 1 - \frac12 = \frac12$, because $F$ is continuous at $2$. $P(2 \le X \le 3) = F(3) - F(2) = \frac34 - \frac12 = \frac14$. So the conditional probability is $\frac{1/4}{1/2} = \frac12$.
+
+[cloze] Same $X$ as in the picture.
+
+```graph
+x 0..5 step 1 "x"
+y 0..1 step 0.25 "F(x)"
+grid
+line F (0,0) (1,0)
+line F (1,0.25) (4,1)
+line F (4,1) (5,1)
+line J (1,0) (1,0.25) dashed
+point A (1,0.25)
+```
+
+On the interval $(1, 4)$, the distribution function of $X$ is {zero|decreasing|*increasing|non-zero constant|undefined}, and it is {*continuous|discontinuous} there, so every single point of the interval has probability {*zero|positive}.
+@ L02 s40
+@ L02 s61-62
+> On $(1, 4)$, $F(x) = x/4$ is a straight line with positive slope $\frac14$: increasing and continuous, hence $P(X = x) = 0$ for every $x$ there. The probability $\frac34$ of the interval is spread with density $\frac14$; the remaining $\frac14$ sits in the atom at $1$.
+
+# --- Question 7 (20 points)
+
+[multi] Consider a Markov chain with states $\{1, 2, 3, 4, 5\}$ and transition matrix
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
+Which states are transient?
+@ L07 s10-14
+- State 1
+  > No. From every state state 1 can be reached again with probability $1$, because the chain is irreducible.
+- State 2
+  > No. $2 \to 3 \to 1 \to 2$ is a cycle, and from all states the chain returns to $2$.
+- State 3
+  > No. It reaches $1$ in one step and $1$ reaches $3$ through $2$.
+- State 4
+  > No. $4 \to 2 \to 3 \to 4$ is a cycle.
+- State 5
+  > No. $5 \to 1 \to 2 \to 5$ is a cycle.
+* None
+  > Right. Every state can reach every other state, so the whole chain is one bottom strongly connected component, and in a finite chain this means all states are recurrent.
+> A state of a finite chain is transient iff it can reach a state from which it cannot return. Here all five states communicate (for example $1 \to 2 \to 3 \to 4 \to 5 \to 1$), so there are no transient states.
+
+[multi] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and transition matrix
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
+Which states are recurrent?
+@ L07 s10-14
+* State 1
+  > Yes. The chain is irreducible and finite, so it returns to every state with probability $1$.
+* State 2
+  > Yes, same reason.
+* State 3
+  > Yes. The self-loop $p_{33} = \frac13$ does not matter; the chain still returns with probability $1$.
+* State 4
+  > Yes, same reason.
+* State 5
+  > Yes, same reason.
+> The chain is irreducible (one communicating class, closed because it is everything), hence all states are recurrent.
+
+[multi] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and transition matrix
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
+Which states are absorbing?
+@ L07 s10
+@ L06 s11
+- State 1
+  > No. $p_{11} = \frac14 < 1$; the chain can leave.
+- State 2
+  > No. $p_{22} = 0$.
+- State 3
+  > No. A self-loop is not enough: $p_{33} = \frac13 < 1$.
+- State 4
+  > No. $p_{44} = 0$.
+- State 5
+  > No. $p_{55} = 0$.
+* None
+  > Right. A state $i$ is absorbing iff $p_{ii} = 1$, and no diagonal entry equals $1$. Recurrent does not mean absorbing.
+> Absorbing means $p_{ii} = 1$. All diagonal entries are $\frac14, 0, \frac13, 0, 0$.
+
+[recall] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and transition matrix
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
+Write down the equations for the mean time $k_i$ to reach state $5$ from state $i$, and solve them.
+@ L06 s24
+@ L06 s27
+- Boundary condition $k_5 = 0$
+- Equation for state 1: $k_1 = 1 + \frac14 k_1 + \frac12 k_2 + \frac14 k_4$
+- Equation for state 2: $k_2 = 1 + \frac12 k_3$
+- Equation for states 3 and 4: $k_3 = 1 + \frac13 k_1 + \frac13 k_3 + \frac13 k_4$ and $k_4 = 1 + \frac12 k_2$
+- Solution of the system
+> The mean hitting times of $A = \{5\}$ are the minimal non-negative solution of $k_5 = 0$ and $k_i = 1 + \sum_{j \ne 5} p_{ij} k_j$ for $i \ne 5$:
+> $k_5 = 0$,
+> $k_1 = 1 + \frac14 k_1 + \frac12 k_2 + \frac14 k_4$,
+> $k_2 = 1 + \frac12 k_3$ (the term with $k_5$ drops out),
+> $k_3 = 1 + \frac13 k_1 + \frac13 k_3 + \frac13 k_4$,
+> $k_4 = 1 + \frac12 k_2$.
+> Solution: from $k_4 = 1 + \frac12 k_2$ and $k_2 = 1 + \frac12 k_3$ we get $k_4 = \frac32 + \frac14 k_3$ and $k_2 = 1 + \frac12 k_3$. The third equation gives $\frac23 k_3 = 1 + \frac13 k_1 + \frac13 k_4$, the first gives $\frac34 k_1 = 1 + \frac12 k_2 + \frac14 k_4$. Solving: $k_1 = \frac{75}{16}$, $k_2 = \frac{29}{8}$, $k_3 = \frac{21}{4}$, $k_4 = \frac{45}{16}$, $k_5 = 0$. The solution is finite since state $5$ is reachable from every state.
+
+[number] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and transition matrix
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
+What is the mean time to reach state $5$ when starting in state $1$?
+@ L06 s24
+@ L06 s27
+= 75/16
+> Solving $k_i = 1 + \sum_{j \ne 5} p_{ij} k_j$: $k_2 = 1 + \frac12 k_3$, $k_4 = 1 + \frac12 k_2$, $k_3 = 1 + \frac13 k_1 + \frac13 k_3 + \frac13 k_4$ and $k_1 = 1 + \frac14 k_1 + \frac12 k_2 + \frac14 k_4$ gives $k_3 = \frac{21}{4}$, $k_2 = \frac{29}{8}$, $k_4 = \frac{45}{16}$ and $k_1 = \frac{75}{16} = 4.6875$. Check of the last equation: $1 + \frac{75}{64} + \frac{29}{16} + \frac{45}{64} = \frac{300}{64} = \frac{75}{16}$.
+
+[number] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and transition matrix
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
+Let $X_0 = 1$. What is $P(X_2 = 5)$?
+@ L06 s20
+= 3/8
+> Sum over the middle state: $P(X_2 = 5 \mid X_0 = 1) = \sum_k p_{1k} p_{k5} = \frac14 \cdot 0 + \frac12 \cdot \frac12 + 0 \cdot 0 + \frac14 \cdot \frac12 + 0 \cdot 0 = \frac14 + \frac18 = \frac38$ (this is the entry $(P^2)_{1{,}5}$).
+
+[number] Consider the Markov chain with states $\{1, 2, 3, 4, 5\}$ and transition matrix
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
+Let $X_0 = 2$. What is $P(X_2 = 4)$?
+@ L06 s20
+= 5/12
+> $P(X_2 = 4 \mid X_0 = 2) = \sum_k p_{2k} p_{k4}$. From state $2$ the chain goes only to $3$ or $5$, each with probability $\frac12$: $\frac12 \cdot p_{34} + \frac12 \cdot p_{54} = \frac12 \cdot \frac13 + \frac12 \cdot \frac12 = \frac16 + \frac14 = \frac{5}{12}$.
+
+[number] This chain is irreducible and aperiodic (it has the self-loop $p_{11} = \frac14$), so it has a unique stationary distribution $\pi$ with $\pi P = \pi$. What is $\pi_5$ for the Markov chain with transition matrix
+$$P = \begin{pmatrix} \frac{1}{4} & \frac{1}{2} & 0 & \frac{1}{4} & 0 \\ 0 & 0 & \frac{1}{2} & 0 & \frac{1}{2} \\ \frac{1}{3} & 0 & \frac{1}{3} & \frac{1}{3} & 0 \\ 0 & \frac{1}{2} & 0 & 0 & \frac{1}{2} \\ \frac{1}{2} & 0 & 0 & \frac{1}{2} & 0 \end{pmatrix}$$
+@ L07 s16-19
+@ L07 s34
+= 4/19
+> Solving $\pi P = \pi$ with $\sum_i \pi_i = 1$ gives $\pi = \left(\frac{4}{19}, \frac{4}{19}, \frac{3}{19}, \frac{4}{19}, \frac{4}{19}\right)$. Check, e.g. the component for state 2: $\pi_2 = \frac12 \pi_1 + \frac12 \pi_4 = \frac{2}{19} + \frac{2}{19} = \frac{4}{19}$. Consistency: the mean return time to state $5$ is $m_5 = 1 + \frac12 k_1 + \frac12 k_4 = 1 + \frac{75}{32} + \frac{45}{32} = \frac{19}{4} = \frac{1}{\pi_5}$.
+
+# --- Question 8 (15 points)
+
+[number] Let $(X, Y)$ have the joint distribution $p(x, y) = P(X = x, Y = y)$ given by the table (rows are values of $X$, columns values of $Y$):
+
+| $X \backslash Y$ | $1$ | $2$ | $3$ |
+|---|---|---|---|
+| $1$ | $\frac{2}{16}$ | $\frac{2}{16}$ | $0$ |
+| $2$ | $0$ | $\frac{4}{16}$ | $\frac{2}{16}$ |
+| $3$ | $\frac{2}{16}$ | $0$ | $\frac{4}{16}$ |
+
+What is $P(X = 3 \mid Y = 3)$?
+@ L01 s49-51
+@ L02 s68-69
+= 2/3
+> $P(Y = 3) = 0 + \frac{2}{16} + \frac{4}{16} = \frac{6}{16}$, so $P(X = 3 \mid Y = 3) = \frac{4/16}{6/16} = \frac23$.
+
+[number] The joint distribution of $(X, Y)$ (rows are values of $X$, columns values of $Y$):
+
+| $X \backslash Y$ | $1$ | $2$ | $3$ |
+|---|---|---|---|
+| $1$ | $\frac{2}{16}$ | $\frac{2}{16}$ | $0$ |
+| $2$ | $0$ | $\frac{4}{16}$ | $\frac{2}{16}$ |
+| $3$ | $\frac{2}{16}$ | $0$ | $\frac{4}{16}$ |
+
+What is $\mathrm{Cov}(X, Y)$?
+@ L04 s14-17
+= 15/64
+> Marginals: $P(X = 1, 2, 3) = \frac14, \frac38, \frac38$ and $P(Y = 1, 2, 3) = \frac14, \frac38, \frac38$, so $E(X) = E(Y) = \frac14 + \frac68 + \frac98 = \frac{17}{8}$. $E(XY) = \frac{1}{16}(1 \cdot 1 \cdot 2 + 1 \cdot 2 \cdot 2 + 2 \cdot 2 \cdot 4 + 2 \cdot 3 \cdot 2 + 3 \cdot 1 \cdot 2 + 3 \cdot 3 \cdot 4) = \frac{2 + 4 + 16 + 12 + 6 + 36}{16} = \frac{76}{16} = \frac{19}{4}$. Then $\mathrm{Cov}(X, Y) = \frac{19}{4} - \frac{17}{8} \cdot \frac{17}{8} = \frac{304 - 289}{64} = \frac{15}{64}$.
+
+[number] The joint distribution of $(X, Y)$ (rows are values of $X$, columns values of $Y$):
+
+| $X \backslash Y$ | $1$ | $2$ | $3$ |
+|---|---|---|---|
+| $1$ | $\frac{2}{16}$ | $\frac{2}{16}$ | $0$ |
+| $2$ | $0$ | $\frac{4}{16}$ | $\frac{2}{16}$ |
+| $3$ | $\frac{2}{16}$ | $0$ | $\frac{4}{16}$ |
+
+What is $H(X \mid Y = 2)$?
+@ L09 s17
+= -(1/3)*log(1/3) - (2/3)*log(2/3)
+> Given $Y = 2$ the column is $(\frac{2}{16}, \frac{4}{16}, 0)$ and $P(Y = 2) = \frac{6}{16}$, so $X \mid Y = 2$ has the distribution $(\frac13, \frac23, 0)$ and $H(X \mid Y = 2) = -\frac13 \log \frac13 - \frac23 \log \frac23 = \log 3 - \frac23 \approx 0.918$ (the zero term counts as $0$).
+
+[number] The joint distribution of $(X, Y)$ (rows are values of $X$, columns values of $Y$):
+
+| $X \backslash Y$ | $1$ | $2$ | $3$ |
+|---|---|---|---|
+| $1$ | $\frac{2}{16}$ | $\frac{2}{16}$ | $0$ |
+| $2$ | $0$ | $\frac{4}{16}$ | $\frac{2}{16}$ |
+| $3$ | $\frac{2}{16}$ | $0$ | $\frac{4}{16}$ |
+
+What is $H(X \mid Y)$?
+@ L09 s17-18
+= 1/4 + (3/4)*(log(3) - 2/3)
+> $H(X \mid Y) = \sum_y P(Y = y) H(X \mid Y = y)$. For $Y = 1$ the distribution of $X$ is $(\frac12, 0, \frac12)$ with entropy $1$; for $Y = 2$ it is $(\frac13, \frac23, 0)$ and for $Y = 3$ it is $(0, \frac13, \frac23)$, both with entropy $\log 3 - \frac23$. So $H(X \mid Y) = \frac14 \cdot 1 + \frac38 \left(\log 3 - \frac23\right) + \frac38 \left(\log 3 - \frac23\right) = \frac34 \log 3 - \frac14 \approx 0.939$.
+
+[number] The joint distribution of $(X, Y)$ (rows are values of $X$, columns values of $Y$):
+
+| $X \backslash Y$ | $1$ | $2$ | $3$ |
+|---|---|---|---|
+| $1$ | $\frac{2}{16}$ | $\frac{2}{16}$ | $0$ |
+| $2$ | $0$ | $\frac{4}{16}$ | $\frac{2}{16}$ |
+| $3$ | $\frac{2}{16}$ | $0$ | $\frac{4}{16}$ |
+
+What is the mutual information $I(X; Y)$?
+@ L09 s28-30
+= 3 - (3/2)*log(3)
+> $I(X; Y) = H(X) - H(X \mid Y)$. $H(X) = H(\frac14, \frac38, \frac38) = \frac14 \cdot 2 + \frac34 \log\frac83 = \frac{11}{4} - \frac34 \log 3 \approx 1.561$. With $H(X \mid Y) = \frac34 \log 3 - \frac14$ from the previous question: $I(X; Y) = \frac{11}{4} - \frac34 \log 3 - \frac34 \log 3 + \frac14 = 3 - \frac32 \log 3 \approx 0.623$. It is positive, so $X$ and $Y$ are dependent.
+
+# --- Question 9 (20 points)
+
+[recall] A random $4$-bit string $b_1 b_2 b_3 b_4$ is chosen uniformly from all $16$ strings. Let $A$ be the event "the string has an even number of ones", $B$ the event "the first two bits are equal" ($b_1 = b_2$) and $D$ the event "the string has at least three ones".
+
+(a) Are $A$ and $B$ independent? Decide formally.
+
+(b) What is the probability that the first two bits are equal, given that the string has at least three ones?
+
+Write down a formal solution.
+@ L01 s45
+@ L01 s49-53
+- The sample space $S = \{0, 1\}^4$, the $\sigma$-field $2^S$ and the probability function $P(E) = |E| / 16$
+- The events as subsets of $S$ ($A$, $B$, $D$ and the intersections needed)
+- The questions as mathematical expressions: $P(A \cap B)$ versus $P(A)P(B)$, and $P(B \mid D) = P(B \cap D) / P(D)$
+- The computation and the answers
+> Probability space: $S = \{0, 1\}^4$ with $|S| = 16$, $\mathcal{F} = 2^S$ and $P(E) = |E| / 16$ (all outcomes are equally likely).
+> Events: $A = \{s \in S : \text{the number of ones in } s \text{ is even}\}$ with $|A| = 1 + 6 + 1 = 8$; $B = \{s : b_1 = b_2\}$ with $|B| = 2 \cdot 4 = 8$; $D = \{s : \text{at least three ones}\} = \{1111, 1110, 1101, 1011, 0111\}$ with $|D| = 5$.
+> (a) Independence means $P(A \cap B) = P(A) P(B)$. $P(A) = \frac{8}{16} = \frac12$ and $P(B) = \frac{8}{16} = \frac12$. $A \cap B$ consists of the strings whose first two bits are equal, so they contain an even number of ones, and whose last two bits also contain an even number of ones: $b_1 b_2 \in \{00, 11\}$ and $b_3 b_4 \in \{00, 11\}$, so $|A \cap B| = 4$ and $P(A \cap B) = \frac{4}{16} = \frac14 = \frac12 \cdot \frac12$. Hence $A$ and $B$ are independent.
+> (b) $B \cap D = \{1111, 1110, 1101\}$ (the strings $1011$ and $0111$ have different first two bits), so $P(B \cap D) = \frac{3}{16}$ and $P(D) = \frac{5}{16}$. Therefore $P(B \mid D) = \frac{3/16}{5/16} = \frac35$. As $\frac35 \ne \frac12 = P(B)$, the events $B$ and $D$ are not independent.
+
+[number] (a) In the $4$-bit string experiment ($16$ equally likely strings; $A$: even number of ones, $B$: first two bits equal), compute $P(A \cap B) - P(A)\,P(B)$. (The events are independent exactly when this number is $0$.)
+@ L01 s53
+= 0
+> $P(A \cap B) = \frac{4}{16} = \frac14$ and $P(A)P(B) = \frac12 \cdot \frac12 = \frac14$, so the difference is $0$ and $A$, $B$ are independent. Note that the independence holds because the parity of the first two bits is $0$ whenever $B$ occurs; this is a property of the probability space, not of the picture.
+
+[number] (b) In the same experiment, with $D$ = "at least three ones", what is $P(B \mid D)$?
+@ L01 s49-51
+= 3/5
+> $D$ has $\binom43 + \binom44 = 5$ strings, and exactly three of them have equal first two bits ($1111$, $1110$, $1101$): $P(B \mid D) = \frac{3/16}{5/16} = \frac35$.
+
+# --- Question 10 (20 points)
+
+[recall] A fair six-sided die is rolled repeatedly, and the game ends at the first roll that shows a $6$. The player gets as reward the sum $S$ of all rolled numbers, including the final $6$. Let $N$ be the number of rolls.
+
+(a) Compute $E(S \mid N = 3)$ and $E(S)$.
+
+Separately, a robot has to pass three checkpoints in this order. Each attempt at a checkpoint takes one minute and succeeds with probability $\frac12$, independently of the others. If an attempt fails, the robot goes back to before the first checkpoint and starts again. Let $T$ be the total number of attempts until the robot has passed all three.
+
+(b) Compute $E(T)$.
+
+Write down a solution.
+@ L03 s41-42
+@ L04 s28-34
+@ L02 s51-52
+- Random variables: $N$ geometric with $p = \frac16$, the rolls $R_i$, and $S = R_1 + \dots + R_N$
+- (a) Conditioning on $N = n$: the first $n - 1$ rolls are uniform on $\{1, \dots, 5\}$ and the last roll is $6$
+- (a) Law of total expectation $E(S) = \sum_n E(S \mid N = n) P(N = n)$ with $E(N) = 6$
+- (b) Recursion for the expected number of attempts $a_k$ to pass $k$ checkpoints
+- (b) Solution of the recursion
+> Random variables: $N$ is the number of rolls, $P(N = n) = (\frac56)^{n-1} \cdot \frac16$, a geometric variable with $E(N) = 6$. Let $R_i$ be the $i$-th roll, $S = R_1 + \dots + R_N$.
+> (a) Given $N = n$, the first $n - 1$ rolls are uniform on $\{1, \dots, 5\}$ (they are known not to be $6$), with mean $3$, and the last roll equals $6$. Hence $E(S \mid N = n) = 3(n - 1) + 6$, in particular $E(S \mid N = 3) = 12$. By the law of total expectation $E(S) = \sum_n E(S \mid N = n) P(N = n) = E(3(N - 1) + 6) = 3 (6 - 1) + 6 = 21$.
+> (b) Let $a_k$ be the expected number of attempts needed to pass the first $k$ checkpoints ($a_0 = 0$). To pass $k$ checkpoints the robot first passes $k - 1$ ($a_{k-1}$ attempts on average), then makes one more attempt, which succeeds with probability $\frac12$; with probability $\frac12$ it fails and everything starts again. So $a_k = a_{k-1} + 1 + \frac12 a_k$, that is $a_k = 2 a_{k-1} + 2$. Thus $a_1 = 2$, $a_2 = 6$, $a_3 = 14$, and $E(T) = 14$.
+
+[number] (a) Die game as above (rolls until the first $6$, reward $S$ = sum of all rolls including the final $6$, $N$ = number of rolls): what is $E(S \mid N = 3)$?
+@ L03 s41
+= 12
+> Given $N = 3$, the first two rolls are uniform on $\{1, \dots, 5\}$ (mean $3$ each) and the third is $6$: $E(S \mid N = 3) = 3 + 3 + 6 = 12$.
+
+[number] (a) Same game: what is $E(S)$?
+@ L03 s41-42
+@ L04 s28-29
+= 21
+> $E(S \mid N = n) = 3(n - 1) + 6 = 3n + 3$, and $E(N) = 6$ for a geometric variable with $p = \frac16$. By total expectation $E(S) = 3 E(N) + 3 = 21$. (A common mistake is to use the mean $3.5$ of a die also for the last roll: $3.5 \cdot 5 + 6 = 23.5$ is wrong, because the rolls before the end are known to differ from $6$.)
+
+[number] (b) A robot passes three checkpoints, each attempt succeeds with probability $\frac12$, and any failure sends it back to the start. What is the expected total number $E(T)$ of attempts?
+@ L03 s41-42
+@ L02 s51-52
+= 14
+> $a_k = a_{k-1} + 1 + \frac12 a_k$ gives $a_k = 2 a_{k-1} + 2$, so $a_1 = 2$, $a_2 = 6$, $a_3 = 14$. Check with $E(T) = \frac{1}{p} + \frac{1}{p^2} + \frac{1}{p^3} = 2 + 4 + 8 = 14$ for $p = \frac12$.
