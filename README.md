@@ -184,6 +184,18 @@ penalty: 0.5
 - Question text, explanations and option notes may contain tables (GFM pipe tables: lines starting with `|`, an optional `|---|--:|` row under the header) and fenced blocks (```` ``` ````). Inside a block, lines are read as they are: a `- ` line is not an answer and `#` is not a comment. In explanations and notes, prefix each block line with `>` like the rest of the text.
 - Editing a question's text, answers or type makes it a new question, so its previous statistics no longer apply to it. Changing its explanations, option notes or `@` sources does not.
 
+### Formulas
+
+Question text, options, explanations, notes and table cells may contain TeX formulas, rendered with [KaTeX](https://katex.org) (vendored in `vendor/katex/`, MIT licence, no network access):
+
+- `$…$` inline, `$$…$$` on its own (display). A formula ends at a blank line.
+- Like Pandoc, `$` opens a formula only when a non-space follows, and closes it only when a non-space precedes and no digit follows, so "$440M in 30 minutes" stays text. Write `\$` for a literal dollar sign.
+- Czech decimal commas need braces in TeX: `$0{,}4$` (otherwise KaTeX adds a space after the comma); thousands are separated with `\,`: `$12\,000$`.
+- Options of a `[cloze]` dropdown cannot hold markup: a formula there is shown as its TeX source.
+- KaTeX runs with `trust` off, so imported sets cannot add links or HTML through TeX commands.
+
+Rewriting a question's text or options with formulas makes it a new question (see above). To keep its statistics, add `# id: <old id>` under the question line: the question keeps that id. Older versions of the app read the line as a comment.
+
 ### Fill-in, typed and recall questions
 
 ```text
@@ -293,6 +305,8 @@ One `*` scores like `[single]`, several like `[multi]`. Answers are never shuffl
 | Path | Purpose |
 | --- | --- |
 | `js/parser.js` | Question format parser |
+| `js/math.js`, `js/views/math.js` | Splitting text into `$…$` formulas; rendering them with KaTeX |
+| `vendor/katex/` | KaTeX 0.19.1 (MIT): script, stylesheet, fonts |
 | `js/answers.js` | `[cloze]` blanks, `[number]` answers and the expression evaluator |
 | `js/rich.js`, `js/views/rich.js` | Tables and fenced blocks in question text: splitting, plain text, rendering |
 | `js/graph.js`, `js/views/graphView.js` | Graph notation: parser, layout, description; SVG rendering |

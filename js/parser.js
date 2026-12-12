@@ -9,6 +9,7 @@ const EXPLANATION = /^>\s*(.*)$/;
 const SOURCE = /^@\s+(\S+)(?:\s+(.+))?$/;
 // [number]: `= 0.375`, `= 3/8 ± 0.001`, `= undef` (alternatives on separate lines).
 const EXPECTED = /^=\s*(.+)$/;
+const PIN = /^#\s*id:\s*(\S+)\s*$/;
 const METADATA = /^(\w+):\s*(.+)$/;
 // A fenced block (```graph, ```, …): its lines are read as they are, so `- `, `#`, `>` or `@`
 // inside it is not an option, comment, explanation or source.
@@ -117,6 +118,13 @@ export function parseSet(text) {
       q.noteFor = undefined;
       return;
     }
+    // `# id: <id>` keeps a question's old id (and so its statistics) after its text was edited,
+    // e.g. when formulas were rewritten as `$…$`. It is a comment to older versions of the app.
+    const pin = q && line.match(PIN);
+    if (pin) {
+      q.pinnedId = pin[1];
+      return;
+    }
     if (!line || line.startsWith('#')) return;
 
     const header = line.match(HEADER);
@@ -199,7 +207,8 @@ export function parseSet(text) {
     if (question.targets) key.push(question.targets);
     if (question.expected.length) key.push(question.expected.map((e) => [e.source, e.tol]));
     if (!question.expected.length) delete question.expected;
-    question.id = hash(JSON.stringify(key));
+    question.id = question.pinnedId ?? hash(JSON.stringify(key));
+    delete question.pinnedId;
   });
   if (!set.questions.length) fail(1, 'err.noQuestions');
   set.errors.sort((a, b) => a.line - b.line);

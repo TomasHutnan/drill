@@ -9,6 +9,7 @@ import { getSet } from '../sets.js';
 import { addAttempt, load, remove, save } from '../store.js';
 import { clickLayer, clickResults } from './clickGraph.js';
 import { renderGraph } from './graphView.js';
+import { math, plainMath } from './math.js';
 import { rich } from './rich.js';
 import { sourceNote } from './sourceNote.js';
 
@@ -210,7 +211,7 @@ export function quizView() {
           return h(
             'div',
             { class: cls(state, 'graph-option') },
-            h('label', { class: 'graph-option-head' }, input, h('span', { class: 'option-label' }, q.options[option]), verdict),
+            h('label', { class: 'graph-option-head' }, input, h('span', { class: 'option-label' }, math(q.options[option])), verdict),
             figure,
             note,
           );
@@ -219,7 +220,7 @@ export function quizView() {
           'label',
           { class: state },
           input,
-          h('span', { class: 'option-text' }, h('span', { class: 'option-label' }, q.options[option]), note),
+          h('span', { class: 'option-text' }, h('span', { class: 'option-label' }, math(q.options[option])), note),
           verdict,
         );
       }),
@@ -256,7 +257,7 @@ export function quizView() {
             onPointerDown: drag,
           },
           !item.checked && h('span', { class: 'handle', 'aria-hidden': 'true' }, '⠿'),
-          h('span', { class: 'option-text' }, q.options[option]),
+          h('span', { class: 'option-text' }, math(q.options[option])),
           item.checked && mark(option === q.correct[index], false),
           !item.checked &&
             h(
@@ -288,7 +289,7 @@ export function quizView() {
         'p',
         { class: 'text cloze' },
         segments.map((segment) => {
-          if (typeof segment === 'string') return segment;
+          if (typeof segment === 'string') return math(segment);
           const blank = q.blanks[segment];
           const chosen = item.answer?.[segment] ?? null;
           const right = chosen === blank.correct;
@@ -301,7 +302,7 @@ export function quizView() {
               onChange: (event) => setBlank(segment, event.target.value === '' ? null : Number(event.target.value)),
             },
             h('option', { value: '', selected: chosen === null }, '…'),
-            blank.options.map((option, i) => h('option', { value: String(i), selected: chosen === i }, option)),
+            blank.options.map((option, i) => h('option', { value: String(i), selected: chosen === i }, plainMath(option))),
           );
           if (!item.checked) return select;
           return h(
@@ -309,7 +310,7 @@ export function quizView() {
             { class: 'blank-result' },
             select,
             mark(right, false),
-            !right && h('span', { class: 'tag' }, `→ ${blank.options[blank.correct]}`),
+            !right && h('span', { class: 'tag' }, '→ ', math(blank.options[blank.correct])),
           );
         }),
       );
@@ -421,7 +422,7 @@ export function quizView() {
             'label',
             { class: cls('option', item.checked && (ticked ? 'correct' : 'missed')) },
             h('input', { type: 'checkbox', checked: ticked, disabled: item.checked, onChange: (event) => tickPoint(i, event.target.checked) }),
-            h('span', { class: 'option-text' }, h('span', { class: 'option-label' }, point), item.checked && q.notes?.[i] && h('div', { class: 'option-note' }, rich(q.notes[i], { context }))),
+            h('span', { class: 'option-text' }, h('span', { class: 'option-label' }, math(point)), item.checked && q.notes?.[i] && h('div', { class: 'option-note' }, rich(q.notes[i], { context }))),
             item.checked && mark(ticked, !ticked),
           );
         }),
@@ -467,7 +468,7 @@ export function quizView() {
       { class: cls('feedback', status) },
       h('strong', null, `${t(`status.${status}`)} (${round(earned)} / ${round(max)})`),
       sureWrong && h('p', { class: 'sure-wrong' }, t('conf.sureWrong')),
-      status !== 'correct' && !allNoted(q) && h('p', null, `${t('col.correct')}: ${answerText(q, q.correct)}`),
+      status !== 'correct' && !allNoted(q) && h('p', null, `${t('col.correct')}: `, math(answerText(q, q.correct))),
       q.type !== 'recall' && rich(q.explanation, { context: { checked: true, decimal: set.options.decimal } }),
       sourceNote(q, set),
     );
