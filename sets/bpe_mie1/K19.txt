@@ -26,13 +26,13 @@ decimal: comma
 [single] Absolvent středoškolského studia vydělává 300 000 Kč ročně. Rozhodne se pro dvouleté magisterské studium: během něj nepracuje (nevydělává nic) a platí školné 60 000 Kč za rok. Po absolutoriu pak vydělává o 120 000 Kč ročně více, než by vydělával bez studia. Za kolik let práce po škole se investice do vzdělání splatí, pokud neuvažujeme diskontování a studium trvá právě dva roky?
 @ B19 p401, p405
 * 6 let
-  > Správně, náklady = 2 · (300 000 + 60 000) = 720 000 Kč (ušlá mzda je náklad příležitosti, plus školné); 720 000 / 120 000 = 6 let.
+  > Správně, náklady = $2 \cdot (300\,000 + 60\,000) = 720\,000$ Kč (ušlá mzda je náklad příležitosti, plus školné); $720\,000 / 120\,000 = 6$ let.
 - 1 rok
   > Špatně, to vyjde, když se do nákladů započte jen školné za dva roky (120 000 Kč); ušlé mzdy se přitom zapomněly.
 - 3 roky
-  > Špatně, to vyjde, když se do nákladů započte jen jeden rok studia: (300 000 + 60 000) / 120 000 = 3.
+  > Špatně, to vyjde, když se do nákladů započte jen jeden rok studia: $(300\,000 + 60\,000) / 120\,000 = 3$.
 - 5 let
-  > Špatně, to vyjde, když se zapomene na školné: 2 · 300 000 / 120 000 = 5. Školné je ale také náklad na vzdělání.
+  > Špatně, to vyjde, když se zapomene na školné: $2 \cdot 300\,000 / 120\,000 = 5$. Školné je ale také náklad na vzdělání.
 
 [single] Vláda zavede opatření, které prodlouží vzdělání všech pracovníků o dva roky. Který výrok o dopadu na mzdy je správný?
 @ B19 p401, p404

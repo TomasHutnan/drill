@@ -82,13 +82,13 @@ decimal: comma
 Kolik kg kávy týdně se na trhu poptává při ceně 400 Kč?
 @ B04 p89-91
 - 11 kg
-  > Špatně, 7 + 4 = 11 je součet jen dvou skupin; skupina C chybí.
+  > Špatně, $7 + 4 = 11$ je součet jen dvou skupin; skupina C chybí.
 - 8 kg
-  > Špatně, 5 + 2 + 1 = 8 je tržní poptávané množství při ceně 500 Kč, ne 400 Kč.
+  > Špatně, $5 + 2 + 1 = 8$ je tržní poptávané množství při ceně 500 Kč, ne 400 Kč.
 * 14 kg
-  > Správně, tržní poptávka je součet individuálních poptávek při dané ceně: 7 + 4 + 3 = 14 kg.
+  > Správně, tržní poptávka je součet individuálních poptávek při dané ceně: $7 + 4 + 3 = 14$ kg.
 - 4,7 kg
-  > Špatně, 14 / 3 je průměr na skupinu; tržní poptávané množství se získá součtem, ne průměrem.
+  > Špatně, $14 / 3$ je průměr na skupinu; tržní poptávané množství se získá součtem, ne průměrem.
 
 # -----------------------------------------------------------------------------
 # 4.3 Nabídka
@@ -108,11 +108,11 @@ Kolik kg kávy týdně se na trhu poptává při ceně 400 Kč?
 [single] Na trhu je 30 stejných pekařů a každý z nich nabízí při ceně 40 Kč za bochník 6 bochníků. Kolik bochníků se při ceně 40 Kč nabídne na trhu, jestliže 10 pekařů zavře provozovnu a ostatní se nezmění?
 @ B04 p95-97
 - 180 bochníků
-  > Špatně, 30 · 6 = 180 je nabídka před odchodem pekařů; změna počtu prodávajících posouvá tržní nabídku.
+  > Špatně, $30 \cdot 6 = 180$ je nabídka před odchodem pekařů; změna počtu prodávajících posouvá tržní nabídku.
 * 120 bochníků
-  > Správně, tržní nabídka je součet individuálních nabídek: zbývá 20 pekařů, 20 · 6 = 120 bochníků.
+  > Správně, tržní nabídka je součet individuálních nabídek: zbývá 20 pekařů, $20 \cdot 6 = 120$ bochníků.
 - 60 bochníků
-  > Špatně, 10 · 6 = 60 je množství, které by nabízeli ti, kdo odešli, ne ti, kdo zůstali.
+  > Špatně, $10 \cdot 6 = 60$ je množství, které by nabízeli ti, kdo odešli, ne ti, kdo zůstali.
 - 20 bochníků
   > Špatně, 20 je počet zbývajících pekařů, ne jejich společné množství.
 
@@ -159,13 +159,13 @@ Kolik kg kávy týdně se na trhu poptává při ceně 400 Kč?
 Jaká je rovnovážná cena a rovnovážné množství?
 @ B04 p98
 * cena 14 000 Kč, množství 50 kol
-  > Správně, rovnováha je při ceně, kde se poptávané množství rovná nabízenému: 50 = 50.
+  > Správně, rovnováha je při ceně, kde se poptávané množství rovná nabízenému: $50 = 50$.
 - cena 16 000 Kč, množství 35 kol
   > Špatně, 35 je při 16 000 Kč jen poptávané množství; nabízí se 65, takže vzniká převis nabídky.
 - cena 12 000 Kč, množství 35 kol
   > Špatně, 35 je při 12 000 Kč jen nabízené množství; poptává se 65, takže vzniká převis poptávky.
 - cena 14 000 Kč, množství 100 kol
-  > Špatně, 100 = 50 + 50 je součet obou množství; na trhu se skutečně směňuje 50 kol.
+  > Špatně, $100 = 50 + 50$ je součet obou množství; na trhu se skutečně směňuje 50 kol.
 
 [single] Poptávané a nabízené množství vstupenek do kina na jeden večer je dáno tabulkou.
 
@@ -183,9 +183,9 @@ Kino prodává vstupenky za 80 Kč. Co nastane?
 - nedostatek 400 vstupenek
   > Špatně, 400 je jen poptávané množství; nedostatek je rozdíl obou množství.
 - nedostatek 100 vstupenek
-  > Špatně, 100 je rozdíl proti rovnovážnému množství (300 − 200), ale nedostatek se měří mezi poptávaným a nabízeným množstvím při dané ceně.
+  > Špatně, 100 je rozdíl proti rovnovážnému množství ($300 - 200$), ale nedostatek se měří mezi poptávaným a nabízeným množstvím při dané ceně.
 * nedostatek 200 vstupenek
-  > Správně, při 80 Kč se poptává 400 a nabízí 200, nedostatek je 400 − 200 = 200. Fronty pak umožní zvýšit cenu k rovnováze (100 Kč).
+  > Správně, při 80 Kč se poptává 400 a nabízí 200, nedostatek je $400 - 200 = 200$. Fronty pak umožní zvýšit cenu k rovnováze (100 Kč).
 
 [single] Graf ukazuje trh s pomeranči (množství v tunách, cena v Kč za kg). Cena je v současnosti 10 Kč za kg.
 
@@ -215,9 +215,9 @@ Jaká situace nastala na trhu při ceně 10 Kč za kg?
 - přebytek 8 t
   > Špatně, 8 t je jen nabízené množství; přebytek je rozdíl nabízeného a poptávaného množství.
 * přebytek 6 t
-  > Správně, při 10 Kč se poptává 2 t a nabízí 8 t, převis nabídky je 8 − 2 = 6 t. Prodejci budou ceny snižovat k rovnováze (7 Kč; 5 t).
+  > Správně, při 10 Kč se poptává 2 t a nabízí 8 t, převis nabídky je $8 - 2 = 6$ t. Prodejci budou ceny snižovat k rovnováze (7 Kč; 5 t).
 - přebytek 3 t
-  > Špatně, 3 = 5 − 2 je rozdíl rovnovážného a poptávaného množství; přebytek se měří vodorovně mezi křivkami při dané ceně.
+  > Špatně, $3 = 5 - 2$ je rozdíl rovnovážného a poptávaného množství; přebytek se měří vodorovně mezi křivkami při dané ceně.
 
 [single] Poptávka po běžeckých teniskách vzrostla, protože běhání je v módě; nabídka se nezměnila. Co platí o novém tržním stavu?
 @ B04 p101-102

@@ -35,13 +35,13 @@ decimal: comma
 Jaký přebytek spotřebitele z aukce vznikne?
 @ B07 p154
 - 300 Kč
-  > Špatně, to je 900 − 600: jako cenu jste vzali ochotu platit třetího zájemce, ale Boris ochotu 750 ještě nabízí.
+  > Špatně, to je $900 - 600$: jako cenu jste vzali ochotu platit třetího zájemce, ale Boris ochotu 750 ještě nabízí.
 - 500 Kč
-  > Špatně, to je 900 − 400: jako cenu jste vzali nejnižší ochotu platit, ta ale cenu aukce neurčuje.
+  > Špatně, to je $900 - 400$: jako cenu jste vzali nejnižší ochotu platit, ta ale cenu aukce neurčuje.
 - 750 Kč
   > Špatně, to je cena, kterou vítěz zaplatí, ne jeho přebytek.
 * 150 Kč
-  > Správně, Anna koupí za (zhruba) 750 Kč, přebytek je 900 − 750 = 150 Kč. Ostatní zájemci nic nekoupí, a tedy žádný přebytek nemají.
+  > Správně, Anna koupí za (zhruba) 750 Kč, přebytek je $900 - 750 = 150$ Kč. Ostatní zájemci nic nekoupí, a tedy žádný přebytek nemají.
 
 [single] Prodavač dražbou prodává tři stejné kusy zboží, každý zájemce chce nejvýše jeden kus. Ochotu platit pěti zájemců uvádí tabulka. Všechny kusy se prodají za stejnou cenu, která roste, dokud nezůstanou tři zájemci.
 
@@ -52,24 +52,25 @@ Jaký přebytek spotřebitele z aukce vznikne?
 Jaký je celkový přebytek spotřebitelů?
 @ B07 p154, p156-157
 - 220 Kč
-  > Špatně, tolik by vyšlo při ceně 350 Kč (150 + 70 + 0), ale 350 Kč je ochota platit zájemce C; cena roste jen do 300 Kč, kdy odpadne D, a tehdy už zbývají tři zájemci.
+  > Špatně, tolik by vyšlo při ceně 350 Kč ($150 + 70 + 0$), ale 350 Kč je ochota platit zájemce C; cena roste jen do 300 Kč, kdy odpadne D, a tehdy už zbývají tři zájemci.
 - 670 Kč
-  > Špatně, tolik by vyšlo při ceně 200 Kč (300 + 220 + 150); to je ochota platit nejníže postaveného zájemce, který odpadl.
+  > Špatně, tolik by vyšlo při ceně 200 Kč ($300 + 220 + 150$); to je ochota platit nejníže postaveného zájemce, který odpadl.
 * 370 Kč
-  > Správně, cena je zhruba 300 Kč (D odpadá), přebytky jsou (500 − 300) + (420 − 300) + (350 − 300) = 200 + 120 + 50 = 370 Kč.
+  > Správně, cena je zhruba 300 Kč (D odpadá), přebytky jsou $(500 - 300) + (420 - 300) + (350 - 300) = 200 + 120 + 50 = 370$ Kč.
 - 1 270 Kč
-  > Špatně, to je součet ochoty platit tří kupujících (500 + 420 + 350); neodečetli jste, kolik za zboží skutečně zaplatí.
+  > Špatně, to je součet ochoty platit tří kupujících ($500 + 420 + 350$); neodečetli jste, kolik za zboží skutečně zaplatí.
 
-[single] Poptávka po jízdenkách na výletní loď je dána vztahem P = 100 − 2Q (P v Kč, Q v kusech). Cena jízdenky klesne ze 40 Kč na 30 Kč. O kolik vzroste přebytek spotřebitele?
+[single] Poptávka po jízdenkách na výletní loď je dána vztahem $P = 100 - 2Q$ (P v Kč, Q v kusech). Cena jízdenky klesne ze 40 Kč na 30 Kč. O kolik vzroste přebytek spotřebitele?
+# id: obh68r
 @ B07 p157-158
 - 25 Kč
-  > Špatně, to je jen trojúhelník, tedy přebytek nových kupujících (½ · 5 · 10); chybí úspora původních kupujících.
+  > Špatně, to je jen trojúhelník, tedy přebytek nových kupujících ($\tfrac12 \cdot 5 \cdot 10$); chybí úspora původních kupujících.
 - 300 Kč
-  > Špatně, to je jen obdélník, tedy úspora původních 30 kupujících (30 · 10); chybí přebytek nových kupujících.
+  > Špatně, to je jen obdélník, tedy úspora původních 30 kupujících ($30 \cdot 10$); chybí přebytek nových kupujících.
 - 1 225 Kč
-  > Špatně, to je celý přebytek spotřebitele při nižší ceně (½ · 35 · 70), ne jeho přírůstek.
+  > Špatně, to je celý přebytek spotřebitele při nižší ceně ($\tfrac12 \cdot 35 \cdot 70$), ne jeho přírůstek.
 * 325 Kč
-  > Správně, při 40 Kč je Q = 30, při 30 Kč je Q = 35. Přírůstek = obdélník 30 · 10 = 300 plus trojúhelník ½ · 5 · 10 = 25, tedy 325 Kč. (Kontrola: ½ · 30 · 60 = 900 a ½ · 35 · 70 = 1 225, rozdíl 325.)
+  > Správně, při 40 Kč je $Q = 30$, při 30 Kč je $Q = 35$. Přírůstek = obdélník $30 \cdot 10 = 300$ plus trojúhelník $\tfrac12 \cdot 5 \cdot 10 = 25$, tedy 325 Kč. (Kontrola: $\tfrac12 \cdot 30 \cdot 60 = 900$ a $\tfrac12 \cdot 35 \cdot 70 = 1\,225$, rozdíl 325.)
 > Přírůstek přebytku se skládá ze dvou částí: původní kupující platí méně (obdélník) a vstupují noví kupující (trojúhelník).
 
 [single] Cena statku vzroste v rozmezí, kdy se stále uskuteční jeden obchod: kupující měl ochotu platit 200 Kč, výrobce má náklady 120 Kč a cena se zvýší ze 150 Kč na 170 Kč. Množství zůstává stejné. Co se stane s přebytky?
@@ -77,7 +78,7 @@ Jaký je celkový přebytek spotřebitelů?
 - Přebytek spotřebitele i přebytek výrobce vzrostou.
   > Špatně, kupující platí více, takže jeho přebytek klesne ze 50 na 30 Kč.
 * Přebytek spotřebitele klesne a přebytek výrobce vzroste o stejnou částku, celkový přebytek se nezmění.
-  > Správně, přebytek spotřebitele klesne z 50 na 30 Kč a výrobce vzroste z 30 na 50 Kč. Celkový přebytek je 200 − 120 = 80 Kč a cena v něm nefiguruje, protože platba kupujícího je příjmem prodávajícího.
+  > Správně, přebytek spotřebitele klesne z 50 na 30 Kč a výrobce vzroste z 30 na 50 Kč. Celkový přebytek je $200 - 120 = 80$ Kč a cena v něm nefiguruje, protože platba kupujícího je příjmem prodávajícího.
 - Přebytek spotřebitele klesne a přebytek výrobce vzroste, celkový přebytek tím vzroste.
   > Špatně, přírůstek výrobce je přesně stejný jako úbytek kupujícího (20 Kč), takže celkový přebytek zůstává 80 Kč.
 - Přebytek spotřebitele klesne, přebytek výrobce se nezmění, protože náklady výrobce zůstaly stejné.
@@ -107,13 +108,13 @@ Jaký je celkový přebytek spotřebitelů?
 Jaký je celkový přebytek výrobců?
 @ B07 p159-160
 - 400 Kč
-  > Špatně, tolik by vyšlo při ceně 550 Kč (250 + 150 + 0), to je ale cena nákladů třetího překladatele; cena klesá, dokud nezůstanou tři, a ten okamžik nastane až kolem 700 Kč, kdy odpadne S.
+  > Špatně, tolik by vyšlo při ceně 550 Kč ($250 + 150 + 0$), to je ale cena nákladů třetího překladatele; cena klesá, dokud nezůstanou tři, a ten okamžik nastane až kolem 700 Kč, kdy odpadne S.
 * 850 Kč
-  > Správně, cena je zhruba 700 Kč (S už nechce), přebytky jsou (700 − 300) + (700 − 400) + (700 − 550) = 400 + 300 + 150 = 850 Kč.
+  > Správně, cena je zhruba 700 Kč (S už nechce), přebytky jsou $(700 - 300) + (700 - 400) + (700 - 550) = 400 + 300 + 150 = 850$ Kč.
 - 1 250 Kč
-  > Špatně, to je součet nákladů tří úspěšných překladatelů (300 + 400 + 550); přebytek je rozdíl mezi cenou a náklady.
+  > Špatně, to je součet nákladů tří úspěšných překladatelů ($300 + 400 + 550$); přebytek je rozdíl mezi cenou a náklady.
 - 1 450 Kč
-  > Špatně, tolik by vyšlo při ceně 900 Kč (600 + 500 + 350), ale při ní by ještě pracovali čtyři až pět překladatelů; cena klesá dál, dokud nezůstanou tři.
+  > Špatně, tolik by vyšlo při ceně 900 Kč ($600 + 500 + 350$), ale při ní by ještě pracovali čtyři až pět překladatelů; cena klesá dál, dokud nezůstanou tři.
 
 [single] Co všechno patří do nákladů prodávajícího, které určují nejnižší cenu, za kterou je ochoten statek dodat?
 @ B07 p159
@@ -150,13 +151,13 @@ Jaký je celkový přebytek výrobců?
 Jaký je největší možný celkový přebytek?
 @ B07 p163-167
 - 60 Kč
-  > Špatně, to je součet nákladů dvou prodávajících (20 + 40), ne přebytek.
+  > Špatně, to je součet nákladů dvou prodávajících ($20 + 40$), ne přebytek.
 - 90 Kč
   > Špatně, to by byl celkový přebytek při vyrobených třech jednotkách; třetí jednotka (kupující 50, prodávající 60) má hodnotu pro kupujícího nižší než náklady, a přebytek proto snižuje o 10 Kč.
 - 160 Kč
-  > Špatně, to je součet ochoty platit dvou kupujících (90 + 70); chybí odečtení nákladů prodávajících.
+  > Špatně, to je součet ochoty platit dvou kupujících ($90 + 70$); chybí odečtení nákladů prodávajících.
 * 100 Kč
-  > Správně, vyplatí se vyrobit dvě jednotky: (90 − 20) + (70 − 40) = 70 + 30 = 100 Kč. Třetí jednotka by měla hodnotu 50 a náklady 60, tedy −10 Kč.
+  > Správně, vyplatí se vyrobit dvě jednotky: $(90 - 20) + (70 - 40) = 70 + 30 = 100$ Kč. Třetí jednotka by měla hodnotu 50 a náklady 60, tedy $-10$ Kč.
 
 [single] Benevolentní společenský plánovač zná ochotu platit všech kupujících i náklady všech prodávajících na trhu, který je v rovnováze nabídky a poptávky. Co může pro zvýšení celkového přebytku udělat?
 @ B07 p163, p166-167
@@ -222,13 +223,13 @@ area TS "celkový přebytek" (0,20) (6,8) (0,2)
 ```
 @ B07 p165
 - 36 Kč
-  > Špatně, to je jen přebytek spotřebitele (½ · 6 · 12); chybí přebytek výrobce.
+  > Špatně, to je jen přebytek spotřebitele ($\tfrac12 \cdot 6 \cdot 12$); chybí přebytek výrobce.
 - 18 Kč
-  > Špatně, to je jen přebytek výrobce (½ · 6 · 6); chybí přebytek spotřebitele.
+  > Špatně, to je jen přebytek výrobce ($\tfrac12 \cdot 6 \cdot 6$); chybí přebytek spotřebitele.
 - 108 Kč
-  > Špatně, plochu trojúhelníku jste spočetli bez poloviny (6 · 18); celková plocha je ½ · 6 · 18.
+  > Špatně, plochu trojúhelníku jste spočetli bez poloviny ($6 \cdot 18$); celková plocha je $\tfrac12 \cdot 6 \cdot 18$.
 * 54 Kč
-  > Správně, rovnováha je v bodě (6; 8). Přebytek spotřebitele je ½ · 6 · (20 − 8) = 36, přebytek výrobce ½ · 6 · (8 − 2) = 18, dohromady 54 Kč.
+  > Správně, rovnováha je v bodě (6; 8). Přebytek spotřebitele je $\tfrac12 \cdot 6 \cdot (20 - 8) = 36$, přebytek výrobce $\tfrac12 \cdot 6 \cdot (8 - 2) = 18$, dohromady 54 Kč.
 
 [single] Na trhu z grafu plánovač omezí množství na 4 kusy místo rovnovážných 6. O kolik klesne celkový přebytek? Ceny jsou v Kč, množství v kusech.
 
@@ -244,13 +245,13 @@ area L after "ztráta přebytku" (4,12) (6,8) (4,6)
 ```
 @ B07 p166-167
 - 3 Kč
-  > Špatně, vzali jste výšku 3 (polovina rozdílu 6) místo celé mezery mezi křivkami při množství 4; ztráta je ½ · 2 · 6.
+  > Špatně, vzali jste výšku 3 (polovina rozdílu 6) místo celé mezery mezi křivkami při množství 4; ztráta je $\tfrac12 \cdot 2 \cdot 6$.
 - 12 Kč
-  > Špatně, plochu trojúhelníku jste spočetli bez poloviny (2 · 6).
+  > Špatně, plochu trojúhelníku jste spočetli bez poloviny ($2 \cdot 6$).
 - 48 Kč
   > Špatně, to je celkový přebytek, který při množství 4 ještě zbývá, ne jeho pokles.
 * 6 Kč
-  > Správně, při množství 4 je poptávková cena 12 a nabídková 6. Ztráta je trojúhelník o základně 6 (svisle) a výšce 2 (od 4 do 6): ½ · 2 · 6 = 6 Kč. Přebytek klesne z 54 na 48.
+  > Správně, při množství 4 je poptávková cena 12 a nabídková 6. Ztráta je trojúhelník o základně 6 (svisle) a výšce 2 (od 4 do 6): $\tfrac12 \cdot 2 \cdot 6 = 6$ Kč. Přebytek klesne z 54 na 48.
 
 # -----------------------------------------------------------------------------
 # 7.4 Tržní selhání
@@ -316,7 +317,7 @@ region R3 (2,8) (4,4) (2,4)
 - R1 Trojúhelník nad původní cenou
   > Špatně, to je přebytek spotřebitele, který kupující měli už před poklesem ceny; pokles ceny k němu přidává plochy pod ním.
 * R2 Obdélník mezi oběma cenami do původního množství
-  > Správně, původní kupující koupí stejné množství, ale za každou jednotku platí méně; úspora je obdélník mezi cenami (2 jednotky × 4 Kč = 8 Kč).
+  > Správně, původní kupující koupí stejné množství, ale za každou jednotku platí méně; úspora je obdélník mezi cenami (2 jednotky $\times 4$ Kč $= 8$ Kč).
 - R3 Trojúhelník mezi poptávkou a novou cenou vpravo od původního množství
   > Špatně, to je přebytek nových kupujících, kteří při původní ceně nekupovali a nakupují až po poklesu ceny.
 

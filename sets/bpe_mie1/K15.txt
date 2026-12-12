@@ -81,13 +81,13 @@ decimal: comma
 | 14 | 4 |
 | 12 | 5 |
 - 56 Kč
-  > Špatně, to jsou celkové příjmy při 4 ks (14 × 4), ne jejich změna.
+  > Špatně, to jsou celkové příjmy při 4 ks ($14 \times 4$), ne jejich změna.
 - 14 Kč
   > Špatně, to je cena a také průměrný příjem; mezní příjem monopolu je vždy nižší než cena.
 * 8 Kč
-  > Správně, TR(3 ks) = 16 × 3 = 48 Kč a TR(4 ks) = 14 × 4 = 56 Kč, takže MR = 56 − 48 = 8 Kč.
+  > Správně, $TR(3\text{ ks}) = 16 \times 3 = 48$ Kč a $TR(4\text{ ks}) = 14 \times 4 = 56$ Kč, takže $MR = 56 - 48 = 8$ Kč.
 - 4 Kč
-  > Špatně, to je mezní příjem pátého kusu (60 − 56).
+  > Špatně, to je mezní příjem pátého kusu ($60 - 56$).
 
 [single] Monopolní výrobce zahradních soch čelí poptávce podle tabulky a každá další socha ho stojí 22 Kč (mezní náklady jsou stálé, fixní náklady nulové). Kolik soch vyrobí, aby maximalizoval zisk?
 @ B15 p317-319
@@ -100,9 +100,9 @@ decimal: comma
 | 5 | 30 |
 | 6 | 25 |
 - 6 soch
-  > Špatně, tady se cena 25 Kč nejvíc blíží mezním nákladům; to je pravidlo P = MC dokonalé konkurence, ne monopolu.
+  > Špatně, tady se cena 25 Kč nejvíc blíží mezním nákladům; to je pravidlo $P = MC$ dokonalé konkurence, ne monopolu.
 - 4 sochy
-  > Špatně, MR čtvrté sochy je 140 − 120 = 20 Kč, tedy méně než MC 22 Kč; čtvrtá socha zisk sníží (zisk 52 Kč oproti 54 Kč při 3 ks).
+  > Špatně, MR čtvrté sochy je $140 - 120 = 20$ Kč, tedy méně než MC 22 Kč; čtvrtá socha zisk sníží (zisk 52 Kč oproti 54 Kč při 3 ks).
 * 3 sochy
   > Správně, TR: 50, 90, 120, 140, 150, 150, takže MR: 50, 40, 30, 20, 10, 0. MR je vyšší než MC 22 Kč naposledy u třetí sochy (30 Kč), u čtvrté už jen 20 Kč.
 - 1 socha
@@ -118,24 +118,24 @@ decimal: comma
 | 4 | 18 |
 | 5 | 14 |
 - 12 tis. Kč
-  > Špatně, tolik činí zisk při 2 ks (52 − 40) i při 4 ks (72 − 60), tedy o jednu jednotku vedle optima.
+  > Špatně, tolik činí zisk při 2 ks ($52 - 40$) i při 4 ks ($72 - 60$), tedy o jednu jednotku vedle optima.
 * 16 tis. Kč
-  > Správně, MR: 30, 22, 14, 6, −2, takže MR > MC = 10 do 3. kusu. TR(3) = 66, TC(3) = 20 + 30 = 50, zisk 66 − 50 = 16 tis. Kč.
+  > Správně, MR: 30, 22, 14, 6, $-2$, takže $MR > MC = 10$ do 3. kusu. $TR(3) = 66$, $TC(3) = 20 + 30 = 50$, zisk $66 - 50 = 16$ tis. Kč.
 - 36 tis. Kč
-  > Špatně, to je TR − VC (66 − 30), tedy zisk bez odečtení fixních nákladů.
+  > Špatně, to je $TR - VC$ ($66 - 30$), tedy zisk bez odečtení fixních nákladů.
 - 66 tis. Kč
   > Špatně, to jsou celkové příjmy při 3 ks, ne zisk.
 
 [single] Monopol prodává 500 kusů za cenu 40 Kč. Při tomto množství jsou jeho průměrné celkové náklady 31 Kč a mezní náklady 22 Kč. Jak velký je jeho zisk?
 @ B15 p320-321
 * 4 500 Kč
-  > Správně, zisk = (P − ATC) × Q = (40 − 31) × 500 = 4 500 Kč.
+  > Správně, zisk = $(P - ATC) \times Q = (40 - 31) \times 500 = 4\,500$ Kč.
 - 9 000 Kč
-  > Špatně, tolik vyjde při použití mezních místo průměrných celkových nákladů: (40 − 22) × 500.
+  > Špatně, tolik vyjde při použití mezních místo průměrných celkových nákladů: $(40 - 22) \times 500$.
 - 15 500 Kč
-  > Špatně, to jsou celkové náklady (31 × 500), ne zisk.
+  > Špatně, to jsou celkové náklady ($31 \times 500$), ne zisk.
 - 20 000 Kč
-  > Špatně, to jsou celkové příjmy (40 × 500), ne zisk.
+  > Špatně, to jsou celkové příjmy ($40 \times 500$), ne zisk.
 
 [single] Kdy jsou mezní příjmy monopolu záporné?
 @ B15 p318
@@ -149,14 +149,15 @@ decimal: comma
   > Správně, nižší cena všech jednotek pak ubere víc, než přinese prodej jedné další jednotky.
 
 [single] Dokonale konkurenční firma i monopol maximalizují zisk. Které tvrzení o jejich optimu je správné?
+# id: 1my2ckm
 @ B15 p319-320
-- U obou platí P = MR = MC.
+- U obou platí $P = MR = MC$.
   > Špatně, u monopolu je MR menší než cena.
-* U konkurenční firmy platí P = MR = MC, u monopolu P > MR = MC.
-  > Správně, v tom se chování obou typů firem liší, i když obě volí množství, kde MR = MC.
-- U obou platí P > MR = MC.
+* U konkurenční firmy platí $P = MR = MC$, u monopolu $P > MR = MC$.
+  > Správně, v tom se chování obou typů firem liší, i když obě volí množství, kde $MR = MC$.
+- U obou platí $P > MR = MC$.
   > Špatně, konkurenční firma je příjemcem ceny, takže její MR se rovná ceně.
-- U konkurenční firmy platí P > MR = MC, u monopolu P = MR = MC.
+- U konkurenční firmy platí $P > MR = MC$, u monopolu $P = MR = MC$.
   > Špatně, vztah je opačný.
 
 [single] Proč se v analýze monopolu nemluví o jeho křivce nabídky?
@@ -174,7 +175,8 @@ decimal: comma
 # 15.3 Ztráty blahobytu způsobené monopolem
 # -----------------------------------------------------------------------------
 
-[single] Monopol čelí poptávce P = 12 − Q a mezním nákladům stálým na úrovni 4 (Q v tis. ks, P v Kč). Graf ukazuje poptávku D, mezní příjmy MR a mezní náklady MC. Jak velká je ztráta mrtvé váhy, tedy obsah trojúhelníku T (v tis. Kč)?
+[single] Monopol čelí poptávce $P = 12 - Q$ a mezním nákladům stálým na úrovni 4 (Q v tis. ks, P v Kč). Graf ukazuje poptávku D, mezní příjmy MR a mezní náklady MC. Jak velká je ztráta mrtvé váhy, tedy obsah trojúhelníku T (v tis. Kč)?
+# id: wg7obj
 ```graph
 x 0..10 step 2 "množství (tis. ks)"
 y 0..12 step 2 "Kč"
@@ -196,13 +198,13 @@ area T "trojúhelník T" (4,8) (8,4) (4,4)
 ```
 @ B15 p323-324
 - 32 tis. Kč
-  > Špatně, to je trojúhelník mezi D a MC od nuly do efektivního množství 8 (½ × 8 × 8), tedy celkový přebytek, ne ztráta.
+  > Špatně, to je trojúhelník mezi D a MC od nuly do efektivního množství 8 ($\tfrac12 \times 8 \times 8$), tedy celkový přebytek, ne ztráta.
 * 8 tis. Kč
-  > Správně, monopol vyrábí 4 (MR = MC), efektivní množství je 8 (D = MC), cena je 8; trojúhelník má základnu 8 − 4 = 4 a výšku 8 − 4 = 4, plocha ½ × 4 × 4 = 8.
+  > Správně, monopol vyrábí 4 ($MR = MC$), efektivní množství je 8 ($D = MC$), cena je 8; trojúhelník má základnu $8 - 4 = 4$ a výšku $8 - 4 = 4$, plocha $\tfrac12 \times 4 \times 4 = 8$.
 - 16 tis. Kč
-  > Špatně, to je obdélník 4 × 4, tedy zapomenuté ½ u trojúhelníku.
+  > Špatně, to je obdélník $4 \times 4$, tedy zapomenuté $\tfrac12$ u trojúhelníku.
 - 4 tis. Kč
-  > Špatně, to je rozdíl ceny a mezních nákladů na jeden kus (8 − 4), ne obsah plochy.
+  > Špatně, to je rozdíl ceny a mezních nákladů na jeden kus ($8 - 4$), ne obsah plochy.
 
 [single] Jediný prodejce vstupenek s mezními náklady 35 Kč na kus má pět potenciálních zákazníků s ochotou platit podle tabulky; fixní náklady nemá. Všem účtuje stejnou cenu, která maximalizuje jeho zisk. Jak velká je ztráta mrtvé váhy?
 @ B15 p323-324
@@ -214,11 +216,11 @@ area T "trojúhelník T" (4,8) (8,4) (4,4)
 | 4 | 60 |
 | 5 | 50 |
 - 105 Kč
-  > Špatně, to je zisk monopolu při ceně 70 Kč: 3 × (70 − 35).
+  > Špatně, to je zisk monopolu při ceně 70 Kč: $3 \times (70 - 35)$.
 * 40 Kč
-  > Správně, zisk při cenách 90, 80, 70, 60, 50 je 55, 90, 105, 100, 75 Kč, optimální je cena 70 Kč. Zákazníci 4 a 5 nekoupí, ač hodnotí vstupenku nad MC: (60 − 35) + (50 − 35) = 25 + 15 = 40 Kč.
+  > Správně, zisk při cenách 90, 80, 70, 60, 50 je 55, 90, 105, 100, 75 Kč, optimální je cena 70 Kč. Zákazníci 4 a 5 nekoupí, ač hodnotí vstupenku nad MC: $(60 - 35) + (50 - 35) = 25 + 15 = 40$ Kč.
 - 30 Kč
-  > Špatně, to je přebytek spotřebitele při ceně 70 Kč: (90 − 70) + (80 − 70).
+  > Špatně, to je přebytek spotřebitele při ceně 70 Kč: $(90 - 70) + (80 - 70)$.
 - 25 Kč
   > Špatně, to je ztráta jen u zákazníka 4, zákazník 5 (15 Kč) se také nedostane k nákupu.
 
@@ -265,7 +267,7 @@ area T "trojúhelník T" (4,8) (8,4) (4,4)
 - Ztráta 2 100 Kč
   > Špatně, to jsou celkové náklady, nikoli rozdíl mezi příjmy a náklady.
 * Ztráta 600 Kč
-  > Správně, MC = (1 600 − 1 100) / 50 = 10 Kč. Příjmy 10 × 150 = 1 500 Kč, náklady 2 100 Kč, ztráta 600 Kč (ATC = 14 Kč je vyšší než MC).
+  > Správně, $MC = (1\,600 - 1\,100) / 50 = 10$ Kč. Příjmy $10 \times 150 = 1\,500$ Kč, náklady 2 100 Kč, ztráta 600 Kč ($ATC = 14$ Kč je vyšší než MC).
 
 [single] Proč ekonomové obvykle raději svěřují přirozený monopol soukromému vlastníkovi než státu?
 @ B15 p328
@@ -311,13 +313,13 @@ area T "trojúhelník T" (4,8) (8,4) (4,4)
 | Dospělí | 200 | 150 |
 | Studenti | 600 | 50 |
 - 52 000 Kč
-  > Špatně, to je celkový zisk při diskriminaci (200 × 140 + 600 × 40), ne jeho přírůstek.
+  > Špatně, to je celkový zisk při diskriminaci ($200 \times 140 + 600 \times 40$), ne jeho přírůstek.
 - 24 000 Kč
   > Špatně, to je porovnání s jednotnou cenou 150 Kč (zisk 28 000 Kč), ta ale není nejlepší jednotná cena.
 * 20 000 Kč
-  > Správně, jednotná cena 150 Kč dá 200 × 140 = 28 000 Kč, jednotná cena 50 Kč dá 800 × 40 = 32 000 Kč; lepší je 32 000 Kč. Při diskriminaci 28 000 + 24 000 = 52 000 Kč, rozdíl 52 000 − 32 000 = 20 000 Kč.
+  > Správně, jednotná cena 150 Kč dá $200 \times 140 = 28\,000$ Kč, jednotná cena 50 Kč dá $800 \times 40 = 32\,000$ Kč; lepší je 32 000 Kč. Při diskriminaci $28\,000 + 24\,000 = 52\,000$ Kč, rozdíl $52\,000 - 32\,000 = 20\,000$ Kč.
 - 4 000 Kč
-  > Špatně, to je rozdíl zisků obou jednotných cen (32 000 − 28 000), nikoli přínos diskriminace.
+  > Špatně, to je rozdíl zisků obou jednotných cen ($32\,000 - 28\,000$), nikoli přínos diskriminace.
 
 # -----------------------------------------------------------------------------
 # 15.2 Rozhodování monopolu o výrobě a ceně (interaktivní)
@@ -342,11 +344,11 @@ target Z (3,0)
 # check: Z on MR
 ```
 - A Průsečík MR a MC
-  > Špatně, v tomto bodě platí MR = MC, takže určuje množství (2 kusy). Leží ale na úrovni mezních nákladů; cenu monopol neúčtuje podle MC, nýbrž podle poptávky při tomto množství.
+  > Špatně, v tomto bodě platí $MR = MC$, takže určuje množství (2 kusy). Leží ale na úrovni mezních nákladů; cenu monopol neúčtuje podle MC, nýbrž podle poptávky při tomto množství.
 - C Průsečík poptávky a MC
-  > Špatně, to je výsledek dokonalé konkurence (P = MC) a společensky efektivní množství (4 kusy). Monopol vyrábí méně a účtuje vyšší cenu.
+  > Špatně, to je výsledek dokonalé konkurence ($P = MC$) a společensky efektivní množství (4 kusy). Monopol vyrábí méně a účtuje vyšší cenu.
 * M Bod na poptávce nad průsečíkem MR a MC
-  > Správně, monopol zvolí množství, kde MR = MC (2 kusy), a cenu přečte z křivky poptávky při tomto množství: 8 Kč. Platí P > MR = MC.
+  > Správně, monopol zvolí množství, kde $MR = MC$ (2 kusy), a cenu přečte z křivky poptávky při tomto množství: 8 Kč. Platí $P > MR = MC$.
 - Z Průsečík MR s osou množství
   > Špatně, tam jsou mezní příjmy nulové (3 kusy). Monopol by zde prodával za 6 Kč, ale MC (4 Kč) je vyšší než MR, takže by výrobou tolika kusů zisk snižoval.
 
@@ -374,11 +376,12 @@ region R4 (0,6) (2,6) (2,8) (0,8)
 - R2 Ztráta mrtvé váhy
   > Špatně, to je trojúhelník mezi poptávkou a MC mezi množstvím 2 a 4 kusy: ztracený přebytek obchodů, které monopol nerealizuje. Nikdo ho nezíská, tedy není ziskem firmy.
 - R3 Celkové náklady
-  > Špatně, obdélník ATC × Q = 6 × 2 = 12 Kč jsou celkové náklady. Zisk je jen to, o co celkové příjmy (8 × 2 = 16 Kč) tyto náklady převyšují.
+  > Špatně, obdélník $ATC \times Q = 6 \times 2 = 12$ Kč jsou celkové náklady. Zisk je jen to, o co celkové příjmy ($8 \times 2 = 16$ Kč) tyto náklady převyšují.
 * R4 Obdélník mezi cenou a ATC
-  > Správně, při množství 2 kusy (MR = MC) je cena 8 Kč a ATC 6 Kč. Zisk = (P − ATC) × Q = (8 − 6) × 2 = 4 Kč, tedy obdélník s výškou P − ATC a šířkou Q.
+  > Správně, při množství 2 kusy ($MR = MC$) je cena 8 Kč a ATC 6 Kč. Zisk = $(P - ATC) \times Q = (8 - 6) \times 2 = 4$ Kč, tedy obdélník s výškou $P - ATC$ a šířkou Q.
 
-[click] Monopol s konstantními mezními náklady MC = 4 Kč a nulovými fixními náklady zvolil množství, kde MR = MC. Klikněte na plochu, která ukazuje ztrátu mrtvé váhy monopolu.
+[click] Monopol s konstantními mezními náklady $MC = 4$ Kč a nulovými fixními náklady zvolil množství, kde $MR = MC$. Klikněte na plochu, která ukazuje ztrátu mrtvé váhy monopolu.
+# id: 1i2g0wg
 @ B15 p323-324
 ```graph
 x 0..7 step 1 "množství (kusy)"
@@ -397,13 +400,13 @@ region R4 (0,0) (2,0) (2,4) (0,4)
 # check: area(R4) = 8
 ```
 - R1 Obdélník nad MC pod cenou
-  > Špatně, to je zisk monopolu (při nulových fixních nákladech): (8 − 4) × 2 = 8 Kč. Je to převod od spotřebitelů k firmě, který celkový přebytek nesnižuje.
+  > Špatně, to je zisk monopolu (při nulových fixních nákladech): $(8 - 4) \times 2 = 8$ Kč. Je to převod od spotřebitelů k firmě, který celkový přebytek nesnižuje.
 * R2 Trojúhelník mezi poptávkou a MC vpravo od monopolního množství
-  > Správně, při množstvích mezi 2 a 4 kusy by kupující platili víc, než stojí výroba (poptávka leží nad MC), ale obchod se neuskuteční. Ztracený přebytek je (8 − 4) × (4 − 2) / 2 = 4 Kč.
+  > Správně, při množstvích mezi 2 a 4 kusy by kupující platili víc, než stojí výroba (poptávka leží nad MC), ale obchod se neuskuteční. Ztracený přebytek je $(8 - 4) \times (4 - 2) / 2 = 4$ Kč.
 - R3 Trojúhelník pod poptávkou nad cenou
   > Špatně, to je přebytek spotřebitelů při monopolní ceně. Nejde o ztrátu: kupující ho dostanou.
 - R4 Obdélník pod MC
-  > Špatně, to jsou variabilní náklady výroby 2 kusů (4 × 2 = 8 Kč). Náklady nejsou ztrátou blahobytu.
+  > Špatně, to jsou variabilní náklady výroby 2 kusů ($4 \times 2 = 8$ Kč). Náklady nejsou ztrátou blahobytu.
 
 [single] Na trhu je tržní poptávka D (stejná v každé z variant) a křivka průměrných celkových nákladů ATC jedné firmy. Který graf ukazuje situaci, v níž vzniká přirozený monopol?
 @ B15 p314-315
@@ -477,4 +480,4 @@ line D (0,12) (6,0)
 line MC (0,4) (6,4)
 area "plocha" (0,12) (4,4) (0,4)
 ```
-  > Správně, každou jednotku do množství 4 kusů (kde D = MC) prodá za cenu z poptávky, takže zisk je celý trojúhelník mezi poptávkou a MC: (12 − 4) × 4 / 2 = 16 Kč. Celkový přebytek je maximální a celý připadá firmě.
+  > Správně, každou jednotku do množství 4 kusů (kde $D = MC$) prodá za cenu z poptávky, takže zisk je celý trojúhelník mezi poptávkou a MC: $(12 - 4) \times 4 / 2 = 16$ Kč. Celkový přebytek je maximální a celý připadá firmě.

@@ -23,31 +23,33 @@ decimal: comma
 - Spotřebitelé i výrobci získají, protože obchod rozšíří trh.
   > Špatně, vyšší domácí cena spotřebitele poškodí, spotřebitelé ztrácejí a celkový přínos plyne z toho, že výhra výrobců je větší než jejich ztráta.
 
-[single] Malá země vyrábí a spotřebovává svetry. Domácí poptávka je Q = 150 − 2P, domácí nabídka Q = 3P (P v Kč, Q v tisících kusů). Země otevře trh při světové ceně 40 Kč. Kolik tisíc kusů bude vyvážet?
+[single] Malá země vyrábí a spotřebovává svetry. Domácí poptávka je $Q = 150 - 2P$, domácí nabídka $Q = 3P$ (P v Kč, Q v tisících kusů). Země otevře trh při světové ceně 40 Kč. Kolik tisíc kusů bude vyvážet?
+# id: 12h42oe
 @ B09 p192-193
 - 120 tis. ks
-  > Špatně, to je domácí nabízené množství při ceně 40 Kč (3 · 40), ne vývoz.
+  > Špatně, to je domácí nabízené množství při ceně 40 Kč ($3 \cdot 40$), ne vývoz.
 - 70 tis. ks
-  > Špatně, to je domácí poptávané množství při ceně 40 Kč (150 − 80), ne vývoz.
+  > Špatně, to je domácí poptávané množství při ceně 40 Kč ($150 - 80$), ne vývoz.
 - 30 tis. ks
-  > Špatně, to je nárůst nabízeného množství proti rovnováze před obchodem (120 − 90), ne rozdíl nabídky a poptávky.
+  > Špatně, to je nárůst nabízeného množství proti rovnováze před obchodem ($120 - 90$), ne rozdíl nabídky a poptávky.
 * 50 tis. ks
-  > Správně, při ceně 40 Kč domácí výrobci nabídnou 3 · 40 = 120 a domácí spotřebitelé poptají 150 − 2 · 40 = 70. Vývoz = 120 − 70 = 50 tis. ks.
+  > Správně, při ceně 40 Kč domácí výrobci nabídnou $3 \cdot 40 = 120$ a domácí spotřebitelé poptají $150 - 2 \cdot 40 = 70$. Vývoz = $120 - 70 = 50$ tis. ks.
 
 # -----------------------------------------------------------------------------
 # 9.2 Dopady obchodních omezení
 # -----------------------------------------------------------------------------
 
-[single] Malá země dováží cukr. Domácí poptávka je Q = 300 − 10P, domácí nabídka Q = 20P (P v Kč za kg, Q v tisících kg). Světová cena je 5 Kč a stát uvalí clo 3 Kč na kilogram. Jak velký je příjem státu z cla (v tisících Kč)?
+[single] Malá země dováží cukr. Domácí poptávka je $Q = 300 - 10P$, domácí nabídka $Q = 20P$ (P v Kč za kg, Q v tisících kg). Světová cena je 5 Kč a stát uvalí clo 3 Kč na kilogram. Jak velký je příjem státu z cla (v tisících Kč)?
+# id: 9xi1on
 @ B09 p196-198
 * 180 tis. Kč
-  > Správně, domácí cena po clu je 5 + 3 = 8 Kč. Poptávané množství je 300 − 80 = 220, nabízené 20 · 8 = 160, dovoz = 60. Příjem = 3 · 60 = 180 tis. Kč.
+  > Správně, domácí cena po clu je $5 + 3 = 8$ Kč. Poptávané množství je $300 - 80 = 220$, nabízené $20 \cdot 8 = 160$, dovoz = 60. Příjem = $3 \cdot 60 = 180$ tis. Kč.
 - 660 tis. Kč
-  > Špatně, to je clo vynásobené celkovou domácí poptávkou po clu (3 · 220), ne jen dovezeným množstvím.
+  > Špatně, to je clo vynásobené celkovou domácí poptávkou po clu ($3 \cdot 220$), ne jen dovezeným množstvím.
 - 60 tis. Kč
   > Špatně, to je množství dovozu po zavedení cla v tisících kg, ne příjem státu.
 - 450 tis. Kč
-  > Špatně, to je clo vynásobené dovozem při volném obchodu (3 · 150), ale clo snižuje dovoz.
+  > Špatně, to je clo vynásobené dovozem při volném obchodu ($3 \cdot 150$), ale clo snižuje dovoz.
 
 [single] Graf ukazuje trh s tkaninami v malé dovážející zemi (cena v Kč za metr, množství v tisících metrů). Světová cena je 4 Kč, stát zavede clo 2 Kč na metr, takže domácí cena je 6 Kč. Jak velká je ztráta mrtvé váhy z cla?
 ```graph
@@ -75,11 +77,11 @@ area T2 "ztráta T2" (10,6) (12,4) (10,4) after
 - 2 tis. Kč
   > Špatně, to je jen jeden trojúhelník, nadměrná výroba (nebo podspotřeba); ztráta mrtvé váhy má dvě části.
 * 4 tis. Kč
-  > Správně, nadměrná výroba: ½ · (6 − 4) · 2 = 2 (domácí produkce roste ze 4 na 6). Podspotřeba: ½ · 2 · (12 − 10) = 2 (spotřeba klesá z 12 na 10). Dohromady 4 tis. Kč.
+  > Správně, nadměrná výroba: $\tfrac12 \cdot (6 - 4) \cdot 2 = 2$ (domácí produkce roste ze 4 na 6). Podspotřeba: $\tfrac12 \cdot 2 \cdot (12 - 10) = 2$ (spotřeba klesá z 12 na 10). Dohromady 4 tis. Kč.
 - 8 tis. Kč
-  > Špatně, to je příjem státu z cla (obdélník 2 · (10 − 6)), ne ztráta mrtvé váhy; příjem je převod, ne ztráta.
+  > Špatně, to je příjem státu z cla (obdélník $2 \cdot (10 - 6)$), ne ztráta mrtvé váhy; příjem je převod, ne ztráta.
 - 16 tis. Kč
-  > Špatně, to je clo vynásobené dovozem při volném obchodu (2 · 8), to ale není žádná plocha ztráty a navíc dovoz po clu je menší.
+  > Špatně, to je clo vynásobené dovozem při volném obchodu ($2 \cdot 8$), to ale není žádná plocha ztráty a navíc dovoz po clu je menší.
 
 [single] Země omezí dovoz oceli kvótou tak, že dovoz klesne na stejné množství, jaké by vyvolalo určité clo. Licence k dovozu dostanou zdarma domácí obchodníci. Kdo získá plochu, která by při clu byla příjmem státu?
 @ B09 p198-199
@@ -176,6 +178,6 @@ region R4 (6,4) (8,2) (6,2)
 - R2 Malý trojúhelník pod domácí cenou mezi nabídkou a světovou cenou
   > Špatně, to je ztráta mrtvé váhy z nadměrné výroby: domácí firmy vyrábějí jednotky dráž, než by je dovezly za světovou cenu.
 * R3 Obdélník mezi cenami nad dovozem po clu
-  > Správně, clo 2 na kus × dovoz po zavedení cla (6 − 4 = 2 kusy) = 4. Dovoz je rozdíl mezi domácím poptávaným a nabízeným množstvím při domácí ceně.
+  > Správně, clo 2 na kus $\times$ dovoz po zavedení cla ($6 - 4 = 2$ kusy) $= 4$. Dovoz je rozdíl mezi domácím poptávaným a nabízeným množstvím při domácí ceně.
 - R4 Malý trojúhelník pod poptávkou vpravo od obdélníku
   > Špatně, to je ztráta mrtvé váhy z podspotřeby: spotřebitelé se vzdají jednotek, jejichž hodnota je vyšší než světová cena.

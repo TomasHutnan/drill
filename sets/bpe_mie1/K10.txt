@@ -19,7 +19,7 @@ decimal: comma
 - Křivka společenských nákladů splývá s nabídkou, protože papírna i kupující se dohodli dobrovolně, a trh je proto efektivní.
   > Špatně, dobrovolnost obchodu mezi kupujícím a prodávajícím nestačí: třetí strana (obec) nese náklady, které se do nabídky nepromítají.
 * Křivka společenských nákladů leží nad nabídkou o velikost externích nákladů a trh vyrábí více papíru, než je společensky žádoucí.
-  > Správně, společenské náklady = soukromé náklady + externí náklady, takže Q_Optimum je menší než Q_Trh.
+  > Správně, společenské náklady = soukromé náklady + externí náklady, takže $Q_{\text{Optimum}}$ je menší než $Q_{\text{Trh}}$.
 - Křivka společenských nákladů leží nad nabídkou a společensky žádoucí množství je větší než tržní.
   > Špatně, křivka je určena správně, ale závěr je obrácený: posun nákladů nahoru znamená menší optimální množství.
 
@@ -36,11 +36,11 @@ decimal: comma
 Kolik jednotek by se mělo vyrobit, aby byl společenský přebytek největší?
 @ B10 p215-216
 - 3 jednotky
-  > Špatně, to je tržní množství (50 ≥ 30 u 3. jednotky, ale 40 < 45 u 4.), které ignoruje externí škodu 25 Kč.
+  > Špatně, to je tržní množství ($50 \ge 30$ u 3. jednotky, ale $40 < 45$ u 4.), které ignoruje externí škodu 25 Kč.
 * 2 jednotky
-  > Správně, společenské náklady jsou 35, 45, 55, 70, 85 Kč. U 2. jednotky 60 ≥ 45, ale u 3. jednotky 50 < 55, takže ji vyrábět nemá smysl.
+  > Správně, společenské náklady jsou 35, 45, 55, 70, 85 Kč. U 2. jednotky $60 \ge 45$, ale u 3. jednotky $50 < 55$, takže ji vyrábět nemá smysl.
 - 1 jednotka
-  > Špatně, i 2. jednotka má hodnotu (60 Kč) vyšší než společenské náklady (20 + 25 = 45 Kč), takže se vyplatí vyrobit.
+  > Špatně, i 2. jednotka má hodnotu (60 Kč) vyšší než společenské náklady ($20 + 25 = 45$ Kč), takže se vyplatí vyrobit.
 - 5 jednotek
   > Špatně, to vznikne porovnáním ochoty platit jen s externí škodou (25 Kč) a bez soukromých nákladů.
 > Tržní množství je 3 jednotky, společensky optimální 2 jednotky.
@@ -50,7 +50,7 @@ Kolik jednotek by se mělo vyrobit, aby byl společenský přebytek největší?
 - Křivka společenské hodnoty leží pod poptávkou, se na trhu spotřebuje příliš mnoho a vláda by měla uvalit daň.
   > Špatně, to je popis negativní externality ve spotřebě.
 * Křivka společenské hodnoty leží nad poptávkou, se na trhu spotřebuje příliš málo a vláda může použít dotaci rovnou externímu přínosu.
-  > Správně, třetí osoby mají z očkování prospěch, který kupující nezohledňuje, takže Q_Optimum je větší než Q_Trh. Dotace rovná externímu přínosu internalizuje externalitu.
+  > Správně, třetí osoby mají z očkování prospěch, který kupující nezohledňuje, takže $Q_{\text{Optimum}}$ je větší než $Q_{\text{Trh}}$. Dotace rovná externímu přínosu internalizuje externalitu.
 - Křivka společenské hodnoty leží nad poptávkou, se na trhu spotřebuje příliš málo a vláda by měla uvalit daň rovnou externímu přínosu.
   > Špatně, situace je popsána správně, ale daň by spotřebu ještě snížila a odchylku od optima zvětšila.
 - Křivka společenské hodnoty splývá s poptávkou, protože očkovaný platí za očkování sám, a trh je tedy efektivní.
@@ -61,7 +61,7 @@ Kolik jednotek by se mělo vyrobit, aby byl společenský přebytek největší?
 - Trh bude výzkum financovat více, než je společensky žádoucí, a vhodným nástrojem je Pigouova daň.
   > Špatně, přelévání znalostí je pozitivní externalita, takže trh obvykle investuje do výzkumu méně, ne více.
 - Křivka společenských nákladů leží nad nabídkou, takže optimální množství je menší než tržní.
-  > Špatně, při pozitivní externalitě ve výrobě leží společenské náklady pod nabídkou a Q_Optimum je větší než Q_Trh.
+  > Špatně, při pozitivní externalitě ve výrobě leží společenské náklady pod nabídkou a $Q_{\text{Optimum}}$ je větší než $Q_{\text{Trh}}$.
 - Trh poskytne efektivní množství výzkumu, pokud ostatní podniky platí stejné ceny jako původní firma.
   > Špatně, ostatní podniky z přelévání těží, aniž by firmě platily, a proto firma jejich přínos při rozhodování nezohledňuje.
 * Patentová ochrana tento vedlejší přínos částečně internalizuje, protože vynálezci dává dočasné výlučné právo využívat objev.
@@ -117,7 +117,7 @@ Kolik jednotek by se mělo vyrobit, aby byl společenský přebytek největší?
 - 56 Kč
   > Špatně, bylo sečteno 50 a 6, což nemá ekonomický smysl.
 * 300 Kč
-  > Správně, externí náklad je 50 × 6 = 300 Kč na tunu. Daň rovná externímu nákladu zajistí, že firma zaplatí soukromé náklady 40 Kč i externí náklady 300 Kč. Soukromé náklady do sazby nepatří.
+  > Správně, externí náklad je $50 \times 6 = 300$ Kč na tunu. Daň rovná externímu nákladu zajistí, že firma zaplatí soukromé náklady 40 Kč i externí náklady 300 Kč. Soukromé náklady do sazby nepatří.
 
 [single] Úřad chce snížit celkové emise dvou podniků. Podnik X může snížit emise levně, podnik Y jen s velkými náklady. Úřad zvažuje stejný limit pro oba podniky, nebo Pigouovu daň nastavenou tak, aby celkové snížení bylo stejné. Co platí?
 @ B10 p223-224
@@ -169,7 +169,7 @@ region R3 (3,7) (5,9) (5,5)
 - R1 Trojúhelník mezi poptávkou a SC vlevo od optima
   > Špatně, to je společenský přínos jednotek, které stojí za to vyrobit (hodnota pro kupující převyšuje společenské náklady). Ztrátu představují jednotky za optimem.
 - R2 Trojúhelník mezi poptávkou a nabídkou mezi optimem a rovnováhou
-  > Špatně, to je soukromý přebytek kupujících a výrobců z jednotek navíc (4), ale ne celkový dopad: externí náklady těchto 2 jednotek činí 2 × 4 = 8, takže společnost je na nich ve ztrátě.
+  > Špatně, to je soukromý přebytek kupujících a výrobců z jednotek navíc (4), ale ne celkový dopad: externí náklady těchto 2 jednotek činí $2 \times 4 = 8$, takže společnost je na nich ve ztrátě.
 * R3 Trojúhelník mezi SC a poptávkou mezi optimem a rovnováhou
   > Správně, u jednotek mezi optimem a tržním množstvím převyšují společenské náklady (SC) hodnotu pro kupující (D); trh je přesto vyrobí, protože externí náklad nenese nikdo z nich. Společnost přijde o plochu mezi SC a D.
 

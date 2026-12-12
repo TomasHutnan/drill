@@ -57,27 +57,29 @@ Lomy se dohodnou a budou se chovat jako kartel, který maximalizuje jejich spole
 - 40 t, cena 20 Kč, zisk 800 Kč
   > Špatně, tohle je výsledek, kdy lomy rozhodují samostatně (každý 20 t); společný zisk je tu nižší než monopolní.
 * 30 t, cena 30 Kč, zisk 900 Kč
-  > Správně, při nulových nákladech se zisk rovná příjmu a ten je největší při 30 t (30 × 30 = 900 Kč), tedy při monopolním množství.
+  > Správně, při nulových nákladech se zisk rovná příjmu a ten je největší při 30 t ($30 \times 30 = 900$ Kč), tedy při monopolním množství.
 - 60 t, cena 0 Kč, zisk 0 Kč
   > Špatně, to je výsledek dokonalé konkurence, kde se cena rovná nulovým mezním nákladům.
 
-[single] Poptávka po štěrku má tvar P = 60 − Q (Q v tunách, P v Kč za tunu), fixní i mezní náklady dvou lomů jsou nulové. Lomy se dohodly, že společně vyrobí monopolní množství a rozdělí si je napůl, tedy každý 15 t. Lom Jih však tajně vyrobí 20 t, zatímco Sever dodrží dohodu. Jaký zisk má Jih?
+[single] Poptávka po štěrku má tvar $P = 60 - Q$ (Q v tunách, P v Kč za tunu), fixní i mezní náklady dvou lomů jsou nulové. Lomy se dohodly, že společně vyrobí monopolní množství a rozdělí si je napůl, tedy každý 15 t. Lom Jih však tajně vyrobí 20 t, zatímco Sever dodrží dohodu. Jaký zisk má Jih?
+# id: 1eqr4v6
 @ B16 p345
 * 500 Kč
-  > Správně, Q = 15 + 20 = 35 t, P = 60 − 35 = 25 Kč, zisk Jihu = 20 × 25 = 500 Kč (při dodržení dohody by měl 15 × 30 = 450 Kč).
+  > Správně, $Q = 15 + 20 = 35$ t, $P = 60 - 35 = 25$ Kč, zisk Jihu = $20 \times 25 = 500$ Kč (při dodržení dohody by měl $15 \times 30 = 450$ Kč).
 - 450 Kč
   > Špatně, to je zisk Jihu, kdyby dohodu dodržel (15 t při ceně 30 Kč); podvod ale cenu sníží.
 - 375 Kč
-  > Špatně, to je zisk Severu (15 × 25), ne Jihu.
+  > Špatně, to je zisk Severu ($15 \times 25$), ne Jihu.
 - 700 Kč
   > Špatně, tady je vynásobeno vlastní množství (20) celkovým množstvím (35) místo ceny (25).
 
-[single] Poptávka po štěrku má tvar P = 60 − Q (Q v tunách, P v Kč za tunu), fixní i mezní náklady dvou lomů jsou nulové. Oba lomy rozhodují samostatně a každý vyrábí 20 t. Sever zvažuje, že zvýší výrobu na 25 t, zatímco Jih zůstane na 20 t. Jak se změní zisk Severu?
+[single] Poptávka po štěrku má tvar $P = 60 - Q$ (Q v tunách, P v Kč za tunu), fixní i mezní náklady dvou lomů jsou nulové. Oba lomy rozhodují samostatně a každý vyrábí 20 t. Sever zvažuje, že zvýší výrobu na 25 t, zatímco Jih zůstane na 20 t. Jak se změní zisk Severu?
+# id: d6w02e
 @ B16 p345-346
 - Vzroste o 100 Kč.
-  > Špatně, to by platilo, kdyby cena zůstala 20 Kč (25 × 20 = 500 Kč); ve skutečnosti vyšší nabídka cenu sníží.
+  > Špatně, to by platilo, kdyby cena zůstala 20 Kč ($25 \times 20 = 500$ Kč); ve skutečnosti vyšší nabídka cenu sníží.
 * Klesne o 25 Kč.
-  > Správně, dnes P = 60 − 40 = 20 Kč a zisk je 20 × 20 = 400 Kč; po zvýšení Q = 45 t, P = 15 Kč a zisk 25 × 15 = 375 Kč. Cenový efekt převáží, takže se zvyšovat výrobu nevyplatí a (20 t; 20 t) je Nashova rovnováha.
+  > Správně, dnes $P = 60 - 40 = 20$ Kč a zisk je $20 \times 20 = 400$ Kč; po zvýšení $Q = 45$ t, $P = 15$ Kč a zisk $25 \times 15 = 375$ Kč. Cenový efekt převáží, takže se zvyšovat výrobu nevyplatí a (20 t; 20 t) je Nashova rovnováha.
 - Klesne o 100 Kč.
   > Špatně, 300 Kč vznikne, když se dosavadní množství 20 t vynásobí novou cenou 15 Kč; Sever ale prodává 25 t.
 - Nezmění se.
@@ -119,9 +121,9 @@ Lomy se dohodnou a budou se chovat jako kartel, který maximalizuje jejich spole
 Které z následujících tvrzení je správné?
 @ B16 p349-351
 - Držet cenu je dominantní strategie obou pekáren, protože společný zisk 120 je nejvyšší.
-  > Špatně, dominantní strategie se určuje podle vlastní výplaty bez ohledu na tah druhého: pro Alfu je snížení ceny lepší při obou tazích Bety (80 > 60 a 45 > 30).
+  > Špatně, dominantní strategie se určuje podle vlastní výplaty bez ohledu na tah druhého: pro Alfu je snížení ceny lepší při obou tazích Bety ($80 > 60$ a $45 > 30$).
 - Alfa nemá dominantní strategii, protože její nejlepší tah závisí na tom, co udělá Beta.
-  > Špatně, Alfa si polepší snížením ceny, ať Beta udělá cokoli (80 > 60 i 45 > 30).
+  > Špatně, Alfa si polepší snížením ceny, ať Beta udělá cokoli ($80 > 60$ i $45 > 30$).
 - Obě pekárny budou držet cenu, protože (60 ; 60) je pro obě lepší než (45 ; 45), a proto je to rovnováha.
   > Špatně, ve (60 ; 60) by si každá snížením ceny polepšila z 60 na 80, takže to není Nashova rovnováha.
 * Snižování ceny je dominantní strategie obou pekáren; výsledkem bude (45 ; 45), tedy horší výsledek než při spolupráci.
@@ -141,7 +143,7 @@ Která kombinace strategií je Nashova rovnováha?
 - D nízká, E nízká
   > Špatně, D by si při nízké produkci E polepšila přechodem na vysokou (z 60 na 70).
 * D vysoká, E nízká
-  > Správně, D má dominantní strategii vysokou produkci (40 > 30 i 70 > 60); E na to reaguje nejlépe nízkou (30 > 20). Žádná firma si jednostrannou změnou nepolepší.
+  > Správně, D má dominantní strategii vysokou produkci ($40 > 30$ i $70 > 60$); E na to reaguje nejlépe nízkou ($30 > 20$). Žádná firma si jednostrannou změnou nepolepší.
 - D nízká, E vysoká
   > Špatně, D by si při vysoké produkci E polepšila přechodem na vysokou (z 30 na 40).
 
@@ -187,6 +189,7 @@ Která kombinace strategií je Nashova rovnováha?
 # -----------------------------------------------------------------------------
 
 [click] Na trhu s identickým zbožím působí dva stejné duopolisté s nulovými mezními náklady. Graf ukazuje tržní poptávku D. Při dokonalé konkurenci by se vyrobilo 18 kusů, kdyby oba vytvořili kartel (jednali jako monopol), vyrobilo by se 9 kusů. Klikněte na bod, který odpovídá výsledku, když každý duopolista rozhoduje o výrobě samostatně a žádný z nich nechce jednostranně změnit své množství.
+# id: 77b54x
 @ B16 p344-346
 ```graph
 x 0..20 step 2 "celkové množství (kusy)"
@@ -205,10 +208,10 @@ target C (18,0)
 - X Bod při celkovém množství 6
   > Špatně, 6 kusů je celková výroba menší než kartelová (9). Samostatně rozhodující oligopolisté vyrábějí víc než monopol.
 - M Monopolní (kartelové) množství a cena
-  > Špatně, to je výsledek úspěšné koluze. Při samostatném rozhodování má každý duopolista motiv výrobu rozšířit, protože přidaná jednotka mu přinese zisk (P > MC), i když sníží cenu.
+  > Špatně, to je výsledek úspěšné koluze. Při samostatném rozhodování má každý duopolista motiv výrobu rozšířit, protože přidaná jednotka mu přinese zisk ($P > MC$), i když sníží cenu.
 * N Mezi kartelem a dokonalou konkurencí
-  > Správně, v Nashově rovnováze je výroba větší než při monopolu a menší než při dokonalé konkurenci, cena je mezi nulovými MC a monopolní cenou. Zde vychází 6 kusů na firmu, tedy celkem 12 a cena 6 Kč: kdyby jeden zvýšil výrobu na 7, získal by 7 × 5 = 35 Kč, tedy méně než 6 × 6 = 36 Kč.
-- C Dokonalá konkurence (P = MC)
+  > Správně, v Nashově rovnováze je výroba větší než při monopolu a menší než při dokonalé konkurenci, cena je mezi nulovými MC a monopolní cenou. Zde vychází 6 kusů na firmu, tedy celkem 12 a cena 6 Kč: kdyby jeden zvýšil výrobu na 7, získal by $7 \times 5 = 35$ Kč, tedy méně než $6 \times 6 = 36$ Kč.
+- C Dokonalá konkurence ($P = MC$)
   > Špatně, tento výsledek nastane až při velkém počtu firem. Dva duopolisté stále mají tržní sílu a cena zůstává nad MC.
 
 [single] Počet firem na oligopolním trhu s identickým zbožím vzroste (například po otevření trhu zahraničním výrobcům). Bod A je původní rovnováha na tržní poptávce D, bod B nová rovnováha. Který graf správně ukazuje důsledek?
@@ -272,8 +275,8 @@ region R3 (0,9) (9,9) (0,18)
 # check: area(R3) = 40.5
 ```
 - R1 Obdélník pod kartelovou cenou
-  > Špatně, to je společný zisk kartelu (9 × 9 = 81 Kč při nulových nákladech). Jde o převod od spotřebitelů k firmám, ne o ztrátu celkového přebytku.
+  > Špatně, to je společný zisk kartelu ($9 \times 9 = 81$ Kč při nulových nákladech). Jde o převod od spotřebitelů k firmám, ne o ztrátu celkového přebytku.
 * R2 Trojúhelník vpravo od kartelového množství
-  > Správně, kupující by za jednotky mezi 9 a 18 kusy platili víc než nulové mezní náklady, ale kartel je nevyrobí. Ztracený přebytek je 9 × 9 / 2 = 40,5 Kč.
+  > Správně, kupující by za jednotky mezi 9 a 18 kusy platili víc než nulové mezní náklady, ale kartel je nevyrobí. Ztracený přebytek je $9 \times 9 / 2 = 40{,}5$ Kč.
 - R3 Trojúhelník nad kartelovou cenou
   > Špatně, to je přebytek spotřebitelů, který jim při kartelové ceně zůstává (40,5 Kč). Není ztrátou.
